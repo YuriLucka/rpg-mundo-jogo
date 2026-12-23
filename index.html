@@ -172,9 +172,9 @@ html.cel #topoInfo{right:calc(66px + env(safe-area-inset-right))}
 html.cel #escolha{position:fixed;inset:0;padding:10px calc(12px + env(safe-area-inset-right)) 10px calc(12px + env(safe-area-inset-left));overflow:hidden;background:radial-gradient(ellipse at 50% 0,#28305a,#0a0c1a 70%)}
 html.cel .aCorpo{flex:1;min-height:0;height:100%}
 html.cel #ficha{height:100%;max-height:100%;min-height:0}
-html.cel .cls{max-height:100%;overflow-y:auto;grid-template-columns:repeat(3,1fr);gap:10px}
-html.cel .aCorpo{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-html.cel .cls button span{font-size:12px}
+html.cel .cls{max-height:100%;overflow-y:auto;grid-template-columns:repeat(4,1fr);gap:8px}
+html.cel .aCorpo{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+html.cel .cls button span{font-size:11px}
 html.cel .menuTxt{padding-top:max(14px,6vh)}
 #ctl{position:absolute;inset:0;pointer-events:none;z-index:2}
 html.cel #ctl{display:block}
@@ -413,7 +413,10 @@ function heroi(cl,dir,f,w=0,tier=0){const key=cl+dir+f+'_'+w+'_'+tier;if(cache[k
  if(cl==='ladino'){const x=dir==='esq'?1:12;r(x,8,1,3,'#c8d0dc');p(x,11,'#5a3a22');if(!lado){const y=dir==='esq'?12:1;r(y,8,1,3,'#c8d0dc');p(y,11,'#5a3a22')}}
  if(cl==='druida'){const x=dir==='esq'?1:12;r(x,3,1,11,'#7a5030');p(x-1,2,'#4fae4a');p(x+1,2,'#6fce5a');p(x,1,'#4fae4a')}
  if(X&&X.arma)X.arma(E);
- }else{r(2,4,1,5,o.roupa);r(11,4,1,5,o.roupa);p(3,8,o.roupa);p(10,8,o.roupa);p(2,3,PELE);p(11,3,PELE)}
+ }else{// sem arma no desenho (a arma vem à parte): braços dobrados, mãos na frente da barriga
+  if(costas){r(3,8,1,3,o.roupa);r(10,8,1,3,o.roupa);p(3,11,PELE);p(10,11,PELE)}
+  else if(lado){const fx=dir==='dir'?7:6;r(fx,8,1,2,o.roupa);p(dir==='dir'?8:5,10,PELE)}
+  else{r(3,8,1,2,o.roupa);r(10,8,1,2,o.roupa);p(4,10,PELE);p(9,10,PELE)}}
  // pano ao vento: capa, chapéu e cabelo balançam (w alterna)
  {const capa=o.capa||(cl==='paladino'?'#2f5fc0':cl==='cacador'?'#2f6a38':cl==='druida'?'#4a7a3a':cl==='ladino'?'#3a3448':null);
   if(capa){if(lado){const b=dir==='dir'?3:10,s2=dir==='dir'?-1:1;r(b,9,1,3,capa);p(b+s2,w?10:11,capa);p(b+s2,12,capa);if(w)p(b+2*s2,11,capa)}
@@ -1313,6 +1316,8 @@ function atualizaHeroi(dt){for(const k in HE.buf){HE.buf[k]-=dt;if(HE.buf[k]<=0)
  else if(HE.rola>0){const v=60+380*HE.rola/.2;HE.rola-=dt;HE.x+=Math.cos(HE.rang)*v*dt;HE.y+=Math.sin(HE.rang)*v*dt;HE.rastroT=(HE.rastroT||0)-dt;if(HE.rastroT<=0){HE.rastroT=.035;RASTRO.push({x:HE.x,y:HE.y,dir:dir8(HE.rang),t:0,cl:HE.cl})}}
  else if(HE.trava<=0&&(k||l)){const n=Math.hypot(k,l);let v=74*MOD.vel*(HE.lento>0?.6:1)*(clx('vel')?clx('vel')():1);if(HE.buf.redemo>0)v*=.8;if(HE.forma)v*=1.08;HE.x+=k/n*v*dt;HE.y+=l/n*v*dt;HE.ang=Math.atan2(l,k);HE.movendo=true;HE.anda+=dt}
  HE.x+=HE.kx*dt;HE.y+=HE.ky*dt;const am=Math.pow(.004,dt);HE.kx*=am;HE.ky*=am;HE.x=clamp(HE.x,X0,X1);HE.y=clamp(HE.y,Y0,Y1)}
+// pose parada: arma baixa na altura da barriga; cajados e lanças ficam em pé ao lado do corpo
+const HASTE=new Set(['mago','necromante','druida','cronomante','dragao']);
 function desenhaHeroi(){const cl=HE.cl;TIER=HE.tier;const x=Math.round(HE.x),y=Math.round(HE.y),z=Math.round(HE.z),esq=Math.cos(HE.ang)<-.05;
  let dir=dir8(HE.ang);if(HE.giro>0||HE.buf.redemo>0)dir=['dir','baixo','esq','cima'][Math.floor(tempo*20)%4];
  const f=HE.movendo?Math.floor(HE.anda*8)%2:0;let alpha=HE.buf.oculto>0?.45:1;if(HE.inv>0&&HE.flash<=0&&HE.vida<HE.max&&!HE.salto&&!HE.dash&&HE.rola<=0&&Math.floor(tempo*20)%2&&HE.inv<.5)alpha*=.5;
@@ -1327,8 +1332,8 @@ function desenhaHeroi(){const cl=HE.cl;TIER=HE.tier;const x=Math.round(HE.x),y=M
  else if(HE.forma==='urso'){const fr=HE.golpe?2:HE.movendo?Math.floor(HE.anda*8)%2:0;criatura(G,URSO[fr],x,y,{vira:esq?-1:1,z,flash:HE.flash>0,esc:1.1})}
  else{const esc=(HE.forma==='avatar'?1.6:1)*(HE.esc||1),temArma=!!ARMAS[cl];
   heroiEm(G,cl,x,y,{dir,f,z,esc,alpha,flash:HE.flash>0,aura,auraA:.55,tier:HE.tier});
-  if(temArma&&!HE.semArma){let ang=-.7;if(HE.giro>0||HE.buf.redemo>0)ang=tempo*25;else if(HE.ergue>0)ang=-1.6;else if(HE.golpe){const u=Math.min(1,HE.golpe.t/HE.golpe.dur);ang=HE.golpe.a0+(HE.golpe.a1-HE.golpe.a0)*sai(u)}
-   arma(G,cl,x,y,ang,{esq,z,esc,mx:esc,my:8*esc,alpha,tinge:HE.buf.veneno>0&&cl==='ladino'?'#4fae4a':undefined})}
+  if(temArma&&!HE.semArma){const haste=HASTE.has(cl);let ang=haste?-1.35:.45;if(HE.giro>0||HE.buf.redemo>0)ang=tempo*25;else if(HE.ergue>0)ang=-1.6;else if(HE.golpe){const u=Math.min(1,HE.golpe.t/HE.golpe.dur);ang=HE.golpe.a0+(HE.golpe.a1-HE.golpe.a0)*sai(u)}
+   arma(G,cl,x,y,ang,{esq,z,esc,mx:esc,my:(HE.golpe||HE.ergue>0||HE.giro>0?8:7)*esc,alpha,tinge:HE.buf.veneno>0&&cl==='ladino'?'#4fae4a':undefined})}
   if(cl==='cacador'){G.save();if(esq){G.translate(x*2,0);G.scale(-1,1)}G.globalAlpha=alpha;arcoMao(G,x,y,HE.puxa>0?1:0,{z,flecha:HE.puxa>0});G.restore()}}
  if(HE.rola>0)G.restore();
  if(HE.buf.redemo>0){const a=tempo*25;smear(G,x,y-7,6,32,a-2.2,a,RBR,.8,.55)}
@@ -1677,9 +1682,12 @@ function chaoSala(s){const c=mk(AW,AH),k=c.getContext('2d'),img=k.createImageDat
  if(pedra){for(let i=0;i<10;i++){const a=i/10*6.283,x=AW/2+Math.cos(a)*190,y=AH/2+14+Math.sin(a)*104;if(Math.abs(Math.cos(a))<.2&&Math.sin(a)>0)continue;rocha(k,x,y+1,10,16,i*13)}}
  temaSala(k,s,trilhas,seg);
  const livre=(x,y)=>(S.cima&&Math.abs(x-AW/2)<40&&y<46)||(S.baixo&&Math.abs(x-AW/2)<40&&y>AH-30)||(S.esq&&Math.abs(y-AH/2)<42&&x<30)||(S.dir&&Math.abs(y-AH/2)<42&&x>AW-30);
- for(let x=-6;x<AW+20;x+=17){const X=x+(hsh(x,sd,20)*6|0);if(!livre(X,20))arvF(k,X,14+(hsh(x,2,20)*8|0),12,PALB[x%3==0?2:hsh(x,3,20)<.5?0:1]);if(!livre(x+8,AH))arvF(k,x+8,AH+6-(hsh(x,4,20)*6|0),12,PALB[hsh(x,5,20)<.5?0:1])}
- for(let y=20;y<AH;y+=17){if(!livre(4,y))arvF(k,4+(hsh(1,y,21)*5|0),y,11,PALB[hsh(1,y,22)<.5?0:2]);if(!livre(AW-4,y))arvF(k,AW-4-(hsh(2,y,21)*5|0),y,11,PALB[hsh(2,y,22)<.5?1:0])}
- for(let x=-6;x<AW+20;x+=21)if(!livre(x,4))arvF(k,x,4,12,PALB[1]);
+ // árvores viram sprites próprios, ordenados pela base junto com os personagens (quem está mais embaixo fica na frente)
+ const ARV=[];const arv=(x,y,r,pal)=>ARV.push({x,y,r,pal});
+ for(let x=-6;x<AW+20;x+=17){const X=x+(hsh(x,sd,20)*6|0);if(!livre(X,20))arv(X,14+(hsh(x,2,20)*8|0),12,PALB[x%3==0?2:hsh(x,3,20)<.5?0:1]);if(!livre(x+8,AH))arv(x+8,AH+6-(hsh(x,4,20)*6|0),12,PALB[hsh(x,5,20)<.5?0:1])}
+ for(let y=20;y<AH;y+=17){if(!livre(4,y))arv(4+(hsh(1,y,21)*5|0),y,11,PALB[hsh(1,y,22)<.5?0:2]);if(!livre(AW-4,y))arv(AW-4-(hsh(2,y,21)*5|0),y,11,PALB[hsh(2,y,22)<.5?1:0])}
+ for(let x=-6;x<AW+20;x+=21)if(!livre(x,4))arv(x,4,12,PALB[1]);
+ c.arv=ARV.map(t=>{const cw=Math.ceil(t.r*4)+10,ch=Math.ceil(t.r*2)+30,ox=Math.round(cw/2),oy=Math.ceil(t.r*2)+10,im=mk(cw,ch),q=im.getContext('2d');q.translate(ox-Math.round(t.x),oy-Math.round(t.y));arvF(q,t.x,t.y,t.r,t.pal,sd);return {x:Math.round(t.x),y:t.y,im,ox,oy}});
  return c}
 function espinheiro(d,k){if(k<=0)return;const [cx,cy]=PORTA[d],vert=d==='esq'||d==='dir',L=34;
  for(let v=0;v<4;v++)for(let s=-L;s<=L;s++){const off=(Math.sin(s*.33+v*1.9)*3+v*3.2)*k,X=Math.round(vert?cx+(d==='esq'?off-6:6-off):cx+s),Y=Math.round(vert?cy+s:cy-off+(d==='baixo'?-6:4));
@@ -1819,6 +1827,7 @@ function desenha(){if(!SALA)return;CAM.x=Math.round(clamp(HE.x-VW/2,0,AW-VW));CA
  const L=[];for(const e of IN)L.push({y:e.y,f:()=>desenhaInimigo(e)});for(const a of AL)L.push({y:a.y,f:()=>desenhaAliado(a)});L.push({y:HE.y,f:desenhaHeroiPortal});for(const t of ARMAD)if(t.fecha)L.push({y:t.y+1,f:()=>desenhaArmad(t)});
  if(SALA.fonte)L.push({y:AH/2-6,f:()=>desenhaFonte(SALA)});
  if(SALA.portal)L.push({y:PY_,f:()=>desenhaPortal(G,PX_,PY_,tempo,{runas:PST.runas,aberto:PST.aberto,puxa:PST.fase==='suga'?1:clamp(1-Math.hypot(HE.x-PX_,HE.y-PY_)/80,0,1)*PST.aberto})});
+ if(SALA.chao.arv)for(const t of SALA.chao.arv)if(t.x-t.ox<CAM.x+VW&&t.x-t.ox+t.im.width>CAM.x&&t.y-t.oy<CAM.y+VH&&t.y-t.oy+t.im.height>CAM.y)L.push({y:t.y+4,f:()=>G.drawImage(t.im,t.x-t.ox,t.y-t.oy)});
  L.sort((a,b)=>a.y-b.y);for(const d of L){d.f();G.globalAlpha=1;G.globalCompositeOperation='source-over'}
  const alvo=Math.max(LUA?.34:0,ESC.length?Math.max(...ESC.map(s=>s.a)):0);escAt+=(alvo-escAt)*.15;
  G.setTransform(1,0,0,1,0,0);if(escAt>.01){G.globalAlpha=escAt;G.fillStyle='#0a0618';G.fillRect(0,0,VW,VH);G.globalAlpha=1}
@@ -1909,7 +1918,7 @@ const GM=$('telaMenu').getContext('2d');GM.imageSmoothingEnabled=false;let tMenu
 const CLS_MENU=['barbaro','paladino','cacador','mago','necromante','ladino','druida'];
 function mostraMenu(){for(const id of ['jogo','escolha'])$(id).hidden=true;$('menu').hidden=false;$('chefe').hidden=true;setTimeout(()=>$('bNovo').focus(),30);requestAnimationFrame(loopMenu)}
 function loopMenu(ag){if($('menu').hidden)return;const dt=Math.max(0,Math.min(.05,(ag-antMenu)/1000));antMenu=ag;tMenu+=dt;TEMPO=tMenu;
- const s=SALAS.a6;if(!s.chao)s.chao=chaoSala(s);const ox=PX_-160,oy=PY_-108;GM.setTransform(1,0,0,1,0,0);GM.globalAlpha=1;GM.drawImage(s.chao,-ox,-oy);
+ const s=SALAS.a6;if(!s.chao)s.chao=chaoSala(s);const ox=PX_-160,oy=PY_-108;GM.setTransform(1,0,0,1,0,0);GM.globalAlpha=1;GM.drawImage(s.chao,-ox,-oy);for(const t of s.chao.arv||[])GM.drawImage(t.im,t.x-t.ox-ox,t.y-t.oy-oy);
  desenhaPortal(GM,160,108,tMenu,{runas:1,aberto:1,puxa:.3});
  CLS_MENU.forEach((cl,i)=>{const x=160+(i-3)*30,y=150+Math.abs(i-3)*-3+((i%2)?3:0);heroiEm(GM,cl,x,y,{dir:i<3?'cima-dir':i>3?'cima-esq':'cima',f:0,tier:Math.floor(tMenu/4)%3===2?1:0})});
  for(let i=0;i<24;i++){const u=(tMenu*.12+i/24)%1,x=(hsh(i,1,90)*320+Math.sin(tMenu+i)*8)%320,y=180-u*190;GM.globalAlpha=Math.sin(u*Math.PI)*.9;px(GM,x,y,i%3?'#ffe27a':'#d8fff8');GM.globalAlpha=1}
@@ -1918,7 +1927,7 @@ $('bNovo').addEventListener('click',()=>{liga();$('menu').hidden=true;$('escolha
 $('bVolta').addEventListener('click',mostraMenu);
 
 mostraMenu();requestAnimationFrame(loop);
-window.__F={CL,PAS,AL:()=>AL,feriHeroi,HE,SALAS,MOD,PST,novoJogo,usa,ataque,abreCartas,pegaCarta,ganhaXp,IN:()=>IN,sala:()=>SALA,vai,entraSala,ress:()=>RESS,caiu,ressuscita,limpa,dano,vivos};
+window.__F={CL,heroi,PAS,AL:()=>AL,feriHeroi,HE,SALAS,MOD,PST,novoJogo,usa,ataque,abreCartas,pegaCarta,ganhaXp,IN:()=>IN,sala:()=>SALA,vai,entraSala,ress:()=>RESS,caiu,ressuscita,limpa,dano,vivos};
 
 // ---------- apresentação cinematográfica dos chefes ----------
 let CINE=null;

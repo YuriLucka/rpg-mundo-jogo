@@ -169,7 +169,10 @@ function heroi(cl,dir,f,w=0,tier=0){const key=cl+dir+f+'_'+w+'_'+tier;if(cache[k
  if(cl==='ladino'){const x=dir==='esq'?1:12;r(x,8,1,3,'#c8d0dc');p(x,11,'#5a3a22');if(!lado){const y=dir==='esq'?12:1;r(y,8,1,3,'#c8d0dc');p(y,11,'#5a3a22')}}
  if(cl==='druida'){const x=dir==='esq'?1:12;r(x,3,1,11,'#7a5030');p(x-1,2,'#4fae4a');p(x+1,2,'#6fce5a');p(x,1,'#4fae4a')}
  if(X&&X.arma)X.arma(E);
- }else{r(2,4,1,5,o.roupa);r(11,4,1,5,o.roupa);p(3,8,o.roupa);p(10,8,o.roupa);p(2,3,PELE);p(11,3,PELE)}
+ }else{// sem arma no desenho (a arma vem à parte): braços dobrados, mãos na frente da barriga
+  if(costas){r(3,8,1,3,o.roupa);r(10,8,1,3,o.roupa);p(3,11,PELE);p(10,11,PELE)}
+  else if(lado){const fx=dir==='dir'?7:6;r(fx,8,1,2,o.roupa);p(dir==='dir'?8:5,10,PELE)}
+  else{r(3,8,1,2,o.roupa);r(10,8,1,2,o.roupa);p(4,10,PELE);p(9,10,PELE)}}
  // pano ao vento: capa, chapéu e cabelo balançam (w alterna)
  {const capa=o.capa||(cl==='paladino'?'#2f5fc0':cl==='cacador'?'#2f6a38':cl==='druida'?'#4a7a3a':cl==='ladino'?'#3a3448':null);
   if(capa){if(lado){const b=dir==='dir'?3:10,s2=dir==='dir'?-1:1;r(b,9,1,3,capa);p(b+s2,w?10:11,capa);p(b+s2,12,capa);if(w)p(b+2*s2,11,capa)}
@@ -302,7 +305,9 @@ const marrom=(r,g2,b)=>{const l=(r+g2+b)/3;if(Math.abs(r-b)>40)return [r,g2,b];r
 const espirito=(r,g2,b)=>{const l=(r+g2+b)/3;return [l*.55,l*1.05,l*1.2]};
 const congelado=(r,g2,b)=>{const l=(r+g2+b)/3;return [l*.75+40,l*.95+40,255]};
 const queimando=(r,g2,b)=>{const l=(r+g2+b)/3;return [Math.min(255,l*1.1+40),l*.6,l*.4]};
-function sombra(g,x,y,w,z=0){const s=Math.max(.4,1-z/50);g.fillStyle='rgba(10,30,20,.32)';g.fillRect(Math.round(x-w*s/2),Math.round(y),Math.round(w*s),1);g.fillStyle='rgba(10,30,20,.16)';g.fillRect(Math.round(x-w*s/2-1),Math.round(y-1),Math.round(w*s+2),1)}
+function sombra(g,x,y,w,z=0){const s=Math.max(.35,1-z/60),rx=Math.max(2,w*s*.62),ry=Math.max(1.5,rx*.34),X=Math.round(x),Y=Math.round(y),a0=g.globalAlpha;
+ // sombra oval em degraus: núcleo escuro e borda suave, encolhe quando o corpo sobe
+ for(const [k,al] of [[1.25,.13],[1,.2],[.68,.22]]){g.fillStyle='rgba(8,22,16,'+(al*Math.max(.5,s))+')';const a=rx*k,b=ry*k;for(let dy=-Math.ceil(b);dy<=Math.ceil(b);dy++){const w2=Math.round(a*Math.sqrt(Math.max(0,1-(dy*dy)/(b*b))));if(w2>0)g.fillRect(X-w2,Y+dy,w2*2,1)}}g.globalAlpha=a0}
 let TEMPO=0,TIER=0;
 const COR_CL={barbaro:'#ff5a3a',paladino:'#ffe27a',cacador:'#8fe07a',mago:'#8fd0f8',necromante:'#7aff9a',ladino:'#ff4a6a',druida:'#8fe07a'};
 function heroiEm(g,cl,x,y,o={}){const dir=o.dir||'dir',z=o.z||0,esc=o.esc||1,tier=o.tier??TIER;let f=o.f===undefined?5:o.f;if(f===5)f=0;
