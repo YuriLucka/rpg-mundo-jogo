@@ -269,6 +269,11 @@ html.cel .camada .grande{align-self:center}
 html.emCine #barras,html.emCine #topoInfo,html.emCine #hordas,html.emCine #ctl,html.emCine #chefe{opacity:0;pointer-events:none;transition:opacity .4s}
 #barras,#topoInfo,#hordas,#ctl{transition:opacity .4s}
 .creditos{font-size:11px;opacity:.6;margin-top:10px}.creditos a{color:inherit}
+#carrega{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 45%,#1c2a1c,#0a0d0a 70%);color:#f4ecd8}
+#carrega[hidden]{display:none}#carrega b{font:700 clamp(18px,3vw,28px)/1 "Pixelify Sans",sans-serif;letter-spacing:.06em}
+#carrega .trilho{width:min(60vw,420px);height:10px;border:2px solid #f4ecd8;border-radius:6px;overflow:hidden;background:#0a0d0a}
+#carregaBarra{height:100%;background:linear-gradient(90deg,#8fe07a,#f0c860);transform-origin:left;transform:scaleX(0);transition:transform .15s}
+#carrega small{font:600 13px/1.3 "Nunito Sans",sans-serif;opacity:.7}
 </style>
 </head>
 <body>
@@ -327,6 +332,7 @@ html.emCine #barras,html.emCine #topoInfo,html.emCine #hordas,html.emCine #ctl,h
 </div>
 </section>
 </main>
+<div id="carrega" hidden role="status"><b>Entrando no bosque</b><div class="trilho"><div id="carregaBarra"></div></div><small>Preparando mapa, heróis e trilha</small></div>
 <div id="gire" role="alert"><div class="fone" aria-hidden="true"></div><b>Gire o celular</b><p>Guardiões Despertos é jogado com o celular deitado.</p></div>
 <div id="soCel" hidden><div class="fone" aria-hidden="true"></div><h1>Guardiões Despertos</h1><p>Este jogo foi feito para celular, com a tela deitada. Abra este mesmo endereço no seu celular para jogar.</p><p class="menuLink"><a href="classes.html">Ver as classes e habilidades</a></p></div>
 <script>
@@ -1526,10 +1532,10 @@ let escolhida='barbaro';
 const FUNDO={barbaro:'#7a3a2a',paladino:'#3a5aa8',cacador:'#2f6a3a',mago:'#4a3a98',necromante:'#3a2a5a',ladino:'#4a2a3a',druida:'#5a6a2a'};
 function rosto(cl,tam){const c=mk(tam,tam),k=c.getContext('2d');k.imageSmoothingEnabled=false;const im=heroi(cl,'baixo',0,0,0);k.drawImage(im,5,1,12,12,0,0,tam,tam);return c}
 function montaEscolha(){const box=$('classes');box.innerHTML='';for(const cl of Object.keys(HAB)){const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(cl===escolhida&&!$('ficha').hidden));b.style.setProperty('--fundo',FUNDO[cl]||'#28305a');b.setAttribute('aria-label',CL[cl].nome);
-  const nm=document.createElement('span');nm.textContent=CL[cl].nome;b.append(rosto(cl,48),nm);b.addEventListener('click',()=>{escolhida=cl;try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}$('ficha').hidden=false;$('fichaVazia').hidden=true;montaEscolha();muTema(cl)||somCarta()});box.append(b)}
+  const nm=document.createElement('span');nm.textContent=CL[cl].nome;b.append(rosto(cl,48),nm);b.addEventListener('click',()=>{escolhida=cl;try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}$('ficha').hidden=false;$('fichaVazia').hidden=true;montaEscolha();if(TEMA[cl])sfPede(TEMA[cl].ins);muTema(cl)||somCarta()});box.append(b)}
  const f=$('ficha'),cl=escolhida;if(f.hidden)return;f.innerHTML='';f.style.setProperty('--fundo',FUNDO[cl]);f.style.setProperty('--cl',COR_CL[cl]);
  const hz=document.createElement('div');hz.className='fHeroi';const cv2=mk(22,25);cv2.getContext('2d').drawImage(heroi(cl,'baixo',0,0,0),0,0);const h2=document.createElement('h2');h2.textContent=CL[cl].nome;const en=document.createElement('span');en.className='fEn';en.textContent=ENERGIA[cl][0];
- const bot=document.createElement('button');bot.className='grande jogar';bot.textContent='Jogar';bot.setAttribute('aria-label','Jogar com '+CL[cl].nome);bot.addEventListener('click',()=>{liga();novoJogo(cl)});hz.append(cv2,h2,en,bot);
+ const bot=document.createElement('button');bot.className='grande jogar';bot.textContent='Jogar';bot.setAttribute('aria-label','Jogar com '+CL[cl].nome);bot.addEventListener('click',()=>{liga();preparaJogo(cl)});hz.append(cv2,h2,en,bot);
  const tx=document.createElement('div');tx.className='fTxt';const p=document.createElement('p');p.textContent=DESC[cl];const pp=document.createElement('p');pp.className='passiva';const pb=document.createElement('b');pb.textContent='Passiva: '+PASSIVAS[cl][0]+'. ';pp.append(pb,document.createTextNode(PASSIVAS[cl][1]));tx.append(p,pp);
  const ol=document.createElement('ol');ol.setAttribute('aria-label','Habilidades');HAB[cl].forEach((h,i)=>{const li=document.createElement('li'),n=document.createElement('span'),b=document.createElement('b'),sm=document.createElement('small'),t=document.createElement('div');n.className='n';n.textContent=i+1;b.textContent=h.n;sm.textContent='Nível '+(i+1);t.textContent=h.d;const l1=document.createElement('div');l1.append(b,sm);li.append(n,l1,t);ol.append(li)});
  f.append(hz,tx,ol)}
@@ -1699,7 +1705,7 @@ function muTema(cl){const T=TEMA[cl];if(!T||!AC||!MU.g||!sfTem(T.ins))return fal
 
 // ---------- faixas ----------
 const FX={};
-FX.menu={bpm:84,passos:16,barras:16,ins:['harpa','cordas','flauta','contrabaixo','celesta','oboe','trompa'],alvo:.95,
+FX.menu={bpm:84,passos:16,barras:16,ins:['harpa','cordas','flauta','contrabaixo'],alvo:.95,
  ac:acs('a3 c4 e4, f3 a3 c4, c4 e4 g4, g3 b3 d4, a3 c4 e4, f3 a3 c4, d4 f4 a4, e3 g#3 b3, f3 a3 c4, g3 b3 d4, e3 g3 b3, a3 c4 e4, f3 a3 c4, g3 b3 d4, c4 e4 g4, e3 g#3 b3'),
  m:mel('e5:6 d5:2 c5:4 b4:2 c5:2 | a4:8 c5:4 f5:4 | e5:6 g5:2 e5:4 d5:2 c5:2 | d5:12 r:4 | e5:6 d5:2 c5:4 e5:2 a5:2 | a5:8 g5:4 f5:4 | f5:6 e5:2 d5:4 c5:2 d5:2 | b4:8 g#4:4 b4:4 |'+
   'c6:8 a5:4 f5:4 | b5:8 g5:4 d5:4 | e5:6 g5:2 b5:4 a5:2 g5:2 | a5:12 r:4 | c6:6 b5:2 a5:4 f5:4 | g5:6 a5:2 b5:4 d6:4 | e6:8 d6:4 c6:4 | b5:8 g#5:4 e5:4'),
@@ -1707,7 +1713,7 @@ FX.menu={bpm:84,passos:16,barras:16,ins:['harpa','cordas','flauta','contrabaixo'
   if(s%2===0){const o=[0,1,2,4,2,1,0,1][(s/2)%8],m=o>=3?A[o-3]+12:A[o];nota('harpa',m+12,t,d*6,.2,{pan:(o%3-1)*.4})}
   const ev=this.m[b*16+s];if(ev)for(const [m,l] of ev){if(b<8)nota('flauta',m,t,l*d*.95,.3,{a:.03});else{nota('oboe',m-12,t,l*d*.95,.25,{a:.03});nota('trompa',m-24,t,l*d*.95,.12,{a:.05})}}
   if(b===15&&s===12)pratoO(t,.05)}};
-FX.bosque={bpm:108,passos:16,barras:16,ins:['harpa','pizz','cordas','contrabaixo','taiko','timpano','tremolo','trompa','flauta','celesta'],alvo:.6,
+FX.bosque={bpm:108,passos:16,barras:16,ins:['harpa','pizz','cordas','contrabaixo','taiko','tremolo'],alvo:.6,
  ac:acs('d4 f4 a4, c4 e4 g4, bb3 d4 f4, c4 e4 g4, d4 f4 a4, f3 a3 c4, g3 b3 d4, a3 c#4 e4, bb3 d4 f4, c4 e4 g4, d4 f4 a4, a3 c4 e4, bb3 d4 f4, c4 e4 g4, d4 f4 a4, a3 c#4 e4'),
  m:mel('d5:6 c5:2 a4:4 c5:4 | g4:4 a4:2 c5:2 e5:8 | d5:4 c5:2 bb4:2 a4:6 g4:2 | g4:4 e4:4 g4:4 c5:4 | d5:6 e5:2 f5:4 e5:2 d5:2 | c5:6 a4:2 c5:4 f5:4 | g5:6 f5:2 d5:4 b4:4 | c#5:8 e5:4 a5:4 |'+
   'f5:8 d5:4 bb4:4 | c5:4 e5:4 g5:8 | f5:6 e5:2 d5:4 a4:4 | c5:4 e5:4 a5:8 | bb5:6 a5:2 g5:4 f5:4 | e5:6 f5:2 g5:4 c6:4 | a5:6 g5:2 f5:4 e5:2 d5:2 | e5:8 c#5:4 a4:4'),
@@ -1719,7 +1725,7 @@ FX.bosque={bpm:108,passos:16,barras:16,ins:['harpa','pizz','cordas','contrabaixo
    const ev=this.cm[b*16+s];if(ev)for(const [m,l] of ev)nota('trompa',m,t,l*d*.95,.22,{a:.04})}
   else{if(s%4===0)nota('pizz',[R,A[1]-12,A[2]-12,A[1]-12][(s/4)%4],t,d*3,.26);if(s%4===2)nota('harpa',A[(s/4|0)%3]+12,t,d*6,.16,{pan:.3})}
   const ev=this.m[b*16+s];if(ev&&(I||b<8))for(const [m,l] of ev){nota(ld,m,t,l*d*.94,I?.34:.24,{a:.02});if(ld==='flauta'&&I)nota('celesta',m+12,t,d*3,.08)}}};
-FX.presa={bpm:150,passos:16,barras:8,ins:['taiko','timpano','contrabaixo','violoncelo','tremolo','metais','trompa','coral'],alvo:.66,
+FX.presa={bpm:150,passos:16,barras:8,ins:['taiko','violoncelo','metais','trompa','tremolo','contrabaixo'],alvo:.66,
  ac:acs('e3 g3 b3, e3 g3 b3, f3 a3 c4, e3 g3 b3, c3 e3 g3, d3 f#3 a3, f3 a3 c4, b2 d#3 f#3'),
  m:mel('e4:6 g4:2 f4:8 | e4:4 b3:4 e4:8 | a4:6 g4:2 f4:4 e4:4 | g4:4 f4:4 e4:8 | c5:6 b4:2 g4:8 | a4:6 b4:2 d5:8 | c5:4 b4:4 a4:4 f4:4 | b4:8 d#5:8'),
  ost:[0,0,12,0,1,0,3,1,0,0,12,0,7,5,3,1],
@@ -1729,7 +1735,7 @@ FX.presa={bpm:150,passos:16,barras:8,ins:['taiko','timpano','contrabaixo','violo
   if(b%4===0&&s===0)acorde('coral',[A[0],A[2]],t,d*30,.16,{a:.6});
   const ev=this.m[b*16+s];if(ev)for(const [m,l] of ev){nota('trompa',m,t,l*d*.95,.36,{a:.02});nota('trompa',m-12,t,l*d*.95,.18,{a:.03})}
   if(b===0&&s===0)pratoO(t,.08)}};
-FX.guardia={bpm:126,passos:12,barras:16,ins:['harpa','coral','cordas','flauta','sinos','timpano','taiko','metais','contrabaixo','tremolo','celesta'],alvo:.66,
+FX.guardia={bpm:126,passos:12,barras:16,ins:['harpa','coral','cordas','flauta','contrabaixo'],alvo:.66,
  ac:acs('c#4 e4 g#4, a3 c#4 e4, e4 g#4 b4, b3 d#4 f#4, c#4 e4 g#4, f#3 a3 c#4, g#3 c#4 d#4, g#3 c4 d#4, a3 c#4 e4, b3 d#4 f#4, g#3 b3 d#4, c#4 e4 g#4, a3 c#4 e4, f#3 a3 c#4, g#3 c4 d#4, g#3 c4 d#4'),
  m:mel('g#5:8 e5:2 f#5:2 | g#5:4 a5:4 g#5:2 f#5:2 | e5:8 d#5:2 e5:2 | f#5:12 | g#5:8 c#6:2 b5:2 | a5:6 g#5:2 f#5:2 e5:2 | f#5:4 g#5:4 a5:4 | g#5:12 |'+
   'a5:6 b5:2 c#6:4 | d#6:6 c#6:2 b5:4 | b5:6 a5:2 g#5:4 | c#6:12 | e6:6 d#6:2 c#6:4 | a5:6 b5:2 c#6:4 | d#6:4 c6:4 g#5:4 | g#5:12'),
@@ -1741,7 +1747,21 @@ FX.guardia={bpm:126,passos:12,barras:16,ins:['harpa','coral','cordas','flauta','
   const ev=this.m[b*12+s];if(ev)for(const [m,l] of ev){nota('cordas',m-12,t,l*d*1.02,.26,{a:.06,r:.4});nota('flauta',m,t,l*d*.95,.22,{a:.04});if(F2)nota('metais',m-24,t,l*d*.95,.2,{a:.04})}}};
 
 // ordem de carga: menu primeiro, depois classes e bosque, depois chefes
-sfPede(['harpa','cordas','flauta','contrabaixo','celesta','oboe','trompa','pizz','taiko','timpano','tremolo','metais','trompete','pan','clarinete','violao','glock','coral','sinos','violoncelo']);
+// carga por etapa: só o que a tela atual usa; o próximo passo vem em segundo plano
+const ETAPA={menu:['harpa','cordas','flauta','contrabaixo'],menuX:['celesta','oboe','trompa'],
+ bosque:['pizz','taiko','tremolo','timpano','glock'],presa:['violoncelo','metais','trompa','coral'],guardia:['coral','sinos','metais','trompete']};
+sfPede(ETAPA.menu);setTimeout(()=>sfPede(ETAPA.menuX),2500);
+const sfChegou=k=>!!(SF.ok[k]||SF.raw[k]||(window.__SF&&window.__SF[k]));
+// tela de carregamento ao apertar Jogar: baixa bosque + solista + tema da classe, aquece sprites do herói
+function preparaJogo(cl){const lista=[...new Set([...ETAPA.menu,...ETAPA.bosque,LEAD[cl],...(TEMA[cl]?TEMA[cl].ins:[])])];sfPede(lista);
+ const c=$('carrega'),bar=$('carregaBarra');c.hidden=false;const t0=performance.now();let aq=0;const dirs=['baixo','cima','dir','esq','baixo-dir','cima-dir','baixo-esq','cima-esq'];
+ (function passo(){// aquece um pedaço de cache por quadro para não travar a animação
+  if(aq<dirs.length*3){try{for(let f=0;f<4;f++)heroi(cl,dirs[aq%dirs.length],f,0,(aq/dirs.length)|0)}catch(e){}aq++}
+  const tem=lista.filter(sfChegou).length,pr=Math.min(1,(tem/lista.length)*.8+(aq/(dirs.length*3))*.2);bar.style.transform='scaleX('+pr.toFixed(3)+')';
+  const pronto=tem===lista.length&&aq>=dirs.length*3,tempo=performance.now()-t0;
+  if((pronto&&tempo>350)||tempo>9000){c.hidden=true;novoJogo(cl);setTimeout(()=>sfPede(ETAPA.presa),4000);setTimeout(()=>sfPede(ETAPA.guardia),12000);return}
+  requestAnimationFrame(passo)})()}
+
 
 function muTroca(nome){if(!MU.g)return;const now=AC.currentTime,F=FX[nome];MU.g.gain.cancelScheduledValues(now);MU.g.gain.setValueAtTime(MU.g.gain.value,now);MU.g.gain.linearRampToValueAtTime(0,now+.6);
  MU.atual=F?nome:null;MU.step=0;MU.t=now+.65;if(F){MU.alvo=F.alvo;MU.g.gain.setValueAtTime(0,MU.t);MU.g.gain.linearRampToValueAtTime(F.alvo,MU.t+1.4)}}
