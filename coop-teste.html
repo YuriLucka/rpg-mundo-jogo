@@ -37,7 +37,7 @@ ul{list-style:none;padding:0;margin:12px 0}li{padding:8px 0;border-bottom:1px so
 const Rede=(()=>{
  const LETRAS='ABCDEFGHJKMNPQRSTUVWXYZ',PREFIXO='guardioes-despertos-',MAX=3,PRAZO=10000,SEM_RESPOSTA=10000,FORA=60000;
  const OPC={debug:0,config:{iceServers:[]}}; // sem STUN nem TURN: só endereços da rede local
- let peer=null,eu=null,host=false,ligs=new Map(),js=new Map(),ouv={},relogio=0,prox=2,versao='';
+ let peer=null,eu=null,host=false,ligs=new Map(),js=new Map(),ouv={},relogio=0,versao='',trancada=false;
  const erro=motivo=>Object.assign(new Error(motivo),{motivo});
  const avisa=(ev,...a)=>{for(const f of ouv[ev]||[])f(...a)};
  const limpaCod=c=>String(c).toUpperCase().replace(/[^A-Z]/g,'');
@@ -62,7 +62,7 @@ const Rede=(()=>{
    avisa(rap?'rapido':'msg',m.d,m.de);return}
   if(m.t==='fora'){const id=host?l.id:m.id,j=js.get(id);if(id===(host?l.id:1))l.fora=m.v;if(j)j.fora=m.v;if(host)for(const o of ligs.values())if(o!==l)manda(o,{t:'fora',id,v:m.v});if(j)avisa('fora',j,m.v);return}
   if(host){if(m.t==='ola'&&!l.id){const nao=q=>{manda(l,{t:'nao',motivo:q});setTimeout(()=>{ligs.delete(l.c);l.c.close()},400)};
-    if(m.versao!==versao)return nao('versao');if(js.size>=MAX)return nao('cheia');
+    if(m.versao!==versao)return nao('versao');if(trancada)return nao('comecou');if(js.size>=MAX)return nao('cheia');
     let id=2;while(js.has(id))id++;l.id=id;const j={id,nome:String(m.nome||'').slice(0,10)||'Jogador '+id};js.set(id,j);manda(l,{t:'bem',id,js:[...js.values()]});for(const o of ligs.values())if(o!==l&&o.id)manda(o,{t:'entrou',j});avisa('entrou',j)}return}
   if(m.t==='bem'){js=new Map(m.js.map(j=>[j.id,j]));eu=js.get(m.id);l.id=1;l.pronto();return}
   if(m.t==='nao'){l.nega(erro(m.motivo));return}
@@ -81,13 +81,13 @@ const Rede=(()=>{
   comeca()}
  function envia(d,para){for(const l of ligs.values())if(l.id&&(!host||!para||para===l.id))manda(l,{t:'d',d,para,de:eu.id})}
  function rapido(d,para){for(const l of ligs.values())if(l.id&&(!host||!para||para===l.id))mandaRapido(l,{t:'d',d,para,de:eu.id})}
- function fecha(){clearInterval(relogio);for(const l of ligs.values())manda(l,{t:'tchau'});const p=peer;peer=null;eu=null;host=false;ligs=new Map();js=new Map();if(p)setTimeout(()=>p.destroy(),200)}
+ function fecha(){clearInterval(relogio);for(const l of ligs.values())manda(l,{t:'tchau'});const p=peer;peer=null;eu=null;host=false;trancada=false;ligs=new Map();js=new Map();if(p)setTimeout(()=>p.destroy(),200)}
  const lig=id=>[...ligs.values()].find(l=>l.id===id);
  async function caminho(id){const l=lig(id);if(!l)return null;const st=await l.c.peerConnection.getStats();let par=null;st.forEach(s=>{if(s.type==='candidate-pair'&&s.state==='succeeded'&&(s.nominated||s.selected))par=s});if(!par)return null;
   const a=st.get(par.localCandidateId)||{},b=st.get(par.remoteCandidateId)||{};return {local:a.candidateType,remoto:b.candidateType,rede:a.networkType||'',rapido:!!(l.r&&l.r.readyState==='open')}}
  if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{const v=document.visibilityState!=='visible';if(!v)for(const l of ligs.values())l.visto=performance.now();for(const l of ligs.values())manda(l,{t:'fora',id:eu&&eu.id,v})});
  if(typeof addEventListener!=='undefined')addEventListener('pagehide',e=>{if(!e.persisted)fecha()});
- return {criar,entrar,envia,rapido,on:(ev,f)=>{(ouv[ev]=ouv[ev]||[]).push(f)},get eu(){return eu},get anfitriao(){return host},jogadores:()=>[...js.values()],atraso:id=>{const l=lig(id);return l&&l.rtt!==undefined?{medio:l.rtt,pior:l.pior}:null},caminho,fechar:fecha}
+ return {criar,entrar,envia,rapido,on:(ev,f)=>{(ouv[ev]=ouv[ev]||[]).push(f)},get eu(){return eu},get anfitriao(){return host},jogadores:()=>[...js.values()],atraso:id=>{const l=lig(id);return l&&l.rtt!==undefined?{medio:l.rtt,pior:l.pior}:null},caminho,tranca:v=>{trancada=v},fechar:fecha}
 })();
 
 const $=i=>document.getElementById(i),VERSAO='teste-1',CORES={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'};
