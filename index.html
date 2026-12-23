@@ -133,7 +133,7 @@ canvas#tela{width:100%;height:100%;display:block;image-rendering:pixelated;filte
 .p1{font:700 16px/1 "Pixelify Sans",sans-serif;color:#1b1426;background:#ff6a7a;border-radius:5px;padding:5px 8px;box-shadow:0 3px 0 #8a2030;animation:pisca 1s steps(2) infinite}
 @keyframes pisca{50%{opacity:.35}}
 .aCorpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;align-items:start}
-.cls{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;align-content:start;padding:10px;background:linear-gradient(#10142a,#0b0e1e);border:3px solid #2c3560;border-radius:10px;box-shadow:inset 0 0 0 2px #000}
+.cls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#ffd24a #10142a;align-content:start;padding:10px;background:linear-gradient(#10142a,#0b0e1e);border:3px solid #2c3560;border-radius:10px;box-shadow:inset 0 0 0 2px #000}
 .cls button{position:relative;aspect-ratio:1;padding:0;border:3px solid #3a4270;border-radius:6px;background:var(--fundo,#28305a);cursor:pointer;overflow:hidden;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25),0 3px 0 #05060e;transition:transform .08s}
 .cls button canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
 .cls button span{position:absolute;left:0;right:0;bottom:0;font:700 clamp(9px,1.25vw,12px)/1.3 "Pixelify Sans",sans-serif;color:#fff;background:rgba(5,6,14,.72);text-align:center;letter-spacing:.03em;text-transform:uppercase;padding:1px 0}
@@ -229,6 +229,10 @@ html.cel .camada .grande{align-self:center}
 #gire .fone::after{content:"";position:absolute;left:50%;bottom:5px;width:12px;height:4px;margin-left:-6px;border-radius:2px;background:#f3eedf}
 @keyframes gira{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
 @media (orientation:portrait){html.cel #gire{display:flex}}
+#cheia{position:fixed;inset:0;z-index:49;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:0;background:radial-gradient(circle at 50% 45%,#1c2350,#0a0c1a 70%);color:#c8d0e8;font:600 15px/1.3 "Nunito Sans",sans-serif;cursor:pointer}
+#cheia[hidden]{display:none}
+#cheia b{font:700 28px/1.1 "Pixelify Sans",sans-serif;color:#ffd24a;animation:pisca 1.2s steps(2) infinite}
+#cheia .fone{width:96px;height:58px;border:5px solid #f3eedf;border-radius:12px}
 #soCel{position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 50% 30%,#28305a,#0a0c1a 70%);flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
 #soCel:not([hidden]){display:flex}
 #soCel h1{font-size:clamp(30px,5vw,52px)}
@@ -274,8 +278,6 @@ html.emCine #barras,html.emCine #topoInfo,html.emCine #hordas,html.emCine #ctl,h
 #carrega .trilho{width:min(60vw,420px);height:10px;border:2px solid #f4ecd8;border-radius:6px;overflow:hidden;background:#0a0d0a}
 #carregaBarra{height:100%;background:linear-gradient(90deg,#8fe07a,#f0c860);transform-origin:left;transform:scaleX(0);transition:transform .15s}
 #carrega small{font:600 13px/1.3 "Nunito Sans",sans-serif;opacity:.7}
-.cls button span{font-size:clamp(7px,1vw,10px);letter-spacing:0}
-@media (max-height:500px){.cls{gap:4px;padding:6px}.cls button{border-width:2px}}
 </style>
 </head>
 <body>
@@ -335,6 +337,7 @@ html.emCine #barras,html.emCine #topoInfo,html.emCine #hordas,html.emCine #ctl,h
 </section>
 </main>
 <div id="carrega" hidden role="status"><b>Entrando no bosque</b><div class="trilho"><div id="carregaBarra"></div></div><small>Preparando mapa, heróis e trilha</small></div>
+<button id="cheia" type="button" hidden><span class="fone" aria-hidden="true"></span><b>Toque para jogar</b><small>O jogo roda em tela cheia, com o celular deitado.</small></button>
 <div id="gire" role="alert"><div class="fone" aria-hidden="true"></div><b>Gire o celular</b><p>Guardiões Despertos é jogado com o celular deitado.</p></div>
 <div id="soCel" hidden><div class="fone" aria-hidden="true"></div><h1>Guardiões Despertos</h1><p>Este jogo foi feito para celular, com a tela deitada. Abra este mesmo endereço no seu celular para jogar.</p><p class="menuLink"><a href="classes.html">Ver as classes e habilidades</a></p></div>
 <script>
@@ -2320,7 +2323,13 @@ async function acendeTela(){try{if('wakeLock' in navigator&&!trava){trava=await 
 async function telaCheia(){if(!CEL)return;try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)await d.requestFullscreen({navigationUI:'hide'})}catch(e){}try{screen.orientation&&screen.orientation.lock&&await screen.orientation.lock('landscape')}catch(e){}acendeTela()}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){acendeTela()}else pausaCel()});
 for(const ev of ['pointerdown','touchend'])addEventListener(ev,()=>{if(CEL&&!trava)acendeTela()},{passive:true});
-$('bNovo').addEventListener('click',telaCheia);$('escolha').addEventListener('click',e=>{if(e.target.closest('.grande'))telaCheia()});
+$('bNovo').addEventListener('click',telaCheia);
+// sempre em tela cheia e deitado: qualquer toque retoma a tela cheia; se o jogador sair dela, o jogo pausa e pede um toque
+const podeCheia=()=>CEL&&!!document.documentElement.requestFullscreen;
+function confereCheia(){const fora=podeCheia()&&!document.fullscreenElement;$('cheia').hidden=!fora;if(fora)pausaCel()}
+document.addEventListener('pointerdown',()=>{if(podeCheia()&&!document.fullscreenElement)telaCheia()},true);
+document.addEventListener('fullscreenchange',()=>{confereCheia();if(document.fullscreenElement)try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}});
+$('cheia').addEventListener('click',()=>telaCheia().then(confereCheia));setTimeout(confereCheia,0);$('escolha').addEventListener('click',e=>{if(e.target.closest('.grande'))telaCheia()});
 
 }
 </script>
