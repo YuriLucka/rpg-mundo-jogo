@@ -178,8 +178,16 @@ html.cel #barras{left:calc(10px + env(safe-area-inset-left));width:min(240px,32%
 html.cel #topoInfo{right:calc(66px + env(safe-area-inset-right))}
 html.cel #escolha{position:fixed;inset:0;padding:10px calc(12px + env(safe-area-inset-right)) 10px calc(12px + env(safe-area-inset-left));overflow:hidden;background:radial-gradient(ellipse at 50% 0,#28305a,#0a0c1a 70%)}
 html.cel .aCorpo{flex:1;min-height:0;height:100%}
+#ficha .fRolo p{font-size:13px;line-height:1.35;margin:0}
+html.cel #ficha h2{font-size:16px;min-height:2.2em;display:flex;align-items:center;justify-content:center}
+html.cel #ficha .fHeroi{gap:4px}
+#ficha .fFormas{display:flex;gap:6px;justify-content:center}
+#ficha .fFormas button{min-width:34px;min-height:30px;border-radius:6px;border:2px solid #4a5486;background:#121731;color:#d8deff;font:700 14px/1 "Pixelify Sans",sans-serif;cursor:pointer}
+#ficha .fFormas button[aria-pressed=true]{border-color:var(--gold);color:#1b1426;background:linear-gradient(#ffe27a,#ffb42a)}
+#ficha .fRolo{grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:6px;overflow-y:auto;min-height:0;padding-right:4px;scrollbar-width:thin;overscroll-behavior:contain}
+#ficha .fRolo ol{overflow:visible;flex:none}
 html.cel #ficha{height:100%;max-height:100%;min-height:0}
-html.cel .cls{max-height:100%;overflow-y:auto;grid-template-columns:repeat(4,1fr);gap:8px}
+html.cel html.cel .cls{max-height:100%;overflow-y:auto;grid-template-columns:repeat(4,1fr);gap:8px}
 html.cel .aCorpo{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 html.cel .cls button span{font-size:11px}
 html.cel .menuTxt{padding-top:max(14px,6vh)}
@@ -1238,7 +1246,7 @@ function usaVelho(i){const h=HAB[HE.cl][i];if(!h||HE.morto>0||HE.salto||HE.dash|
 // ---------- inimigos ----------
 const TIPOS={lobo:{vida:70,vel:48,dano:6,raio:7,esc:1},alfa:{vida:280,vel:42,dano:12,raio:11,esc:1.5},boneco:{vida:1,vel:0,dano:0,raio:7,esc:1}};
 // dificuldade: inimigos crescem junto com o nível do herói
-const DIF={vida:1.7,dano:1.6,vel:1.12,cd:.75};
+const DIF={vida:1.7,dano:1.3,vel:1.1,cd:.82};
 function novoInimigo(tipo,x,y){const b=TIPOS[tipo],e=Object.assign({tipo,x,y,st:{},est:'anda',t:0,kx:0,ky:0,flash:0,dor:0,lado:1,anda:0,cd:1+Math.random(),bal:0,morto:0},b,{max:b.vida});
  if(tipo==='boneco')return e;const nv=Math.max(0,((typeof HE!=='undefined'&&HE.nivel)||1)-1);
  e.vida=e.max=Math.round(b.vida*DIF.vida*(1+nv*(b.chefe?.06:.12)));e.dano=Math.round(b.dano*DIF.dano*(1+nv*.06));e.vel=b.vel*DIF.vel;e.cdMul=(b.cdMul||1)*DIF.cd;return e}
@@ -1322,7 +1330,7 @@ function atualizaHeroi(dt){for(const k in HE.buf){HE.buf[k]-=dt;if(HE.buf[k]<=0)
   if(d.t>=d.dur){HE.dash=null;d.o.fim&&d.o.fim([...d.hits])}}
  else if(HE.rola>0){const v=60+380*HE.rola/.2;HE.rola-=dt;HE.x+=Math.cos(HE.rang)*v*dt;HE.y+=Math.sin(HE.rang)*v*dt;HE.rastroT=(HE.rastroT||0)-dt;if(HE.rastroT<=0){HE.rastroT=.035;RASTRO.push({x:HE.x,y:HE.y,dir:dir8(HE.rang),t:0,cl:HE.cl})}}
  else if(HE.trava<=0&&(k||l)){const n=Math.hypot(k,l);let v=74*MOD.vel*(HE.lento>0?.6:1)*(clx('vel')?clx('vel')():1);if(HE.buf.redemo>0)v*=.8;if(HE.forma)v*=1.08;HE.x+=k/n*v*dt;HE.y+=l/n*v*dt;HE.ang=Math.atan2(l,k);HE.movendo=true;HE.anda+=dt}
- HE.x+=HE.kx*dt;HE.y+=HE.ky*dt;const am=Math.pow(.004,dt);HE.kx*=am;HE.ky*=am;HE.x=clamp(HE.x,X0,X1);HE.y=clamp(HE.y,Y0,Y1);desvia(HE,4)}
+ HE.x+=HE.kx*dt;HE.y+=HE.ky*dt;const am=Math.pow(.004,dt);HE.kx*=am;HE.ky*=am;HE.x=clamp(HE.x,X0,X1);HE.y=clamp(HE.y,Y0,Y1);desvia(HE,5)}
 // pose parada: arma baixa na altura da barriga; cajados e lanças ficam em pé ao lado do corpo
 const HASTE=new Set(['mago','necromante','druida','cronomante','dragao']);
 function desenhaHeroi(){const cl=HE.cl;TIER=HE.tier;const x=Math.round(HE.x),y=Math.round(HE.y),z=Math.round(HE.z),esq=Math.cos(HE.ang)<-.05;
@@ -1573,7 +1581,7 @@ function chefeCaiu(e){PARADA=.7;treme(12);flash('#ffffff',.6,.5);somExplosao(1.4
  if(e.tipo==='presa'){banner('Presa Velha derrotada','')}
  else{banner('A Guardiã adormece','Sua essência desperta o herói.');const x0=e.x,y0=e.y-20;
   ef({dur:2.2,camada:1,dr(z){const u=z.t/2.2,s=ap(u,.35,1),x=x0+(HE.x-x0)*entra(s),y=y0-Math.sin(Math.min(1,u*2.5)*Math.PI/2)*30*(1-s)+(HE.y-12-y0)*entra(s);elipse(G,x,y,4,4,'#ffffff');elipse(G,x,y,2.5,2.5,'#d8fff8');luz(G,x,y,22,'#7ae8ff',.7);for(let i=0;i<6;i++){const a=tempo*6+i*1.05;px(G,x+Math.cos(a)*7,y+Math.sin(a)*7,'#7ae8ff')}}});
-  depois(2.2,()=>{HE.tier=1;flash('#d8fff8',.7,.6);somNivel();cura(HE.max);anel(HE.x,HE.y,4,70,.8,'#7ae8ff',3,1);faiscas(HE.x,HE.y-8,30,RE,70,-20,10);banner('Evolução: '+EVO[HE.cl][1],'O portal de pedra acorda.');PST.fase='runas'})}}
+  depois(2.2,()=>{HE.tier=1;evoluiForca(1);flash('#d8fff8',.7,.6);somNivel();cura(HE.max);anel(HE.x,HE.y,4,70,.8,'#7ae8ff',3,1);faiscas(HE.x,HE.y-8,30,RE,70,-20,10);banner('Evolução: '+EVO[HE.cl][1],'+30% vida, +20% dano, recargas 10% mais rápidas.');PST.fase='runas'})}}
 
 // ---------- anjo da guarda (aprimoramento do Paladino) ----------
 function anjoTick(a,dt){a.t+=dt;const tx=HE.x-14*(Math.cos(HE.ang)>=0?1:-1),ty=HE.y-2;a.x+=(tx-a.x)*Math.min(1,dt*4);a.y+=(ty-a.y)*Math.min(1,dt*4);a.cd-=dt;if(a.cd<=0&&HE.vida<HE.max&&HE.morto<=0){a.cd=3;cura(7);faiscas(HE.x,HE.y-8,6,RL,30,-30,6)}}
@@ -1619,7 +1627,7 @@ function arvF(k,x,y,r,pal,sd=0){x=Math.round(x);y=Math.round(y);const S=(a,b)=>h
  if(S(9,9)<.22)for(let q=0;q<4;q++){const fx=Math.round(x+(S(q,11)-.5)*r*1.6),fy=Math.round(y-r*.7+(S(q,12)-.5)*r*.9);px(k,fx,fy,'#e8402a');px(k,fx-1,fy-1,'#ff9a7a')}}
 // COLETA: durante a montagem da sala, pedras e toras viram sprites com colisão em vez de ir pro chão
 let COLETA=null;
-function rocha(k,x,y,w,h,sd=0,musgo=true){if(COLETA){COLETA.push({t:rocha,a:[x,y,w,h,sd,musgo],x,y,cw:Math.ceil(w)+16,ch:Math.ceil(h)+14,ox:Math.ceil(w/2)+6,oy:Math.ceil(h)+4,sol:{x,y:y-h*.3,rx:w*.46,ry:Math.max(3,h*.32)}});return}x=Math.round(x);y=Math.round(y);
+function rocha(k,x,y,w,h,sd=0,musgo=true){if(COLETA){COLETA.push({t:rocha,a:[x,y,w,h,sd,musgo],x,y,cw:Math.ceil(w)+16,ch:Math.ceil(h)+14,ox:Math.ceil(w/2)+6,oy:Math.ceil(h)+4,sol:{x,y:y-h*.4,rx:w*.52+1,ry:Math.max(4,h*.5)}});return}x=Math.round(x);y=Math.round(y);
  k.globalAlpha=.3;elipse(k,x+2,y+1,w*.6,Math.max(2,h*.28),'#0a2414');k.globalAlpha=1;
  const rx=w/2,ry=h,cor=['#3a3646','#55506a','#6e687e','#8a8498','#a8a2b8','#cac4d8'];
  for(let j=-ry-1;j<=1;j++)for(let i=-rx-1;i<=rx+1;i++){const u=i/rx,v=(j+ry*.5)/(ry*.75);const d=Math.hypot(u,v)+(nzB((x+i)/3,(y+j)/3,sd+5)-.5)*.3;if(d>1.04||j>1)continue;const X=x+i,Y=y+j;
@@ -1629,7 +1637,7 @@ function rocha(k,x,y,w,h,sd=0,musgo=true){if(COLETA){COLETA.push({t:rocha,a:[x,y
  // rachaduras
  for(let q=0;q<2;q++){let cx=x+(hsh(q,sd,81)-.5)*w*.5,cy=y-h*.5;for(let t=0;t<h*.6;t++){cx+=(hsh(t,q+sd,82)-.5)*1.6;cy+=.8;px(k,Math.round(cx),Math.round(cy),'#3a3646')}}
  if(musgo)for(let q=0;q<w*1.2;q++){const a=Math.PI*(1.1+.8*hsh(q,sd,83)),mx=Math.round(x+Math.cos(a)*rx*.75),my=Math.round(y-ry*.5+Math.sin(a)*ry*.62);px(k,mx,my,hsh(q,2,84)<.5?'#4f9a40':'#6ab84e');if(hsh(q,3,84)<.25)px(k,mx,my-1,'#8ad662')}}
-function tora(k,x,y,w,sd=0){if(COLETA){COLETA.push({t:tora,a:[x,y,w,sd],x:x+w/2,y,cw:w+14,ch:18,ox:Math.round(w/2)+3,oy:12,sol:{x:x+w/2,y:y-3,rx:w/2+2,ry:4}});return}x=Math.round(x);y=Math.round(y);const h=8;
+function tora(k,x,y,w,sd=0){if(COLETA){COLETA.push({t:tora,a:[x,y,w,sd],x:x+w/2,y,cw:w+14,ch:18,ox:Math.round(w/2)+3,oy:12,sol:{x:x+w/2,y:y-4,rx:w/2+3,ry:6}});return}x=Math.round(x);y=Math.round(y);const h=8;
  k.globalAlpha=.3;elipse(k,x+w/2+2,y+3,w/2+4,3,'#0a2414');k.globalAlpha=1;
  const B=['#2e1c0e','#4a2e18','#6a4224','#7e5230','#9a6a3e'];
  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const X=x+i,Y=y-h+j+1;let c=j===0||j===h-1?OUT:B[clamp(Math.round(3.4-j*.45+(hsh(X,j,86)-.5)*.8),1,4)];if(j>0&&j<h-1&&(X+Math.floor(hsh(j,sd,87)*5))%7===0)c=B[0];px(k,X,Y,c)}
@@ -1687,7 +1695,7 @@ function chaoSala(s){const c=mk(AW,AH),k=c.getContext('2d'),img=k.createImageDat
  for(let n=0;n<50;n++){const x=hsh(n,sd,13)*AW|0,y=hsh(n,2,sd+13)*AH|0;px(k,x,y+1,'#2a5a2e');px(k,x+1,y+1,'#2a5a2e');px(k,x,y,'#7d8696');px(k,x+1,y,'#5d6676');px(k,x,y-1,'#c0c8d2');px(k,x+1,y-1,'#9aa3b2')}
  for(let n=0;n<7;n++){const x=40+hsh(n,sd,15)*(AW-80),y=50+hsh(n,3,sd+15)*(AH-90);if(Math.hypot(x-AW/2,y-AH/2)>60)rocha(k,x,y,11+hsh(n,4,15)*7,6+hsh(n,5,15)*4,n,hsh(n,6,15)<.6)}
  if(toca)for(let n=0;n<26;n++){const x=40+hsh(n,1,14)*(AW-80)|0,y=50+hsh(n,2,14)*(AH-90)|0,a=hsh(n,3,14)*3;const dx=Math.cos(a)*3,dy=Math.sin(a)*1.5;linha(k,x-dx,y-dy,x+dx,y+dy,'#efe8d8');px(k,x-dx,y-dy-1,'#efe8d8');px(k,x+dx,y+dy+1,'#efe8d8')}
- if(toca){tocaLobos(k,AW/2-150,40,sd);SOL.push({x:AW/2-148,y:50,rx:56,ry:20})}
+ if(toca){tocaLobos(k,AW/2-150,40,sd);SOL.push({x:AW/2-148,y:46,rx:72,ry:26})}
  if(pedra){for(let i=0;i<10;i++){const a=i/10*6.283,x=AW/2+Math.cos(a)*190,y=AH/2+14+Math.sin(a)*104;if(Math.abs(Math.cos(a))<.2&&Math.sin(a)>0)continue;rocha(k,x,y+1,10,16,i*13)}}
  temaSala(k,s,trilhas,seg);
  const livre=(x,y)=>(S.cima&&Math.abs(x-AW/2)<40&&y<46)||(S.baixo&&Math.abs(x-AW/2)<40&&y>AH-30)||(S.esq&&Math.abs(y-AH/2)<42&&x<30)||(S.dir&&Math.abs(y-AH/2)<42&&x>AW-30);
@@ -1828,6 +1836,8 @@ function ambiente(){const L=LUA,cores=L?['#8a9ac8','#6a7aa8','#b8c4e8']:['#e8c04
   G.globalAlpha=.85*Math.min(1,u*6,(1-u)*6);G.fillStyle=c;G.fillRect(Math.round(x),Math.round(y),fl?2:1,1);if(fl)G.fillRect(Math.round(x)+1,Math.round(y)+1,1,1)}
  G.globalAlpha=1}
 // empurra quem anda pra fora das pedras, toras e do morro da toca (salto passa por cima)
+// evoluir deixa o herói mais forte, não só diferente (nível 2 vem do chefe da Fase 2)
+function evoluiForca(t){const k=t===1?{v:1.3,d:1.2,c:.9}:{v:1.3,d:1.25,c:.85};HE.max=Math.round(HE.max*k.v);MOD.dano*=k.d;MOD.cd*=k.c;MOD.en*=1.1}
 function desvia(o,r){const S=SALA&&SALA.chao&&SALA.chao.sol;if(!S||(o===HE&&HE.salto))return;for(const s of S){const ax=s.rx+r,ay=s.ry+r*.6,dx=(o.x-s.x)/ax,dy=(o.y-s.y)/ay,d=Math.hypot(dx,dy);if(d>=1)continue;if(d<.001){o.y=s.y+ay;continue}o.x=s.x+dx/d*ax;o.y=s.y+dy/d*ay}}
 function desenha(){if(!SALA)return;CAM.x=Math.round(clamp(HE.x-VW/2,0,AW-VW));CAM.y=Math.round(clamp(HE.y-VH/2-6,0,AH-VH));if(CINE)cineCam();const tx=TREME>0?Math.round((Math.random()-.5)*TREME):0,ty=TREME>0?Math.round((Math.random()-.5)*TREME):0;
  G.setTransform(1,0,0,1,0,0);G.globalAlpha=1;G.globalCompositeOperation='source-over';G.imageSmoothingEnabled=false;G.fillStyle='#163d22';G.fillRect(0,0,VW,VH);
@@ -1885,10 +1895,15 @@ function montaEscolha(){const box=$('classes');box.innerHTML='';for(const cl of 
   const nm=document.createElement('span');nm.textContent=({engenhoqueiro:'Engenho',dragao:'Dragão',necromante:'Necro',alquimista:'Alquim.',cronomante:'Crono'})[cl]||CL[cl].nome;b.append(rosto(cl,48),nm);b.addEventListener('click',()=>{escolhida=cl;try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}$('ficha').hidden=false;$('fichaVazia').hidden=true;montaEscolha();if(TEMA[cl])sfPede(TEMA[cl].ins);muTema(cl)||somCarta()});box.append(b)}
  const f=$('ficha'),cl=escolhida;if(f.hidden)return;f.innerHTML='';f.style.setProperty('--fundo',FUNDO[cl]);f.style.setProperty('--cl',COR_CL[cl]);
  const hz=document.createElement('div');hz.className='fHeroi';const cv2=mk(22,25);cv2.getContext('2d').drawImage(heroi(cl,'baixo',0,0,0),0,0);const h2=document.createElement('h2');h2.textContent=CL[cl].nome;const en=document.createElement('span');en.className='fEn';en.textContent=ENERGIA[cl][0];
- const bot=document.createElement('button');bot.className='grande jogar';bot.textContent='Jogar';bot.setAttribute('aria-label','Jogar com '+CL[cl].nome);bot.addEventListener('click',()=>{liga();preparaJogo(cl)});hz.append(cv2,h2,en,bot);
+ const bot=document.createElement('button');bot.className='grande jogar';bot.textContent='Jogar';bot.setAttribute('aria-label','Jogar com '+CL[cl].nome);bot.addEventListener('click',()=>{liga();preparaJogo(cl)});// botões das 3 formas: trocam a foto e o nome
+ const fo=document.createElement('div');fo.className='fFormas';fo.setAttribute('role','group');fo.setAttribute('aria-label','Formas do herói');
+ const poe=t=>{const k=cv2.getContext('2d');k.clearRect(0,0,22,25);k.drawImage(heroi(cl,'baixo',0,0,t),0,0);h2.textContent=EVO[cl][t];for(const [i,x] of [...fo.children].entries())x.setAttribute('aria-pressed',String(i===t))};
+ EVO[cl].forEach((nm,t)=>{const bt=document.createElement('button');bt.type='button';bt.textContent=t+1;bt.setAttribute('aria-label','Ver forma '+(t+1)+': '+nm);bt.addEventListener('click',()=>poe(t));fo.append(bt)});
+ hz.append(cv2,fo,h2,en,bot);poe(0);
  const tx=document.createElement('div');tx.className='fTxt';const p=document.createElement('p');p.textContent=DESC[cl];const pp=document.createElement('p');pp.className='passiva';const pb=document.createElement('b');pb.textContent='Passiva: '+PASSIVAS[cl][0]+'. ';pp.append(pb,document.createTextNode(PASSIVAS[cl][1]));tx.append(p,pp);
+
  const ol=document.createElement('ol');ol.setAttribute('aria-label','Habilidades');HAB[cl].forEach((h,i)=>{const li=document.createElement('li'),n=document.createElement('span'),b=document.createElement('b'),sm=document.createElement('small'),t=document.createElement('div');n.className='n';n.textContent=i+1;b.textContent=h.n;sm.textContent='Nível '+(i+1);t.textContent=h.d;const l1=document.createElement('div');l1.append(b,sm);li.append(n,l1,t);ol.append(li)});
- f.append(hz,tx,ol)}
+ const rolo=document.createElement('div');rolo.className='fRolo';rolo.append(pp,ol);f.append(hz,tx,rolo)}
 const KEYMAP={ArrowUp:'cima',KeyW:'cima',ArrowDown:'baixo',KeyS:'baixo',ArrowLeft:'esq',KeyA:'esq',ArrowRight:'dir',KeyD:'dir'};
 addEventListener('keydown',e=>{if($('jogo').hidden)return;liga();if(KEYMAP[e.code]){tec[KEYMAP[e.code]]=1;e.preventDefault()}if(e.repeat)return;
  if(!$('cartas').hidden){const m=/^(Digit|Numpad)([123])$/.exec(e.code);if(m){pegaCarta(+m[2]-1);e.preventDefault()}return}
