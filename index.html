@@ -187,8 +187,8 @@ html.cel #ficha .fHeroi{gap:4px}
 #ficha .fRolo{grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:6px;overflow-y:auto;min-height:0;padding-right:4px;scrollbar-width:thin;overscroll-behavior:contain}
 #ficha .fRolo ol{overflow:visible;flex:none}
 html.cel #ficha{height:100%;max-height:100%;min-height:0}
-html.cel html.cel .cls{max-height:100%;overflow-y:auto;grid-template-columns:repeat(4,1fr);gap:8px}
-html.cel .aCorpo{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+html.cel .cls{max-height:100%;overflow-y:auto;grid-template-columns:repeat(3,88px);gap:8px}
+html.cel .aCorpo{grid-template-columns:auto minmax(0,1fr)}
 html.cel .cls button span{font-size:11px}
 html.cel .menuTxt{padding-top:max(14px,6vh)}
 #ctl{position:absolute;inset:0;pointer-events:none;z-index:2}
@@ -1026,7 +1026,7 @@ const naTela=e=>e.x>CAM.x-6&&e.x<CAM.x+VW+6&&e.y>CAM.y-6&&e.y<CAM.y+VH+16;
 function emRaio(x,y,r){return vivos().filter(e=>Math.hypot(e.x-x,(e.y-y)*KY)<r+e.raio)}
 function emArco(x,y,r,a,ab){return vivos().filter(e=>{const d=Math.hypot(e.x-x,e.y-y);if(d>r+e.raio)return false;let da=Math.atan2(e.y-y,e.x-x)-a;da=Math.atan2(Math.sin(da),Math.cos(da));return Math.abs(da)<=ab/2||d<e.raio+5})}
 function maisPerto(x,y,alc,filtro){let b=null,bd=alc;for(const e of vivos()){if(filtro&&!filtro(e))continue;const d=Math.hypot(e.x-x,e.y-y);if(d<bd){bd=d;b=e}}return b}
-function mira(alc=150,cone=.9){let best=null,bd=1e9;for(const e of vivos()){const d=Math.hypot(e.x-HE.x,e.y-HE.y);if(d>alc)continue;let da=Math.atan2(e.y-HE.y,e.x-HE.x)-HE.ang;da=Math.abs(Math.atan2(Math.sin(da),Math.cos(da)));const s=d*(1+da*1.5);if(da<cone&&s<bd){bd=s;best=e}}
+function mira(alc=150,cone=.9){if(HE.alvoA&&HE.alvoA.vida>0&&!HE.alvoA.morto)return HE.alvoA;let best=null,bd=1e9;for(const e of vivos()){const d=Math.hypot(e.x-HE.x,e.y-HE.y);if(d>alc)continue;let da=Math.atan2(e.y-HE.y,e.x-HE.x)-HE.ang;da=Math.abs(Math.atan2(Math.sin(da),Math.cos(da)));const s=d*(1+da*1.5);if(da<cone&&s<bd){bd=s;best=e}}
  if(!best)best=maisPerto(HE.x,HE.y,60);if(best)HE.ang=Math.atan2(best.y-HE.y,best.x-HE.x);return best}
 const frente=d=>[clamp(HE.x+Math.cos(HE.ang)*d,X0,X1),clamp(HE.y+Math.sin(HE.ang)*d,Y0,Y1)];
 function pontoAlvo(d=80,alc=150){const e=mira(alc);return e?[e.x,e.y]:frente(d)}
@@ -1224,7 +1224,13 @@ druida:[
 function sobeTerraEf(x,y){ef({dur:1,camada:1,dr(e){sobeTerra(G,x,y,e.t,0,1)}})}
 
 // ---------- ataque básico e esquiva ----------
-function ataque(){if(PAUSA||HE.morto>0||HE.cdAtk>0||HE.salto||HE.dash||HE.trava>0||HE.rola>0)return;const cl=HE.cl;let cd=.42;
+// alcance do ataque básico de cada classe (até onde o golpe ou o tiro chega), usado pela mira e pelo anel no chão
+const ALC_ATK={barbaro:34,paladino:32,ladino:28,cacador:200,mago:125,necromante:125,druida:125,monge:31,bardo:125,engenhoqueiro:33,alquimista:115,sentinela:35,vampiro:35,arconte:35,dragao:50,duelista:39,estoico:37,cronomante:125};
+const ALC_FORMA={urso:35,avatar:49,automato:58,colosso:58,ghoul:47,bruto:41};
+function alcAtk(){let r=HE.forma&&ALC_FORMA[HE.forma]||ALC_ATK[HE.cl]||34;if(HE.cl==='druida'&&MOD.f.alcance)r*=1.6;return r}
+// inimigo dentro do alcance: o ataque vira para ele, de qualquer lado
+function miraAlcance(){const r=alcAtk();let b=null,bd=1e9;for(const e of vivos()){const d=Math.hypot(e.x-HE.x,e.y-HE.y)-e.raio;if(d<=r&&d<bd){bd=d;b=e}}if(b)HE.ang=Math.atan2(b.y-HE.y,b.x-HE.x);return b}
+function ataque(){if(PAUSA||HE.morto>0||HE.cdAtk>0||HE.salto||HE.dash||HE.trava>0||HE.rola>0)return;const cl=HE.cl;let cd=.42;HE.alvoA=miraAlcance();
  if(HE.forma==='urso'){mira(44);corte(28,2,24,{R:['#ffffff','#e8dcc8','#a87a48','#6a4224'],emp:80});cd=.48;somGolpe()}
  else if(HE.forma==='avatar'){mira(50);corte(42,2.3,30,{R:RS,emp:120});cd=.5;somGolpe()}
  else if(clx('ataque'))cd=clx('ataque')()||cd;
@@ -1233,10 +1239,10 @@ function ataque(){if(PAUSA||HE.morto>0||HE.cdAtk>0||HE.salto||HE.dash||HE.trava>
   case 'paladino':mira(44);corte(25,1.8,12,{R:RL});cd=.45;somGolpe();break;
   case 'ladino':mira(40);corte(21,1.6,9,{R:RC,st:HE.buf.veneno>0?{veneno:4}:null});cd=.26;somGolpe();break;
   case 'cacador':mira(220);HE.puxa=.18;{const q=proj({x:HE.x,y:HE.y,a:HE.ang,vel:300,alc:220,dano:11,vis:'flecha'});if(++PAS.flechas%4===0)flechaRicochete(q)}cd=.4;somArco();break;
-  case 'mago':mira(190);golpeHeroi(.18,-1.6,.3);proj({x:HE.x,y:HE.y,a:HE.ang,vel:230,alc:190,dano:10,vis:'orbe'});cd=.42;somMagia(900);break;
-  case 'necromante':mira(190);golpeHeroi(.18,-1.6,.3);proj({x:HE.x,y:HE.y,a:HE.ang,vel:240,alc:190,dano:10,vis:'dardo'});cd=.45;somOsso();break;
-  case 'druida':mira(180);golpeHeroi(.18,-1.6,.3);proj({x:HE.x,y:HE.y,a:HE.ang,vel:220,alc:180*(MOD.f.alcance?1.6:1),dano:10*(MOD.f.alcance?1.5:1),raio:MOD.f.alcance?9:6,vis:'folha'});cd=.45;somPlanta();break}
- if(HE.buf.furia>0)cd*=.45;HE.cdAtk=cd}
+  case 'mago':mira(125);golpeHeroi(.18,-1.6,.3);proj({x:HE.x,y:HE.y,a:HE.ang,vel:230,alc:125,dano:10,vis:'orbe'});cd=.42;somMagia(900);break;
+  case 'necromante':mira(125);golpeHeroi(.18,-1.6,.3);proj({x:HE.x,y:HE.y,a:HE.ang,vel:240,alc:125,dano:10,vis:'dardo'});cd=.45;somOsso();break;
+  case 'druida':mira(125);golpeHeroi(.18,-1.6,.3);proj({x:HE.x,y:HE.y,a:HE.ang,vel:220,alc:125*(MOD.f.alcance?1.6:1),dano:10*(MOD.f.alcance?1.5:1),raio:MOD.f.alcance?9:6,vis:'folha'});cd=.45;somPlanta();break}
+ HE.alvoA=null;if(HE.buf.furia>0)cd*=.45;HE.cdAtk=cd}
 function esquiva(){if(PAUSA||HE.fol<MOD.fol||HE.rola>0||HE.salto||HE.dash||HE.morto>0)return;HE.fol-=MOD.fol;const k=(tec.dir?1:0)-(tec.esq?1:0),l=(tec.baixo?1:0)-(tec.cima?1:0);HE.rang=(k||l)?Math.atan2(l,k):HE.ang;HE.ang=HE.rang;HE.rola=.2;HE.inv=Math.max(HE.inv,.3);HE.golpe=null;poeiraEm(HE.x,HE.y,6,18);somRola();if(MOD.f.esqAdaga)for(const d of [0,2.09,4.19])proj({x:HE.x,y:HE.y,a:HE.ang+d,vel:260,alc:140,vis:'adaga',dano:12,raio:6})}
 const CD={};for(const c in HAB)CD[c]=HAB[c].map(()=>0);
 function usaVelho(i){const h=HAB[HE.cl][i];if(!h||HE.morto>0||HE.salto||HE.dash||HE.rola>0)return;
@@ -1838,6 +1844,11 @@ function ambiente(){const L=LUA,cores=L?['#8a9ac8','#6a7aa8','#b8c4e8']:['#e8c04
 // empurra quem anda pra fora das pedras, toras e do morro da toca (salto passa por cima)
 // evoluir deixa o herói mais forte, não só diferente (nível 2 vem do chefe da Fase 2)
 function evoluiForca(t){const k=t===1?{v:1.3,d:1.2,c:.9}:{v:1.3,d:1.25,c:.85};HE.max=Math.round(HE.max*k.v);MOD.dano*=k.d;MOD.cd*=k.c;MOD.en*=1.1}
+// anel pontilhado leve no chão mostrando até onde o ataque chega; acende quando há inimigo dentro
+function anelAlcance(){if(!HE||HE.morto>0||PST.fase==='cena')return;const r=alcAtk(),x=HE.x,y=HE.y;let dentro=false;for(const e of vivos())if(Math.hypot(e.x-x,e.y-y)-e.raio<=r){dentro=true;break}
+ // tracejado contínuo pixel a pixel ao longo da elipse (4 acesos, 3 apagados), girando devagar
+ const ry=r/KY,m=Math.round(6.283*Math.sqrt((r*r+ry*ry)/2)),gi=Math.floor(tempo*6);G.fillStyle=dentro?'#ffe27a':'#ffffff';G.globalAlpha=dentro?.5:.28;
+ for(let i=0;i<m;i++){if((i+gi)%7>3)continue;const a=i/m*6.283;G.fillRect(Math.round(x+Math.cos(a)*r),Math.round(y+Math.sin(a)*ry),1,1)}G.globalAlpha=1}
 function desvia(o,r){const S=SALA&&SALA.chao&&SALA.chao.sol;if(!S||(o===HE&&HE.salto))return;for(const s of S){const ax=s.rx+r,ay=s.ry+r*.6,dx=(o.x-s.x)/ax,dy=(o.y-s.y)/ay,d=Math.hypot(dx,dy);if(d>=1)continue;if(d<.001){o.y=s.y+ay;continue}o.x=s.x+dx/d*ax;o.y=s.y+dy/d*ay}}
 function desenha(){if(!SALA)return;CAM.x=Math.round(clamp(HE.x-VW/2,0,AW-VW));CAM.y=Math.round(clamp(HE.y-VH/2-6,0,AH-VH));if(CINE)cineCam();const tx=TREME>0?Math.round((Math.random()-.5)*TREME):0,ty=TREME>0?Math.round((Math.random()-.5)*TREME):0;
  G.setTransform(1,0,0,1,0,0);G.globalAlpha=1;G.globalCompositeOperation='source-over';G.imageSmoothingEnabled=false;G.fillStyle='#163d22';G.fillRect(0,0,VW,VH);
@@ -1851,6 +1862,7 @@ function desenha(){if(!SALA)return;CAM.x=Math.round(clamp(HE.x-VW/2,0,AW-VW));CA
  if(SALA.fonte)L.push({y:AH/2-6,f:()=>desenhaFonte(SALA)});
  if(SALA.portal)L.push({y:PY_,f:()=>desenhaPortal(G,PX_,PY_,tempo,{runas:PST.runas,aberto:PST.aberto,puxa:PST.fase==='suga'?1:clamp(1-Math.hypot(HE.x-PX_,HE.y-PY_)/80,0,1)*PST.aberto})});
  if(SALA.chao.arv)for(const t of SALA.chao.arv)if(t.x-t.ox<CAM.x+VW&&t.x-t.ox+t.im.width>CAM.x&&t.y-t.oy<CAM.y+VH&&t.y-t.oy+t.im.height>CAM.y)L.push({y:t.y+4,f:()=>G.drawImage(t.im,t.x-t.ox,t.y-t.oy)});
+ anelAlcance();
  L.sort((a,b)=>a.y-b.y);for(const d of L){d.f();G.globalAlpha=1;G.globalCompositeOperation='source-over'}
  const alvo=Math.max(LUA?.34:0,ESC.length?Math.max(...ESC.map(s=>s.a)):0);escAt+=(alvo-escAt)*.15;
  G.setTransform(1,0,0,1,0,0);if(escAt>.01){G.globalAlpha=escAt;G.fillStyle='#0a0618';G.fillRect(0,0,VW,VH);G.globalAlpha=1}
