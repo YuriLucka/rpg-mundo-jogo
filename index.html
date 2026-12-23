@@ -1026,8 +1026,10 @@ const naTela=e=>e.x>CAM.x-6&&e.x<CAM.x+VW+6&&e.y>CAM.y-6&&e.y<CAM.y+VH+16;
 function emRaio(x,y,r){return vivos().filter(e=>Math.hypot(e.x-x,(e.y-y)*KY)<r+e.raio)}
 function emArco(x,y,r,a,ab){return vivos().filter(e=>{const d=Math.hypot(e.x-x,e.y-y);if(d>r+e.raio)return false;let da=Math.atan2(e.y-y,e.x-x)-a;da=Math.atan2(Math.sin(da),Math.cos(da));return Math.abs(da)<=ab/2||d<e.raio+5})}
 function maisPerto(x,y,alc,filtro){let b=null,bd=alc;for(const e of vivos()){if(filtro&&!filtro(e))continue;const d=Math.hypot(e.x-x,e.y-y);if(d<bd){bd=d;b=e}}return b}
+// trava o olhar no alvo durante o golpe: andar para outro lado não desvira o herói nem a arma
+function olhaPara(e){HE.ang=Math.atan2(e.y-HE.y,e.x-HE.x);HE.olhaE=e;HE.olhaA=HE.ang;HE.olhaT=.42}
 function mira(alc=150,cone=.9){if(HE.alvoA&&HE.alvoA.vida>0&&!HE.alvoA.morto)return HE.alvoA;let best=null,bd=1e9;for(const e of vivos()){const d=Math.hypot(e.x-HE.x,e.y-HE.y);if(d>alc)continue;let da=Math.atan2(e.y-HE.y,e.x-HE.x)-HE.ang;da=Math.abs(Math.atan2(Math.sin(da),Math.cos(da)));const s=d*(1+da*1.5);if(da<cone&&s<bd){bd=s;best=e}}
- if(!best)best=maisPerto(HE.x,HE.y,60);if(best)HE.ang=Math.atan2(best.y-HE.y,best.x-HE.x);return best}
+ if(!best)best=maisPerto(HE.x,HE.y,60);if(best)olhaPara(best);return best}
 const frente=d=>[clamp(HE.x+Math.cos(HE.ang)*d,X0,X1),clamp(HE.y+Math.sin(HE.ang)*d,Y0,Y1)];
 function pontoAlvo(d=80,alc=150){const e=mira(alc);return e?[e.x,e.y]:frente(d)}
 
@@ -1229,7 +1231,7 @@ const ALC_ATK={barbaro:34,paladino:32,ladino:28,cacador:200,mago:125,necromante:
 const ALC_FORMA={urso:35,avatar:49,automato:58,colosso:58,ghoul:47,bruto:41};
 function alcAtk(){let r=HE.forma&&ALC_FORMA[HE.forma]||ALC_ATK[HE.cl]||34;if(HE.cl==='druida'&&MOD.f.alcance)r*=1.6;return r}
 // inimigo dentro do alcance: o ataque vira para ele, de qualquer lado
-function miraAlcance(){const r=alcAtk();let b=null,bd=1e9;for(const e of vivos()){const d=Math.hypot(e.x-HE.x,e.y-HE.y)-e.raio;if(d<=r&&d<bd){bd=d;b=e}}if(b)HE.ang=Math.atan2(b.y-HE.y,b.x-HE.x);return b}
+function miraAlcance(){const r=alcAtk();let b=null,bd=1e9;for(const e of vivos()){const d=Math.hypot(e.x-HE.x,e.y-HE.y)-e.raio;if(d<=r&&d<bd){bd=d;b=e}}if(b)olhaPara(b);return b}
 function ataque(){if(PAUSA||HE.morto>0||HE.cdAtk>0||HE.salto||HE.dash||HE.trava>0||HE.rola>0)return;const cl=HE.cl;let cd=.42;HE.alvoA=miraAlcance();
  if(HE.forma==='urso'){mira(44);corte(28,2,24,{R:['#ffffff','#e8dcc8','#a87a48','#6a4224'],emp:80});cd=.48;somGolpe()}
  else if(HE.forma==='avatar'){mira(50);corte(42,2.3,30,{R:RS,emp:120});cd=.5;somGolpe()}
@@ -1243,7 +1245,7 @@ function ataque(){if(PAUSA||HE.morto>0||HE.cdAtk>0||HE.salto||HE.dash||HE.trava>
   case 'necromante':mira(125);golpeHeroi(.18,-1.6,.3);proj({x:HE.x,y:HE.y,a:HE.ang,vel:240,alc:125,dano:10,vis:'dardo'});cd=.45;somOsso();break;
   case 'druida':mira(125);golpeHeroi(.18,-1.6,.3);proj({x:HE.x,y:HE.y,a:HE.ang,vel:220,alc:125*(MOD.f.alcance?1.6:1),dano:10*(MOD.f.alcance?1.5:1),raio:MOD.f.alcance?9:6,vis:'folha'});cd=.45;somPlanta();break}
  HE.alvoA=null;if(HE.buf.furia>0)cd*=.45;HE.cdAtk=cd}
-function esquiva(){if(PAUSA||HE.fol<MOD.fol||HE.rola>0||HE.salto||HE.dash||HE.morto>0)return;HE.fol-=MOD.fol;const k=(tec.dir?1:0)-(tec.esq?1:0),l=(tec.baixo?1:0)-(tec.cima?1:0);HE.rang=(k||l)?Math.atan2(l,k):HE.ang;HE.ang=HE.rang;HE.rola=.2;HE.inv=Math.max(HE.inv,.3);HE.golpe=null;poeiraEm(HE.x,HE.y,6,18);somRola();if(MOD.f.esqAdaga)for(const d of [0,2.09,4.19])proj({x:HE.x,y:HE.y,a:HE.ang+d,vel:260,alc:140,vis:'adaga',dano:12,raio:6})}
+function esquiva(){if(PAUSA||HE.fol<MOD.fol||HE.rola>0||HE.salto||HE.dash||HE.morto>0)return;HE.fol-=MOD.fol;const k=(tec.dir?1:0)-(tec.esq?1:0),l=(tec.baixo?1:0)-(tec.cima?1:0);HE.rang=(k||l)?Math.atan2(l,k):HE.ang;HE.ang=HE.rang;HE.olhaT=0;HE.rola=.2;HE.inv=Math.max(HE.inv,.3);HE.golpe=null;poeiraEm(HE.x,HE.y,6,18);somRola();if(MOD.f.esqAdaga)for(const d of [0,2.09,4.19])proj({x:HE.x,y:HE.y,a:HE.ang+d,vel:260,alc:140,vis:'adaga',dano:12,raio:6})}
 const CD={};for(const c in HAB)CD[c]=HAB[c].map(()=>0);
 function usaVelho(i){const h=HAB[HE.cl][i];if(!h||HE.morto>0||HE.salto||HE.dash||HE.rola>0)return;
  if(!CFG.semCd){if(CD[HE.cl][i]>0)return;if(HE.en<h.c){mostraNome('Sem '+ENERGIA[HE.cl][0].toLowerCase());return}HE.en-=h.c;CD[HE.cl][i]=h.cd}else CD[HE.cl][i]=.3;
@@ -1321,6 +1323,7 @@ function desenhaProj(p){const x=p.x,y=p.y-p.z,a=p.a;if(p.dr){p.dr(p,x,y,a);retur
 // ---------- herói ----------
 function atualizaHeroi(dt){for(const k in HE.buf){HE.buf[k]-=dt;if(HE.buf[k]<=0)delete HE.buf[k]}
  HE.cdAtk=Math.max(0,HE.cdAtk-dt);HE.inv=Math.max(0,HE.inv-dt);HE.flash=Math.max(0,HE.flash-dt);HE.trava=Math.max(0,HE.trava-dt);HE.semArma=HE.semArma;HE.puxa=Math.max(0,HE.puxa-dt);HE.giro=Math.max(0,HE.giro-dt);HE.ergue=Math.max(0,HE.ergue-dt);
+ if(HE.olhaT>0){HE.olhaT-=dt;const e=HE.olhaE;if(e&&!e.morto&&e.vida>0)HE.olhaA=Math.atan2(e.y-HE.y,e.x-HE.x)}
  if(HE.golpe){HE.golpe.t+=dt;if(HE.golpe.t>HE.golpe.dur+.15)HE.golpe=null}
  HE.fol=Math.min(100,HE.fol+30*dt);HE.en=Math.min(HE.enMax,HE.en+(clx('regen')!=null&&clx('regen')!==undefined&&typeof clx('regen')==='number'?clx('regen'):HE.cl==='barbaro'?5:10)*MOD.en*dt);
  if(HE.forma){HE.formaT-=dt;if(HE.forma==='avatar'){HE.choque-=dt;if(HE.choque<=0){HE.choque=1.2;treme(3);anel(HE.x,HE.y,6,60,.4,'#ff5a3a',3,0);racha(HE.x,HE.y,6,10,1.5,'#ff5a3a');for(const e of emRaio(HE.x,HE.y,58))dano(e,22,{emp:100})}if(Math.random()<.4)PT.push({x:HE.x+(Math.random()-.5)*14,y:HE.y,z:Math.random()*20,vx:0,vy:0,vz:30,g:0,t:0,d:.6,R:RS})}
@@ -1335,7 +1338,7 @@ function atualizaHeroi(dt){for(const k in HE.buf){HE.buf[k]-=dt;if(HE.buf[k]<=0)
   if(d.o.carrega)for(const e of d.hits)if(!e.morto&&e.tipo!=='boneco'&&!e.chefe){e.x=clamp(HE.x+Math.cos(HE.ang)*14,X0,X1);e.y=clamp(HE.y+Math.sin(HE.ang)*14,Y0,Y1)}
   if(d.t>=d.dur){HE.dash=null;d.o.fim&&d.o.fim([...d.hits])}}
  else if(HE.rola>0){const v=60+380*HE.rola/.2;HE.rola-=dt;HE.x+=Math.cos(HE.rang)*v*dt;HE.y+=Math.sin(HE.rang)*v*dt;HE.rastroT=(HE.rastroT||0)-dt;if(HE.rastroT<=0){HE.rastroT=.035;RASTRO.push({x:HE.x,y:HE.y,dir:dir8(HE.rang),t:0,cl:HE.cl})}}
- else if(HE.trava<=0&&(k||l)){const n=Math.hypot(k,l);let v=74*MOD.vel*(HE.lento>0?.6:1)*(clx('vel')?clx('vel')():1);if(HE.buf.redemo>0)v*=.8;if(HE.forma)v*=1.08;HE.x+=k/n*v*dt;HE.y+=l/n*v*dt;HE.ang=Math.atan2(l,k);HE.movendo=true;HE.anda+=dt}
+ else if(HE.trava<=0&&(k||l)){const n=Math.hypot(k,l);let v=74*MOD.vel*(HE.lento>0?.6:1)*(clx('vel')?clx('vel')():1);if(HE.buf.redemo>0)v*=.8;if(HE.forma)v*=1.08;HE.x+=k/n*v*dt;HE.y+=l/n*v*dt;HE.ang=HE.olhaT>0?HE.olhaA:Math.atan2(l,k);HE.movendo=true;HE.anda+=dt}
  HE.x+=HE.kx*dt;HE.y+=HE.ky*dt;const am=Math.pow(.004,dt);HE.kx*=am;HE.ky*=am;HE.x=clamp(HE.x,X0,X1);HE.y=clamp(HE.y,Y0,Y1);desvia(HE,5)}
 // pose parada: arma baixa na altura da barriga; cajados e lanças ficam em pé ao lado do corpo
 const HASTE=new Set(['mago','necromante','druida','cronomante','dragao']);
@@ -1351,11 +1354,11 @@ function desenhaHeroi(){const cl=HE.cl;TIER=HE.tier;const x=Math.round(HE.x),y=M
  if(HE.rola>0){const c=Math.cos(HE.rang),sn=Math.sin(HE.rang);for(let i=1;i<=3;i++)linha(G,x-c*(6+i*7),y-6-sn*(6+i*7)*.8+(i-2)*3,x-c*(14+i*9),y-6-sn*(14+i*9)*.8+(i-2)*3,'#ffffff',.5*HE.rola/.2);G.save();const cy=y-z;G.translate(x,cy);G.rotate(c*.18);G.translate(-x,-cy)}
  if(HE.forma&&clx('desenhaForma')&&clx('desenhaForma')(x,y,z,esq)){}
  else if(HE.forma==='urso'){const fr=HE.golpe?2:HE.movendo?Math.floor(HE.anda*8)%2:0;criatura(G,URSO[fr],x,y,{vira:esq?-1:1,z,flash:HE.flash>0,esc:1.1})}
- else{const esc=(HE.forma==='avatar'?1.6:1)*(HE.esc||1),temArma=!!ARMAS[cl];
+ else{const esc=(HE.forma==='avatar'?1.6:1)*(HE.esc||1),temArma=!!ARMAS[cl],incl=esq?Math.PI-HE.ang:HE.ang; // inclinação do golpe na direção do alvo
   heroiEm(G,cl,x,y,{dir,f,z,esc,alpha,flash:HE.flash>0,aura,auraA:.55,tier:HE.tier});
-  if(temArma&&!HE.semArma){const haste=HASTE.has(cl);let ang=haste?-1.35:.45;if(HE.giro>0||HE.buf.redemo>0)ang=tempo*25;else if(HE.ergue>0)ang=-1.6;else if(HE.golpe){const u=Math.min(1,HE.golpe.t/HE.golpe.dur);ang=HE.golpe.a0+(HE.golpe.a1-HE.golpe.a0)*sai(u)}
+  if(temArma&&!HE.semArma){const haste=HASTE.has(cl);let ang=haste?-1.35:.45;if(HE.giro>0||HE.buf.redemo>0)ang=tempo*25;else if(HE.ergue>0)ang=-1.6;else if(HE.golpe){const u=Math.min(1,HE.golpe.t/HE.golpe.dur);ang=HE.golpe.a0+(HE.golpe.a1-HE.golpe.a0)*sai(u);if(HE.golpe.a1>-1)ang+=incl}
    arma(G,cl,x,y,ang,{esq,z,esc,mx:esc,my:(HE.golpe||HE.ergue>0||HE.giro>0?8:7)*esc,alpha,tinge:HE.buf.veneno>0&&cl==='ladino'?'#4fae4a':undefined})}
-  if(cl==='cacador'){G.save();if(esq){G.translate(x*2,0);G.scale(-1,1)}G.globalAlpha=alpha;arcoMao(G,x,y,HE.puxa>0?1:0,{z,flecha:HE.puxa>0});G.restore()}}
+  if(cl==='cacador'){G.save();if(esq){G.translate(x*2,0);G.scale(-1,1)}if(HE.puxa>0){G.translate(x,y-8-z);G.rotate(incl);G.translate(-x,-(y-8-z))}G.globalAlpha=alpha;arcoMao(G,x,y,HE.puxa>0?1:0,{z,flecha:HE.puxa>0});G.restore()}}
  if(HE.rola>0)G.restore();
  if(HE.buf.redemo>0){const a=tempo*25;smear(G,x,y-7,6,32,a-2.2,a,RBR,.8,.55)}
  if(HE.buf.bloqueio>0){const a=HE.ang;for(let i=-4;i<=4;i++){const b=a+i*.18;px(G,x+Math.cos(b)*11,y-8+Math.sin(b)*8,i%2?'#fff6c8':'#ffe27a')}luz(G,x+Math.cos(a)*10,y-8,10,'#ffe27a',.3)}
@@ -1725,7 +1728,7 @@ function desenhaFonte(s){const x=AW/2,y=AH/2-6;sombra(G,x,y+8,44);elipse(G,x,y,2
 // ---------- jogo ----------
 let SALA=null,TRANS=null,LUA=0,PEGOU=new Set(),RESS=3,T0=0,mortes=0;
 const PST={runas:0,aberto:0,fase:'off',suga:0};
-function novoJogo(cl){HE.cl=cl;HE.tier=0;HE.max=160;HE.vida=160;HE.en=HE.enMax;HE.fol=100;HE.nivel=1;HE.xp=0;HE.buf={};HE.forma=null;HE.morto=0;HE.semArma=0;HE.inv=0;HE.kx=HE.ky=0;HE.lento=0;HE.golpe=null;HE.dash=null;HE.salto=null;HE.rola=0;
+function novoJogo(cl){HE.cl=cl;HE.tier=0;HE.max=160;HE.vida=160;HE.en=HE.enMax;HE.fol=100;HE.nivel=1;HE.xp=0;HE.buf={};HE.forma=null;HE.morto=0;HE.semArma=0;HE.inv=0;HE.kx=HE.ky=0;HE.lento=0;HE.golpe=null;HE.olhaT=0;HE.olhaE=null;HE.dash=null;HE.salto=null;HE.rola=0;
  Object.assign(MOD,{dano:1,cd:1,vel:1,fol:30,en:1,crit:.1,cura:0,f:{}});PEGOU=new Set();RESS=3;abates=0;mortes=0;tempo=0;T0=0;LUA=0;
  for(const c in CD)CD[c].fill(0);AL=[];for(const id in SALAS){const s=SALAS[id];s.visto=0;s.limpa=0;s.ativa=0;s.fonteUsada=0;s.boss=null}
  Object.assign(PST,{runas:0,aberto:0,fase:'off',suga:0});
@@ -1846,9 +1849,9 @@ function ambiente(){const L=LUA,cores=L?['#8a9ac8','#6a7aa8','#b8c4e8']:['#e8c04
 function evoluiForca(t){const k=t===1?{v:1.3,d:1.2,c:.9}:{v:1.3,d:1.25,c:.85};HE.max=Math.round(HE.max*k.v);MOD.dano*=k.d;MOD.cd*=k.c;MOD.en*=1.1}
 // anel pontilhado leve no chão mostrando até onde o ataque chega; acende quando há inimigo dentro
 function anelAlcance(){if(!HE||HE.morto>0||PST.fase==='cena')return;const r=alcAtk(),x=HE.x,y=HE.y;let dentro=false;for(const e of vivos())if(Math.hypot(e.x-x,e.y-y)-e.raio<=r){dentro=true;break}
- // tracejado contínuo pixel a pixel ao longo da elipse (4 acesos, 3 apagados), girando devagar
- const ry=r/KY,m=Math.round(6.283*Math.sqrt((r*r+ry*ry)/2)),gi=Math.floor(tempo*6);G.fillStyle=dentro?'#ffe27a':'#ffffff';G.globalAlpha=dentro?.5:.28;
- for(let i=0;i<m;i++){if((i+gi)%7>3)continue;const a=i/m*6.283;G.fillRect(Math.round(x+Math.cos(a)*r),Math.round(y+Math.sin(a)*ry),1,1)}G.globalAlpha=1}
+ // tracejado contínuo pixel a pixel ao longo da elipse (2 acesos, 4 apagados), girando devagar
+ const ry=r/KY,m=Math.round(6.283*Math.sqrt((r*r+ry*ry)/2)),gi=Math.floor(tempo*6);G.globalAlpha=.05;elipse(G,x,y,r,ry,'#ffffff');G.fillStyle=dentro?'#ffe27a':'#ffffff';G.globalAlpha=dentro?.34:.2;
+ for(let i=0;i<m;i++){if((i+gi)%6>1)continue;const a=i/m*6.283;G.fillRect(Math.round(x+Math.cos(a)*r),Math.round(y+Math.sin(a)*ry),1,1)}G.globalAlpha=1}
 function desvia(o,r){const S=SALA&&SALA.chao&&SALA.chao.sol;if(!S||(o===HE&&HE.salto))return;for(const s of S){const ax=s.rx+r,ay=s.ry+r*.6,dx=(o.x-s.x)/ax,dy=(o.y-s.y)/ay,d=Math.hypot(dx,dy);if(d>=1)continue;if(d<.001){o.y=s.y+ay;continue}o.x=s.x+dx/d*ax;o.y=s.y+dy/d*ay}}
 function desenha(){if(!SALA)return;CAM.x=Math.round(clamp(HE.x-VW/2,0,AW-VW));CAM.y=Math.round(clamp(HE.y-VH/2-6,0,AH-VH));if(CINE)cineCam();const tx=TREME>0?Math.round((Math.random()-.5)*TREME):0,ty=TREME>0?Math.round((Math.random()-.5)*TREME):0;
  G.setTransform(1,0,0,1,0,0);G.globalAlpha=1;G.globalCompositeOperation='source-over';G.imageSmoothingEnabled=false;G.fillStyle='#163d22';G.fillRect(0,0,VW,VH);
