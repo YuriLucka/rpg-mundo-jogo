@@ -21,6 +21,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('
 <style>
 :root{color-scheme:dark;--bg:#151a2e;--card:#1f2642;--card2:#28305a;--ink:#f3eedf;--mute:#b6b8cc;--gold:#ffd24a;--line:#38416e}
 *{box-sizing:border-box;min-width:0}
+*{font-variant-ligatures:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 main{max-width:1180px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:12px}
 h1{margin:0;font:700 clamp(26px,3.6vw,38px)/1.05 "Pixelify Sans",sans-serif;color:var(--gold)}
@@ -308,7 +309,7 @@ html.pc main{padding-top:10px}html.pc #palco,html.pc #palcoMenu{width:min(100%,c
 #amigos{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}.amigo{position:absolute;left:0;top:0;width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:0;white-space:nowrap}
 .amigo b{font:700 12px/1.1 "Nunito Sans",sans-serif;color:var(--jog);text-shadow:0 1px 0 #000,0 0 4px #000}.amigo .vd{width:38px;height:5px;background:#1b1426;border-radius:2px;overflow:hidden;flex:none}.amigo .vd i{display:block;height:100%;background:var(--jog);transform-origin:left}
 .amigo small{order:-1;font:700 11px/1.1 "Nunito Sans",sans-serif;color:#fff;text-shadow:0 1px 0 #000,0 0 4px #000}.amigo .ponta{display:none;width:26px;height:26px;flex:none}.amigo .ponta::before{content:"";position:absolute;margin:5px 0 0 14px;border:8px solid transparent;border-left:12px solid var(--jog);border-right:0}.amigo.longe .ponta{display:block}
-.amigo[hidden]{display:none}html.emCoop #hordas{display:none}
+.amigo[hidden]{display:none}#cFaixa{position:absolute;left:50%;top:max(64px,17%);transform:translateX(-50%);z-index:2;background:rgba(14,18,36,.88);border:2px solid #ffd24a;border-radius:8px;padding:5px 12px;font:700 14px/1.2 "Nunito Sans",sans-serif;color:#fff;white-space:nowrap}#cFaixa[hidden]{display:none}#ceLista{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#tCarta{font-family:"Nunito Sans",sans-serif}
 </style>
 </head>
 <body>
@@ -361,7 +362,9 @@ html.pc main{padding-top:10px}html.pc #palco,html.pc #palcoMenu{width:min(100%,c
 <div id="banner" style="opacity:0" role="status"><b></b><span></span></div>
 <div id="nomeHab" style="opacity:0"></div>
 <div id="amigos" aria-hidden="true"></div>
-<div class="camada" id="cartas" hidden><h2>Escolha um aprimoramento</h2><div class="cartas" id="listaCartas"></div><p class="teclas">Teclas 1, 2 e 3 também escolhem.</p></div>
+<div class="camada" id="cartas" hidden><h2>Escolha um aprimoramento<span id="tCarta"></span></h2><div class="cartas" id="listaCartas"></div><p class="teclas">Teclas 1, 2 e 3 também escolhem.</p></div>
+<div id="cFaixa" role="status" hidden></div>
+<div class="camada" id="cEspera" hidden><h2 id="ceTit"></h2><p id="ceTxt"></p><div id="ceLista"></div></div>
 <div class="camada" id="morte" hidden><h2 id="mTit"></h2><p id="mTxt"></p><dl class="stats" id="mStats"></dl><button class="grande" id="mBot"></button></div>
 <div id="cine" hidden><i class="lb t"></i><i class="lb b"></i><div id="cineCard" role="status"><span class="ep"></span><b></b><span class="frase"></span></div><button id="cinePula" hidden>Pular</button></div>
 <div class="camada" id="pausa" hidden><h2>Pausa</h2><button class="grande" id="pCont">Continuar</button><button class="volta" id="pMenu">Sair para o menu</button></div>
@@ -1150,7 +1153,7 @@ function feriHeroi(v,src){if(HE.morto>0||HE.inv>0||HE.rola>0||HE.salto||PARADO>0
  if(clx('aposFeri'))clx('aposFeri')(v,src);
  if(HE.vida<=0&&!maoDoAnjo())caiu();}
 function feriAliado(a,v){if(a.vida>=999)return;a.vida-=v;a.flash=.1;NUM.push({x:a.x,y:a.y-16,t:0,s:String(v),c:'#ff9a8a'})}
-function cura(v,quieto){v=Math.round(v);HE.vida=Math.min(HE.max,HE.vida+v);if(!quieto){NUM.push({x:HE.x,y:HE.y-24,t:0,s:'+'+v,c:'#8fe07a'});faiscas(HE.x,HE.y-6,8,RN,30,-30,4)}}
+function cura(v,quieto){if(COOP.on&&HE.morto>0)return;v=Math.round(v);HE.vida=Math.min(HE.max,HE.vida+v);if(!quieto){NUM.push({x:HE.x,y:HE.y-24,t:0,s:'+'+v,c:'#8fe07a'});faiscas(HE.x,HE.y-6,8,RN,30,-30,4)}}
 
 // ---------- movimentos do herói ----------
 function golpeHeroi(dur=.2,a0=-2.4,a1=1){HE.golpe={t:0,dur,a0,a1}}
@@ -1689,7 +1692,7 @@ function chefeCaiu(e){PARADA=.7;treme(12);flash('#ffffff',.6,.5);somExplosao(1.4
   depois(2.2,()=>{HE.tier=1;evoluiForca(1);flash('#d8fff8',.7,.6);somNivel();cura(HE.max);anel(HE.x,HE.y,4,70,.8,'#7ae8ff',3,1);faiscas(HE.x,HE.y-8,30,RE,70,-20,10);banner('Evolução: '+EVO[HE.cl][1],'+30% vida, +20% dano, recargas 10% mais rápidas.');PST.fase='runas'})}}
 
 // ---------- anjo da guarda (aprimoramento do Paladino) ----------
-function anjoTick(a,dt){a.t+=dt;const tx=HE.x-14*(Math.cos(HE.ang)>=0?1:-1),ty=HE.y-2;a.x+=(tx-a.x)*Math.min(1,dt*4);a.y+=(ty-a.y)*Math.min(1,dt*4);a.cd-=dt;if(a.cd<=0&&HE.vida<HE.max&&HE.morto<=0){a.cd=3;cura(7);faiscas(HE.x,HE.y-8,6,RL,30,-30,6)}}
+function anjoTick(a,dt){a.t+=dt;const tx=HE.x-14*(Math.cos(HE.ang)>=0?1:-1),ty=HE.y-2;a.x+=(tx-a.x)*Math.min(1,dt*4);a.y+=(ty-a.y)*Math.min(1,dt*4);a.cd-=dt;if(COOP.on&&a.cd<=0&&!(HE.morto>0)&&coopVivos().some(o=>o.v.vida<o.v.max)){if(HE.vida>=HE.max)a.cd=3;Rede.envia({k:'grp',x:HE.x,y:HE.y,sala:SALA.id,cura:3.5,mudo:1})}if(a.cd<=0&&HE.vida<HE.max&&HE.morto<=0){a.cd=3;cura(7);faiscas(HE.x,HE.y-8,6,RL,30,-30,6)}}
 function desenhaAnjo(a){const x=Math.round(a.x),z=Math.round(16+Math.sin(a.t*3)*3),y=Math.round(a.y)-z,bat=Math.sin(a.t*12)*2;sombra(G,a.x,a.y,6,z);luz(G,x,y,14,'#ffe27a',.35);
  for(const s of [-1,1])for(let i=0;i<6;i++){px(G,x+s*(3+i),y-2-i*.6+bat*(i/6),'#ffffff');px(G,x+s*(3+i),y-1-i*.6+bat*(i/6),'#fff2c8')}
  R(G,x-2,y-4,5,8,OUT);R(G,x-1,y-3,3,7,'#f4f0e0');R(G,x-1,y-6,3,3,OUT);R(G,x-1,y-6,3,2,PELE);px(G,x,y-5,'#ffd24a');anelG(G,x,y-9,3,1,1,'#ffd24a',.9)}
@@ -1826,12 +1829,12 @@ let SALA=null,TRANS=null,LUA=0,PEGOU=new Set(),RESS=3,T0=0,mortes=0;
 const PST={runas:0,aberto:0,fase:'off',suga:0};
 function novoJogo(cl){HE.cl=cl;HE.tier=0;HE.max=160;HE.vida=160;HE.en=HE.enMax;HE.fol=100;HE.nivel=1;HE.xp=0;HE.buf={};HE.forma=null;HE.morto=0;HE.semArma=0;HE.inv=0;HE.kx=HE.ky=0;HE.lento=0;HE.golpe=null;HE.olhaT=0;HE.olhaE=null;HE.dash=null;HE.salto=null;HE.rola=0;
  Object.assign(MOD,{dano:1,cd:1,vel:1,fol:30,en:1,crit:.1,cura:0,f:{}});PEGOU=new Set();RESS=3;abates=0;mortes=0;tempo=0;T0=0;LUA=0;
- for(const c in CD)CD[c].fill(0);AL=[];for(const id in SALAS){const s=SALAS[id];s.visto=0;s.limpa=0;s.ativa=0;s.fonteUsada=0;s.boss=null;if(s.ondas0){s.ondas=s.ondas0;s.ondas0=null}}if(COOP.on)lutaZera();
+ for(const c in CD)CD[c].fill(0);AL=[];for(const id in SALAS){const s=SALAS[id];s.visto=0;s.limpa=0;s.ativa=0;s.fonteUsada=0;s.boss=null}for(const k in pegas)delete pegas[k];if(COOP.on)lutaZera();
  Object.assign(PST,{runas:0,aberto:0,fase:'off',suga:0});
  $('escolha').hidden=true;$('menu').hidden=true;$('jogo').hidden=false;for(const id of ['cartas','morte','fim'])$(id).hidden=true;$('chefe').hidden=true;
  passivaReset();entraSala('a1','esq');montaHab();PAUSA=false;banner('Bosque dos Lobos',COOP.on?'Lutem juntos: as hordas são maiores.':'Limpe as áreas e encontre a Guardiã.');if(COOP.on)coopComecou();$('palco').scrollIntoView({block:'nearest'})}
 function posiciona(lado){if(lado==='baixo'){HE.x=AW/2;HE.y=Y1-12}else if(lado==='cima'){HE.x=AW/2;HE.y=Y0+12}else if(lado==='esq'){HE.x=X0+12;HE.y=AH/2}else{HE.x=X1-12;HE.y=AH/2}HE.ang={baixo:-Math.PI/2,cima:Math.PI/2,esq:0,dir:Math.PI}[lado]}
-function entraSala(id,lado){const s=SALAS[id];SALA=s;s.visto=1;if(!s.chao)s.chao=chaoSala(s);posiciona(lado);
+function entraSala(id,lado){const s=SALAS[id];SALA=s;s.visto=1;if(!s.chao)s.chao=chaoSala(s);posiciona(lado);if(COOP.on){coopEspalha(lado);lutaSala()}
  IN=[];PJ=[];ARMAD=[];EF=[];PT=[];NUM=[];AGENDA=[];ESC=[];RASTRO=[];HE.dash=null;HE.salto=null;HE.rola=0;HE.kx=HE.ky=0;LUA=0;
  AL=AL.filter(a=>a.tipo!=='corredor');for(const a of AL){a.x=clamp(HE.x+(Math.random()-.5)*30,X0,X1);a.y=clamp(HE.y+(Math.random()-.5)*24,Y0,Y1)}
  if(COOP.vazio){s.portaK=0;s.ativa=0}else if(!s.limpa){s.portaK=0;s.onda=0;s.chegaram=0;s.esperaT=.9;s.ativa=1;if(s.chefe){cineInicia(s)}else somPorta(0)}else s.portaK=1;
@@ -1844,10 +1847,10 @@ function salaTick(dt){const s=SALA;if(!s||convidado())return;if(COOP.on&&!coopCh
  if(s.onda<s.ondas.length){if(v<=(s.onda===0?0:1)){s.esperaT-=dt;if(s.esperaT<=0){chegaOnda(s.ondas[s.onda]);s.onda++;s.esperaT=1.3}}}
  else if(v===0){if(COOP.on)coopLimpou();else{s.ativa=0;limpa(s)}}}
 function chegaOnda(lista){if(COOP.on)lista=lista.map(([t,n])=>[t,coopQt(n)]);SALA.chegaram=(SALA.chegaram||0)+lista.reduce((a,[,n])=>a+n,0);for(const [tipo,n] of lista)for(let i=0;i<n;i++){const [x,y]=pontoBorda();const e=novoInimigo(tipo,x,y);e.cd=1+Math.random()*1.2;IN.push(e);poeiraEm(x,y,6,14)}somUivo()}
-function limpa(s){if(s.limpa)return;s.limpa=1;s.ativa=0;somPorta(1);cura(HE.max*.15,1);mapa();
+function limpa(s){if(s.limpa)return;s.limpa=1;s.ativa=0;if(COOP.on&&HE.morto>0)coopLevanta(.3);somPorta(1);cura(HE.max*.15,1);mapa();
  if(s.portal){$('tSala').textContent=s.nome;return}
  banner('Área limpa',Object.keys(s.saidas).length>1||s.id==='a1'?'Os espinheiros recolhem. Siga em frente.':'');if(s.carta)depois(1.1,abreCartas)}
-function checaPortas(){const s=SALA;if(!s||TRANS||s.portaK<1||HE.morto>0)return;const S=s.saidas;
+function checaPortas(){if(COOP.on)return coopPortas();const s=SALA;if(!s||TRANS||s.portaK<1||HE.morto>0)return;const S=s.saidas;
  if(S.cima&&HE.y<=Y0+.5&&Math.abs(HE.x-AW/2)<26&&tec.cima)vai(S.cima,'baixo');
  else if(S.baixo&&HE.y>=Y1-.5&&Math.abs(HE.x-AW/2)<26&&tec.baixo)vai(S.baixo,'cima');
  else if(S.esq&&HE.x<=X0+.5&&Math.abs(HE.y-AH/2)<26&&tec.esq)vai(S.esq,'dir');
@@ -1909,11 +1912,11 @@ const CARTAS=[
 const pegas={};let OFERTA=[];
 function abreCartas(){const ok=c=>(!c.cl||c.cl===HE.cl)&&(c.req===undefined||HE.nivel>c.req)&&(pegas[c.id]||0)<(c.max||1);
  const cls=CARTAS.filter(c=>c.cl&&ok(c)).sort(()=>Math.random()-.5),ger=CARTAS.filter(c=>!c.cl&&ok(c)).sort(()=>Math.random()-.5);
- OFERTA=[...cls.slice(0,Math.min(2,cls.length)),...ger].slice(0,3).sort(()=>Math.random()-.5);if(!OFERTA.length)return;
+ OFERTA=[...cls.slice(0,Math.min(2,cls.length)),...ger].slice(0,3).sort(()=>Math.random()-.5);if(COOP.on)coopCartasAbre();if(!OFERTA.length){if(COOP.on)coopCarta('');return}
  PAUSA=true;somCarta();$('banner').style.opacity=0;const box=$('listaCartas');box.innerHTML='';OFERTA.forEach((c,i)=>{const b=document.createElement('button');b.className='carta'+(c.cl?' rara':'');b.innerHTML='<small></small><b></b><span></span>';
   b.querySelector('small').textContent=(i+1)+' · '+(c.cl?CL[c.cl].nome:'Geral');b.querySelector('b').textContent=c.n;b.querySelector('span').textContent=c.d;b.addEventListener('click',()=>pegaCarta(i));box.append(b)});
  $('cartas').hidden=false;setTimeout(()=>box.firstChild&&box.firstChild.focus(),50)}
-function pegaCarta(i){const c=OFERTA[i];if(!c||$('cartas').hidden)return;c.ap();pegas[c.id]=(pegas[c.id]||0)+1;PEGOU.add(c.id);$('cartas').hidden=true;PAUSA=false;somNivel();mostraNome(c.n);montaHab()}
+function pegaCarta(i){const c=OFERTA[i];if(!c||$('cartas').hidden)return;c.ap();pegas[c.id]=(pegas[c.id]||0)+1;PEGOU.add(c.id);$('cartas').hidden=true;PAUSA=false;somNivel();mostraNome(c.n);montaHab();if(COOP.on)coopCarta(c.n)}
 
 // ---------- laço ----------
 const tec={},ANA={x:0,y:0,on:false};let ant=performance.now(),ultHud=0,escAt=0;
@@ -2506,7 +2509,7 @@ function pausaCel(){if(PAUSA||$('jogo').hidden)return;PAUSA=!COOP.on;anaSolta();
 if(!CEL){const b=document.createElement('div'),q=document.createElement('button');b.id='barraPc';q.id='bPausaPc';q.className='h';q.innerHTML='<span class="k">Esc</span><b>Pausa</b>';q.addEventListener('click',()=>{pausaCel();q.blur()});b.append($('basicos'),$('hab'),q);$('palco').append(b);
  addEventListener('keydown',e=>{if((e.code!=='Escape'&&e.code!=='KeyP')||e.repeat||$('jogo').hidden)return;e.preventDefault();if(!$('pausa').hidden)$('pCont').click();else pausaCel()})}
 $('bPausa').addEventListener('pointerdown',e=>{e.preventDefault();vibra(10);pausaCel()});
-$('pCont').addEventListener('click',()=>{$('pausa').hidden=true;PAUSA=false});
+$('pCont').addEventListener('click',()=>{$('pausa').hidden=true;PAUSA=coopPausa()});
 $('pMenu').addEventListener('click',()=>{$('pausa').hidden=true;voltaInicio()});
 
 // tela cheia, paisagem e tela sempre acesa
@@ -2528,7 +2531,7 @@ $('cheia').addEventListener('click',()=>telaCheia().then(confereCheia));setTimeo
 // ---------- jogar com amigos: sala, espera e heróis dos outros celulares ----------
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
-const VERSAO_COOP='2';
+const VERSAO_COOP='3';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',comecou:'Essa partida já começou.',versao:'Os celulares estão com versões diferentes. Feche e abra o jogo para atualizar.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
@@ -2552,7 +2555,7 @@ function coopMostra(){if(!COOP.sala||!Rede.eu)return;const box=$('cJogs');box.te
  if(Rede.anfitriao){b.textContent='Começar';b.disabled=!coopTodos();$('cDica').textContent=js.length<2?'Passe o código para seus amigos. Todos precisam estar no mesmo Wi-Fi.':coopTodos()?'Todos prontos.':'Esperando todos escolherem o herói e tocarem em Pronto.'}
  else{b.textContent=eu.pronto?'Cancelar pronto':'Pronto';b.disabled=!eu.cl;$('cDica').textContent=eu.pronto?'Esperando o anfitrião começar.':'Escolha seu herói e toque em Pronto.'}}
 function coopInicia(){COOP.on=true;COOP.vazio=false;COOP.am={};for(const j of Rede.jogadores())clsPede(COOP.quem[j.id].cl);$('coop').hidden=true;$('escolha').hidden=true;preparaJogo(euCoop().cl)}
-function coopSai(){COOP.on=COOP.sala=COOP.vazio=false;COOP.am={};COOP.pj=[];$('amigos').textContent='';document.documentElement.classList.remove('emCoop');Rede.fechar()}
+function coopSai(){COOP.hostFora=false;LT.cartas=null;$('cFaixa').hidden=$('cEspera').hidden=$('cartas').hidden=true;$('tCarta').textContent='';COOP.on=COOP.sala=COOP.vazio=false;COOP.am={};COOP.pj=[];$('amigos').textContent='';document.documentElement.classList.remove('emCoop');Rede.fechar()}
 // chamado no fim de novoJogo: cada um começa num ponto
 function coopComecou(){const js=Rede.jogadores().map(j=>j.id).sort(),i=js.indexOf(Rede.eu.id);HE.x=X0+30;HE.y=AH/2+(i-(js.length-1)/2)*30;document.documentElement.classList.add('emCoop');
  const box=$('amigos');box.textContent='';for(const id of js)if(id!==Rede.eu.id)coopEtiqueta(id)}
@@ -2560,7 +2563,7 @@ function coopEtiqueta(id){const j=Rede.jogadores().find(x=>x.id===id),d=document
  COOP.am[id]={id,b:[],dif:Infinity,el:d,ponta:d.querySelector('.ponta'),vd:d.querySelector('.vd i'),hab:d.querySelector('small'),habT:0}}
 
 // ---------- estado do herói pela rede ----------
-const CAMPOS=['ang','cl','tier','vida','max','anda','movendo','forma','morto','semArma','puxa','giro','ergue','asas','rola','rang','esc','flash','inv','nivel','socoA','socoC','socoG'];
+const CAMPOS=['ang','cl','tier','vida','max','anda','movendo','forma','morto','semArma','puxa','giro','ergue','asas','rola','rang','esc','flash','inv','nivel','lev','socoA','socoC','socoG'];
 const r2=v=>typeof v==='number'?Math.round(v*100)/100:v;
 function coopFoto(){const s={t:Math.round(performance.now()),sala:SALA.id,x:r2(HE.x),y:r2(HE.y),z:r2(HE.z)};for(const k of CAMPOS)if(HE[k])s[k]=r2(HE[k]);if(HE.golpe)s.golpe={t:r2(HE.golpe.t),dur:HE.golpe.dur,a0:r2(HE.golpe.a0),a1:r2(HE.golpe.a1)};
  if(HE.salto)s.salto=1;if(HE.dash)s.dash=1;const b={};for(const k in HE.buf)b[k]=Math.min(99,r2(HE.buf[k]));s.buf=b;if(AL.length)s.al=coopFotoAliados();return s}
@@ -2573,15 +2576,15 @@ function coopVista(a){const b=a.b;if(!b.length)return null;const ag=performance.
 const HE_VAZIO=Object.assign({},HE,{esc:1,socoA:0,socoC:0,socoG:0});
 function comoAmigo(s,fn){const g=Object.assign({},HE);Object.assign(HE,HE_VAZIO,{buf:{},golpe:null,salto:null,dash:null},s);try{fn()}finally{for(const k in HE)if(!(k in g))delete HE[k];Object.assign(HE,g)}}
 function marcaJog(id,x,y){const c=COR_JOG[id];G.globalAlpha=.8;for(let i=0;i<20;i++){const a=i*.314;px(G,Math.round(x+Math.cos(a)*9),Math.round(y+Math.sin(a)*4),c)}G.globalAlpha=1}
-function coopDesenha(L){L.push({y:HE.y-1,f:()=>marcaJog(Rede.eu?Rede.eu.id:1,HE.x,HE.y)});
- for(const id in COOP.am){const a=COOP.am[id],s=a.v=coopVista(a);if(!s||s.sala!==SALA.id||(CLS_NOVAS.includes(s.cl)&&!CLS_OK[s.cl]))continue;L.push({y:s.y-1,f:()=>marcaJog(id,s.x,s.y)});coopDesenhaAliados(L,s);
+function coopDesenha(L){if(HE.morto>0)L.push({y:HE.y-2,f:()=>marcaQueda(meuId(),HE.x,HE.y,HE.lev||0)});L.push({y:HE.y-1,f:()=>marcaJog(Rede.eu?Rede.eu.id:1,HE.x,HE.y)});
+ for(const id in COOP.am){const a=COOP.am[id],s=a.v=coopVista(a);if(!s||s.sala!==SALA.id||(CLS_NOVAS.includes(s.cl)&&!CLS_OK[s.cl]))continue;L.push({y:s.y-1,f:()=>marcaJog(id,s.x,s.y)});coopDesenhaAliados(L,s);if(s.morto>0)L.push({y:s.y-2,f:()=>marcaQueda(id,s.x,s.y,s.lev||0)});
   L.push({y:s.y,f:()=>comoAmigo(a.fora?Object.assign({},s,{buf:Object.assign({},s.buf,{oculto:1})}):s,desenhaHeroiBase)})}}
 // nome, vida e habilidade em cima do amigo; fora da tela, a etiqueta gruda na borda com uma seta
 const ALTO_FORMA={avatar:42,bruto:40,ghoul:46,automato:56,colosso:56};
 function coopTela(){const w=cv.offsetWidth,h=cv.offsetHeight,ag=performance.now();for(const id in COOP.am){const a=COOP.am[id],s=a.v,el=a.el;if(!s||s.sala!==SALA.id){el.hidden=true;continue}
   let x=(s.x-CAM.x)/VW,y=(s.y-(ALTO_FORMA[s.forma]||26)*(s.esc||1)-(s.z||0)-CAM.y)/VH;const fx=clamp(x,.07,.93),fy=clamp(y,fx<.36?.32:.2,.9),fora=x<0||x>1||y<0||y>1.12;el.hidden=false;el.classList.toggle('longe',fora);
   if(fora){a.ponta.style.transform='rotate('+Math.atan2((y-fy)*h,(x-fx)*w).toFixed(2)+'rad)';x=fx;y=fy}
-  el.style.transform='translate('+(cv.offsetLeft+x*w).toFixed(1)+'px,'+(cv.offsetTop+Math.max(.04,y)*h).toFixed(1)+'px)';a.vd.style.transform='scaleX('+clamp((s.vida||0)/(s.max||1),0,1).toFixed(3)+')';if(a.habT&&ag>a.habT){a.habT=0;a.hab.textContent=''}}}
+  el.style.transform='translate('+(cv.offsetLeft+x*w).toFixed(1)+'px,'+(cv.offsetTop+Math.max(.04,y)*h).toFixed(1)+'px)';a.vd.style.transform='scaleX('+clamp((s.vida||0)/(s.max||1),0,1).toFixed(3)+')';if(s.morto>0){const t=s.lev>0?'Levantando':'Caiu! Chegue perto';if(a.hab.textContent!==t)a.hab.textContent=t;a.habT=ag+100}else if(a.habT&&ag>a.habT){a.habT=0;a.hab.textContent=''}}}
 
 // ---------- habilidades e tiros dos amigos (só o desenho) ----------
 function coopHab(n){Rede.envia({k:'hab',n,x:r2(HE.x),y:r2(HE.y),sala:SALA.id})}
@@ -2615,15 +2618,15 @@ $('cSai').addEventListener('click',()=>{coopSai();coopAbre()});
 // Os golpes ainda não confirmados continuam somados ao que se vê, para o inimigo não voltar no lugar.
 const convidado=()=>COOP.on&&!Rede.anfitriao,meuId=()=>Rede.eu?Rede.eu.id:1;
 const COOP_TIPOS=['lobo','alfa','filhote','uivador','presa','guardia'],COOP_EST=['anda','aviso','bote','recua','pausa','prep'];
-const HORDA_MULT=[1,1,1.5,2],QUEDA_COOP=4,DESCANSO_COOP=8;
+const HORDA_MULT=[1,1,1.5,2];
 const LT={}; // estado da luta, refeito a cada partida
-function lutaZera(){Object.assign(LT,{prox:0,ack:{},fotos:[],dif:Infinity,mapa:new Map(),mortos:new Set(),junta:new Map(),pend:[],seq:0,parado:0,queda:0,onda:0,volta:0,descanso:0,espera:0,alN:0,zonas:[],gotas:0,regen:null})}
+function lutaZera(){Object.assign(LT,{prox:0,ack:{},fotos:[],dif:Infinity,mapa:new Map(),mortos:new Set(),junta:new Map(),pend:[],seq:0,parado:0,espera:0,alN:0,zonas:[],gotas:0,regen:null,porta:null,portaT:0,portaVe:null,todosT:0,ajuda:{},cartas:null});HE.lev=0}
 lutaZera();
 const coopVivos=()=>Object.values(COOP.am).filter(a=>a.v&&SALA&&a.v.sala===SALA.id&&!a.fora&&!(a.v.morto>0));
 const coopQt=n=>COOP.on?Math.ceil(n*HORDA_MULT[Math.min(3,Rede.jogadores().length)]):n;
 function coopNivel(){const ns=[HE.nivel,...Object.values(COOP.am).filter(a=>a.v).map(a=>a.v.nivel||1)];return ns.reduce((a,b)=>a+b,0)/ns.length}
 const coopLonge=(x,y)=>coopVivos().every(a=>Math.hypot(a.v.x-x,a.v.y-y)>120);
-const coopChegaram=()=>Object.values(COOP.am).every(a=>a.b.length);
+const coopChegaram=()=>Object.values(COOP.am).every(a=>a.fora||(a.b.length&&a.b[a.b.length-1].sala===SALA.id));
 
 // ---------- anfitrião ----------
 // alvo do inimigo: o herói de pé mais próximo; quem provocou tem preferência; depois, aliados perto (mesma regra do jogo sozinho)
@@ -2638,7 +2641,7 @@ function coopAlvo(e,dt){let alvo=HE,m=1e9;const poe=(o,d)=>{alvo=o;m=d};
 function coopFereAlvo(al,v){if(al.dono)Rede.envia({k:'feriAl',n:al.n,v},al.dono)} // herói amigo: quem decide é o celular dele
 function coopFotoInimigos(){const l=[];for(const e of vivos()){if(!e.id)e.id=++LT.prox;const st={};for(const k in e.st)if(k!=='marca')st[k]=r2(e.st[k]);
   const al=e.est==='bote'||e.est==='aviso'?e.alvo:null;l.push([e.id,COOP_TIPOS.indexOf(e.tipo),r1(e.x),r1(e.y),e.vida,e.max,e.dano,COOP_EST.indexOf(e.est),e.lado,al===HE?1:al&&al.amigo||0,e.bn||0,r2(e.uivando||0),st])}
- return {k:'i',t:Math.round(performance.now()),sala:SALA.id,ack:LT.ack,o:SALA.onda,c:SALA.chegaram,vt:LT.volta,l}}
+ return {k:'i',t:Math.round(performance.now()),sala:SALA.id,ack:LT.ack,o:SALA.onda,c:SALA.chegaram,pt:LT.portaVe,l}}
 const r1=v=>Math.round(v*10)/10;
 function coopRecebeGolpes(d,de){if(d.sala!==SALA.id){LT.ack[de]=d.s;return}
  for(const g of d.l){const e=IN.find(o=>o.id===g.i);if(!e||e.morto)continue;
@@ -2651,12 +2654,7 @@ function coopRecebeGolpes(d,de){if(d.sala!==SALA.id){LT.ack[de]=d.s;return}
 function coopTira(e,v,de){e.vida-=v;e.flash=.08;e.dor=.22;if(e.vida<=0&&!e.morto)mata(e,0,0,de)}
 // fogo, veneno e enxame que um convidado colocou: o abate é dele
 function coopDot(e,k,v){const de=e.donoSt&&e.donoSt[k];if(!COOP.on||!de||!COOP.am[de])return false;coopTira(e,v,de);return true}
-// enquanto não há portas no co-op (etapa 3), as hordas das outras áreas chegam aqui mesmo, em rodízio
-const LISTAS_COOP=()=>Object.values(SALAS).filter(s=>s.ondas);
-const coopOndas=()=>{const l=LISTAS_COOP(),s=l[LT.volta%l.length];return s.ondas0||s.ondas};
-function coopPoeOndas(){if(!SALA.ondas0)SALA.ondas0=SALA.ondas;SALA.ondas=coopOndas()}
-function coopLimpou(){Rede.envia({k:'limpou'});coopFesta();LT.volta++;coopPoeOndas();SALA.onda=0;SALA.chegaram=0;SALA.esperaT=DESCANSO_COOP}
-function coopFesta(){cura(HE.max*.15,1);somPorta(1);banner('Área limpa','Novas hordas em '+DESCANSO_COOP+' segundos.')}
+function coopLimpou(){Rede.envia({k:'limpou',sala:SALA.id});limpa(SALA)}
 
 // ---------- convidado: o que se vê dos inimigos ----------
 function coopFotosEm(){const f=LT.fotos;if(!f.length)return null;const ag=performance.now()-LT.dif-ATRASO_VISTA;while(f.length>2&&f[1].t<=ag)f.shift();const p=f[0],q=f[1]||p;return [p,q,q===p?0:clamp((ag-p.t)/(q.t-p.t||1),0,1)]}
@@ -2682,7 +2680,7 @@ function coopInimigos(dt){coopDiferencas();const par=coopFotosEm();if(!par)retur
   e.kx=e.ky=0;e.base={x:e.x,y:e.y,st:Object.assign({},e.st)}}
  // só depois de guardar a base: o que o golpe devolve ao inimigo (Égide, escudo) entra na próxima conta. A marca do Ladino é só de quem marcou
  for(const e of IN){if(e.morto)continue;if(e.st.marca)marcaTick(e,dt);const v=e.visto;if(v&&e.est==='bote'&&v[9]===meuId()&&e.bnFeri!==v[10]&&Math.hypot(HE.x-e.x,HE.y-e.y)<10+e.raio){e.bnFeri=v[10];feriHeroi(v[6],e)}}
- const o=ult;if(SALA.onda<o.o)somUivo();if(LT.volta!==o.vt){LT.volta=o.vt;coopPoeOndas()}SALA.onda=o.o;SALA.chegaram=o.c;SALA.ativa=1}
+ const o=ult;if(SALA.onda<o.o)somUivo();SALA.onda=o.o;SALA.chegaram=o.c;SALA.ativa=1;LT.portaVe=o.pt}
 function coopMandaGolpes(){if(!LT.junta.size)return;const m=LT.junta;LT.junta=new Map();LT.seq++;LT.pend.push({s:LT.seq,m});
  Rede.envia({k:'g',s:LT.seq,sala:SALA.id,l:[...m.values()].map(g=>{const o={i:g.i};for(const k of ['d','dx','dy','kx','ky'])if(g[k])o[k]=r2(g[k]);for(const k of ['p','z'])if(g[k])o[k]=g[k];if(g.st){o.st={};for(const k in g.st)o.st[k]=r2(g.st[k])}return o})},1)}
 function coopMorreu(d){LT.mortos.add(d.i);const e=LT.mapa.get(d.i);LT.mapa.delete(d.i);if(!e){ganhaXp(d.xp);return}if(e.morto)return;e.vida=0;const meu=d.de===meuId();mata(e,meu&&e.ultCrit,meu&&e.ultCostas,meu?0:d.de)}
@@ -2691,14 +2689,11 @@ function coopMorreu(d){LT.mortos.add(d.i);const e=LT.mapa.get(d.i);LT.mapa.delet
 function coopTick(real){
  // parar o tempo vale para todos
  if(PARADO>LT.parado+.05)Rede.envia({k:'par',v:r2(PARADO)});LT.parado=Math.max(0,PARADO);
- if(HE.morto>0&&(LT.queda-=real)<=0)coopLevanta();
+ if(HE.morto>0)coopQueda(real);if(Rede.anfitriao)coopTodosNoChao(real);coopFaixa();
  for(const z of LT.zonas){z.t+=real;z.a+=real;const dentro=Math.hypot(HE.x-z.x,(HE.y-z.y)/(z.ky||1))<z.r;if(dentro&&z.runa)HE.buf.gRuna=.15;if(z.cura&&z.a>=z.tick){z.a-=z.tick;if(dentro&&!(HE.morto>0)&&HE.vida<HE.max)curaPouco(z.cura)}}
  LT.zonas=LT.zonas.filter(z=>z.t<z.dur);
  const g=LT.regen;if(g){g.t+=real;g.a+=real;if(g.a>=g.cada){g.a-=g.cada;if(!(HE.morto>0)&&HE.vida<HE.max)curaPouco(g.v)}if(g.t>=g.dur)LT.regen=null}}
 const curaPouco=v=>{cura(v,1);NUM.push({x:HE.x,y:HE.y-24,t:0,s:'+'+Math.round(v),c:'#8fe07a'})};
-// queda provisória da etapa 2: o herói levanta sozinho (amigo levantar amigo vem na etapa 3)
-function coopCaiu(){HE.vida=0;HE.morto=1;HE.buf={};HE.forma=null;HE.golpe=null;HE.dash=null;HE.salto=null;HE.rola=0;HE.z=0;LT.queda=QUEDA_COOP;mortes++;somMorte();banner('Você caiu','De pé de novo em '+QUEDA_COOP+' segundos.')}
-function coopLevanta(){HE.morto=0;HE.vida=Math.round(HE.max*.4);HE.inv=2.2;flash('#fff6c8',.5,.4);somRessurge();anel(HE.x,HE.y,4,70,.6,'#fff6c8',3,1)}
 
 // ---------- curas e buffs para o grupo ----------
 const R_GRUPO=90;
@@ -2712,7 +2707,7 @@ function coopRecebeGrupo(d,de){if(d.sala!==SALA.id)return;
  if(d.zona){const z=Object.assign({x:d.x,y:d.y,t:0,a:0},d.zona);LT.zonas.push(z);ef({dur:z.dur,camada:0,dr(e){const a=Math.min(1,e.t*4,(z.dur-e.t)*2);G.globalAlpha=.12*a;elipse(G,z.x,z.y,z.r,z.r/KY,z.cor);G.globalAlpha=1;anelG(G,z.x,z.y,z.r,z.r/KY,1,z.cor,.8*a)}});return}
  if(HE.morto>0||Math.hypot(HE.x-d.x,HE.y-d.y)>(d.r||R_GRUPO))return;
  for(const k in d.buf||{})HE.buf[k]=Math.max(HE.buf[k]||0,d.buf[k]);if(d.q)HE.escudoQ=Math.max(HE.escudoQ||0,d.q);
- if(d.cura){cura(d.cura);somCura()}if(d.regen)LT.regen=Object.assign({t:0,a:0},d.regen);
+ if(d.mudo){if(HE.vida<HE.max)curaPouco(d.cura);return}if(d.cura){cura(d.cura);somCura()}if(d.regen)LT.regen=Object.assign({t:0,a:0},d.regen);
  anel(HE.x,HE.y,4,26,.45,COR_JOG[de]||'#ffffff',2,0);mostraNome(d.n)}
 // buffs de grupo em quem não é da classe que os criou
 const coopVel=()=>HE.buf.coragem>0&&HE.cl!=='bardo'?1.35:1;
@@ -2737,12 +2732,72 @@ Rede.on('rapido',(d,de)=>{if(!COOP.on||!SALA||d.sala!==SALA.id)return;
 Rede.on('msg',(d,de)=>{if(!COOP.on||!SALA)return;
  if(d.k==='g'&&Rede.anfitriao)coopRecebeGolpes(d,de);
  else if(d.k==='morreu'&&de===1)coopMorreu(d);
- else if(d.k==='limpou'&&de===1)coopFesta();
  else if(d.k==='par'){PARADO=Math.max(PARADO,d.v);LT.parado=Math.max(LT.parado,PARADO)}
  else if(d.k==='feriAl'){const a=AL.find(o=>o.nc===d.n);if(a&&!a.fim)feriAliado(a,d.v)}
  else if(d.k==='grp')coopRecebeGrupo(d,de);
  else if(d.k==='gota'&&d.sala===SALA.id)coopGotaAmiga(d);
  else if(d.k==='pegou'){for(const f of EF)if(f.gota===d.id)f.t=f.dur}});
+
+// ---------- jogar com amigos: portas, cartas, queda, ressurreição e espera ----------
+const PORTA_ESPERA=6,CARTA_TEMPO=20,LEVANTA_T=3,LEVANTA_R=26,LADO_TXT={cima:'para cima',baixo:'para baixo',esq:'para a esquerda',dir:'para a direita'};
+const nomeJog=id=>{const j=Rede.jogadores().find(x=>x.id===+id);return j?j.nome:'Amigo'};
+const presentes=()=>Object.values(COOP.am).filter(a=>!a.fora);
+// a partida em grupo só para em dois casos: cartas abertas e anfitrião fora da tela
+const coopPausa=()=>COOP.on&&(!!(LT.cartas&&LT.cartas.aberta)||!!COOP.hostFora);
+function lutaSala(){Object.assign(LT,{fotos:[],mapa:new Map(),junta:new Map(),pend:[],zonas:[],regen:null,espera:0,porta:null,portaT:0,portaVe:null,todosT:0,cartas:null});$('cartas').hidden=true;coopCamada();PAUSA=coopPausa()}
+// cada um entra num ponto da porta
+function coopEspalha(lado){const js=Rede.jogadores().map(j=>j.id).sort(),d=(js.indexOf(meuId())-(js.length-1)/2)*24;if(lado==='esq'||lado==='dir')HE.y+=d;else HE.x+=d}
+
+// ---------- portas: saem todos juntos, ou 6 s depois do primeiro ----------
+function naPorta(x,y,S){if(S.cima&&y<=Y0+4&&Math.abs(x-AW/2)<30)return 'cima';if(S.baixo&&y>=Y1-4&&Math.abs(x-AW/2)<30)return 'baixo';if(S.esq&&x<=X0+4&&Math.abs(y-AH/2)<30)return 'esq';if(S.dir&&x>=X1-4&&Math.abs(y-AH/2)<30)return 'dir';return null}
+// enquanto os chefes não entram no co-op (etapa 4), a Toca é atravessada e a Pedra do Uivo fica fechada
+function coopDestino(s,lado){const id=s.saidas[lado],d=SALAS[id];if(!d.chefe)return id;return d.saidas[lado]||null}
+function coopPortas(){const s=SALA;if(!Rede.anfitriao||!s||TRANS||s.portaK<1||PAUSA)return;
+ const js=coopVivos().map(a=>[a.id,naPorta(a.v.x,a.v.y,s.saidas)]);if(!(HE.morto>0))js.push([1,naPorta(HE.x,HE.y,s.saidas)]);
+ const la=l=>js.filter(j=>j[1]===l);let l=LT.porta;if(!l||!la(l).length){const p=js.find(j=>j[1]);l=p?p[1]:null;LT.portaT=0;LT.porta=l}
+ if(!l){LT.portaVe=null;return}const id=coopDestino(s,l);if(!id){LT.portaVe=[l,-1,0];return}
+ LT.portaT+=COOP.dt||0;const falta=PORTA_ESPERA-LT.portaT;if(la(l).length===js.length||falta<=0){LT.portaVe=null;LT.porta=null;Rede.envia({k:'vai',id,lado:OPOSTO[l]});vai(id,OPOSTO[l]);return}
+ LT.portaVe=[l,Math.ceil(falta),la(l)[0][0]]}
+function coopFaixa(){const p=LT.portaVe,el=$('cFaixa');let t='';if(p&&!TRANS)t=p[1]<0?'A Guardiã chega na próxima etapa do co-op.':(p[2]===meuId()?'Esperando os amigos':nomeJog(p[2])+' vai '+LADO_TXT[p[0]])+' · saída em '+p[1];if(el.textContent!==t)el.textContent=t;el.hidden=!t}
+
+// ---------- cartas: cada um escolhe a sua; a partida segue quando todos terminam ----------
+function coopCartas(sala){if(!LT.cartas||LT.cartas.sala!==sala)LT.cartas={sala,feito:{},aberta:false,t0:0};return LT.cartas}
+function coopCartasAbre(){const c=coopCartas(SALA.id);c.aberta=true;c.t0=performance.now();$('pausa').hidden=true;PAUSA=true}
+function coopCarta(n){const c=coopCartas(SALA.id);c.feito[meuId()]=n||'Sem carta';Rede.envia({k:'carta',n:c.feito[meuId()],sala:SALA.id});PAUSA=true;coopCamada()}
+function coopFechaCartas(){LT.cartas=null;$('cartas').hidden=true;$('tCarta').textContent='';PAUSA=coopPausa();coopCamada()}
+setInterval(()=>{const c=LT.cartas;if(!COOP.on||!c||!c.aberta)return;const t=(performance.now()-c.t0)/1000,eu=c.feito[meuId()];
+ if(!eu){$('tCarta').textContent=' · '+Math.max(0,Math.ceil(CARTA_TEMPO-t));if(t>=CARTA_TEMPO&&!$('cartas').hidden)pegaCarta(Math.floor(Math.random()*OFERTA.length));return}
+ coopCamada();const todos=presentes().every(a=>c.feito[a.id]);if(todos&&!c.fim)c.fim=t+.9;if((c.fim&&t>=c.fim)||t>CARTA_TEMPO+6)coopFechaCartas()},150);
+
+// ---------- camada de espera ----------
+function coopCamada(){const c=LT.cartas,cartas=c&&c.aberta&&c.feito[meuId()],on=COOP.on&&(COOP.hostFora||cartas),el=$('cEspera');el.hidden=!on;if(!on)return;
+ $('ceTit').textContent=COOP.hostFora?'Esperando o anfitrião':'Esperando os amigos';$('ceTxt').textContent=COOP.hostFora?nomeJog(1)+' saiu da tela do jogo. A partida continua quando voltar.':'A partida segue quando todos escolherem a carta.';
+ const box=$('ceLista'),l=COOP.hostFora?[]:Rede.jogadores().map(j=>[j.id,j.nome,c.feito[j.id]]),chave=JSON.stringify(l);if(box.dataset.k===chave)return;box.dataset.k=chave;box.textContent='';
+ for(const [id,nome,carta] of l){const d=document.createElement('div');d.className='cJog'+(carta?'':' vazio');d.style.setProperty('--jog',COR_JOG[id]);const b=document.createElement('b'),s=document.createElement('span');b.textContent=nome+(id===meuId()?' (você)':'');s.textContent=carta||'Escolhendo...';const q=(COOP.quem[id]||{}).cl;d.append(b);if(q)d.append(rosto(q,48));d.append(s);box.append(d)}}
+
+// ---------- queda, ajuda do amigo e ressurreição do grupo ----------
+function coopCaiu(){HE.vida=0;HE.morto=1;HE.lev=0;HE.buf={};HE.forma=null;HE.golpe=null;HE.dash=null;HE.salto=null;HE.rola=0;HE.z=0;LT.ajuda={};mortes++;somMorte();banner('Você caiu',coopVivos().length?'Um amigo por perto durante 3 segundos levanta você.':'')}
+function coopLevanta(parte){HE.morto=0;HE.lev=0;HE.vida=Math.round(HE.max*parte);HE.inv=2.2;flash('#fff6c8',.5,.4);somRessurge();anel(HE.x,HE.y,4,70,.6,'#fff6c8',3,1);faiscas(HE.x,HE.y-8,20,RL,60,-30,8)}
+// roda no celular de quem caiu: se quem ajuda apanha, a contagem recomeça
+function coopQueda(dt){let perto=false;for(const a of coopVivos()){if(Math.hypot(a.v.x-HE.x,a.v.y-HE.y)>LEVANTA_R){delete LT.ajuda[a.id];continue}perto=true;const v=LT.ajuda[a.id];if(v!==undefined&&a.v.vida<v)HE.lev=0;LT.ajuda[a.id]=a.v.vida}
+ HE.lev=perto?(HE.lev||0)+dt/LEVANTA_T:Math.max(0,(HE.lev||0)-dt);if(HE.lev>=1)coopLevanta(.4)}
+// anfitrião: todos no chão gasta uma ressurreição do grupo; sem nenhuma, fim da jornada
+function coopTodosNoChao(dt){if(!(HE.morto>0)||!presentes().every(a=>a.v&&a.v.morto>0)){LT.todosT=0;return}LT.todosT+=dt;if(LT.todosT<1.2)return;LT.todosT=0;
+ if(RESS>0){Rede.envia({k:'ress',r:RESS-1});coopRess(RESS-1);const hs=[HE,...presentes().map(a=>a.v)];for(const e of vivos())for(const h of hs){const dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy)||1;if(d<110){e.kx+=dx/d*(e.chefe?60:220);e.ky+=dy/d*(e.chefe?60:220);if(!e.chefe)e.st.atord=1;break}}}
+ else{Rede.envia({k:'fimJ'});coopFimJornada()}}
+function coopRess(r){RESS=r;coopLevanta(.5);banner('O grupo se levanta',r?(r===1?'Resta 1 ressurreição.':'Restam '+r+' ressurreições.'):'Foi a última ressurreição.')}
+function coopFimJornada(){const onde=SALA?SALA.nome:'';PAUSA=true;COOP.on=false;COOP.hostFora=false;COOP.am={};COOP.pj=[];$('amigos').textContent='';$('cFaixa').hidden=$('cEspera').hidden=true;document.documentElement.classList.remove('emCoop');for(const id of ['pausa','cartas','morte'])$(id).hidden=true;
+ for(const id in COOP.quem)COOP.quem[id].pronto=false;if(Rede.anfitriao)Rede.tranca(false);coopLobby();coopAviso('Fim da jornada: o grupo chegou até '+onde+'.')}
+function marcaQueda(id,x,y,lev){const c=COR_JOG[id];for(let i=0;i<32;i++){const a=i/32*6.283-1.57,on=i/32<lev;px(G,Math.round(x+Math.cos(a)*15),Math.round(y+Math.sin(a)*7),on?'#ffffff':c);if(on)px(G,Math.round(x+Math.cos(a)*15),Math.round(y+Math.sin(a)*7)-1,c)}}
+
+Rede.on('msg',(d,de)=>{if(!COOP.on||!SALA)return;
+ if(d.k==='carta'){coopCartas(d.sala).feito[de]=d.n;coopCamada()}
+ else if(de!==1)return;
+ else if(d.k==='vai')vai(d.id,d.lado);
+ else if(d.k==='limpou'&&d.sala===SALA.id)limpa(SALA);
+ else if(d.k==='ress')coopRess(d.r);
+ else if(d.k==='fimJ')coopFimJornada()});
+Rede.on('fora',(j,v)=>{if(!COOP.on||j.id!==1)return;COOP.hostFora=v;PAUSA=coopPausa();coopCamada()});
 
 }
 </script>
