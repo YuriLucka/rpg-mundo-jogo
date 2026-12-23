@@ -79,7 +79,7 @@ html.travado{overflow:hidden}
 <main>
 <p class="voltar"><a href="index.html">Jogar Guardiões Despertos</a></p>
 <h1>Todas as classes</h1>
-<p class="sub">As dezesseis classes do jogo, cada uma com uma passiva exclusiva, três evoluções e dez habilidades de combate, do nível 1 ao 30. Clique numa classe para abrir a ficha completa: passiva, habilidades animadas e evoluções.</p>
+<p class="sub">As dezessete classes do jogo, cada uma com uma passiva exclusiva, três evoluções e dez habilidades de combate, do nível 1 ao 30. Clique numa classe para abrir a ficha completa: passiva, habilidades animadas e evoluções.</p>
 <section aria-labelledby="t-elenco"><h2 id="t-elenco" class="tit-sec">Elenco</h2><div class="elenco" id="elenco"></div></section>
 <p class="rodape">Os níveis seguem a evolução em linha única: forma base no nível 1, primeira evolução no 10, segunda no 20 e habilidade final no 30.</p>
 </main>
@@ -1848,6 +1848,71 @@ const EST={nome:'Estoico',desc:'Tanque de vida altíssima, sem armadura: adia o 
   flashTela(g,t,4.1,.3,'#ffd27a',.6);for(const [x,o] of [[84,0],[100,-7],[30,5]])numero(g,x,CHAO_Y+o-12,t,4.12,'90','#ffb84a',true);
   const vida=t<4?1+H.filter(h=>t>h).length*6:Math.min(100,25+ap(t,4,4.4)*75);barraV(g,vida,t<4?99-vida:0,100,8,8,on);if(on)texto(g,70,10,'NAO CAI','#ffd27a')}}]};
 
+// ---------- Arconte: juíza divina punitiva ----------
+Object.assign(CL,{arconte:{nome:'Arconte',roupa:'#a8b0c0',cab:'#d8b860'}});
+Object.assign(TV,{arconte:[{},{roupa:'#d8a838'},{roupa:'#f0ece0',cab:'#f0d070',olho:'#ffffff'}]});
+Object.assign(COR_CL,{arconte:'#fff2a0'});
+const RLZ=['#ffffff','#fff6c8','#ffd27a','#c8943a'],SANGUE='#c8203a';
+Object.assign(XCL,{arconte:{
+ corpo({p,r,lado,costas,tier}){r(4,8,6,1,tier===1?'#f4d870':'#e8ecf4');r(4,11,6,1,SANGUE);if(!costas){p(6,9,'#fff6c8');p(7,9,'#fff6c8');p(6,10,tier?OURO:'#c8ccd8')}if(!lado){p(3,8,tier?OURO:'#d8dce8');p(10,8,tier?OURO:'#d8dce8')}if(costas)r(4,9,6,3,SANGUE)},
+ cab({p,r,costas,lado,dir,tier}){if(!costas&&!lado){r(3,4,1,4,tier===2?'#f0d070':'#d8b860');r(10,4,1,4,tier===2?'#f0d070':'#d8b860')}else if(costas)r(4,7,6,2,tier===2?'#f0d070':'#d8b860');if(tier===0){if(!costas){if(lado)r(dir==='dir'?6:4,5,4,1,'#f4f4f4');else r(4,5,6,1,'#f4f4f4')}else{p(4,5,'#f4f4f4');p(9,5,'#f4f4f4');p(9,6,'#f4f4f4')}}
+  else{r(4,2,6,1,OURO);p(4,1,OURO);p(6,0,OURO2);p(7,0,OURO2);p(9,1,OURO);p(5,1,OURO);p(8,1,OURO);if(!costas){if(lado)r(dir==='dir'?6:4,5,4,1,tier===2?'#ffffff':'#c89820');else{r(4,5,6,1,tier===2?'#ffffff':'#c89820');p(5,5,'#ffffff');p(8,5,'#ffffff')}}}},
+ arma({p,r,dir}){const x=dir==='esq'?1:12;r(x,-1,1,10,'#fff6c8');p(x,-2,'#ffffff');r(x-1,9,3,1,OURO);p(x,10,SANGUE);p(x,11,OURO2)},
+ evo(k,p,r,tier,{w,lado,costas}){const asa=(n,c1,c2,h)=>atrasK(k,()=>{for(const s of [-1,1])for(let i=0;i<n;i++){const x=s<0?3-i:10+i,top=Math.round(7-i*1.1)-(w&&i>1?1:0);r(x,top,1,h-(i===n-1?1:0),i%2?c1:c2);p(x,top-1,'#ffffff');p(x,top+h,OUT)}});
+  if(tier===1)asa(3,'#a8b0c0','#e8ecf4',3);else{asa(5,'#c8943a','#ffe9a0',4);atrasK(k,()=>{for(let i=0;i<12;i++){if(i===2)continue;const a=i*.5236;p(7+Math.round(Math.cos(a)*4),-2+Math.round(Math.sin(a)*1.2),i%3?OURO:'#ffffff')}});if(!costas)p(7,8,SANGUE)}}}});
+ARMAS.arconte=(u,v)=>{const av=Math.abs(v);if(u>=1&&u<=2&&av<2.4)return OURO;if(u>2&&u<=16&&av<.9)return av<.35?'#ffffff':u>13?'#fff6c8':'#ffe9a0';if(u>=-2&&u<1&&av<.6)return SANGUE;if((u>=.3&&u<=2.7&&av<3.2)||(u>2&&u<=16.7&&av<1.6)||(u>=-2.7&&u<1&&av<1.4))return OUT;return null};
+const CRISTAL=(r,g,b)=>{const v=(r+g+b)/3;return [Math.min(255,v*.7+90),Math.min(255,v*.8+110),255]};
+function arc(g,x,y,ang,o={}){heroiEm(g,'arconte',x,y,Object.assign({dir:o.esq?'esq':'dir'},o));if(!o.semArma)arma(g,'arconte',x,y,ang,{esq:o.esq,alpha:o.alpha,z:o.z,mx:o.mx,brilho:'#fff6c8',brilhoR:7,brilhoA:.35})}
+function culpa(g,x,y,n,a=1){g.globalAlpha=a;for(let i=0;i<5;i++){const cx=x-8+i*4;px(g,cx,y-1,OUT);px(g,cx-1,y,OUT);px(g,cx+1,y,OUT);px(g,cx,y+1,OUT);px(g,cx,y,i<n?(n>=5?'#ffffff':SANGUE):'#3a2a3a');if(i<n)px(g,cx,y-1,n>=5?'#fff6c8':'#ff6a7a')}g.globalAlpha=1}
+function coluna(g,x,y,t,t0,dur=.7,lg=7){const u=ap(t,t0,t0+dur);if(u<=0||u>=1)return;const ent=Math.min(1,u*6),a=1-Math.max(0,u-.5)*2,w=Math.max(1,Math.round(lg*(u<.2?1.4-u*2:1)*a)),top=Math.round(y-ent*y);
+ g.globalAlpha=a*.5;R(g,x-w-2,top,w*2+5,y-top,'#ffd27a');g.globalAlpha=a;R(g,x-w,top,w*2+1,y-top,'#fff6c8');R(g,x-Math.max(0,w-2),top,Math.max(1,w*2-3),y-top,'#ffffff');g.globalAlpha=1;
+ luz(g,x,y-4,lg*3,'#fff2a0',.7*a);anelG(g,x,y,lg+u*22,(lg+u*22)*.32,2*(1-u)+.5,'#ffd27a',1-u)}
+function estilhaco(g,x,y,t,t0,n=12,sd=1,alc=34,R2=RLZ){const u=ap(t,t0,t0+.7);if(u<=0||u>=1)return;for(let i=0;i<n;i++){const a=hsh(i,sd,3)*6.283,d=4+sai(u)*alc*(.5+hsh(i,sd,4)*.5),xx=x+Math.cos(a)*d,yy=y+Math.sin(a)*d*.6+u*u*10,r=a+u*8;g.globalAlpha=1-u;linha(g,xx,yy,xx+Math.cos(r)*2.5,yy+Math.sin(r)*2.5,R2[i%3]);px(g,xx,yy,'#ffffff');g.globalAlpha=1}}
+function lanca(g,x,y,ang,a=1){g.globalAlpha=a;const c=Math.cos(ang),s=Math.sin(ang);for(let i=-8;i<=8;i++){px(g,x+c*i,y+s*i,i>5?'#ffffff':'#ffe9a0');px(g,x+c*i,y+s*i-1,i>5?'#fff6c8':'#c8943a')}for(let k=1;k<4;k++){px(g,x+c*(8-k)-s*k*.8,y+s*(8-k)+c*k*.8,'#ffffff');px(g,x+c*(8-k)+s*k*.8,y+s*(8-k)-c*k*.8,'#ffffff')}luz(g,x,y,10,'#fff2a0',.5*a);g.globalAlpha=1}
+function pena(g,x,y,a=1){g.globalAlpha=a;linha(g,x,y-4,x,y+2,'#e8ecf4');px(g,x,y+3,'#ffffff');px(g,x-1,y-2,'#c8ccd8');px(g,x+1,y-1,'#c8ccd8');g.globalAlpha=1}
+function corrente(g,x0,y0,x1,y1,u,a=1){const n=Math.floor(Math.hypot(x1-x0,y1-y0)/3);g.globalAlpha=a;for(let i=0;i<=n*u;i++){const k=i/n,x=x0+(x1-x0)*k,y=y0+(y1-y0)*k;px(g,x,y,i%2?'#ffd27a':'#fff6c8');if(i%2)px(g,x,y-1,'#c8943a')}g.globalAlpha=1}
+const ARC={nome:'Arconte',desc:'Divindade punitiva: marca os culpados com luz, faz cair colunas do céu, estilhaça e queima com fogo sagrado. Só cura quando pune.',evo:['Penitente','Juíza','Arconte'],lista:[
+{nome:'Lâmina da Sentença',nv:1,tipo:'ataque',desc:'Dois cortes com a espada de luz. Cada corte marca Culpa em dobro no inimigo.',dur:2.6,paradas:[.85,1.25],
+ draw(g,t){const A=apanha(t,[.85,1.25],4),n=(t>.85?2:0)+(t>1.25?2:0);loboEm(g,82+A.dx,CHAO_Y,{flash:A.flash,dor:A.dor});culpa(g,82+A.dx,CHAO_Y-18,n);
+  let ang=-.6,sm=null;if(t>.7&&t<.95){ang=-2.2+sai(ap(t,.7,.85))*3;sm=[-2.2,.8,1-ap(t,.85,.95)]}else if(t>1.1&&t<1.35){ang=.8-sai(ap(t,1.1,1.25))*3;sm=[.8,-2.2,1-ap(t,1.25,1.35)]}arc(g,58,CHAO_Y,ang,{f:sm?4:5});if(sm)smear(g,59,CHAO_Y-8,6,20,sm[0],sm[1],RLZ,sm[2],.9);
+  for(const h of [.85,1.25]){impacto(g,76,CHAO_Y-8,ap(t,h,h+.25),RLZ,10);numero(g,84,CHAO_Y-8,t,h,'12','#fff6c8')}}},
+{nome:'Lança Punitiva',nv:4,tipo:'ataque',desc:'Ergue a mão, uma lança de luz se forma no ar e atravessa a fila inteira, deixando os inimigos queimando.',dur:3,paradas:[1.12,1.28,1.44],
+ draw(g,t){const f=ap(t,.3,.9),v=ap(t,.95,1.6),lx=v>0?62+v*110:58,ly=CHAO_Y-22+(v>0?v*12:0);[[96,-4,1.12],[112,5,1.28],[128,-1,1.44]].forEach(([x,o,h])=>{const A=apanha(t,[h],8);loboEm(g,x+A.dx,CHAO_Y+o,{flash:A.flash,dor:A.dor,tinge:t>h?queimando:null,tingeNome:'q'});impacto(g,x-4,CHAO_Y+o-8,ap(t,h,h+.25),RLZ,9);numero(g,x,CHAO_Y+o-8,t,h,'18','#ffd27a');if(t>h&&t<h+1.4)chama(g,x,CHAO_Y+o-6,t,2,x,RLZ,1-ap(t,h+.9,h+1.4))});
+  arc(g,52,CHAO_Y,t>.3&&t<1?-1.9:-.6,{f:t>.3&&t<1.1?4:5});if(f>0&&v<1){for(let i=0;i<8;i++){const a=i*.785+t*6;px(g,58+Math.cos(a)*(8*(1-f)+2),CHAO_Y-22+Math.sin(a)*(8*(1-f)+2),'#fff6c8')}lanca(g,lx,ly,v>0?.1:0,Math.min(1,f*1.5))}
+  if(v>0&&v<1)for(let k=1;k<8;k++){g.globalAlpha=(1-k/8)*.7;px(g,lx-k*4,ly-k*.4,'#fff6c8');g.globalAlpha=1}}},
+{nome:'Colunas de Juízo',nv:7,tipo:'area',desc:'Crava a espada no chão e colunas de luz brotam uma atrás da outra, em linha reta, castigando tudo no caminho.',dur:3.2,paradas:[1.1,1.42],tremor:t=>t>.8&&t<1.6?1.5:0,
+ draw(g,t){const C=[[76,.8],[92,.95],[108,1.1],[124,1.26],[140,1.42]];[[108,-2,1.1],[140,4,1.42]].forEach(([x,o,h])=>{const A=apanha(t,[h],6);loboEm(g,x+A.dx,CHAO_Y+o,{flash:A.flash,dor:A.dor,z:t>h&&t<h+.4?Math.sin(ap(t,h,h+.4)*Math.PI)*10:0});numero(g,x,CHAO_Y+o-10,t,h,'26','#ffd27a',true)});
+  arc(g,52,CHAO_Y,t>.5&&t<1.6?1.5:-.6,{f:t>.5&&t<1.6?4:5});if(t>.6&&t<1.7){luz(g,62,CHAO_Y,12,'#fff2a0',.5);rachaduras(g,62,CHAO_Y+1,5,10+ap(t,.6,1.6)*70,3,'#2a2014','#ffd27a')}for(const [x,h] of C)coluna(g,x,CHAO_Y+1,t,h,.75,6)}},
+{nome:'Asas de Lâmina',nv:10,tipo:'ataque',desc:'Evolução Juíza: abre as asas de metal, cruza o campo num voo rasante e as penas caem como lâminas sobre quem fica embaixo.',dur:3.2,paradas:[1.25,1.45],
+ draw(g,t){const u=ap(t,.6,1.6),x=40+entra(u)*90,z=t<.6?ap(t,.3,.6)*10:t<1.6?10+Math.sin(u*Math.PI)*8:10*(1-ap(t,1.6,1.9));[[86,-3,1.25],[104,5,1.45]].forEach(([wx,o,h])=>{const A=apanha(t,[h],4);loboEm(g,wx+A.dx,CHAO_Y+o,{flash:A.flash,dor:A.dor});numero(g,wx,CHAO_Y+o-8,t,h,'15','#fff6c8')});
+  for(let i=0;i<14;i++){const t0=.75+i*.06,k=ap(t,t0,t0+.5);if(k<=0||k>=1)continue;const fx=48+i*6,fy=CHAO_Y-24+k*26;pena(g,fx,fy,1-Math.max(0,k-.8)*5);if(k>.9)px(g,fx,CHAO_Y+2,'#ffffff')}
+  if(u>0&&u<1)velocidade(g,x-10,CHAO_Y-z-8,0,u);arc(g,x,CHAO_Y,-.6,{z,f:z>2?4:5,esq:false});impacto(g,86,CHAO_Y-6,ap(t,1.25,1.5),RLZ,8);impacto(g,104,CHAO_Y-6,ap(t,1.45,1.7),RLZ,8)}},
+{nome:'Estilhaçar',nv:13,tipo:'area',desc:'Fecha o punho: todo inimigo com Culpa vira cristal de luz e explode em fragmentos que ferem quem estiver perto.',dur:3.4,paradas:[1.55],tremor:t=>t>1.55&&t<1.85?3:0,
+ draw(g,t){const W3=[[84,-6,3],[100,4,4],[118,-2,2]],cr=ap(t,.6,1.5),sh=t>1.55;W3.forEach(([x,o,n],i)=>{if(!sh){loboEm(g,x,CHAO_Y+o,{tinge:cr>.15?CRISTAL:null,tingeNome:'cr',flash:cr>.9&&Math.floor(t*30)%2});if(cr>0){g.globalAlpha=cr;for(let k=0;k<3;k++)linha(g,x-4+k*3,CHAO_Y+o-10,x-2+k*3+cr*2,CHAO_Y+o-3,'#ffffff');g.globalAlpha=1}culpa(g,x,CHAO_Y+o-18,n,1-cr)}
+   estilhaco(g,x,CHAO_Y+o-6,t,1.55,16,i+2,40,['#ffffff','#c8e8ff','#ffd27a']);numero(g,x,CHAO_Y+o-10,t,1.57,'40','#c8e8ff',true)});
+  arc(g,52,CHAO_Y,-.6,{f:t>.5&&t<1.6?4:5});if(t>.5&&t<1.6){luz(g,58,CHAO_Y-10,8+cr*8,'#c8e8ff',.6);for(const [x,o] of W3)linha(g,58,CHAO_Y-10,x,CHAO_Y+o-6,'#e8f4ff',.3*cr)}flashTela(g,t,1.55,.2,'#e8f4ff',.5)}},
+{nome:'Bênção Severa',nv:16,tipo:'suporte',desc:'Envolve-se num escudo de luz por 4 segundos. O escudo segura os golpes e quem bate nele pega fogo sagrado.',dur:3.6,paradas:[1.3,2],
+ draw(g,t){const on=t>.5&&t<3.2,e=Math.min(1,ap(t,.5,.8))*(1-ap(t,3,3.2));[[84,-3,1.3],[80,6,2]].forEach(([x,o,h],i)=>{const b=t>h-.12&&t<h+.05,rec=t>h&&t<h+.5;loboEm(g,x-(b?14:0)+(rec?ap(t,h,h+.5)*10:0),CHAO_Y+o,{f:b?1:0,tinge:t>h?queimando:null,tingeNome:'q',dor:rec?1:0,flash:t>h&&t<h+.06});if(t>h&&t<h+1.6)chama(g,x,CHAO_Y+o-6,t,2,i+4,RLZ,1-ap(t,h+1.1,h+1.6));numero(g,x,CHAO_Y+o-10,t,h+.02,'14','#ffd27a')});
+  arc(g,56,CHAO_Y,-1.6,{f:t>.3&&t<.7?4:5});if(e>0){for(let i=0;i<6;i++){const a=i*1.047+t,b=a+1.047;linha(g,56+Math.cos(a)*15,CHAO_Y-10+Math.sin(a)*15,56+Math.cos(b)*15,CHAO_Y-10+Math.sin(b)*15,'#ffd27a',e)}g.globalAlpha=.18*e;elipse(g,56,CHAO_Y-10,15,15,'#fff6c8');g.globalAlpha=1;luz(g,56,CHAO_Y-10,22,'#fff2a0',.3*e)}
+  for(const h of [1.3,2]){particulas(g,68,CHAO_Y-10,t,h,{n:10,vel:40,R:RLZ,dur:.35});numero(g,56,CHAO_Y-22,t,h,'0','#c8c8d0');if(t>h&&t<h+.1)luz(g,70,CHAO_Y-10,10,'#ffffff',.7)}}},
+{nome:'Auréola de Espinhos',nv:20,tipo:'area',desc:'Evolução Arconte: a auréola partida desce e se abre num anel de lâminas que gira em volta dela, cortando todos por perto.',dur:3.4,paradas:[1.25,1.55,1.85,2.15],
+ draw(g,t){const d=ap(t,.4,1),r=6+sai(ap(t,.8,1.2))*18,on=t>1.1&&t<2.8,a0=t*9;const L=[[80,-4,1],[34,5,-1],[78,6,1]];L.forEach(([x,o,s],i)=>{const H2=[1.25,1.55,1.85,2.15].filter((h,j)=>j%3===i||j===3),A=apanha(t,H2,4*s);loboEm(g,x+A.dx,CHAO_Y+o,{vira:-s,flash:A.flash,dor:A.dor});for(const h of H2)numero(g,x,CHAO_Y+o-8,t,h,'11','#fff6c8')});
+  arc(g,56,CHAO_Y,-.6,{f:t>.3&&t<.9?4:5});const hy=CHAO_Y-24+d*14;if(t<2.9){const al=1-ap(t,2.6,2.9);for(let i=0;i<16;i++){if(t<1&&(i===4||i===5))continue;const a=a0*(on?1:.2)+i*.3927,x=56+Math.cos(a)*r,y=hy+Math.sin(a)*r*.38;g.globalAlpha=al;px(g,x,y,i%2?'#ffd27a':'#ffffff');if(on&&i%2===0){px(g,x+Math.cos(a)*2,y+Math.sin(a)*.8,'#ffffff');px(g,x+Math.cos(a)*3,y+Math.sin(a)*1.1,'#fff6c8')}g.globalAlpha=1}if(on){luz(g,56,hy,r+6,'#fff2a0',.4);anelG(g,56,hy,r+2,(r+2)*.38,1,'#fff6c8',.5)}}
+  for(const h of [1.25,1.55,1.85,2.15])impacto(g,h===1.55?40:74,CHAO_Y-8,ap(t,h,h+.2),RLZ,7)}},
+{nome:'Fogo Expiatório',nv:23,tipo:'area',desc:'O chão à frente pega fogo branco por 5 segundos. Quanto mais Culpa o inimigo carrega, mais forte ele queima.',dur:3.6,
+ draw(g,t){const u=ap(t,.6,1),a=1-ap(t,3.1,3.5);if(u>0){g.globalAlpha=.35*a;elipse(g,104,CHAO_Y+2,34*u,8*u,'#fff2a0');g.globalAlpha=1;for(let i=0;i<22;i++){const fx=72+(i%11)*6.4,fy=CHAO_Y-2+Math.floor(i/11)*6;if(Math.abs(fx-104)>34*u)continue;chama(g,fx,fy,t,2.6,i,RLZ,a)}luz(g,104,CHAO_Y-4,40,'#fff2a0',.35*a)}
+  [[92,-4,5],[116,5,1]].forEach(([x,o,n],i)=>{loboEm(g,x,CHAO_Y+o,{tinge:t>1?queimando:null,tingeNome:'q',dor:t>1&&t<3.2?.6:0,flash:n>=5&&Math.floor(t*8)%3===0&&t>1});culpa(g,x,CHAO_Y+o-18,n);for(const t0 of [1.2,1.8,2.4,3])numero(g,x,CHAO_Y+o-10,t,t0+i*.1,n>=5?'25':'5',n>=5?'#ffffff':'#ffd27a',n>=5)});
+  arc(g,50,CHAO_Y,t>.3&&t<.8?1.4:-.6,{f:t>.3&&t<.8?4:5})}},
+{nome:'Correntes de Luz',nv:26,tipo:'suporte',desc:'Lança correntes douradas que prendem vários inimigos, arrasta todos até ela e termina com um corte em arco.',dur:3.4,paradas:[1.7],
+ draw(g,t){const c=ap(t,.5,.85),p2=ap(t,1.1,1.6);const L=[[124,-6],[136,5],[112,1]];L.forEach(([x,o],i)=>{const xx=x-(x-(74+i*5))*entra(p2),A=apanha(t,[1.7],12);loboEm(g,xx+(t>1.7?A.dx:0),CHAO_Y+o,{flash:A.flash,dor:c>=1?1:0,gira:t>1.7&&t<2.2?.8:0});if(c>0&&t<1.75){corrente(g,62,CHAO_Y-12,xx,CHAO_Y+o-6,c);if(c>=1)anelG(g,xx,CHAO_Y+o-5,6,3,1,'#ffd27a',.9)}numero(g,xx+A.dx,CHAO_Y+o-10,t,1.72,'22','#ffd27a',true)});
+  let ang=-.6;if(t>.4&&t<1.6)ang=-.2;else if(t>1.55&&t<1.85)ang=SWG(t,1.55,1.72,-2.4,.9);arc(g,56,CHAO_Y,ang,{f:t>.4&&t<1.85?4:5});if(t>1.55&&t<1.85)smear(g,57,CHAO_Y-8,6,22,-2.4,.9,RLZ,1-ap(t,1.7,1.85),.9);impacto(g,76,CHAO_Y-8,ap(t,1.7,2),RLZ,14)}},
+{nome:'Juízo Final',nv:30,tipo:'area',desc:'Sobe ao céu de asas abertas e o dia escurece. Colunas de luz chovem sobre o campo e, no fim, todos os culpados se estilhaçam de uma vez.',dur:5.4,paradas:[3.9],tremor:t=>t>1.5&&t<3.4?1.5:t>3.9&&t<4.3?5:0,
+ draw(g,t){const z=t<1.2?sai(ap(t,.3,1.2))*30:t<4.3?30:30*(1-ap(t,4.3,5)),esc=Math.min(1,ap(t,.6,1.4))*(1-ap(t,4.2,4.8));if(esc>0)escurece(g,.55*esc);
+  const L=[[86,-6],[104,4],[122,-2],[34,6],[140,7]],C=[[90,1.5],[118,1.75],[70,1.95],[134,2.15],[100,2.35],[40,2.55],[80,2.75],[126,2.95],[110,3.15],[30,3.3]];
+  L.forEach(([x,o],i)=>{const n=Math.min(5,C.filter(([cx,h])=>t>h&&Math.abs(cx-x)<14).length+1);if(t<3.9){loboEm(g,x,CHAO_Y+o,{vira:x<60?-1:1,tinge:t>3.2?CRISTAL:null,tingeNome:'cr',dor:n>1?.5:0});culpa(g,x,CHAO_Y+o-18,t>3.2?5:n)}estilhaco(g,x,CHAO_Y+o-6,t,3.9,18,i+5,46);numero(g,x,CHAO_Y+o-10,t,3.92,'99','#ffffff',true)});
+  for(const [x,h] of C)coluna(g,x,CHAO_Y+1,t,h,.7,5);arc(g,60,CHAO_Y,t>3.6&&t<4?-2.2:-.6,{z,f:z>2?4:5,semSombra:z>4});if(z>4){luz(g,60,CHAO_Y-z-10,22,'#fff2a0',.5);elipse(g,60,CHAO_Y+1,8-z*.15,2,'rgba(0,0,0,.25)')}
+  flashTela(g,t,3.9,.35,'#ffffff',.75);if(t>3.9&&t<4.6)anelG(g,80,CHAO_Y,10+ap(t,3.9,4.6)*90,4+ap(t,3.9,4.6)*28,3,'#fff6c8',1-ap(t,3.9,4.6))}}]};
+
 // ---------- passivas: uma por classe, sempre ativa ----------
 const hc=(g,cl,x,o={})=>heroiEm(g,cl,x,CHAO_Y+(o.dy||0),Object.assign({dir:o.esq?'esq':'dir',comArma:true},o));
 function morre(g,x,y,t,tm,o={}){if(t<tm){loboEm(g,x,y,o);return}const u=ap(t,tm,tm+.5);if(u<1){loboEm(g,x+u*6,y,Object.assign({},o,{flash:u<.15,alpha:1-u,gira:u*.6,dor:1-u}));if(u<.6)particulas(g,x,y-6,t,tm,{n:10,vel:30,R:['#e8e8f0','#a8acb8','#6a6e80'],seed:x|0,dur:.6})}}
@@ -1923,6 +1988,12 @@ const PASSIVA={
   bebe(g,56,CHAO_Y,t,2.1,2.6);bolhas(g,56,CHAO_Y-6,t,2.6,14);if(beb&&t<3.6)texto(g,56,CHAO_Y-36,'LIMPA','#ffd27a',1-ap(t,3.2,3.6));
   const goles=t>2.6?1:2;for(let i=0;i<2;i++){const x=56+i*7;R(g,x,8,6,8,OUT);R(g,x+1,10,4,5,'#a87a48');R(g,x+2,8,2,2,'#5a3a22');if(i<goles)R(g,x+1,12,4,3,'#ffb84a')}
   barraV(g,vida,len);if(len>0)texto(g,30,20,'LENTA','#c86a7a');if(t>3.8)texto(g,56,CHAO_Y-34,'3S SEM DANO','#ffd27a',Math.min(1,ap(t,3.8,4.1)))}},
+ arconte:{nome:'Sentença',desc:'Cada golpe marca Culpa no inimigo. Na quinta marca, uma coluna de luz cai do céu sobre ele: o dano cresce quanto menos vida ele tiver, e ele se estilhaça em fragmentos que atingem quem estiver perto. Cada sentença cumprida cura a Arconte.',dur:4.4,paradas:[.5,.85,1.2,1.55,1.9,2.5],tremor:t=>t>2.5&&t<2.8?3:0,draw(g,t){
+  const HS2=[.5,.85,1.2,1.55,1.9],n=HS2.filter(h=>t>h).length,A=apanha(t,HS2,3),mort=t>2.5;if(!mort){loboEm(g,82+A.dx,CHAO_Y,{flash:A.flash,dor:A.dor,tinge:n>=5?CRISTAL:null,tingeNome:'cr'});culpa(g,82+A.dx,CHAO_Y-18,n)}
+  const B=apanha(t,[2.62],10);loboEm(g,112+B.dx,CHAO_Y+4,{flash:B.flash,dor:B.dor});numero(g,112,CHAO_Y-6,t,2.64,'18','#c8e8ff');
+  let ang=-.6;for(const [j,h] of HS2.entries())if(t>h-.12&&t<h+.05)ang=j%2?.8-sai(ap(t,h-.12,h))*3:-2.2+sai(ap(t,h-.12,h))*3;arc(g,58,CHAO_Y,ang,{f:HS2.some(h=>t>h-.12&&t<h+.05)?4:5});for(const h of HS2){impacto(g,76,CHAO_Y-8,ap(t,h,h+.2),RLZ,7);numero(g,84,CHAO_Y-8,t,h,'8','#fff6c8')}
+  coluna(g,82,CHAO_Y+1,t,2.2,.8,8);estilhaco(g,82,CHAO_Y-6,t,2.5,18,3,40,['#ffffff','#c8e8ff','#ffd27a']);numero(g,82,CHAO_Y-12,t,2.5,'64!','#ffffff',true);if(t>2.6&&t<3.4)linha(g,82,CHAO_Y-6,112,CHAO_Y-2,'#c8e8ff',.4*(1-ap(t,2.6,3.4)));
+  numero(g,52,CHAO_Y-18,t,2.8,'+8','#8fe07a');if(t>2.8&&t<3.6)luz(g,58,CHAO_Y-10,14,'#8fe07a',.4*(1-ap(t,2.8,3.6)))}},
  duelista:{nome:'Estilo',desc:'Cada crítico enche a barra de estilo. Cheia, chovem pétalas e o próximo golpe é perfeito: dano triplo e o duelista faz uma reverência.',dur:4,paradas:[.6,1,1.4,2.3],draw(g,t){
   const H=[.6,1,1.4],A=apanha(t,[...H,2.3],3);loboEm(g,84+A.dx,CHAO_Y,{flash:A.flash,dor:A.dor,gira:t>2.3&&t<2.8?.6:0});const at=[...H,2.3].some(h=>t>h-.08&&t<h+.08);hc(g,'duelista',62,{f:at?4:5,dir:t>2.9&&t<3.6?'baixo':'dir'});
   for(const h of H){impacto(g,78,CHAO_Y-8,ap(t,h,h+.2),RL,6);numero(g,84,CHAO_Y-6,t,h,'12!','#ffd24a')}const e=Math.min(3,H.filter(h=>t>h).length);R(g,8,8,32,5,OUT);R(g,9,9,Math.round(30*e/3),3,e===3?'#ff8ab0':'#ffd24a');
@@ -1930,10 +2001,11 @@ const PASSIVA={
   if(t>2.2&&t<2.5)smear(g,63,CHAO_Y-8,5,20,-2,1,RL,1,.8);impacto(g,80,CHAO_Y-8,ap(t,2.3,2.7),RL,15);numero(g,84,CHAO_Y-8,t,2.32,'36!','#ff8ab0',true)}}};
 
 // ---------- página ----------
-const HAB={barbaro:BAR,paladino:PAL,cacador:CAC,mago:MAG,necromante:NEC,ladino:LAD,druida:DRU,monge:MON,bardo:BRD,engenhoqueiro:ENG,alquimista:ALQ,sentinela:SEN,dragao:DRG,cronomante:CRO,duelista:DUE,estoico:EST};
-const ORDEM=['barbaro','paladino','cacador','mago','necromante','ladino','druida','monge','bardo','engenhoqueiro','alquimista','sentinela','dragao','cronomante','duelista','estoico'].filter(c=>HAB[c]);
+const HAB={barbaro:BAR,paladino:PAL,cacador:CAC,mago:MAG,necromante:NEC,ladino:LAD,druida:DRU,monge:MON,bardo:BRD,engenhoqueiro:ENG,alquimista:ALQ,sentinela:SEN,dragao:DRG,cronomante:CRO,duelista:DUE,estoico:EST,arconte:ARC};
+const ORDEM=['barbaro','paladino','cacador','mago','necromante','ladino','druida','monge','bardo','engenhoqueiro','alquimista','sentinela','dragao','cronomante','duelista','estoico','arconte'].filter(c=>HAB[c]);
 const grade=document.getElementById('grade');let cards=[];
 const APAR={
+ arconte:['Armadura de placas prateada e gasta, venda branca nos olhos, espada simples com fio de luz e faixa vermelha.','Armadura dourada, elmo em coroa de lâminas que esconde os olhos e asas curtas de penas de metal.','Asas grandes de lâminas douradas, auréola partida com espinhos, olhos brancos brilhando e espada em chamas brancas.'],
  estoico:['Roupa remendada, capuz rasgado, barba ruiva, frasco de couro e maça de aduela de barril.','Gibão de couro, ombreira de pele, cicatrizes e um segundo frasco.','Manto escuro, barba trançada com anéis de cobre, olhar sereno e maça com aros de ouro.'],
  barbaro:['Pele de lobo no ombro e o machado de lenhador.','Elmo de ferro com chifres, manto de pele e pintura de guerra.','Coroa de ouro com chifres, capa vermelha, braceletes dourados e olhos em brasa.'],
  paladino:['Armadura leve, escudo azul e espada simples.','Elmo fechado com penacho, tabardo azul com cruz dourada e ombreiras.','Armadura de ouro, auréola de luz, asas brancas e capa clara.'],
@@ -1950,7 +2022,7 @@ const APAR={
  cronomante:['Cabelo e barba brancos, tiara de ouro, manto azul com um relógio no peito e cajado de ampulheta.','Manto roxo e um anel de engrenagens girando atrás da cabeça.','Manto dourado, olhos azuis e um mostrador de relógio inteiro brilhando às costas.'],
  duelista:['Camisa branca, faixa vermelha, bigode fino e florete.','Capa vermelha curta e dragonas de ouro.','Roupa escura, máscara de baile, olhos dourados e uma estrela no peito.'],
  sentinela:['Elmo e armadura de pedra com runas azuis, martelo e escudo.','Ombreiras de pedra maiores, com runas acesas.','Corpo de cristal azul, pontas de cristal nos ombros e olhos brancos.']};
-const PAPEL={barbaro:'Força bruta',paladino:'Defesa e cura',cacador:'Ataque à distância',mago:'Magia elemental',necromante:'Invocação',ladino:'Furtivo e crítico',druida:'Natureza',monge:'Artes marciais',bardo:'Música e apoio',engenhoqueiro:'Engenhocas',alquimista:'Poções',sentinela:'Muralha rúnica',dragao:'Lança e dragão',cronomante:'Controle do tempo',duelista:'Esgrima',estoico:'Tanque que aguenta tudo'};
+const PAPEL={barbaro:'Força bruta',paladino:'Defesa e cura',cacador:'Ataque à distância',mago:'Magia elemental',necromante:'Invocação',ladino:'Furtivo e crítico',druida:'Natureza',monge:'Artes marciais',bardo:'Música e apoio',engenhoqueiro:'Engenhocas',alquimista:'Poções',sentinela:'Muralha rúnica',dragao:'Lança e dragão',cronomante:'Controle do tempo',duelista:'Esgrima',estoico:'Tanque que aguenta tudo',arconte:'Punição divina'};
 const tierDe=h=>h.tipo==='exploracao'||h.tipo==='passiva'?0:h.nv>=20?2:h.nv>=10?1:0;
 let retratos=[];
 const TIPO={ataque:'Ataque',area:'Área',suporte:'Suporte',exploracao:'Exploração'};
