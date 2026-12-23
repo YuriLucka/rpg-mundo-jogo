@@ -1141,7 +1141,7 @@ function feriHeroi(v,src){if(HE.morto>0||HE.inv>0||HE.rola>0||HE.salto||PARADO>0
  if(HE.buf.egide>0){faiscas(HE.x,HE.y-10,10,RL,60,40,10);if(src)dano(src,15,{emp:90,cor:'#ffe27a',semCrit:1});somBloqueio();return}
  if(HE.buf.bloqueio>0){if(--HE.bloqN<=0)delete HE.buf.bloqueio;estouro(HE.x+Math.cos(HE.ang)*8,HE.y-8,RL,12);if(src){src.kx+=Math.cos(HE.ang)*120;src.ky+=Math.sin(HE.ang)*120;src.st.atord=.6}somBloqueio();return}
  if(HE.buf.casca>0){v*=.4;if(src)dano(src,8,{emp:30,cor:'#c8a070',semCrit:1})}
- if(HE.forma==='urso')v*=.6;
+ if(HE.forma==='urso')v*=.6;if(HE.buf.gRuna>0)v*=.4;
  if(HE.buf.escudo>0&&HE.escudoQ>0){const a=Math.min(HE.escudoQ,v);HE.escudoQ-=a;v-=a;faiscas(HE.x,HE.y-10,6,RG,40,0,10);if(HE.escudoQ<=0){delete HE.buf.escudo;estouro(HE.x,HE.y-10,RG,16);faiscas(HE.x,HE.y-10,16,RG,70,60,10)}}
  if(clx('feri')){v=clx('feri')(v,src);if(v==null||v<=0)return}
  v=Math.round(v);if(v<=0)return;HE.vida-=v;HE.flash=.12;HE.inv=.5;treme(3);NUM.push({x:HE.x,y:HE.y-20,t:0,s:String(v),c:'#ff6a5a'});somDor();
@@ -1346,20 +1346,21 @@ const TIPOS={lobo:{vida:70,vel:48,dano:6,raio:7,esc:1},alfa:{vida:280,vel:42,dan
 // dificuldade: inimigos crescem junto com o nível do herói
 const DIF={vida:1.7,dano:1.3,vel:1.1,cd:.82};
 function novoInimigo(tipo,x,y){const b=TIPOS[tipo],e=Object.assign({tipo,x,y,st:{},est:'anda',t:0,kx:0,ky:0,flash:0,dor:0,lado:1,anda:0,cd:1+Math.random(),bal:0,morto:0},b,{max:b.vida});
- if(tipo==='boneco')return e;const nv=Math.max(0,((typeof HE!=='undefined'&&HE.nivel)||1)-1);
+ if(tipo==='boneco')return e;const nv=Math.max(0,(COOP.on?coopNivel():(typeof HE!=='undefined'&&HE.nivel)||1)-1);
  e.vida=e.max=Math.round(b.vida*DIF.vida*(1+nv*(b.chefe?.06:.12)));e.dano=Math.round(b.dano*DIF.dano*(1+nv*.06));e.vel=b.vel*DIF.vel;e.cdMul=(b.cdMul||1)*DIF.cd;return e}
-function pontoBorda(){for(let k=0;k<30;k++){const lado=Math.floor(Math.random()*4),x=lado<2?X0+Math.random()*(X1-X0):lado===2?X0+4:X1-4,y=lado===0?Y0+2:lado===1?Y1-2:Y0+Math.random()*(Y1-Y0);if(Math.hypot(x-HE.x,y-HE.y)>120)return [x,y]}return [X0+10,Y0+10]}
+function pontoBorda(){for(let k=0;k<30;k++){const lado=Math.floor(Math.random()*4),x=lado<2?X0+Math.random()*(X1-X0):lado===2?X0+4:X1-4,y=lado===0?Y0+2:lado===1?Y1-2:Y0+Math.random()*(Y1-Y0);if(Math.hypot(x-HE.x,y-HE.y)>120&&(!COOP.on||coopLonge(x,y)))return [x,y]}return [X0+10,Y0+10]}
 function chamaLobos(n=4,alfa=0){for(let i=0;i<n;i++){const [x,y]=pontoBorda();IN.push(novoInimigo('lobo',x,y));poeiraEm(x,y,6,14)}if(alfa){const [x,y]=pontoBorda();IN.push(novoInimigo('alfa',x,y));poeiraEm(x,y,10,20);somUivo()}}
+function marcaTick(e,dt){const m=e.st.marca;m.t-=dt;if(m.n>=5||m.t<=0){delete e.st.marca;treme(6);somExplosao(.8);estouro(e.x,e.y-8,RC,20);faiscas(e.x,e.y,20,RC,80,60,8);dano(e,30+m.n*16,{crit:true,marca:1,pesado:1,emp:120})}}
 function atualizaLobo(e,dt){if(e.morto){e.tm+=dt;return}
  e.flash=Math.max(0,e.flash-dt);e.dor=Math.max(0,e.dor-dt);e.bal=Math.max(0,e.bal-dt);
  for(const k in e.st){if(k==='marca')continue;e.st[k]-=dt;if(e.st[k]<=0)delete e.st[k]}
- if(e.st.marca){const m=e.st.marca;m.t-=dt;if(m.n>=5||m.t<=0){delete e.st.marca;treme(6);somExplosao(.8);estouro(e.x,e.y-8,RC,20);faiscas(e.x,e.y,20,RC,80,60,8);dano(e,30+m.n*16,{crit:true,marca:1,pesado:1,emp:120})}}
- e.dot=(e.dot||0)+dt;if(e.dot>=.5){e.dot=0;if(e.st.queima)dano(e,5,{emp:0,cor:'#ff9a3a',semCrit:1,semBonus:1,dot:1});if(e.st.veneno)dano(e,5,{emp:0,cor:'#8fe07a',semCrit:1,semBonus:1,dot:1});if(e.st.enxame)dano(e,4,{emp:0,cor:'#ffe27a',semCrit:1,semBonus:1,dot:1})}
+ if(e.st.marca)marcaTick(e,dt);
+ e.dot=(e.dot||0)+dt;if(e.dot>=.5){e.dot=0;if(e.st.queima&&!coopDot(e,'queima',5))dano(e,5,{emp:0,cor:'#ff9a3a',semCrit:1,semBonus:1,dot:1});if(e.st.veneno&&!coopDot(e,'veneno',5))dano(e,5,{emp:0,cor:'#8fe07a',semCrit:1,semBonus:1,dot:1});if(e.st.enxame&&!coopDot(e,'enxame',4))dano(e,4,{emp:0,cor:'#ffe27a',semCrit:1,semBonus:1,dot:1})}
  if(e.morto)return;
  e.x+=e.kx*dt;e.y+=e.ky*dt;const am=Math.pow(.003,dt);e.kx*=am;e.ky*=am;e.x=clamp(e.x,X0,X1);e.y=clamp(e.y,Y0,Y1);desvia(e,e.raio*.7);
  if(e.tipo==='boneco')return;
  if(e.st.preso||e.st.atord||e.st.congel||e.st.sono||e.st.prisao){if(e.est!=='anda'){e.est='anda';e.cd=.8}return}
- const vel=e.vel*(e.st.lento?.45:1)*(e.st.uivo?1.45:1);let alvo=HE,ax=HE.x,ay=HE.y;const perde=HE.buf.oculto>0||e.st.confuso||HE.morto>0;let melhor=perde?1e9:Math.hypot(HE.x-e.x,HE.y-e.y);
+ const vel=e.vel*(e.st.lento?.45:1)*(e.st.uivo?1.45:1);let alvo=HE,ax=HE.x,ay=HE.y;const perde=HE.buf.oculto>0||e.st.confuso||HE.morto>0;let melhor=perde?1e9:Math.hypot(HE.x-e.x,HE.y-e.y);if(COOP.on){[alvo,melhor]=coopAlvo(e,dt);ax=alvo.x;ay=alvo.y}
  for(const a of AL){if(a.fim||a.sobe<1||a.tipo==='corredor'||a.tipo==='anjo')continue;const d=Math.hypot(a.x-e.x,a.y-e.y);if(d<melhor-20&&d<90){melhor=d;alvo=a;ax=a.x;ay=a.y}}
  if(melhor===1e9){if(!e.vaga||Math.hypot(e.vaga[0]-e.x,e.vaga[1]-e.y)<4)e.vaga=[X0+Math.random()*(X1-X0),Y0+Math.random()*(Y1-Y0)];const dx=e.vaga[0]-e.x,dy=e.vaga[1]-e.y,d=Math.hypot(dx,dy)||1;e.x+=dx/d*vel*.5*dt;e.y+=dy/d*vel*.5*dt;e.lado=dx>=0?1:-1;e.anda+=dt;e.est='anda';return}
  const dx=ax-e.x,dy=ay-e.y,d=Math.hypot(dx,dy)||1;e.lado=dx>=0?1:-1;
@@ -1367,11 +1368,12 @@ function atualizaLobo(e,dt){if(e.morto){e.tm+=dt;return}
  e.t+=dt;const perto=e.longe||(e.tipo==='alfa'?36:28);
  if(e.est==='anda'){e.cd-=dt;if(d>perto){e.x+=dx/d*vel*dt;e.y+=dy/d*vel*dt;e.anda+=dt}else{const s=e.giro||(e.giro=Math.random()<.5?1:-1);e.x+=-dy/d*s*vel*.35*dt;e.y+=dx/d*s*vel*.35*dt;e.anda+=dt*.6;if(d<perto-8){e.x-=dx/d*20*dt;e.y-=dy/d*20*dt}}
   if(e.cd<=0&&d<perto+14){e.est='aviso';e.t=0;somRosna(e)}}
- else if(e.est==='aviso'){if(e.t>(e.tipo==='alfa'?.65:.45)){e.est='bote';e.t=0;e.bx=dx/d;e.by=dy/d;e.acertou=0;e.alvo=alvo}}
- else if(e.est==='bote'){const v=e.tipo==='alfa'?200:180;e.x+=e.bx*v*dt;e.y+=e.by*v*dt;e.anda+=dt*2;const al=e.alvo||alvo;if(!e.acertou&&Math.hypot(al.x-e.x,al.y-e.y)<10+e.raio){e.acertou=1;if(al===HE)feriHeroi(e.dano,e);else feriAliado(al,e.dano)}if(e.t>.24){e.est='recua';e.t=0}}
+ else if(e.est==='aviso'){if(e.t>(e.tipo==='alfa'?.65:.45)){e.est='bote';e.bn=(e.bn||0)+1;e.t=0;e.bx=dx/d;e.by=dy/d;e.acertou=0;e.alvo=alvo}}
+ else if(e.est==='bote'){const v=e.tipo==='alfa'?200:180;e.x+=e.bx*v*dt;e.y+=e.by*v*dt;e.anda+=dt*2;const al=e.alvo||alvo;if(!e.acertou&&Math.hypot(al.x-e.x,al.y-e.y)<10+e.raio){e.acertou=1;if(al===HE)feriHeroi(e.dano,e);else if(al.amigo||al.dono)coopFereAlvo(al,e.dano);else feriAliado(al,e.dano)}if(e.t>.24){e.est='recua';e.t=0}}
  else if(e.est==='recua'){e.x-=e.bx*55*dt;e.y-=e.by*55*dt;e.anda+=dt;if(e.t>.5){e.est='anda';e.cd=(1.1+Math.random()*1.2)*(e.cdMul||1)}}}
 function separa(){const v=vivos();for(let i=0;i<v.length;i++){const a=v[i];if(a.tipo==='boneco')continue;for(let j=i+1;j<v.length;j++){const b=v[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,m=a.raio+b.raio;if(d<m){const p=(m-d)/2;if(b.tipo!=='boneco'){b.x+=dx/d*p;b.y+=dy/d*p}a.x-=dx/d*p;a.y-=dy/d*p}}
- const dx=a.x-HE.x,dy=a.y-HE.y,d=Math.hypot(dx,dy)||1;if(d<8&&a.est!=='bote'){a.x+=dx/d*(8-d);a.y+=dy/d*(8-d)}}}
+ const dx=a.x-HE.x,dy=a.y-HE.y,d=Math.hypot(dx,dy)||1;if(d<8&&a.est!=='bote'){a.x+=dx/d*(8-d);a.y+=dy/d*(8-d)}
+ if(COOP.on&&a.est!=='bote')for(const o of coopVivos()){const x=a.x-o.v.x,y=a.y-o.v.y,q=Math.hypot(x,y)||1;if(q<8){a.x+=x/q*(8-q);a.y+=y/q*(8-q)}}}}
 
 // ---------- aliados ----------
 function atualizaAliado(a,dt){if(a.tipo==='anjo')return anjoTick(a,dt);a.ttl-=dt;a.t+=dt;a.flash=Math.max(0,a.flash-dt);a.atk=Math.max(0,a.atk-dt);if(a.ttl<=0||a.vida<=0){a.fim=1;nuvem(a.x,a.y-6,.6,{cor:a.tipo==='clone'?RSo:RO,n:6});return}
@@ -1428,7 +1430,7 @@ function atualizaHeroi(dt){for(const k in HE.buf){HE.buf[k]-=dt;if(HE.buf[k]<=0)
   if(d.o.carrega)for(const e of d.hits)if(!e.morto&&e.tipo!=='boneco'&&!e.chefe){e.x=clamp(HE.x+Math.cos(HE.ang)*14,X0,X1);e.y=clamp(HE.y+Math.sin(HE.ang)*14,Y0,Y1)}
   if(d.t>=d.dur){HE.dash=null;d.o.fim&&d.o.fim([...d.hits])}}
  else if(HE.rola>0){const v=60+380*HE.rola/.2;HE.rola-=dt;HE.x+=Math.cos(HE.rang)*v*dt;HE.y+=Math.sin(HE.rang)*v*dt;HE.rastroT=(HE.rastroT||0)-dt;if(HE.rastroT<=0){HE.rastroT=.035;RASTRO.push({x:HE.x,y:HE.y,dir:dir8(HE.rang),t:0,cl:HE.cl})}}
- else if(HE.trava<=0&&(k||l)){const n=Math.hypot(k,l);let v=74*MOD.vel*(HE.lento>0?.6:1)*(clx('vel')?clx('vel')():1);if(HE.buf.redemo>0)v*=.8;if(HE.forma)v*=1.08;HE.x+=k/n*v*dt;HE.y+=l/n*v*dt;HE.ang=HE.olhaT>0?HE.olhaA:Math.atan2(l,k);HE.movendo=true;HE.anda+=dt}
+ else if(HE.trava<=0&&(k||l)){const n=Math.hypot(k,l);let v=74*MOD.vel*(HE.lento>0?.6:1)*(clx('vel')?clx('vel')():1)*(COOP.on?coopVel():1);if(HE.buf.redemo>0)v*=.8;if(HE.forma)v*=1.08;HE.x+=k/n*v*dt;HE.y+=l/n*v*dt;HE.ang=HE.olhaT>0?HE.olhaA:Math.atan2(l,k);HE.movendo=true;HE.anda+=dt}
  HE.x+=HE.kx*dt;HE.y+=HE.ky*dt;const am=Math.pow(.004,dt);HE.kx*=am;HE.ky*=am;HE.x=clamp(HE.x,X0,X1);HE.y=clamp(HE.y,Y0,Y1);desvia(HE,5)}
 // pose parada: arma baixa na altura da barriga; cajados e lanças ficam em pé ao lado do corpo
 const HASTE=new Set(['mago','necromante','druida','cronomante','dragao']);
@@ -1561,7 +1563,7 @@ function flor(x,y){const c=['#ff8ab0','#ffd24a','#ffffff'][Math.floor(Math.rando
 function passivaTick(dt){if(HE.morto>0)return;PAS.curaT-=dt;if(clx('tick'))clx('tick')(dt);
  if(PAS.furT>0){PAS.furT-=dt;if(PAS.furT<=0)PAS.fur=0}if(PAS.gig>0){PAS.gig-=dt;if(PAS.gig<=0)mostraNome('Fúria passou')}
  const alvo=HE.cl==='barbaro'?(PAS.gig>0?1.45:1+PAS.fur*.06):1;HE.esc=(HE.esc||1)+(alvo-(HE.esc||1))*Math.min(1,dt*8);
- if(HE.cl==='druida'&&HE.movendo&&Math.hypot(HE.x-PAS.florX,HE.y-PAS.florY)>14){PAS.florX=HE.x;PAS.florY=HE.y;flor(HE.x+(Math.random()-.5)*6,HE.y+2+(Math.random()-.5)*4)}}
+ if(HE.cl==='druida'&&HE.movendo&&Math.hypot(HE.x-PAS.florX,HE.y-PAS.florY)>14){PAS.florX=HE.x;PAS.florY=HE.y;const fx=HE.x+(Math.random()-.5)*6,fy=HE.y+2+(Math.random()-.5)*4;flor(fx,fy);if(COOP.on)coopFlor(fx,fy)}}
 function passivaDesenho(){if(HE.morto>0)return;const x=Math.round(HE.x),y=Math.round(HE.y-HE.z);if(clx('desenho'))clx('desenho')(x,y);
  if(HE.cl==='barbaro'&&(PAS.fur>0||PAS.gig>0)){const top=y-30*(HE.esc||1);for(let i=0;i<5;i++){const on=PAS.gig>0||i<PAS.fur;R(G,x-12+i*5,top,4,3,OUT);R(G,x-11+i*5,top+1,2,1,on?'#ff5a3a':'#3a2a3a')}if(PAS.gig>0)luz(G,x,y-14*HE.esc,26,'#ff5a3a',.25+.1*Math.sin(tempo*10))}
  if(HE.cl==='cacador'){for(let i=0;i<4;i++){const on=i<PAS.flechas%4;px(G,x-5+i*3,y-28,on?'#8fe07a':'#2a3a2a')}}
@@ -1598,18 +1600,20 @@ function dano(e,v,o={}){if(!e||e.morto)return;
  let m=MOD.dano;if(!o.semBonus){if(HE.buf.forca>0)m*=1.5;if(HE.buf.furia>0)m*=1+(1-HE.vida/HE.max)*1.5;if(HE.forma==='avatar')m*=1.6}
  if(o.vsAlfa&&(e.tipo==='alfa'||e.chefe))m*=1.6;m*=multPassiva(e,o);const costas=!o.dot&&pelasCostas(e);const crit=!o.semCrit&&(o.crit||costas||Math.random()<MOD.crit||!!(clx('crit')&&clx('crit')(e,o)));if(crit)m*=2;
  if(e.st.marca&&!o.marca)e.st.marca.n++;
- const val=Math.max(1,Math.round(v*m));e.vida-=val;e.flash=.08;e.dor=e.chefe?.1:.22;if(e.st.sono&&!(o.st&&o.st.sono))delete e.st.sono;
+ const val=Math.max(1,Math.round(v*m));if(convidado())coopBate(e,val,crit,costas);else e.vida-=val;e.flash=.08;e.dor=e.chefe?.1:.22;if(e.st.sono&&!(o.st&&o.st.sono))delete e.st.sono;
  if(o.st)for(const k in o.st){let d=o.st[k];if(e.chefe&&DURO.has(k))d=Math.min(.8,d*.25);e.st[k]=Math.max(e.st[k]||0,d)}
  const emp=o.emp??40;if(emp){const [sx,sy]=o.de||[HE.x,HE.y];const dx=e.x-sx,dy=e.y-sy,d=Math.hypot(dx,dy)||1,f=emp*(e.chefe?.06:e.tipo==='alfa'?.45:1);e.kx+=dx/d*f;e.ky+=dy/d*f}
  NUM.push({x:e.x+(Math.random()-.5)*8,y:e.y-14*(e.esc||1),t:0,s:String(val),c:crit?'#ffd24a':o.cor||'#ffffff',crit});if(clx('acerto'))clx('acerto')(e,val,o,crit);
  if(!o.dot){PARADA=Math.max(PARADA,o.pesado?.08:.03);somAcerto(o.pesado||crit)}
  if(HE.cl==='barbaro'&&!o.dot)HE.en=Math.min(HE.enMax,HE.en+(MOD.f.furia?4:2));
- if(e.vida<=0&&!e.morto){e.morto=1;e.tm=0;abates++;faiscas(e.x,e.y,10,['#e8e8f0','#a8acb8','#6a6e80'],50,90,6);poeiraEm(e.x,e.y,6,16);ganhaXp(e.xp||0);passivaAbate(e,crit,costas);if(MOD.cura)cura(MOD.cura,1);if(e.chefe)chefeCaiu(e)}}
+ if(e.vida<=0&&!e.morto)mata(e,crit,costas)}
+// de: amigo que derrubou (0 = este jogador); o bônus de abate é só de quem derrubou, a experiência é de todos
+function mata(e,crit,costas,de=0){e.morto=1;e.tm=0;if(!de)abates++;faiscas(e.x,e.y,10,['#e8e8f0','#a8acb8','#6a6e80'],50,90,6);poeiraEm(e.x,e.y,6,16);if(COOP.on&&Rede.anfitriao&&e.id)Rede.envia({k:'morreu',i:e.id,de:de||1,xp:e.xp||0});ganhaXp(e.xp||0);if(!de){passivaAbate(e,crit,costas);if(MOD.cura)cura(MOD.cura,1)}if(e.chefe)chefeCaiu(e)}
 
 function usa(i){const h=HAB[HE.cl][i];if(!h||!h.f||PAUSA||HE.morto>0||HE.salto||HE.dash||HE.rola>0)return;
  if(i>=HE.nivel){mostraNome('Libera no nível '+(i+1));return}
  if(CD[HE.cl][i]>0)return;if(HE.en<h.c){mostraNome('Sem '+ENERGIA[HE.cl][0].toLowerCase());return}
- HE.en-=h.c;CD[HE.cl][i]=h.cd*MOD.cd;mostraNome(h.n);if(COOP.on)coopHab(h.n);h.f();if(clx('usou'))clx('usou')(h,i);if(HE.cl==='mago'&&++PAS.magias%5===0)ecoArcano(h)}
+ HE.en-=h.c;CD[HE.cl][i]=h.cd*MOD.cd;mostraNome(h.n);const hx=HE.x,hy=HE.y;if(COOP.on)coopHab(h.n);h.f();if(COOP.on)coopGrupo(h.n,hx,hy);if(clx('usou'))clx('usou')(h,i);if(HE.cl==='mago'&&++PAS.magias%5===0)ecoArcano(h)}
 // Espinhos duplos: a trilha corre de novo logo depois
 {const of=HAB.druida[0].f;HAB.druida[0].f=function(){of();if(MOD.f.espinho2)depois(.35,of)}}
 
@@ -1822,10 +1826,10 @@ let SALA=null,TRANS=null,LUA=0,PEGOU=new Set(),RESS=3,T0=0,mortes=0;
 const PST={runas:0,aberto:0,fase:'off',suga:0};
 function novoJogo(cl){HE.cl=cl;HE.tier=0;HE.max=160;HE.vida=160;HE.en=HE.enMax;HE.fol=100;HE.nivel=1;HE.xp=0;HE.buf={};HE.forma=null;HE.morto=0;HE.semArma=0;HE.inv=0;HE.kx=HE.ky=0;HE.lento=0;HE.golpe=null;HE.olhaT=0;HE.olhaE=null;HE.dash=null;HE.salto=null;HE.rola=0;
  Object.assign(MOD,{dano:1,cd:1,vel:1,fol:30,en:1,crit:.1,cura:0,f:{}});PEGOU=new Set();RESS=3;abates=0;mortes=0;tempo=0;T0=0;LUA=0;
- for(const c in CD)CD[c].fill(0);AL=[];for(const id in SALAS){const s=SALAS[id];s.visto=0;s.limpa=0;s.ativa=0;s.fonteUsada=0;s.boss=null}
+ for(const c in CD)CD[c].fill(0);AL=[];for(const id in SALAS){const s=SALAS[id];s.visto=0;s.limpa=0;s.ativa=0;s.fonteUsada=0;s.boss=null;if(s.ondas0){s.ondas=s.ondas0;s.ondas0=null}}if(COOP.on)lutaZera();
  Object.assign(PST,{runas:0,aberto:0,fase:'off',suga:0});
  $('escolha').hidden=true;$('menu').hidden=true;$('jogo').hidden=false;for(const id of ['cartas','morte','fim'])$(id).hidden=true;$('chefe').hidden=true;
- passivaReset();entraSala('a1','esq');montaHab();PAUSA=false;banner('Bosque dos Lobos',COOP.on?'Vocês estão juntos.':'Limpe as áreas e encontre a Guardiã.');if(COOP.on)coopComecou();$('palco').scrollIntoView({block:'nearest'})}
+ passivaReset();entraSala('a1','esq');montaHab();PAUSA=false;banner('Bosque dos Lobos',COOP.on?'Lutem juntos: as hordas são maiores.':'Limpe as áreas e encontre a Guardiã.');if(COOP.on)coopComecou();$('palco').scrollIntoView({block:'nearest'})}
 function posiciona(lado){if(lado==='baixo'){HE.x=AW/2;HE.y=Y1-12}else if(lado==='cima'){HE.x=AW/2;HE.y=Y0+12}else if(lado==='esq'){HE.x=X0+12;HE.y=AH/2}else{HE.x=X1-12;HE.y=AH/2}HE.ang={baixo:-Math.PI/2,cima:Math.PI/2,esq:0,dir:Math.PI}[lado]}
 function entraSala(id,lado){const s=SALAS[id];SALA=s;s.visto=1;if(!s.chao)s.chao=chaoSala(s);posiciona(lado);
  IN=[];PJ=[];ARMAD=[];EF=[];PT=[];NUM=[];AGENDA=[];ESC=[];RASTRO=[];HE.dash=null;HE.salto=null;HE.rola=0;HE.kx=HE.ky=0;LUA=0;
@@ -1833,13 +1837,13 @@ function entraSala(id,lado){const s=SALAS[id];SALA=s;s.visto=1;if(!s.chao)s.chao
  if(COOP.vazio){s.portaK=0;s.ativa=0}else if(!s.limpa){s.portaK=0;s.onda=0;s.chegaram=0;s.esperaT=.9;s.ativa=1;if(s.chefe){cineInicia(s)}else somPorta(0)}else s.portaK=1;
  $('tSala').textContent=s.nome;mapa()}
 function vai(id,lado){TRANS={t:0,id,lado,ok:0};somPasso()}
-function salaTick(dt){const s=SALA;if(!s)return;if(s.limpa){s.portaK=Math.min(1,s.portaK+dt*1.4);return}if(!s.ativa)return;
+function salaTick(dt){const s=SALA;if(!s||convidado())return;if(COOP.on&&!coopChegaram()&&(LT.espera+=dt)<12)return;if(s.limpa){s.portaK=Math.min(1,s.portaK+dt*1.4);return}if(!s.ativa)return;
  if(s.chefe){if(s.introT>0){s.introT-=dt;if(s.introT<=0){const e=novoInimigo(s.chefe,AW/2,Y0+34);e.est='pausa';e.t=0;e.pausa=1;e.cd=1;e.uivoT=s.chefe==='presa'?6:10;IN.push(e);s.boss=e;treme(6);poeiraEm(e.x,e.y,16,30);somChefe();$('tChefe').textContent=TIPOS[s.chefe].nome;$('chefe').hidden=false}}
   else if(s.boss&&s.boss.morto&&!vivos().length)depois(s.chefe==='guardia'?2.4:1.2,()=>limpa(s)),s.ativa=0;return}
  const v=vivos().length;
  if(s.onda<s.ondas.length){if(v<=(s.onda===0?0:1)){s.esperaT-=dt;if(s.esperaT<=0){chegaOnda(s.ondas[s.onda]);s.onda++;s.esperaT=1.3}}}
- else if(v===0){s.ativa=0;limpa(s)}}
-function chegaOnda(lista){SALA.chegaram=(SALA.chegaram||0)+lista.reduce((a,[,n])=>a+n,0);for(const [tipo,n] of lista)for(let i=0;i<n;i++){const [x,y]=pontoBorda();const e=novoInimigo(tipo,x,y);e.cd=1+Math.random()*1.2;IN.push(e);poeiraEm(x,y,6,14)}somUivo()}
+ else if(v===0){if(COOP.on)coopLimpou();else{s.ativa=0;limpa(s)}}}
+function chegaOnda(lista){if(COOP.on)lista=lista.map(([t,n])=>[t,coopQt(n)]);SALA.chegaram=(SALA.chegaram||0)+lista.reduce((a,[,n])=>a+n,0);for(const [tipo,n] of lista)for(let i=0;i<n;i++){const [x,y]=pontoBorda();const e=novoInimigo(tipo,x,y);e.cd=1+Math.random()*1.2;IN.push(e);poeiraEm(x,y,6,14)}somUivo()}
 function limpa(s){if(s.limpa)return;s.limpa=1;s.ativa=0;somPorta(1);cura(HE.max*.15,1);mapa();
  if(s.portal){$('tSala').textContent=s.nome;return}
  banner('Área limpa',Object.keys(s.saidas).length>1||s.id==='a1'?'Os espinheiros recolhem. Siga em frente.':'');if(s.carta)depois(1.1,abreCartas)}
@@ -1860,7 +1864,7 @@ function portalTick(dt){if(PST.fase==='runas'){const a=Math.floor(PST.runas*7);P
 
 // ---------- nível, morte, cartas ----------
 function ganhaXp(v){if(!v)return;HE.xp+=v;while(HE.nivel<10&&HE.xp>=NIV[HE.nivel]){HE.nivel++;const h=HAB[HE.cl][HE.nivel-1];cura(HE.max*.2,1);anel(HE.x,HE.y,4,46,.6,'#ffd24a',2,1);faiscas(HE.x,HE.y-8,16,RL,50,-30,8);somNivel();banner('Nível '+HE.nivel+'!','Nova habilidade: '+h.n+' (tecla '+TECLA[HE.nivel-1]+')');montaHab()}}
-function caiu(){HE.vida=0;HE.morto=1;mortes++;PAUSA=true;somMorte();
+function caiu(){if(COOP.on)return coopCaiu();HE.vida=0;HE.morto=1;mortes++;PAUSA=true;somMorte();
  const m=$('morte');m.hidden=false;if(RESS>0){$('mTit').textContent='Você caiu';$('mTxt').textContent='Você ainda pode ressuscitar aqui mesmo, com metade da vida.';$('mStats').innerHTML='';$('mBot').textContent='Ressuscitar (restam '+RESS+')'}
  else{$('mTit').textContent='Fim da jornada';$('mTxt').textContent='As 3 ressurreições acabaram. A jornada recomeça do início.';stats($('mStats'));$('mBot').textContent='Recomeçar do início'}
  setTimeout(()=>$('mBot').focus(),50)}
@@ -1921,7 +1925,9 @@ function loop(ag){let dt=Math.max(0,Math.min(.05,(ag-ant)/1000));ant=ag;const re
   for(let i=AGENDA.length-1;i>=0;i--){const a=AGENDA[i];if(!a)continue;a.t-=dt;if(a.t<=0){AGENDA.splice(i,1);a.fn()}}
   for(const c in CD)for(let i=0;i<CD[c].length;i++)CD[c][i]=Math.max(0,CD[c][i]-real);
   atualizaHeroi(dt);passivaTick(dt);if(SALA)colisoes();checaPortas();
-  if(PARADO<=0){for(const e of IN)atualizaInimigo(e,dt);separa();atualizaArmad(dt)}
+  if(COOP.on)coopTick(real);
+  if(convidado()){coopInimigos(real);if(PARADO<=0)atualizaArmad(dt)}
+  else if(PARADO<=0){const di=COOP.on?real:dt;for(const e of IN)atualizaInimigo(e,di);separa();atualizaArmad(dt)}
   for(const a of AL)atualizaAliado(a,PARADO>0?0:dt);AL=AL.filter(a=>!a.fim);
   for(const p of PJ)atualizaProj(p,dt);PJ=PJ.filter(p=>!p.acabou);
   for(const e of EF){e.t+=dt;if(e.up)e.up(e,dt)}EF=EF.filter(e=>e.t<e.dur);
@@ -2038,7 +2044,7 @@ const somSuga=()=>{rd(1.1,'bandpass',300,2,.45,3000);tn('sine',200,1200,1.1,.08)
 
 // ---------- contador de hordas ----------
 const TOTAL_HORDAS=Object.values(SALAS).reduce((a,s)=>a+(s.ondas?s.ondas.length:0),0),TOTAL_CHEFES=Object.values(SALAS).filter(s=>s.chefe).length;
-const totalSala=s=>s.ondas?s.ondas.reduce((a,o)=>a+o.reduce((b,[,n])=>b+n,0),0):0;
+const totalSala=s=>s.ondas?s.ondas.reduce((a,o)=>a+o.reduce((b,[,n])=>b+coopQt(n),0),0):0;
 function hordasFeitas(s){if(!s.ondas)return 0;if(s.limpa)return s.ondas.length;const vivo=vivos().some(e=>!e.chefe);return Math.max(0,(s.onda||0)-(vivo?1:0))}
 function hordasHud(){const s=SALA;if(!s)return;let tit,sub,k;
  const feitas=Object.values(SALAS).reduce((a,x)=>a+hordasFeitas(x),0),chefes=Object.values(SALAS).filter(x=>x.chefe&&x.limpa).length,geral='Fase 1: hordas '+feitas+' de '+TOTAL_HORDAS+' · chefes '+chefes+' de '+TOTAL_CHEFES;
@@ -2062,7 +2068,7 @@ $('bNovo').addEventListener('click',()=>{liga();$('menu').hidden=true;$('escolha
 $('bVolta').addEventListener('click',()=>COOP.sala?coopLobby():mostraMenu());
 
 mostraMenu();requestAnimationFrame(loop);
-window.__F={CL,heroi,PAS,AL:()=>AL,feriHeroi,HE,SALAS,MOD,PST,novoJogo,usa,ataque,abreCartas,pegaCarta,ganhaXp,IN:()=>IN,sala:()=>SALA,vai,entraSala,ress:()=>RESS,caiu,ressuscita,limpa,dano,vivos,COOP,Rede};
+window.__F={CL,heroi,PAS,AL:()=>AL,feriHeroi,HE,SALAS,MOD,PST,novoJogo,usa,ataque,abreCartas,pegaCarta,ganhaXp,IN:()=>IN,sala:()=>SALA,vai,entraSala,ress:()=>RESS,caiu,ressuscita,limpa,dano,vivos,COOP,Rede,get LT(){return LT},cura,parado:()=>PARADO,novoInimigo};
 
 // ---------- apresentação cinematográfica dos chefes ----------
 let CINE=null;
@@ -2522,7 +2528,7 @@ $('cheia').addEventListener('click',()=>telaCheia().then(confereCheia));setTimeo
 // ---------- jogar com amigos: sala, espera e heróis dos outros celulares ----------
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
-const VERSAO_COOP='1';
+const VERSAO_COOP='2';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',comecou:'Essa partida já começou.',versao:'Os celulares estão com versões diferentes. Feche e abra o jogo para atualizar.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
@@ -2545,7 +2551,7 @@ function coopMostra(){if(!COOP.sala||!Rede.eu)return;const box=$('cJogs');box.te
  const eu=euCoop(),b=$('cPronto');$('cHeroi').textContent=eu.cl?'Trocar herói':'Escolher herói';
  if(Rede.anfitriao){b.textContent='Começar';b.disabled=!coopTodos();$('cDica').textContent=js.length<2?'Passe o código para seus amigos. Todos precisam estar no mesmo Wi-Fi.':coopTodos()?'Todos prontos.':'Esperando todos escolherem o herói e tocarem em Pronto.'}
  else{b.textContent=eu.pronto?'Cancelar pronto':'Pronto';b.disabled=!eu.cl;$('cDica').textContent=eu.pronto?'Esperando o anfitrião começar.':'Escolha seu herói e toque em Pronto.'}}
-function coopInicia(){COOP.on=true;COOP.vazio=true;COOP.am={};for(const j of Rede.jogadores())clsPede(COOP.quem[j.id].cl);$('coop').hidden=true;$('escolha').hidden=true;preparaJogo(euCoop().cl)}
+function coopInicia(){COOP.on=true;COOP.vazio=false;COOP.am={};for(const j of Rede.jogadores())clsPede(COOP.quem[j.id].cl);$('coop').hidden=true;$('escolha').hidden=true;preparaJogo(euCoop().cl)}
 function coopSai(){COOP.on=COOP.sala=COOP.vazio=false;COOP.am={};COOP.pj=[];$('amigos').textContent='';document.documentElement.classList.remove('emCoop');Rede.fechar()}
 // chamado no fim de novoJogo: cada um começa num ponto
 function coopComecou(){const js=Rede.jogadores().map(j=>j.id).sort(),i=js.indexOf(Rede.eu.id);HE.x=X0+30;HE.y=AH/2+(i-(js.length-1)/2)*30;document.documentElement.classList.add('emCoop');
@@ -2557,7 +2563,7 @@ function coopEtiqueta(id){const j=Rede.jogadores().find(x=>x.id===id),d=document
 const CAMPOS=['ang','cl','tier','vida','max','anda','movendo','forma','morto','semArma','puxa','giro','ergue','asas','rola','rang','esc','flash','inv','nivel','socoA','socoC','socoG'];
 const r2=v=>typeof v==='number'?Math.round(v*100)/100:v;
 function coopFoto(){const s={t:Math.round(performance.now()),sala:SALA.id,x:r2(HE.x),y:r2(HE.y),z:r2(HE.z)};for(const k of CAMPOS)if(HE[k])s[k]=r2(HE[k]);if(HE.golpe)s.golpe={t:r2(HE.golpe.t),dur:HE.golpe.dur,a0:r2(HE.golpe.a0),a1:r2(HE.golpe.a1)};
- if(HE.salto)s.salto=1;if(HE.dash)s.dash=1;const b={};for(const k in HE.buf)b[k]=Math.min(99,r2(HE.buf[k]));s.buf=b;return s}
+ if(HE.salto)s.salto=1;if(HE.dash)s.dash=1;const b={};for(const k in HE.buf)b[k]=Math.min(99,r2(HE.buf[k]));s.buf=b;if(AL.length)s.al=coopFotoAliados();return s}
 setInterval(()=>{if(COOP.on&&SALA&&!$('jogo').hidden&&$('carrega').hidden)Rede.rapido({k:'h',s:coopFoto()})},50);
 // onde o amigo estava há 100 ms: entre duas mensagens, o movimento sai liso
 function coopVista(a){const b=a.b;if(!b.length)return null;const ag=performance.now()-a.dif-ATRASO_VISTA;while(b.length>2&&b[1].t<=ag)b.shift();const p=b[0],q=b[1];
@@ -2568,12 +2574,12 @@ const HE_VAZIO=Object.assign({},HE,{esc:1,socoA:0,socoC:0,socoG:0});
 function comoAmigo(s,fn){const g=Object.assign({},HE);Object.assign(HE,HE_VAZIO,{buf:{},golpe:null,salto:null,dash:null},s);try{fn()}finally{for(const k in HE)if(!(k in g))delete HE[k];Object.assign(HE,g)}}
 function marcaJog(id,x,y){const c=COR_JOG[id];G.globalAlpha=.8;for(let i=0;i<20;i++){const a=i*.314;px(G,Math.round(x+Math.cos(a)*9),Math.round(y+Math.sin(a)*4),c)}G.globalAlpha=1}
 function coopDesenha(L){L.push({y:HE.y-1,f:()=>marcaJog(Rede.eu?Rede.eu.id:1,HE.x,HE.y)});
- for(const id in COOP.am){const a=COOP.am[id],s=a.v=coopVista(a);if(!s||s.sala!==SALA.id||(CLS_NOVAS.includes(s.cl)&&!CLS_OK[s.cl]))continue;L.push({y:s.y-1,f:()=>marcaJog(id,s.x,s.y)});
+ for(const id in COOP.am){const a=COOP.am[id],s=a.v=coopVista(a);if(!s||s.sala!==SALA.id||(CLS_NOVAS.includes(s.cl)&&!CLS_OK[s.cl]))continue;L.push({y:s.y-1,f:()=>marcaJog(id,s.x,s.y)});coopDesenhaAliados(L,s);
   L.push({y:s.y,f:()=>comoAmigo(a.fora?Object.assign({},s,{buf:Object.assign({},s.buf,{oculto:1})}):s,desenhaHeroiBase)})}}
 // nome, vida e habilidade em cima do amigo; fora da tela, a etiqueta gruda na borda com uma seta
 const ALTO_FORMA={avatar:42,bruto:40,ghoul:46,automato:56,colosso:56};
 function coopTela(){const w=cv.offsetWidth,h=cv.offsetHeight,ag=performance.now();for(const id in COOP.am){const a=COOP.am[id],s=a.v,el=a.el;if(!s||s.sala!==SALA.id){el.hidden=true;continue}
-  let x=(s.x-CAM.x)/VW,y=(s.y-(ALTO_FORMA[s.forma]||26)*(s.esc||1)-(s.z||0)-CAM.y)/VH;const fx=clamp(x,.07,.93),fy=clamp(y,.2,.9),fora=x<0||x>1||y<0||y>1.12;el.hidden=false;el.classList.toggle('longe',fora);
+  let x=(s.x-CAM.x)/VW,y=(s.y-(ALTO_FORMA[s.forma]||26)*(s.esc||1)-(s.z||0)-CAM.y)/VH;const fx=clamp(x,.07,.93),fy=clamp(y,fx<.36?.32:.2,.9),fora=x<0||x>1||y<0||y>1.12;el.hidden=false;el.classList.toggle('longe',fora);
   if(fora){a.ponta.style.transform='rotate('+Math.atan2((y-fy)*h,(x-fx)*w).toFixed(2)+'rad)';x=fx;y=fy}
   el.style.transform='translate('+(cv.offsetLeft+x*w).toFixed(1)+'px,'+(cv.offsetTop+Math.max(.04,y)*h).toFixed(1)+'px)';a.vd.style.transform='scaleX('+clamp((s.vida||0)/(s.max||1),0,1).toFixed(3)+')';if(a.habT&&ag>a.habT){a.habT=0;a.hab.textContent=''}}}
 
@@ -2602,6 +2608,141 @@ $('cEntra').addEventListener('submit',e=>{e.preventDefault();$('cCodigo').blur()
 $('cHeroi').addEventListener('click',()=>{euCoop().pronto=false;coopConta();$('coop').hidden=true;$('escolha').hidden=false;$('ficha').hidden=!euCoop().cl;$('fichaVazia').hidden=!!euCoop().cl;montaEscolha()});
 $('cPronto').addEventListener('click',()=>{if(Rede.anfitriao){if(!coopTodos())return;Rede.tranca(true);Rede.envia({k:'comeca'});coopInicia()}else{euCoop().pronto=!euCoop().pronto;coopConta()}});
 $('cSai').addEventListener('click',()=>{coopSai();coopAbre()});
+
+// ---------- jogar com amigos: inimigos, dano, curas e buffs do grupo ----------
+// O anfitrião move os inimigos e guarda a vida deles. O convidado mostra o que recebe e roda as próprias habilidades em cima
+// disso; a cada quadro, a diferença que elas causaram (dano, empurrão, puxão, efeitos) vai para o anfitrião.
+// Os golpes ainda não confirmados continuam somados ao que se vê, para o inimigo não voltar no lugar.
+const convidado=()=>COOP.on&&!Rede.anfitriao,meuId=()=>Rede.eu?Rede.eu.id:1;
+const COOP_TIPOS=['lobo','alfa','filhote','uivador','presa','guardia'],COOP_EST=['anda','aviso','bote','recua','pausa','prep'];
+const HORDA_MULT=[1,1,1.5,2],QUEDA_COOP=4,DESCANSO_COOP=8;
+const LT={}; // estado da luta, refeito a cada partida
+function lutaZera(){Object.assign(LT,{prox:0,ack:{},fotos:[],dif:Infinity,mapa:new Map(),mortos:new Set(),junta:new Map(),pend:[],seq:0,parado:0,queda:0,onda:0,volta:0,descanso:0,espera:0,alN:0,zonas:[],gotas:0,regen:null})}
+lutaZera();
+const coopVivos=()=>Object.values(COOP.am).filter(a=>a.v&&SALA&&a.v.sala===SALA.id&&!a.fora&&!(a.v.morto>0));
+const coopQt=n=>COOP.on?Math.ceil(n*HORDA_MULT[Math.min(3,Rede.jogadores().length)]):n;
+function coopNivel(){const ns=[HE.nivel,...Object.values(COOP.am).filter(a=>a.v).map(a=>a.v.nivel||1)];return ns.reduce((a,b)=>a+b,0)/ns.length}
+const coopLonge=(x,y)=>coopVivos().every(a=>Math.hypot(a.v.x-x,a.v.y-y)>120);
+const coopChegaram=()=>Object.values(COOP.am).every(a=>a.b.length);
+
+// ---------- anfitrião ----------
+// alvo do inimigo: o herói de pé mais próximo; quem provocou tem preferência; depois, aliados perto (mesma regra do jogo sozinho)
+function coopAlvo(e,dt){let alvo=HE,m=1e9;const poe=(o,d)=>{alvo=o;m=d};
+ if(e.provoca===4)e.provDe=1;if(e.provoca>0)e.provoca-=dt;
+ if(e.st.confuso)return [HE,1e9];
+ if(!(HE.buf.oculto>0)&&!(HE.morto>0))poe(HE,Math.hypot(HE.x-e.x,HE.y-e.y));
+ if(e.provoca>0&&m<1e9&&e.provDe===1)return [HE,m];
+ for(const a of coopVivos()){if(a.v.buf&&a.v.buf.oculto>0)continue;const d=Math.hypot(a.v.x-e.x,a.v.y-e.y);const o=a.alvo||(a.alvo={amigo:a.id});if(e.provoca>0&&e.provDe===a.id){o.x=a.v.x;o.y=a.v.y;return [o,d]}if(d<m)poe(o,d);o.x=a.v.x;o.y=a.v.y}
+ for(const a of coopVivos())for(const q of a.v.al||[]){if(q[4]<1||q[1]==='corredor'||q[1]==='anjo')continue;const d=Math.hypot(q[2]-e.x,q[3]-e.y);if(d<m-20&&d<90)poe({x:q[2],y:q[3],dono:a.id,n:q[0]},d)}
+ return [alvo,m]}
+function coopFereAlvo(al,v){if(al.dono)Rede.envia({k:'feriAl',n:al.n,v},al.dono)} // herói amigo: quem decide é o celular dele
+function coopFotoInimigos(){const l=[];for(const e of vivos()){if(!e.id)e.id=++LT.prox;const st={};for(const k in e.st)if(k!=='marca')st[k]=r2(e.st[k]);
+  const al=e.est==='bote'||e.est==='aviso'?e.alvo:null;l.push([e.id,COOP_TIPOS.indexOf(e.tipo),r1(e.x),r1(e.y),e.vida,e.max,e.dano,COOP_EST.indexOf(e.est),e.lado,al===HE?1:al&&al.amigo||0,e.bn||0,r2(e.uivando||0),st])}
+ return {k:'i',t:Math.round(performance.now()),sala:SALA.id,ack:LT.ack,o:SALA.onda,c:SALA.chegaram,vt:LT.volta,l}}
+const r1=v=>Math.round(v*10)/10;
+function coopRecebeGolpes(d,de){if(d.sala!==SALA.id){LT.ack[de]=d.s;return}
+ for(const g of d.l){const e=IN.find(o=>o.id===g.i);if(!e||e.morto)continue;
+  if(g.dx||g.dy){e.x=clamp(e.x+(g.dx||0),X0,X1);e.y=clamp(e.y+(g.dy||0),Y0,Y1)}e.kx+=g.kx||0;e.ky+=g.ky||0;
+  for(const k in g.z||{})if(g.z[k]>0)e.st[k]=g.z[k];else delete e.st[k];
+  for(const k in g.st||{}){e.st[k]=Math.max(e.st[k]||0,g.st[k]);(e.donoSt=e.donoSt||{})[k]=de}
+  if(g.p){e.provoca=3.99;e.provDe=de}
+  if(g.d&&!(e.inv>0))coopTira(e,g.d,de)}
+ LT.ack[de]=d.s}
+function coopTira(e,v,de){e.vida-=v;e.flash=.08;e.dor=.22;if(e.vida<=0&&!e.morto)mata(e,0,0,de)}
+// fogo, veneno e enxame que um convidado colocou: o abate é dele
+function coopDot(e,k,v){const de=e.donoSt&&e.donoSt[k];if(!COOP.on||!de||!COOP.am[de])return false;coopTira(e,v,de);return true}
+// enquanto não há portas no co-op (etapa 3), as hordas das outras áreas chegam aqui mesmo, em rodízio
+const LISTAS_COOP=()=>Object.values(SALAS).filter(s=>s.ondas);
+const coopOndas=()=>{const l=LISTAS_COOP(),s=l[LT.volta%l.length];return s.ondas0||s.ondas};
+function coopPoeOndas(){if(!SALA.ondas0)SALA.ondas0=SALA.ondas;SALA.ondas=coopOndas()}
+function coopLimpou(){Rede.envia({k:'limpou'});coopFesta();LT.volta++;coopPoeOndas();SALA.onda=0;SALA.chegaram=0;SALA.esperaT=DESCANSO_COOP}
+function coopFesta(){cura(HE.max*.15,1);somPorta(1);banner('Área limpa','Novas hordas em '+DESCANSO_COOP+' segundos.')}
+
+// ---------- convidado: o que se vê dos inimigos ----------
+function coopFotosEm(){const f=LT.fotos;if(!f.length)return null;const ag=performance.now()-LT.dif-ATRASO_VISTA;while(f.length>2&&f[1].t<=ag)f.shift();const p=f[0],q=f[1]||p;return [p,q,q===p?0:clamp((ag-p.t)/(q.t-p.t||1),0,1)]}
+const somaPend=(id,ack,fn)=>{for(const m of LT.pend)if(m.s>ack){const g=m.m.get(id);if(g)fn(g)}const g=LT.junta.get(id);if(g)fn(g)};
+const meuAck=f=>f.ack[meuId()]||0;
+// o que as habilidades mudaram desde o último quadro
+function coopDiferencas(){for(const e of IN){const b=e.base;if(!b||e.morto)continue;let g=LT.junta.get(e.id);const G2=()=>g||(LT.junta.set(e.id,g={i:e.id}),g);
+  const dx=e.x-b.x,dy=e.y-b.y;if(Math.abs(dx)+Math.abs(dy)>.01){G2().dx=(g.dx||0)+dx;g.dy=(g.dy||0)+dy}
+  if(e.kx||e.ky){G2().kx=(g.kx||0)+e.kx;g.ky=(g.ky||0)+e.ky}
+  for(const k in e.st)if(k!=='marca'&&e.st[k]>(b.st[k]||0)+.01){G2();(g.st=g.st||{})[k]=e.st[k]}
+  for(const k in b.st)if((e.st[k]||0)<b.st[k]-.01){G2();(g.z=g.z||{})[k]=e.st[k]||0;if(g.st)delete g.st[k]}
+  if(e.provoca>0){G2().p=1;e.provoca=0}}}
+function coopBate(e,v,crit,costas){e.vida=Math.max(1,e.vida-v);e.ultCrit=crit;e.ultCostas=costas;if(e.id){let g=LT.junta.get(e.id);if(!g)LT.junta.set(e.id,g={i:e.id});g.d=(g.d||0)+v}}
+function coopInimigos(dt){coopDiferencas();const par=coopFotosEm();if(!par)return;const [p,q,u]=par,ult=LT.fotos[LT.fotos.length-1];if(p.sala!==SALA.id)return;
+ for(const id of ult.m.keys())if(!LT.mapa.has(id)&&!LT.mortos.has(id)){const r=ult.m.get(id),tipo=COOP_TIPOS[r[1]],e=novoInimigo(tipo,r[2],r[3]);e.id=id;LT.mapa.set(id,e);IN.push(e);poeiraEm(e.x,e.y,6,14)}
+ for(const e of IN){e.flash=Math.max(0,e.flash-dt);e.dor=Math.max(0,e.dor-dt);if(e.morto){e.tm+=dt;continue}
+  const a=p.m.get(e.id),b=q.m.get(e.id)||a,c=a||b,z=ult.m.get(e.id);if(!z){e.some=(e.some||0)+dt;if(e.some>1){e.morto=1;e.tm=.6;LT.mapa.delete(e.id)}}else e.some=0;
+  if(c){const w=a?u:1;let ox=0,oy=0,px_=0,py_=0;somaPend(e.id,meuAck(p),g=>{ox+=g.dx||0;oy+=g.dy||0});somaPend(e.id,meuAck(q),g=>{px_+=g.dx||0;py_+=g.dy||0});
+   const nx=clamp(c[2]+(b[2]-c[2])*w+ox+(px_-ox)*w,X0,X1),ny=clamp(c[3]+(b[3]-c[3])*w+oy+(py_-oy)*w,Y0,Y1),v=(w<.5?c:b);e.anda+=Math.min(dt*2,Math.hypot(nx-e.x,ny-e.y)/Math.max(20,e.vel));e.x=nx;e.y=ny;e.lado=v[8];
+   const est=COOP_EST[v[7]];if(est==='aviso'&&e.est!=='aviso')somRosna(e);e.est=est;e.uivando=v[11];e.visto=v}
+  if(z){let d=0;const st=Object.assign({},z[12]);somaPend(e.id,meuAck(ult),g=>{d+=g.d||0;for(const k in g.z||{})if(g.z[k]>0)st[k]=g.z[k];else delete st[k];for(const k in g.st||{})st[k]=Math.max(st[k]||0,g.st[k])});
+   if(e.vz!==undefined&&z[4]<e.vz&&!d&&e.dor<=0){e.flash=.08;e.dor=.22}e.vz=z[4];e.vida=Math.max(1,z[4]-d);e.max=z[5];const m=e.st.marca;e.st=st;if(m)e.st.marca=m}
+  e.kx=e.ky=0;e.base={x:e.x,y:e.y,st:Object.assign({},e.st)}}
+ // só depois de guardar a base: o que o golpe devolve ao inimigo (Égide, escudo) entra na próxima conta. A marca do Ladino é só de quem marcou
+ for(const e of IN){if(e.morto)continue;if(e.st.marca)marcaTick(e,dt);const v=e.visto;if(v&&e.est==='bote'&&v[9]===meuId()&&e.bnFeri!==v[10]&&Math.hypot(HE.x-e.x,HE.y-e.y)<10+e.raio){e.bnFeri=v[10];feriHeroi(v[6],e)}}
+ const o=ult;if(SALA.onda<o.o)somUivo();if(LT.volta!==o.vt){LT.volta=o.vt;coopPoeOndas()}SALA.onda=o.o;SALA.chegaram=o.c;SALA.ativa=1}
+function coopMandaGolpes(){if(!LT.junta.size)return;const m=LT.junta;LT.junta=new Map();LT.seq++;LT.pend.push({s:LT.seq,m});
+ Rede.envia({k:'g',s:LT.seq,sala:SALA.id,l:[...m.values()].map(g=>{const o={i:g.i};for(const k of ['d','dx','dy','kx','ky'])if(g[k])o[k]=r2(g[k]);for(const k of ['p','z'])if(g[k])o[k]=g[k];if(g.st){o.st={};for(const k in g.st)o.st[k]=r2(g.st[k])}return o})},1)}
+function coopMorreu(d){LT.mortos.add(d.i);const e=LT.mapa.get(d.i);LT.mapa.delete(d.i);if(!e){ganhaXp(d.xp);return}if(e.morto)return;e.vida=0;const meu=d.de===meuId();mata(e,meu&&e.ultCrit,meu&&e.ultCostas,meu?0:d.de)}
+
+// ---------- os dois lados, uma vez por quadro ----------
+function coopTick(real){
+ // parar o tempo vale para todos
+ if(PARADO>LT.parado+.05)Rede.envia({k:'par',v:r2(PARADO)});LT.parado=Math.max(0,PARADO);
+ if(HE.morto>0&&(LT.queda-=real)<=0)coopLevanta();
+ for(const z of LT.zonas){z.t+=real;z.a+=real;const dentro=Math.hypot(HE.x-z.x,(HE.y-z.y)/(z.ky||1))<z.r;if(dentro&&z.runa)HE.buf.gRuna=.15;if(z.cura&&z.a>=z.tick){z.a-=z.tick;if(dentro&&!(HE.morto>0)&&HE.vida<HE.max)curaPouco(z.cura)}}
+ LT.zonas=LT.zonas.filter(z=>z.t<z.dur);
+ const g=LT.regen;if(g){g.t+=real;g.a+=real;if(g.a>=g.cada){g.a-=g.cada;if(!(HE.morto>0)&&HE.vida<HE.max)curaPouco(g.v)}if(g.t>=g.dur)LT.regen=null}}
+const curaPouco=v=>{cura(v,1);NUM.push({x:HE.x,y:HE.y-24,t:0,s:'+'+Math.round(v),c:'#8fe07a'})};
+// queda provisória da etapa 2: o herói levanta sozinho (amigo levantar amigo vem na etapa 3)
+function coopCaiu(){HE.vida=0;HE.morto=1;HE.buf={};HE.forma=null;HE.golpe=null;HE.dash=null;HE.salto=null;HE.rola=0;HE.z=0;LT.queda=QUEDA_COOP;mortes++;somMorte();banner('Você caiu','De pé de novo em '+QUEDA_COOP+' segundos.')}
+function coopLevanta(){HE.morto=0;HE.vida=Math.round(HE.max*.4);HE.inv=2.2;flash('#fff6c8',.5,.4);somRessurge();anel(HE.x,HE.y,4,70,.6,'#fff6c8',3,1)}
+
+// ---------- curas e buffs para o grupo ----------
+const R_GRUPO=90;
+const GRUPO={
+ 'Grito de Guerra':()=>({buf:{forca:8}}),'Cura Leve':()=>({cura:HE.max*.175}),'Égide':()=>({buf:{egide:6}}),'Escudo Arcano':()=>({buf:{escudo:12},q:40}),
+ 'Bomba de Fumaça':()=>({buf:{oculto:4},r:50}),'Canção de Coragem':()=>({buf:{coragem:6},regen:{v:2,cada:.6,dur:6}}),'Plateia Fantasma':()=>({buf:{forca:6},regen:{v:3.5,cada:1,dur:6}}),
+ 'Coração da Floresta':()=>({cura:HE.max*.5,em:1}),
+ 'Juramento':()=>({zona:{r:46,dur:6,cura:3,tick:1,cor:'#ffe27a'}}),'Brotar':()=>({zona:{r:46,dur:4,cura:3,tick:.4,cor:'#8fe07a'}}),'Runa de Proteção':()=>({zona:{r:30,dur:8,runa:1,ky:1/KY,cor:'#7ae8ff'}})};
+function coopGrupo(n,x,y){const f=GRUPO[n];if(!f)return;const d=Object.assign({k:'grp',n,x:r1(x),y:r1(y),sala:SALA.id},f());if(d.em)depois(d.em,()=>Rede.envia(d));else Rede.envia(d)}
+function coopRecebeGrupo(d,de){if(d.sala!==SALA.id)return;
+ if(d.zona){const z=Object.assign({x:d.x,y:d.y,t:0,a:0},d.zona);LT.zonas.push(z);ef({dur:z.dur,camada:0,dr(e){const a=Math.min(1,e.t*4,(z.dur-e.t)*2);G.globalAlpha=.12*a;elipse(G,z.x,z.y,z.r,z.r/KY,z.cor);G.globalAlpha=1;anelG(G,z.x,z.y,z.r,z.r/KY,1,z.cor,.8*a)}});return}
+ if(HE.morto>0||Math.hypot(HE.x-d.x,HE.y-d.y)>(d.r||R_GRUPO))return;
+ for(const k in d.buf||{})HE.buf[k]=Math.max(HE.buf[k]||0,d.buf[k]);if(d.q)HE.escudoQ=Math.max(HE.escudoQ||0,d.q);
+ if(d.cura){cura(d.cura);somCura()}if(d.regen)LT.regen=Object.assign({t:0,a:0},d.regen);
+ anel(HE.x,HE.y,4,26,.45,COR_JOG[de]||'#ffffff',2,0);mostraNome(d.n)}
+// buffs de grupo em quem não é da classe que os criou
+const coopVel=()=>HE.buf.coragem>0&&HE.cl!=='bardo'?1.35:1;
+// flores do Druida: o amigo que passa por cima se cura
+function coopFlor(x,y){Rede.rapido({k:'flor',x:r1(x),y:r1(y),sala:SALA.id})}
+function coopFlorAmiga(d){const {x,y}=d;ef({dur:6,camada:0,up(){if(!(HE.morto>0)&&Math.hypot(HE.x-x,HE.y-y)<9&&PAS.curaT<=0&&HE.vida<HE.max){PAS.curaT=.5;curaPouco(1)}},dr(e,u){G.globalAlpha=u>.85?(1-u)/.15:1;px(G,x,y,'#2f7a3a');px(G,x-1,y-2,'#ff8ab0');px(G,x+1,y-2,'#ff8ab0');px(G,x,y-3,'#ff8ab0');px(G,x,y-2,'#ffe27a');G.globalAlpha=1}})}
+// frascos e ouro do Alquimista: ficam com quem pegar primeiro
+function coopGota(x,y,ouro){const id=meuId()+'-'+(++LT.gotas);Rede.envia({k:'gota',id,x:r1(x),y:r1(y),ouro:ouro?1:0,sala:SALA.id});return id}
+const coopPegou=id=>Rede.envia({k:'pegou',id});
+function coopGotaAmiga(d){const {x,y,ouro}=d,cor=ouro?'#ffd24a':'#ff8ab0';ef({gota:d.id,dur:8,camada:1,up(f){if(!(HE.morto>0)&&Math.hypot(HE.x-x,HE.y-y)<14){f.t=f.dur;coopPegou(d.id);if(ouro){HE.en=Math.min(HE.enMax,HE.en+20);NUM.push({x:HE.x,y:HE.y-24,t:0,s:'+20',c:'#ffd24a'});somBrilho()}else{cura(15);somCura()}}},
+ dr(f,u){if(u>.8&&Math.floor(tempo*10)%2)return;const b=Math.sin(tempo*5)*1.5;elipse(G,x,y-4+b,3,3,OUT);elipse(G,x,y-4+b,2,2,cor);px(G,x-1,y-5+b,'#ffffff');luz(G,x,y-4,7,cor,.4)}})}
+
+// ---------- aliados dos amigos ----------
+function coopFotoAliados(){return AL.filter(a=>!a.fim).slice(0,10).map(a=>[a.nc||(a.nc=++LT.alN),a.tipo,r1(a.x),r1(a.y),r2(Math.min(1,a.sobe)),a.lado,r2(a.anda),r2(a.atk),r2(Math.min(9,a.ttl)),r2(a.golpe||0),r2(a.gang||0),r2(a.flash||0),r2(a.t%60)])}
+function coopDesenhaAliados(L,s){for(const q of s.al||[])L.push({y:q[3],f:()=>desenhaAliado({tipo:q[1],x:q[2],y:q[3],sobe:q[4],lado:q[5],anda:q[6],atk:q[7],ttl:q[8],golpe:q[9],gang:q[10],flash:q[11],t:q[12]})})}
+
+// ---------- mensagens ----------
+setInterval(()=>{if(!COOP.on||!SALA||$('jogo').hidden||!$('carrega').hidden)return;if(Rede.anfitriao)Rede.rapido(coopFotoInimigos());else coopMandaGolpes()},50);
+Rede.on('rapido',(d,de)=>{if(!COOP.on||!SALA||d.sala!==SALA.id)return;
+ if(d.k==='i'&&de===1&&!Rede.anfitriao){const f=LT.fotos,u=f[f.length-1];if(u&&d.t<=u.t)return;LT.dif=Math.min(LT.dif,performance.now()-d.t);d.m=new Map(d.l.map(r=>[r[0],r]));f.push(d);if(f.length>12)f.shift();const velho=Math.min(...f.map(meuAck));LT.pend=LT.pend.filter(m=>m.s>velho)}
+ else if(d.k==='flor')coopFlorAmiga(d)});
+Rede.on('msg',(d,de)=>{if(!COOP.on||!SALA)return;
+ if(d.k==='g'&&Rede.anfitriao)coopRecebeGolpes(d,de);
+ else if(d.k==='morreu'&&de===1)coopMorreu(d);
+ else if(d.k==='limpou'&&de===1)coopFesta();
+ else if(d.k==='par'){PARADO=Math.max(PARADO,d.v);LT.parado=Math.max(LT.parado,PARADO)}
+ else if(d.k==='feriAl'){const a=AL.find(o=>o.nc===d.n);if(a&&!a.fim)feriAliado(a,d.v)}
+ else if(d.k==='grp')coopRecebeGrupo(d,de);
+ else if(d.k==='gota'&&d.sala===SALA.id)coopGotaAmiga(d);
+ else if(d.k==='pegou'){for(const f of EF)if(f.gota===d.id)f.t=f.dur}});
 
 }
 </script>
