@@ -1243,7 +1243,7 @@ function atualizaLobo(e,dt){if(e.morto){e.tm+=dt;return}
  if(e.st.marca){const m=e.st.marca;m.t-=dt;if(m.n>=5||m.t<=0){delete e.st.marca;treme(6);somExplosao(.8);estouro(e.x,e.y-8,RC,20);faiscas(e.x,e.y,20,RC,80,60,8);dano(e,30+m.n*16,{crit:true,marca:1,pesado:1,emp:120})}}
  e.dot=(e.dot||0)+dt;if(e.dot>=.5){e.dot=0;if(e.st.queima)dano(e,5,{emp:0,cor:'#ff9a3a',semCrit:1,semBonus:1,dot:1});if(e.st.veneno)dano(e,5,{emp:0,cor:'#8fe07a',semCrit:1,semBonus:1,dot:1});if(e.st.enxame)dano(e,4,{emp:0,cor:'#ffe27a',semCrit:1,semBonus:1,dot:1})}
  if(e.morto)return;
- e.x+=e.kx*dt;e.y+=e.ky*dt;const am=Math.pow(.003,dt);e.kx*=am;e.ky*=am;e.x=clamp(e.x,X0,X1);e.y=clamp(e.y,Y0,Y1);
+ e.x+=e.kx*dt;e.y+=e.ky*dt;const am=Math.pow(.003,dt);e.kx*=am;e.ky*=am;e.x=clamp(e.x,X0,X1);e.y=clamp(e.y,Y0,Y1);desvia(e,e.raio*.7);
  if(e.tipo==='boneco')return;
  if(e.st.preso||e.st.atord||e.st.congel||e.st.sono||e.st.prisao){if(e.est!=='anda'){e.est='anda';e.cd=.8}return}
  const vel=e.vel*(e.st.lento?.45:1)*(e.st.uivo?1.45:1);let alvo=HE,ax=HE.x,ay=HE.y;const perde=HE.buf.oculto>0||e.st.confuso||HE.morto>0;let melhor=perde?1e9:Math.hypot(HE.x-e.x,HE.y-e.y);
@@ -1315,7 +1315,7 @@ function atualizaHeroi(dt){for(const k in HE.buf){HE.buf[k]-=dt;if(HE.buf[k]<=0)
   if(d.t>=d.dur){HE.dash=null;d.o.fim&&d.o.fim([...d.hits])}}
  else if(HE.rola>0){const v=60+380*HE.rola/.2;HE.rola-=dt;HE.x+=Math.cos(HE.rang)*v*dt;HE.y+=Math.sin(HE.rang)*v*dt;HE.rastroT=(HE.rastroT||0)-dt;if(HE.rastroT<=0){HE.rastroT=.035;RASTRO.push({x:HE.x,y:HE.y,dir:dir8(HE.rang),t:0,cl:HE.cl})}}
  else if(HE.trava<=0&&(k||l)){const n=Math.hypot(k,l);let v=74*MOD.vel*(HE.lento>0?.6:1)*(clx('vel')?clx('vel')():1);if(HE.buf.redemo>0)v*=.8;if(HE.forma)v*=1.08;HE.x+=k/n*v*dt;HE.y+=l/n*v*dt;HE.ang=Math.atan2(l,k);HE.movendo=true;HE.anda+=dt}
- HE.x+=HE.kx*dt;HE.y+=HE.ky*dt;const am=Math.pow(.004,dt);HE.kx*=am;HE.ky*=am;HE.x=clamp(HE.x,X0,X1);HE.y=clamp(HE.y,Y0,Y1)}
+ HE.x+=HE.kx*dt;HE.y+=HE.ky*dt;const am=Math.pow(.004,dt);HE.kx*=am;HE.ky*=am;HE.x=clamp(HE.x,X0,X1);HE.y=clamp(HE.y,Y0,Y1);desvia(HE,4)}
 // pose parada: arma baixa na altura da barriga; cajados e lanças ficam em pé ao lado do corpo
 const HASTE=new Set(['mago','necromante','druida','cronomante','dragao']);
 function desenhaHeroi(){const cl=HE.cl;TIER=HE.tier;const x=Math.round(HE.x),y=Math.round(HE.y),z=Math.round(HE.z),esq=Math.cos(HE.ang)<-.05;
@@ -1535,7 +1535,7 @@ function atualizaChefe(e,dt){if(e.morto){e.tm+=dt;return}chefeComum(e,dt);if(e.m
    if(e.repete>0){e.repete--;preparaBote(e,.42)}else{e.est='pausa';e.t=0;e.pausa=.75/rap}}}
  else if(e.est==='golpe'){if(e.t>=.18){e.est='pausa';e.t=0;e.pausa=.55/rap}}
  else if(e.est==='pausa'){if(e.t>=e.pausa){e.est='anda';e.t=0;e.cd=(e.f3?.45:.85)+Math.random()*.6}}
- e.x=clamp(e.x,X0,X1);e.y=clamp(e.y,Y0,Y1)}
+ e.x=clamp(e.x,X0,X1);e.y=clamp(e.y,Y0,Y1);desvia(e,e.raio*.7)}
 const contaTipo=t=>vivos().filter(x=>x.tipo===t).length;
 function escolheAtaque(e,d){
  if(e.tipo==='presa'){if(e.uivoT<=0&&contaTipo('filhote')<4){e.uivoT=12;chamado(e,'filhote',3);return}if(d<58)prepGarra(e,1,.5);else preparaBote(e,e.f2?.6:.75,e.f2?1:0);return}
@@ -1610,7 +1610,9 @@ function arvF(k,x,y,r,pal,sd=0){x=Math.round(x);y=Math.round(y);const S=(a,b)=>h
  // brilhos de folha no alto de cada lóbulo e frutinhas raras
  for(const l of L){const hx=Math.round(x+l[0]-l[2]*.35),hy=Math.round(y+l[1]-l[2]*.45);px(k,hx,hy,pal[5]);px(k,hx+1,hy,pal[5]);px(k,hx,hy+1,pal[4])}
  if(S(9,9)<.22)for(let q=0;q<4;q++){const fx=Math.round(x+(S(q,11)-.5)*r*1.6),fy=Math.round(y-r*.7+(S(q,12)-.5)*r*.9);px(k,fx,fy,'#e8402a');px(k,fx-1,fy-1,'#ff9a7a')}}
-function rocha(k,x,y,w,h,sd=0,musgo=true){x=Math.round(x);y=Math.round(y);
+// COLETA: durante a montagem da sala, pedras e toras viram sprites com colisão em vez de ir pro chão
+let COLETA=null;
+function rocha(k,x,y,w,h,sd=0,musgo=true){if(COLETA){COLETA.push({t:rocha,a:[x,y,w,h,sd,musgo],x,y,cw:Math.ceil(w)+16,ch:Math.ceil(h)+14,ox:Math.ceil(w/2)+6,oy:Math.ceil(h)+4,sol:{x,y:y-h*.3,rx:w*.46,ry:Math.max(3,h*.32)}});return}x=Math.round(x);y=Math.round(y);
  k.globalAlpha=.3;elipse(k,x+2,y+1,w*.6,Math.max(2,h*.28),'#0a2414');k.globalAlpha=1;
  const rx=w/2,ry=h,cor=['#3a3646','#55506a','#6e687e','#8a8498','#a8a2b8','#cac4d8'];
  for(let j=-ry-1;j<=1;j++)for(let i=-rx-1;i<=rx+1;i++){const u=i/rx,v=(j+ry*.5)/(ry*.75);const d=Math.hypot(u,v)+(nzB((x+i)/3,(y+j)/3,sd+5)-.5)*.3;if(d>1.04||j>1)continue;const X=x+i,Y=y+j;
@@ -1620,7 +1622,7 @@ function rocha(k,x,y,w,h,sd=0,musgo=true){x=Math.round(x);y=Math.round(y);
  // rachaduras
  for(let q=0;q<2;q++){let cx=x+(hsh(q,sd,81)-.5)*w*.5,cy=y-h*.5;for(let t=0;t<h*.6;t++){cx+=(hsh(t,q+sd,82)-.5)*1.6;cy+=.8;px(k,Math.round(cx),Math.round(cy),'#3a3646')}}
  if(musgo)for(let q=0;q<w*1.2;q++){const a=Math.PI*(1.1+.8*hsh(q,sd,83)),mx=Math.round(x+Math.cos(a)*rx*.75),my=Math.round(y-ry*.5+Math.sin(a)*ry*.62);px(k,mx,my,hsh(q,2,84)<.5?'#4f9a40':'#6ab84e');if(hsh(q,3,84)<.25)px(k,mx,my-1,'#8ad662')}}
-function tora(k,x,y,w,sd=0){x=Math.round(x);y=Math.round(y);const h=8;
+function tora(k,x,y,w,sd=0){if(COLETA){COLETA.push({t:tora,a:[x,y,w,sd],x:x+w/2,y,cw:w+14,ch:18,ox:Math.round(w/2)+3,oy:12,sol:{x:x+w/2,y:y-3,rx:w/2+2,ry:4}});return}x=Math.round(x);y=Math.round(y);const h=8;
  k.globalAlpha=.3;elipse(k,x+w/2+2,y+3,w/2+4,3,'#0a2414');k.globalAlpha=1;
  const B=['#2e1c0e','#4a2e18','#6a4224','#7e5230','#9a6a3e'];
  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const X=x+i,Y=y-h+j+1;let c=j===0||j===h-1?OUT:B[clamp(Math.round(3.4-j*.45+(hsh(X,j,86)-.5)*.8),1,4)];if(j>0&&j<h-1&&(X+Math.floor(hsh(j,sd,87)*5))%7===0)c=B[0];px(k,X,Y,c)}
@@ -1672,22 +1674,24 @@ function chaoSala(s){const c=mk(AW,AH),k=c.getContext('2d'),img=k.createImageDat
   if(ter>.47||tr<8+nzB(x/5,y/5,sd+2)*6)c=T[clamp(Math.floor(nzB(x/4,y/4,13)*2.8+b*.7),0,3)];
   else{const v=nzB(x/38,y/38,sd+71)*.55+nzB(x/11,y/11,72)*.3+hsh(x,y,1)*.15;c=V[clamp(Math.floor(v*6.2+b*.9-.45),0,5)];if(ter>.44&&hsh(x,y,8)<.35)c=T[1]}
   D[i]=c[0];D[i+1]=c[1];D[i+2]=c[2];D[i+3]=255}
- k.putImageData(img,0,0);
+ k.putImageData(img,0,0);COLETA=[];const SOL=[];
  for(let n=0;n<1400;n++){const x=hsh(n,sd,11)*AW|0,y=hsh(n,2,sd+11)*AH|0;px(k,x,y,'#3a8436');px(k,x+1,y-1,'#4a9c40');px(k,x+1,y-2,'#8ad662')}
  for(let n=0;n<(toca?60:240);n++){const x=hsh(n,sd,12)*AW|0,y=hsh(n,2,sd+12)*AH|0,f=['#ffffff','#ffd24a','#ff8ab0','#9ad0ff','#ff6a4a'][n%5];px(k,x,y,'#ffe07a');px(k,x-1,y,f);px(k,x+1,y,f);px(k,x,y-1,f);px(k,x,y+1,'#3f8a3a')}
  for(let n=0;n<50;n++){const x=hsh(n,sd,13)*AW|0,y=hsh(n,2,sd+13)*AH|0;px(k,x,y+1,'#2a5a2e');px(k,x+1,y+1,'#2a5a2e');px(k,x,y,'#7d8696');px(k,x+1,y,'#5d6676');px(k,x,y-1,'#c0c8d2');px(k,x+1,y-1,'#9aa3b2')}
  for(let n=0;n<7;n++){const x=40+hsh(n,sd,15)*(AW-80),y=50+hsh(n,3,sd+15)*(AH-90);if(Math.hypot(x-AW/2,y-AH/2)>60)rocha(k,x,y,11+hsh(n,4,15)*7,6+hsh(n,5,15)*4,n,hsh(n,6,15)<.6)}
  if(toca)for(let n=0;n<26;n++){const x=40+hsh(n,1,14)*(AW-80)|0,y=50+hsh(n,2,14)*(AH-90)|0,a=hsh(n,3,14)*3;const dx=Math.cos(a)*3,dy=Math.sin(a)*1.5;linha(k,x-dx,y-dy,x+dx,y+dy,'#efe8d8');px(k,x-dx,y-dy-1,'#efe8d8');px(k,x+dx,y+dy+1,'#efe8d8')}
- if(toca)tocaLobos(k,AW/2-150,40,sd);
+ if(toca){tocaLobos(k,AW/2-150,40,sd);SOL.push({x:AW/2-148,y:50,rx:56,ry:20})}
  if(pedra){for(let i=0;i<10;i++){const a=i/10*6.283,x=AW/2+Math.cos(a)*190,y=AH/2+14+Math.sin(a)*104;if(Math.abs(Math.cos(a))<.2&&Math.sin(a)>0)continue;rocha(k,x,y+1,10,16,i*13)}}
  temaSala(k,s,trilhas,seg);
  const livre=(x,y)=>(S.cima&&Math.abs(x-AW/2)<40&&y<46)||(S.baixo&&Math.abs(x-AW/2)<40&&y>AH-30)||(S.esq&&Math.abs(y-AH/2)<42&&x<30)||(S.dir&&Math.abs(y-AH/2)<42&&x>AW-30);
  // árvores viram sprites próprios, ordenados pela base junto com os personagens (quem está mais embaixo fica na frente)
+ const PED=COLETA;COLETA=null;for(const q of PED)SOL.push(q.sol);c.sol=SOL;
  const ARV=[];const arv=(x,y,r,pal)=>ARV.push({x,y,r,pal});
  for(let x=-6;x<AW+20;x+=17){const X=x+(hsh(x,sd,20)*6|0);if(!livre(X,20))arv(X,14+(hsh(x,2,20)*8|0),12,PALB[x%3==0?2:hsh(x,3,20)<.5?0:1]);if(!livre(x+8,AH))arv(x+8,AH+6-(hsh(x,4,20)*6|0),12,PALB[hsh(x,5,20)<.5?0:1])}
  for(let y=20;y<AH;y+=17){if(!livre(4,y))arv(4+(hsh(1,y,21)*5|0),y,11,PALB[hsh(1,y,22)<.5?0:2]);if(!livre(AW-4,y))arv(AW-4-(hsh(2,y,21)*5|0),y,11,PALB[hsh(2,y,22)<.5?1:0])}
  for(let x=-6;x<AW+20;x+=21)if(!livre(x,4))arv(x,4,12,PALB[1]);
  c.arv=ARV.map(t=>{const cw=Math.ceil(t.r*4)+10,ch=Math.ceil(t.r*2)+30,ox=Math.round(cw/2),oy=Math.ceil(t.r*2)+10,im=mk(cw,ch),q=im.getContext('2d');q.translate(ox-Math.round(t.x),oy-Math.round(t.y));arvF(q,t.x,t.y,t.r,t.pal,sd);return {x:Math.round(t.x),y:t.y,im,ox,oy}});
+ for(const q of PED){const im=mk(q.cw,q.ch),g=im.getContext('2d'),bx=q.t===tora?q.a[0]:q.x;g.translate(q.ox-Math.round(q.t===tora?q.x:q.x),q.oy-Math.round(q.y));q.t(g,...q.a);c.arv.push({x:Math.round(q.x),y:q.y,im,ox:q.ox,oy:q.oy})}
  return c}
 function espinheiro(d,k){if(k<=0)return;const [cx,cy]=PORTA[d],vert=d==='esq'||d==='dir',L=34;
  for(let v=0;v<4;v++)for(let s=-L;s<=L;s++){const off=(Math.sin(s*.33+v*1.9)*3+v*3.2)*k,X=Math.round(vert?cx+(d==='esq'?off-6:6-off):cx+s),Y=Math.round(vert?cy+s:cy-off+(d==='baixo'?-6:4));
@@ -1816,6 +1820,8 @@ function ambiente(){const L=LUA,cores=L?['#8a9ac8','#6a7aa8','#b8c4e8']:['#e8c04
  for(let i=0;i<16;i++){const per=9+hsh(i,1,90)*7,u=((tempo+hsh(i,2,90)*per)%per)/per,x0=CAM.x+hsh(i,3,90)*(VW+60)-30,x=x0+Math.sin(u*9+i)*14+u*30,y=CAM.y-10+u*(VH+20),c=cores[i%cores.length],fl=Math.sin(u*14+i)>0;
   G.globalAlpha=.85*Math.min(1,u*6,(1-u)*6);G.fillStyle=c;G.fillRect(Math.round(x),Math.round(y),fl?2:1,1);if(fl)G.fillRect(Math.round(x)+1,Math.round(y)+1,1,1)}
  G.globalAlpha=1}
+// empurra quem anda pra fora das pedras, toras e do morro da toca (salto passa por cima)
+function desvia(o,r){const S=SALA&&SALA.chao&&SALA.chao.sol;if(!S||(o===HE&&HE.salto))return;for(const s of S){const ax=s.rx+r,ay=s.ry+r*.6,dx=(o.x-s.x)/ax,dy=(o.y-s.y)/ay,d=Math.hypot(dx,dy);if(d>=1)continue;if(d<.001){o.y=s.y+ay;continue}o.x=s.x+dx/d*ax;o.y=s.y+dy/d*ay}}
 function desenha(){if(!SALA)return;CAM.x=Math.round(clamp(HE.x-VW/2,0,AW-VW));CAM.y=Math.round(clamp(HE.y-VH/2-6,0,AH-VH));if(CINE)cineCam();const tx=TREME>0?Math.round((Math.random()-.5)*TREME):0,ty=TREME>0?Math.round((Math.random()-.5)*TREME):0;
  G.setTransform(1,0,0,1,0,0);G.globalAlpha=1;G.globalCompositeOperation='source-over';G.imageSmoothingEnabled=false;G.fillStyle='#163d22';G.fillRect(0,0,VW,VH);
  G.setTransform(1,0,0,1,-CAM.x+tx,-CAM.y+ty);G.drawImage(SALA.chao,0,0);
