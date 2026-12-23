@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0a0c1a">
+<link rel="icon" type="image/png" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script>if(/^https?:$/.test(location.protocol)){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l)}
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2380,7 +2387,9 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 for(const ev of ['pointerdown','touchend'])addEventListener(ev,()=>{if(CEL&&!trava)acendeTela()},{passive:true});
 $('bNovo').addEventListener('click',telaCheia);
 // sempre em tela cheia e deitado: qualquer toque retoma a tela cheia; se o jogador sair dela, o jogo pausa e pede um toque
-const podeCheia=()=>CEL&&!!document.documentElement.requestFullscreen;
+// instalado como app (tela cheia pelo próprio sistema) não precisa pedir tela cheia
+const instalado=()=>matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone===true;
+const podeCheia=()=>CEL&&!!document.documentElement.requestFullscreen&&!instalado();
 function confereCheia(){const fora=podeCheia()&&!document.fullscreenElement;$('cheia').hidden=!fora;if(fora)pausaCel()}
 document.addEventListener('pointerdown',()=>{if(podeCheia()&&!document.fullscreenElement)telaCheia()},true);
 document.addEventListener('fullscreenchange',()=>{confereCheia();if(document.fullscreenElement)try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}});

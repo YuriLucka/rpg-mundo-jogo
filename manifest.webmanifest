@@ -1,0 +1,30 @@
+{
+ "name": "Guardiões Despertos",
+ "short_name": "Guardiões",
+ "description": "Ação em pixel art: limpe o bosque, derrote os chefes e atravesse o portal.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#0a0c1a",
+ "theme_color": "#0a0c1a",
+ "lang": "pt-BR",
+ "icons": [
+  {
+   "src": "icones/icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icones/icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icones/icone-mask-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
