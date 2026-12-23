@@ -79,7 +79,7 @@ html.travado{overflow:hidden}
 <main>
 <p class="voltar"><a href="index.html">Jogar Guardiões Despertos</a></p>
 <h1>Todas as classes</h1>
-<p class="sub">As dezessete classes do jogo, cada uma com uma passiva exclusiva, três evoluções e dez habilidades de combate, do nível 1 ao 30. Clique numa classe para abrir a ficha completa: passiva, habilidades animadas e evoluções.</p>
+<p class="sub">As dezoito classes do jogo, cada uma com uma passiva exclusiva, três evoluções e dez habilidades de combate, do nível 1 ao 30. Clique numa classe para abrir a ficha completa: passiva, habilidades animadas e evoluções.</p>
 <section aria-labelledby="t-elenco"><h2 id="t-elenco" class="tit-sec">Elenco</h2><div class="elenco" id="elenco"></div></section>
 <p class="rodape">Os níveis seguem a evolução em linha única: forma base no nível 1, primeira evolução no 10, segunda no 20 e habilidade final no 30.</p>
 </main>
@@ -1913,6 +1913,81 @@ const ARC={nome:'Arconte',desc:'Divindade punitiva: marca os culpados com luz, f
   for(const [x,h] of C)coluna(g,x,CHAO_Y+1,t,h,.7,5);arc(g,60,CHAO_Y,t>3.6&&t<4?-2.2:-.6,{z,f:z>2?4:5,semSombra:z>4});if(z>4){luz(g,60,CHAO_Y-z-10,22,'#fff2a0',.5);elipse(g,60,CHAO_Y+1,8-z*.15,2,'rgba(0,0,0,.25)')}
   flashTela(g,t,3.9,.35,'#ffffff',.75);if(t>3.9&&t<4.6)anelG(g,80,CHAO_Y,10+ap(t,3.9,4.6)*90,4+ap(t,3.9,4.6)*28,3,'#fff6c8',1-ap(t,3.9,4.6))}}]};
 
+// ---------- Vampiro: rouba vida, vira morcegos e vira Ghoul ----------
+Object.assign(CL,{vampiro:{nome:'Vampiro',roupa:'#2a2234',cab:'#1a1424'}});
+Object.assign(TV,{vampiro:[{},{roupa:'#5a1424'},{roupa:'#1a1020',olho:'#ff3a4a'}]});
+Object.assign(COR_CL,{vampiro:'#ff3a4a'});
+const RSG=['#ffffff','#ff8a9a','#e8202a','#7a0a1a'],PALIDO='#b8acc4';
+Object.assign(XCL,{vampiro:{
+ corpo({p,r,lado,costas,tier}){r(4,11,6,1,'#1a1020');if(!costas){p(6,8,'#f4f0f4');p(7,8,'#f4f0f4');if(tier>=1){p(6,9,OURO);p(7,10,'#e8202a')}if(tier===0){p(5,10,'#4a3a54');p(8,9,'#4a3a54')}}else r(4,8,6,4,tier===1?'#7a1a2a':'#1a1020');if(!lado){p(3,10,PALIDO);p(10,10,PALIDO)}},
+ cab({p,r,costas,lado,dir,diag,tier,olho}){const ol=tier===2?'#ff3a4a':'#c8202a';if(costas){r(4,2,6,5,'#1a1424');return}
+  r(4,3,6,5,PALIDO);r(4,2,6,2,'#1a1424');p(6,4,'#1a1424');p(7,4,'#1a1424');
+  if(lado){const t=dir==='dir'?4:9;r(t,4,1,2,'#1a1424');p(dir==='dir'?8:5,5,ol);p(dir==='dir'?8:5,7,'#e8e4ec')}
+  else{p(4,4,'#1a1424');p(9,4,'#1a1424');p(5,5,ol);p(8,5,ol);p(6,7,'#e8e4ec');p(7,7,'#e8e4ec')}
+  if(tier>=1){r(3,5,1,4,tier===2?'#1a1020':'#5a1424');r(10,5,1,4,tier===2?'#1a1020':'#5a1424');p(3,4,tier===2?'#2a1a30':'#7a1a2a');p(10,4,tier===2?'#2a1a30':'#7a1a2a')}},
+ arma({p,dir}){const x=dir==='esq'?2:11;p(x,10,'#f4f0f4');p(x,11,'#c8c0d0')},
+ evo(k,p,r,tier,{w,lado}){if(tier===1)atrasK(k,()=>{r(3,7,8,8,'#1a1020');r(3,14,8,1,'#7a1a2a')});
+  else atrasK(k,()=>{for(const s of [-1,1])for(let i=0;i<6;i++){const x=s<0?3-i:10+i,top=6-Math.round(i*.8)-(w?1:0);r(x,top,1,6-Math.floor(i/2),i%2?'#2a1a30':'#3a2440');p(x,top-1,OUT);if(i%2===0)p(x,top+6-Math.floor(i/2),'#7a1a2a')}})}}});
+ARMAS.vampiro=()=>null;
+function vam(g,x,y,o={}){heroiEm(g,'vampiro',x,y,Object.assign({dir:o.esq?'esq':'dir'},o))}
+function garra(g,x,y,a0,a1,u,esq){smear(g,x,y,4,14,esq?Math.PI-a0:a0,esq?Math.PI-a1:a1,RSG,u,.9);for(let k=0;k<3;k++)smear(g,x,y+k*2-2,10,13,esq?Math.PI-a0:a0,esq?Math.PI-a1:a1,['#ffffff','#ffffff','#ff8a9a','#e8202a'],u*.6,.5)}
+function morcego(g,x,y,t,i,a=1){g.globalAlpha=a;const up=Math.sin(t*32+i*1.7)>0,X=Math.round(x),Y=Math.round(y);px(g,X,Y,'#2a1a2e');px(g,X,Y-1,'#2a1a2e');px(g,X,Y,'#ff3a4a');
+ if(up){px(g,X-1,Y-1,'#3a2440');px(g,X-2,Y-2,'#3a2440');px(g,X+1,Y-1,'#3a2440');px(g,X+2,Y-2,'#3a2440');px(g,X-3,Y-2,'#1a1020');px(g,X+3,Y-2,'#1a1020')}else{px(g,X-1,Y,'#3a2440');px(g,X-2,Y+1,'#3a2440');px(g,X+1,Y,'#3a2440');px(g,X+2,Y+1,'#3a2440');px(g,X-3,Y+1,'#1a1020');px(g,X+3,Y+1,'#1a1020')}g.globalAlpha=1}
+function dreno(g,x0,y0,x1,y1,t,t0,dur=.6,n=6){const u=ap(t,t0,t0+dur);if(u<=0||u>=1)return;for(let i=0;i<n;i++){const k=Math.min(1,Math.max(0,u*1.6-i*.08));if(k<=0||k>=1)continue;const x=x0+(x1-x0)*k,y=y0+(y1-y0)*k-Math.sin(k*Math.PI)*10;px(g,x,y,'#e8202a');px(g,x,y-1,'#ff8a9a')}}
+function ghoul(g,x,y,t,o={}){const s=o.soco||0,bob=Math.round(Math.sin(t*6)*1),X=Math.round(x),Y=Math.round(y)+bob,Pc='#7a8a7a',Pe='#5a6a5e',Cl='#9aaa98';
+ elipse(g,X,Math.round(y)+1,14,3,'rgba(0,0,0,.3)');R(g,X-8,Y-8,6,8,OUT);R(g,X+2,Y-8,6,8,OUT);R(g,X-7,Y-7,4,7,Pe);R(g,X+3,Y-7,4,7,Pe);R(g,X-8,Y-1,6,1,'#2a2a2e');R(g,X+2,Y-1,6,1,'#2a2a2e');
+ R(g,X-12,Y-26,22,19,OUT);R(g,X-11,Y-25,20,17,Pc);R(g,X-11,Y-25,20,3,Cl);R(g,X-6,Y-18,10,8,Cl);R(g,X-11,Y-12,20,2,'#3a2a2e');for(let i=0;i<4;i++){R(g,X-10+i*5,Y-29+(i%2),2,4,OUT);px(g,X-9+i*5,Y-28+(i%2),'#c8c0d0')}
+ R(g,X+4,Y-30,12,10,OUT);R(g,X+5,Y-29,10,8,Cl);R(g,X+5,Y-29,10,2,Pc);px(g,X+9,Y-26,'#ff3a4a');px(g,X+12,Y-26,'#ff3a4a');R(g,X+8,Y-23,6,2,'#2a1a1e');px(g,X+8,Y-22,'#ffffff');px(g,X+11,Y-22,'#ffffff');px(g,X+13,Y-22,'#ffffff');luz(g,X+10,Y-26,6,'#ff3a4a',.4);
+ const ay=-Math.round(s*12);R(g,X-16,Y-22+ay,6,18,OUT);R(g,X-15,Y-21+ay,4,16,Pc);for(let i=0;i<3;i++){px(g,X-15+i,Y-4+ay,'#ffffff');px(g,X-15+i,Y-3+ay,'#c8c0d0')}
+ R(g,X+9,Y-20+ay,6,17,OUT);R(g,X+10,Y-19+ay,4,15,Pc);for(let i=0;i<3;i++){px(g,X+10+i,Y-3+ay,'#ffffff');px(g,X+10+i,Y-2+ay,'#c8c0d0')}
+ if(o.flash){const a0=g.globalAlpha;g.globalAlpha=a0*.5;R(g,X-16,Y-30,32,30,'#ffffff');g.globalAlpha=a0}}
+const VAM={nome:'Vampiro',desc:'Caçador da noite: cada golpe rouba sangue, vira uma nuvem de morcegos para atravessar o perigo e, no auge, se transforma num Ghoul brutal.',evo:['Cria da Noite','Conde','Lorde da Noite'],lista:[
+{nome:'Garras da Noite',nv:1,tipo:'ataque',desc:'Dois rasgos rápidos com as garras. Cada rasgo puxa um fio de sangue de volta para ele.',dur:2.6,paradas:[.8,1.1],
+ draw(g,t){const A=apanha(t,[.8,1.1],4),x=t<.6?52:t<1.3?60:60-ap(t,1.3,1.7)*8;loboEm(g,84+A.dx,CHAO_Y,{flash:A.flash,dor:A.dor});vam(g,x,CHAO_Y,{f:t>.6&&t<1.3?4:5});
+  if(t>.68&&t<.9)garra(g,x+2,CHAO_Y-9,-1.6,.9,1-ap(t,.8,.9));if(t>.98&&t<1.2)garra(g,x+2,CHAO_Y-7,.9,-1.4,1-ap(t,1.1,1.2));
+  for(const h of [.8,1.1]){impacto(g,78,CHAO_Y-8,ap(t,h,h+.2),RSG,8);numero(g,86,CHAO_Y-8,t,h,'11','#ff8a9a');dreno(g,82,CHAO_Y-8,x,CHAO_Y-10,t,h+.05);numero(g,x-2,CHAO_Y-18,t,h+.5,'+3','#8fe07a')}}},
+{nome:'Nuvem de Morcegos',nv:4,tipo:'area',desc:'Desfaz o corpo numa nuvem de morcegos que atravessa os inimigos mordendo tudo. Enquanto é nuvem, nada o acerta.',dur:3.6,paradas:[1.25,1.45,1.65],
+ draw(g,t){const vira=t>.55&&t<2.3,u=ap(t,.7,2.1);[[88,-4,1.25],[104,5,1.45],[120,-1,1.65]].forEach(([x,o,h])=>{const A=apanha(t,[h],5);loboEm(g,x+A.dx,CHAO_Y+o,{flash:A.flash,dor:A.dor});numero(g,x,CHAO_Y+o-8,t,h,'9','#ff8a9a');for(let k=0;k<3;k++)if(t>h&&t<h+.3)px(g,x-2+k*2,CHAO_Y+o-6,'#e8202a')});
+  if(t<.55)vam(g,50,CHAO_Y,{f:t>.3?4:5,flash:t>.45});fumaca(g,50,CHAO_Y-8,t,.55,{n:10,vel:14,cor:['#3a2440','#2a1a30','#5a1424']});
+  if(vira){const cx=50+entra(u)*96;for(let i=0;i<18;i++){const a=i*.35+t*3,r=4+hsh(i,2,8)*9,bx=cx+Math.cos(a)*r+(hsh(i,3,8)-.5)*6,by=CHAO_Y-10+Math.sin(a*1.3)*r*.6;morcego(g,bx,by,t,i,Math.min(1,ap(t,.55,.8)*2))}luz(g,cx,CHAO_Y-10,12,'#ff3a4a',.25)}
+  fumaca(g,146,CHAO_Y-8,t,2.25,{n:10,vel:14,cor:['#3a2440','#2a1a30','#5a1424']});if(t>2.3)vam(g,146,CHAO_Y,{esq:true,f:t<2.6?4:5,alpha:Math.min(1,ap(t,2.3,2.5))})}},
+{nome:'Mordida',nv:7,tipo:'ataque',desc:'Salta no pescoço do inimigo e bebe: três goles de sangue que curam bastante.',dur:3.2,paradas:[.95,1.35,1.75],
+ draw(g,t){const s=ap(t,.6,.95),x=t<.6?44:t<2.1?44+sai(s)*30:74-ap(t,2.1,2.5)*24,z=t>.6&&t<.95?Math.sin(s*Math.PI)*8:0;const H=[.95,1.35,1.75];loboEm(g,86,CHAO_Y,{dor:t>.95&&t<2.1?1:0,flash:H.some(h=>t>h&&t<h+.05),gira:t>2.1&&t<2.5?.4:0,tinge:t>1.4&&t<2.6?(r,g2,b)=>[r*.85,g2*.8,b*.85]:null,tingeNome:'pal'});
+  vam(g,x,CHAO_Y,{z,f:t>.6&&t<2.1?4:5});if(t>.95&&t<2.1){luz(g,82,CHAO_Y-10,8,'#e8202a',.4+.2*Math.sin(t*20))}for(const h of H){dreno(g,84,CHAO_Y-8,x,CHAO_Y-12,t,h,.5,5);numero(g,86,CHAO_Y-8,t,h,'10','#ff8a9a');numero(g,x-4,CHAO_Y-20,t,h+.35,'+10','#8fe07a')}}},
+{nome:'Passo Sombrio',nv:10,tipo:'ataque',desc:'Evolução Conde: some numa névoa vermelha e reaparece nas costas do inimigo, já rasgando.',dur:2.8,paradas:[1.3],
+ draw(g,t){const A=apanha(t,[1.3],-7);loboEm(g,88+A.dx,CHAO_Y,{flash:A.flash,dor:A.dor,vira:t>1.4?-1:1});if(t<.75)vam(g,46,CHAO_Y,{alpha:1-ap(t,.55,.75)});fumaca(g,46,CHAO_Y-6,t,.6,{n:12,vel:12,cor:['#7a1a2a','#5a1424','#2a1a30']});
+  if(t>.75&&t<1.05)for(let k=0;k<10;k++){const u=ap(t,.75,1.05),xx=46+u*60+(hsh(k,1,2)-.5)*10;px(g,xx,CHAO_Y-6-hsh(k,2,2)*10,'#c8202a')}fumaca(g,106,CHAO_Y-6,t,1,{n:12,vel:12,cor:['#7a1a2a','#5a1424','#2a1a30']});
+  if(t>1.05)vam(g,104,CHAO_Y,{esq:true,f:t>1.15&&t<1.5?4:5,alpha:Math.min(1,ap(t,1.05,1.2))});if(t>1.18&&t<1.4)garra(g,102,CHAO_Y-8,-1.6,.9,1-ap(t,1.3,1.4),true);impacto(g,92,CHAO_Y-8,ap(t,1.3,1.55),RSG,11);numero(g,88,CHAO_Y-8,t,1.32,'28!','#ff3a4a',true)}},
+{nome:'Lança de Sangue',nv:13,tipo:'ataque',desc:'Corta a própria palma, o sangue vira uma lança e atravessa a fila. Custa um pouco de vida, que volta com o sangue de quem foi atingido.',dur:3,paradas:[1.2,1.35],
+ draw(g,t){const f=ap(t,.4,.95),v=ap(t,1,1.6),lx=v>0?60+v*110:58;[[94,-3,1.2],[112,5,1.35]].forEach(([x,o,h])=>{const A=apanha(t,[h],7);loboEm(g,x+A.dx,CHAO_Y+o,{flash:A.flash,dor:A.dor});numero(g,x,CHAO_Y+o-8,t,h,'20','#ff3a4a');dreno(g,x,CHAO_Y+o-6,52,CHAO_Y-12,t,h+.4,.6,5)});
+  vam(g,52,CHAO_Y,{f:t>.3&&t<1.1?4:5});numero(g,48,CHAO_Y-18,t,.45,'-6','#ff6a5a');numero(g,48,CHAO_Y-20,t,2.1,'+12','#8fe07a');
+  if(f>0&&v<1){const y=CHAO_Y-12;for(let i=0;i<8;i++){const a=i*.785+t*8,r=6*(1-f)+1;px(g,58+Math.cos(a)*r,y+Math.sin(a)*r,'#e8202a')}g.globalAlpha=Math.min(1,f*1.5);for(let i=-7;i<=7;i++){px(g,lx+i,y,i>4?'#ff8a9a':'#c8202a');px(g,lx+i,y-1,'#7a0a1a')}px(g,lx+8,y,'#ffffff');g.globalAlpha=1;luz(g,lx,y,8,'#e8202a',.5)}
+  if(v>0&&v<1)for(let k=1;k<6;k++){g.globalAlpha=1-k/6;px(g,lx-8-k*3,CHAO_Y-12,'#c8202a');g.globalAlpha=1}}},
+{nome:'Encanto',nv:16,tipo:'suporte',desc:'Olha fundo nos olhos do inimigo: por 4 segundos ele passa a lutar ao lado do vampiro e ataca os próprios companheiros.',dur:3.6,paradas:[2.1],
+ draw(g,t){const e=ap(t,.5,1.4),cm=t>1.4;const B=apanha(t,[2.1],8);loboEm(g,118+B.dx,CHAO_Y+3,{flash:B.flash,dor:B.dor});numero(g,118,CHAO_Y-6,t,2.1,'14','#ff8a9a');
+  const ax=cm?96+(t>1.8&&t<2.15?8:0):92;loboEm(g,ax,CHAO_Y-3,{vira:cm?1:-1,tinge:cm?(r,g2,b)=>[Math.min(255,r*.9+60),g2*.6,Math.min(255,b*.8+40)]:null,tingeNome:'enc',f:t>1.8&&t<2.15?1:0});if(cm){for(let i=0;i<2;i++)px(g,ax-2+i*3,CHAO_Y-16,'#ff3a4a');luz(g,ax,CHAO_Y-10,8,'#ff3a4a',.3)}
+  vam(g,50,CHAO_Y,{f:5});if(t>.4&&t<1.5){luz(g,52,CHAO_Y-17,6,'#ff3a4a',.8);for(let k=0;k<4;k++){const u=(e+k*.25)%1;anelG(g,52+u*40,CHAO_Y-14+u*4,2+u*5,1+u*3,1,'#ff6a8a',1-u)}}if(t>1.4&&t<1.9)texto(g,ax,CHAO_Y-26,'!','#ff6a8a')}},
+{nome:'Forma de Ghoul',nv:20,tipo:'ataque',desc:'Evolução Lorde da Noite: o corpo incha e racha, e ele vira um Ghoul brutal por 8 segundos. Golpes lentos e devastadores que esmagam o chão.',dur:4.4,paradas:[2.3,3.1],tremor:t=>t>.7&&t<1.7?1+ap(t,.7,1.7)*2:t>2.3&&t<2.6?5:t>3.1&&t<3.4?5:0,
+ draw(g,t){const tr=ap(t,.7,1.7),gh=t>1.7;[[96,-4,2.3],[112,5,3.1]].forEach(([x,o,h],i)=>{const A=apanha(t,i?[2.3,3.1]:[2.3],14);loboEm(g,x+A.dx,CHAO_Y+o,{flash:A.flash,dor:A.dor,gira:t>h&&t<h+.5?1:0,z:t>h&&t<h+.5?Math.sin(ap(t,h,h+.5)*Math.PI)*12:0});numero(g,x,CHAO_Y+o-10,t,h+.02,i?'38':'34','#ff3a4a',true)});
+  if(!gh){vam(g,58,CHAO_Y,{f:t>.7?4:5,esc:1+tr*.25,alpha:1-Math.max(0,tr-.5)*2,flash:Math.floor(t*14)%3===0&&tr>0});if(tr>.4){g.globalAlpha=Math.min(1,(tr-.4)*1.6);ghoul(g,64,CHAO_Y+2,t,{flash:Math.floor(t*14)%2===0});g.globalAlpha=1}if(tr>0){luz(g,58,CHAO_Y-12,10+tr*16,'#e8202a',.4);for(let k=0;k<6;k++)px(g,58+(hsh(k,Math.floor(t*10),3)-.5)*20,CHAO_Y-6-hsh(k,1,Math.floor(t*10))*18,'#e8202a')}}
+  else{const soco=t>2&&t<2.35?sai(ap(t,2,2.3)):t>2.8&&t<3.15?sai(ap(t,2.8,3.1)):t>2.35&&t<2.6?1-ap(t,2.35,2.6):0;ghoul(g,64,CHAO_Y+2,t,{soco:t>2&&t<2.3||t>2.8&&t<3.1?ap(t,2,2.3)+ap(t,2.8,3.1):0,flash:t<1.8});
+   for(const h of [2.3,3.1]){const u=ap(t,h,h+.6);if(u>0&&u<1){anelG(g,84,CHAO_Y,8+u*50,3+u*16,2*(1-u)+.6,'#c8202a',1-u);rachaduras(g,84,CHAO_Y+1,7,24*u,h*3,'#2a1414','#e8202a')}poeira(g,84,CHAO_Y,t,h,{n:14})}}
+  flashTela(g,t,1.7,.2,'#e8202a',.5)}},
+{nome:'Chuva Rubra',nv:23,tipo:'area',desc:'Chama uma nuvem escarlate sobre os inimigos. A chuva de sangue faz todos sangrarem, e cada gota que cai volta para ele como cura.',dur:3.6,
+ draw(g,t){const c=ap(t,.5,1),a=1-ap(t,3,3.4);if(c>0){for(let i=0;i<9;i++){const cx=78+i*7,cy=22+Math.sin(i*1.3)*3;elipse(g,cx,cy,7*c,4*c,i%2?'#5a1424':'#7a1a2a')}g.globalAlpha=a;for(let i=0;i<30;i++){const k=(t*1.8+i/30)%1,x=76+hsh(i,4,4)*60,y=24+k*(CHAO_Y-22);if(t>1)linha(g,x,y,x-1,y+3,'#e8202a',.8)}g.globalAlpha=1}
+  [[92,-4],[108,5],[124,-1]].forEach(([x,o],i)=>{loboEm(g,x,CHAO_Y+o,{dor:t>1.1&&t<3.1?.5:0,flash:t>1.1&&Math.floor(t*6+i)%4===0&&t<3.1});for(const t0 of [1.3,2,2.7])numero(g,x,CHAO_Y+o-8,t,t0+i*.1,'6','#ff6a7a')});
+  vam(g,48,CHAO_Y,{f:t>.3&&t<.8?4:5});for(const t0 of [1.5,2.2,2.9]){dreno(g,108,CHAO_Y-4,48,CHAO_Y-12,t,t0,.6,6);numero(g,46,CHAO_Y-20,t,t0+.5,'+9','#8fe07a')}}},
+{nome:'Enxame Faminto',nv:26,tipo:'area',desc:'Solta um enxame de morcegos: cada um caça um inimigo, morde e volta trazendo o sangue para o vampiro.',dur:3.8,paradas:[1.3,1.4,1.5],
+ draw(g,t){const L=[[96,-6],[114,4],[132,-2]],H=[1.3,1.4,1.5];L.forEach(([x,o],i)=>{const A=apanha(t,[H[i]],4);loboEm(g,x+A.dx,CHAO_Y+o,{flash:A.flash,dor:A.dor});numero(g,x,CHAO_Y+o-8,t,H[i],'16','#ff8a9a')});
+  vam(g,50,CHAO_Y,{f:t>.3&&t<.8?4:5});for(let i=0;i<12;i++){const alvo=L[i%3],ida=ap(t,.6+i*.03,H[i%3]),volta=ap(t,H[i%3]+.3,H[i%3]+1.1);if(ida<=0||volta>=1)continue;const tx=alvo[0],ty=CHAO_Y+alvo[1]-10;let x,y;if(volta<=0){x=54+(tx-54)*ida;y=CHAO_Y-14+(ty-CHAO_Y+14)*ida-Math.sin(ida*Math.PI)*(10+i%4*4)}else{x=tx+(52-tx)*volta;y=ty+(CHAO_Y-14-ty)*volta-Math.sin(volta*Math.PI)*12;px(g,x,y+2,'#e8202a')}morcego(g,x+(i%3)*2,y+(i%2)*3,t,i)}
+  for(const t0 of [2,2.2,2.4])numero(g,48,CHAO_Y-20,t,t0,'+8','#8fe07a');if(t>2&&t<2.8)luz(g,50,CHAO_Y-10,14,'#e8202a',.3)}},
+{nome:'Noite Eterna',nv:30,tipo:'area',desc:'A noite cai de vez e a lua fica vermelha. Abre as asas, puxa o sangue de todos os inimigos ao mesmo tempo e termina numa explosão de morcegos.',dur:5.2,paradas:[3.9],tremor:t=>t>3.9&&t<4.3?5:0,
+ draw(g,t){const n=Math.min(1,ap(t,.3,1.2))*(1-ap(t,4.4,5));if(n>0){escurece(g,.6*n,'#12060e');const ly=14;elipse(g,128,ly,9*n,9*n,'#c8202a');elipse(g,126,ly-2,7*n,7*n,'#e8402a');luz(g,128,ly,24,'#e8202a',.4*n)}
+  const L=[[90,-6],[106,4],[122,-2],[30,5],[140,7]];L.forEach(([x,o],i)=>{const A=apanha(t,[3.9],x<60?-14:14);loboEm(g,x+A.dx,CHAO_Y+o,{vira:x<60?-1:1,flash:A.flash,dor:t>1.6?.7:0,tinge:t>2.6?(r,g2,b)=>[r*.8,g2*.7,b*.8]:null,tingeNome:'pal',gira:t>3.9&&t<4.4?1:0});if(t>1.6&&t<3.8)for(let k=0;k<3;k++)dreno(g,x,CHAO_Y+o-6,60,CHAO_Y-14,t,1.6+k*.7+i*.08,.7,5);numero(g,x,CHAO_Y+o-10,t,3.92,'60','#ff3a4a',true)});
+  const asa=Math.min(1,ap(t,1,1.6));if(asa>0)for(const s of [-1,1])for(let i=0;i<16;i++){const x=60+s*(4+i*asa),y=CHAO_Y-16-i*.9*asa+Math.sin(t*6+i*.3)*1.5;px(g,x,y,'#2a1a30');px(g,x,y+1,'#3a2440');if(i%4===3)for(let k=0;k<4;k++)px(g,x,y+2+k,'#2a1a30');if(i===15)px(g,x,y-1,OUT)}
+  vam(g,60,CHAO_Y,{f:t>1&&t<4?4:5,z:Math.min(1,ap(t,1,1.6))*4});if(t>1.6&&t<3.9)luz(g,60,CHAO_Y-12,16+ap(t,1.6,3.9)*14,'#e8202a',.4);
+  if(t>3.9&&t<4.9)for(let i=0;i<26;i++){const a=i*.2417,u=ap(t,3.9,4.9),r=6+sai(u)*70;morcego(g,60+Math.cos(a)*r,CHAO_Y-12+Math.sin(a)*r*.5,t,i,1-u)}flashTela(g,t,3.9,.25,'#e8202a',.5);if(t>4)numero(g,56,CHAO_Y-24,t,4.1,'+90','#8fe07a',true)}}]};
+
 // ---------- passivas: uma por classe, sempre ativa ----------
 const hc=(g,cl,x,o={})=>heroiEm(g,cl,x,CHAO_Y+(o.dy||0),Object.assign({dir:o.esq?'esq':'dir',comArma:true},o));
 function morre(g,x,y,t,tm,o={}){if(t<tm){loboEm(g,x,y,o);return}const u=ap(t,tm,tm+.5);if(u<1){loboEm(g,x+u*6,y,Object.assign({},o,{flash:u<.15,alpha:1-u,gira:u*.6,dor:1-u}));if(u<.6)particulas(g,x,y-6,t,tm,{n:10,vel:30,R:['#e8e8f0','#a8acb8','#6a6e80'],seed:x|0,dur:.6})}}
@@ -1994,6 +2069,11 @@ const PASSIVA={
   let ang=-.6;for(const [j,h] of HS2.entries())if(t>h-.12&&t<h+.05)ang=j%2?.8-sai(ap(t,h-.12,h))*3:-2.2+sai(ap(t,h-.12,h))*3;arc(g,58,CHAO_Y,ang,{f:HS2.some(h=>t>h-.12&&t<h+.05)?4:5});for(const h of HS2){impacto(g,76,CHAO_Y-8,ap(t,h,h+.2),RLZ,7);numero(g,84,CHAO_Y-8,t,h,'8','#fff6c8')}
   coluna(g,82,CHAO_Y+1,t,2.2,.8,8);estilhaco(g,82,CHAO_Y-6,t,2.5,18,3,40,['#ffffff','#c8e8ff','#ffd27a']);numero(g,82,CHAO_Y-12,t,2.5,'64!','#ffffff',true);if(t>2.6&&t<3.4)linha(g,82,CHAO_Y-6,112,CHAO_Y-2,'#c8e8ff',.4*(1-ap(t,2.6,3.4)));
   numero(g,52,CHAO_Y-18,t,2.8,'+8','#8fe07a');if(t>2.8&&t<3.6)luz(g,58,CHAO_Y-10,14,'#8fe07a',.4*(1-ap(t,2.8,3.6)))}},
+ vampiro:{nome:'Sede de Sangue',desc:'Todo golpe rouba um pouco de vida. Com a vida cheia, o sangue que sobra enche a barra de Sede; cheia, a próxima habilidade sai de graça e mais forte, com um rasgo em X.',dur:4.4,paradas:[.55,.9,1.25,1.6,2.5],tremor:t=>t>2.5&&t<2.8?3:0,draw(g,t){
+  const H2=[.55,.9,1.25,1.6],A=apanha(t,[...H2,2.5],4),n=H2.filter(h=>t>h).length;loboEm(g,84+A.dx,CHAO_Y,{flash:A.flash,dor:A.dor,gira:t>2.5&&t<2.9?.7:0});
+  const at=H2.some(h=>t>h-.1&&t<h+.06)||(t>2.3&&t<2.6);vam(g,60,CHAO_Y,{f:at?4:5,aura:n>=4&&t<2.6?'#e8202a':null,auraA:.6});for(const [j,h] of H2.entries()){if(t>h-.1&&t<h+.06)garra(g,62,CHAO_Y-8,j%2?.9:-1.6,j%2?-1.4:.9,1-ap(t,h,h+.06));impacto(g,78,CHAO_Y-8,ap(t,h,h+.2),RSG,7);numero(g,86,CHAO_Y-8,t,h,'9','#ff8a9a');dreno(g,82,CHAO_Y-8,60,CHAO_Y-12,t,h+.05,.5,4)}
+  if(t>2.3&&t<2.65){garra(g,62,CHAO_Y-9,-1.6,.9,1);garra(g,62,CHAO_Y-7,.9,-1.6,1)}impacto(g,80,CHAO_Y-8,ap(t,2.5,2.9),RSG,16);numero(g,86,CHAO_Y-10,t,2.52,'42!','#ff3a4a',true);flashTela(g,t,2.5,.2,'#e8202a',.4);
+  R(g,7,7,46,6,OUT);R(g,8,8,44,4,'#e8402a');R(g,8,8,44,1,'#ff9a8a');const sd=t<2.5?n/4:Math.max(0,1-ap(t,2.5,2.9));R(g,7,15,46,5,OUT);R(g,8,16,Math.round(44*sd),3,'#7a0a1a');R(g,8,16,Math.round(44*sd),1,'#e8202a');texto(g,64,17,'SEDE','#ff6a7a',.9)}},
  duelista:{nome:'Estilo',desc:'Cada crítico enche a barra de estilo. Cheia, chovem pétalas e o próximo golpe é perfeito: dano triplo e o duelista faz uma reverência.',dur:4,paradas:[.6,1,1.4,2.3],draw(g,t){
   const H=[.6,1,1.4],A=apanha(t,[...H,2.3],3);loboEm(g,84+A.dx,CHAO_Y,{flash:A.flash,dor:A.dor,gira:t>2.3&&t<2.8?.6:0});const at=[...H,2.3].some(h=>t>h-.08&&t<h+.08);hc(g,'duelista',62,{f:at?4:5,dir:t>2.9&&t<3.6?'baixo':'dir'});
   for(const h of H){impacto(g,78,CHAO_Y-8,ap(t,h,h+.2),RL,6);numero(g,84,CHAO_Y-6,t,h,'12!','#ffd24a')}const e=Math.min(3,H.filter(h=>t>h).length);R(g,8,8,32,5,OUT);R(g,9,9,Math.round(30*e/3),3,e===3?'#ff8ab0':'#ffd24a');
@@ -2001,10 +2081,11 @@ const PASSIVA={
   if(t>2.2&&t<2.5)smear(g,63,CHAO_Y-8,5,20,-2,1,RL,1,.8);impacto(g,80,CHAO_Y-8,ap(t,2.3,2.7),RL,15);numero(g,84,CHAO_Y-8,t,2.32,'36!','#ff8ab0',true)}}};
 
 // ---------- página ----------
-const HAB={barbaro:BAR,paladino:PAL,cacador:CAC,mago:MAG,necromante:NEC,ladino:LAD,druida:DRU,monge:MON,bardo:BRD,engenhoqueiro:ENG,alquimista:ALQ,sentinela:SEN,dragao:DRG,cronomante:CRO,duelista:DUE,estoico:EST,arconte:ARC};
-const ORDEM=['barbaro','paladino','cacador','mago','necromante','ladino','druida','monge','bardo','engenhoqueiro','alquimista','sentinela','dragao','cronomante','duelista','estoico','arconte'].filter(c=>HAB[c]);
+const HAB={barbaro:BAR,paladino:PAL,cacador:CAC,mago:MAG,necromante:NEC,ladino:LAD,druida:DRU,monge:MON,bardo:BRD,engenhoqueiro:ENG,alquimista:ALQ,sentinela:SEN,dragao:DRG,cronomante:CRO,duelista:DUE,estoico:EST,arconte:ARC,vampiro:VAM};
+const ORDEM=['barbaro','paladino','cacador','mago','necromante','ladino','druida','monge','bardo','engenhoqueiro','alquimista','sentinela','dragao','cronomante','duelista','estoico','arconte','vampiro'].filter(c=>HAB[c]);
 const grade=document.getElementById('grade');let cards=[];
 const APAR={
+ vampiro:['Pele pálida, olhos vermelhos, presas, cabelo preto em bico e camisa escura rasgada.','Gola alta vermelha, colete vinho, medalhão de ouro e capa preta forrada de vermelho.','Capa de asas de morcego, olhos vermelhos brilhando e roupa negra de lorde.'],
  arconte:['Armadura de placas prateada e gasta, venda branca nos olhos, espada simples com fio de luz e faixa vermelha.','Armadura dourada, elmo em coroa de lâminas que esconde os olhos e asas curtas de penas de metal.','Asas grandes de lâminas douradas, auréola partida com espinhos, olhos brancos brilhando e espada em chamas brancas.'],
  estoico:['Roupa remendada, capuz rasgado, barba ruiva, frasco de couro e maça de aduela de barril.','Gibão de couro, ombreira de pele, cicatrizes e um segundo frasco.','Manto escuro, barba trançada com anéis de cobre, olhar sereno e maça com aros de ouro.'],
  barbaro:['Pele de lobo no ombro e o machado de lenhador.','Elmo de ferro com chifres, manto de pele e pintura de guerra.','Coroa de ouro com chifres, capa vermelha, braceletes dourados e olhos em brasa.'],
@@ -2022,7 +2103,7 @@ const APAR={
  cronomante:['Cabelo e barba brancos, tiara de ouro, manto azul com um relógio no peito e cajado de ampulheta.','Manto roxo e um anel de engrenagens girando atrás da cabeça.','Manto dourado, olhos azuis e um mostrador de relógio inteiro brilhando às costas.'],
  duelista:['Camisa branca, faixa vermelha, bigode fino e florete.','Capa vermelha curta e dragonas de ouro.','Roupa escura, máscara de baile, olhos dourados e uma estrela no peito.'],
  sentinela:['Elmo e armadura de pedra com runas azuis, martelo e escudo.','Ombreiras de pedra maiores, com runas acesas.','Corpo de cristal azul, pontas de cristal nos ombros e olhos brancos.']};
-const PAPEL={barbaro:'Força bruta',paladino:'Defesa e cura',cacador:'Ataque à distância',mago:'Magia elemental',necromante:'Invocação',ladino:'Furtivo e crítico',druida:'Natureza',monge:'Artes marciais',bardo:'Música e apoio',engenhoqueiro:'Engenhocas',alquimista:'Poções',sentinela:'Muralha rúnica',dragao:'Lança e dragão',cronomante:'Controle do tempo',duelista:'Esgrima',estoico:'Tanque que aguenta tudo',arconte:'Punição divina'};
+const PAPEL={barbaro:'Força bruta',paladino:'Defesa e cura',cacador:'Ataque à distância',mago:'Magia elemental',necromante:'Invocação',ladino:'Furtivo e crítico',druida:'Natureza',monge:'Artes marciais',bardo:'Música e apoio',engenhoqueiro:'Engenhocas',alquimista:'Poções',sentinela:'Muralha rúnica',dragao:'Lança e dragão',cronomante:'Controle do tempo',duelista:'Esgrima',estoico:'Tanque que aguenta tudo',arconte:'Punição divina',vampiro:'Roubo de vida'};
 const tierDe=h=>h.tipo==='exploracao'||h.tipo==='passiva'?0:h.nv>=20?2:h.nv>=10?1:0;
 let retratos=[];
 const TIPO={ataque:'Ataque',area:'Área',suporte:'Suporte',exploracao:'Exploração'};
