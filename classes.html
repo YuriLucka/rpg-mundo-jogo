@@ -60,22 +60,44 @@ h1{font:700 clamp(28px,4vw,40px)/1.1 "Pixelify Sans",sans-serif;margin:0 0 6px;c
 .rodape{margin-top:22px;color:var(--mute);font-size:14px}
 @media (prefers-reduced-motion:reduce){.card canvas{animation:none}}
 .voltar a{color:#ffd27a;font-weight:600}.voltar a:hover,.voltar a:focus{color:#fff6c8}
+#modal{width:min(1180px,96vw);height:min(94vh,1200px);max-width:none;max-height:none;padding:0;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);overflow:hidden}
+#modal[open]{display:flex;flex-direction:column}
+#modal::backdrop{background:rgba(8,10,20,.78)}
+.m-topo{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--card);border-bottom:2px solid var(--line)}
+.m-tit{flex:1;text-align:center;min-width:0}.m-tit h2{margin:0;font:700 clamp(22px,3vw,30px)/1.1 "Pixelify Sans",sans-serif;color:var(--gold)}#m-pos{color:var(--mute);font-size:13px}
+.m-nav,.m-fecha{font:700 26px/1 "Pixelify Sans",sans-serif;min-width:46px;min-height:46px;border-radius:10px;border:2px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer}
+.m-nav:hover,.m-fecha:hover{border-color:var(--gold);color:var(--gold)}.m-nav:focus-visible,.m-fecha:focus-visible,.m-saltos a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.m-saltos{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.m-saltos a{font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}.m-saltos a:hover{border-color:var(--gold);color:var(--gold)}
+.m-corpo{flex:1;overflow-y:auto;padding:18px 20px 40px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){.m-corpo{scroll-behavior:auto}}
+html.travado{overflow:hidden}
+.elenco .heroi{cursor:pointer}
 </style>
 </head>
 <body>
 <main>
 <p class="voltar"><a href="index.html">Jogar Guardiões Despertos</a></p>
 <h1>Todas as classes</h1>
-<p class="sub">As dezesseis classes do jogo, cada uma com uma passiva exclusiva, três evoluções e dez habilidades de combate, do nível 1 ao 30. Escolha uma classe no elenco para ver as habilidades animadas.</p>
+<p class="sub">As dezesseis classes do jogo, cada uma com uma passiva exclusiva, três evoluções e dez habilidades de combate, do nível 1 ao 30. Clique numa classe para abrir a ficha completa: passiva, habilidades animadas e evoluções.</p>
 <section aria-labelledby="t-elenco"><h2 id="t-elenco" class="tit-sec">Elenco</h2><div class="elenco" id="elenco"></div></section>
-<h2 class="tit-sec" id="t-hab">Habilidades</h2>
-<div class="abas" role="tablist" aria-label="Classes" id="abas"></div>
-<section id="painel" role="tabpanel">
-<div class="classe-topo"><h2 id="c-nome"></h2><p id="c-desc"></p><div class="evo" id="c-evo"></div></div>
-<div class="evos" id="grade"></div>
-</section>
 <p class="rodape">Os níveis seguem a evolução em linha única: forma base no nível 1, primeira evolução no 10, segunda no 20 e habilidade final no 30.</p>
 </main>
+<dialog id="modal" aria-labelledby="c-nome">
+<div class="m-topo">
+<button type="button" class="m-nav" id="m-ant" aria-label="Classe anterior">&lsaquo;</button>
+<div class="m-tit"><h2 id="c-nome"></h2><span id="m-pos"></span></div>
+<button type="button" class="m-nav" id="m-prox" aria-label="Próxima classe">&rsaquo;</button>
+<button type="button" class="m-fecha" id="m-fecha" aria-label="Fechar">&times;</button>
+</div>
+<nav class="m-saltos" id="m-saltos" aria-label="Partes da classe"></nav>
+<div class="m-corpo" id="m-corpo">
+<section id="painel">
+<div class="classe-topo"><p id="c-desc"></p><div class="evo" id="c-evo"></div></div>
+<div class="evos" id="grade"></div>
+</section>
+</div>
+</dialog>
 <script>
 {
 const OUT='#1b1426',PELE='#f6c8a0';
@@ -1910,7 +1932,7 @@ const PASSIVA={
 // ---------- página ----------
 const HAB={barbaro:BAR,paladino:PAL,cacador:CAC,mago:MAG,necromante:NEC,ladino:LAD,druida:DRU,monge:MON,bardo:BRD,engenhoqueiro:ENG,alquimista:ALQ,sentinela:SEN,dragao:DRG,cronomante:CRO,duelista:DUE,estoico:EST};
 const ORDEM=['barbaro','paladino','cacador','mago','necromante','ladino','druida','monge','bardo','engenhoqueiro','alquimista','sentinela','dragao','cronomante','duelista','estoico'].filter(c=>HAB[c]);
-const abas=document.getElementById('abas'),grade=document.getElementById('grade');let cards=[];
+const grade=document.getElementById('grade');let cards=[];
 const APAR={
  estoico:['Roupa remendada, capuz rasgado, barba ruiva, frasco de couro e maça de aduela de barril.','Gibão de couro, ombreira de pele, cicatrizes e um segundo frasco.','Manto escuro, barba trançada com anéis de cobre, olhar sereno e maça com aros de ouro.'],
  barbaro:['Pele de lobo no ombro e o machado de lenhador.','Elmo de ferro com chifres, manto de pele e pintura de guerra.','Coroa de ouro com chifres, capa vermelha, braceletes dourados e olhos em brasa.'],
@@ -1936,17 +1958,14 @@ const TIPO={ataque:'Ataque',area:'Área',suporte:'Suporte',exploracao:'Exploraç
 const HS=.07;
 function tempoHist(raw,par){let extra=0;for(const p of par){const s=p+extra;if(raw<s)break;if(raw<s+HS)return p+(raw-s)*.15;extra+=HS*.85}return raw-extra}
 const duracao=h=>h.dur+(h.paradas||[]).length*HS*.85;
-for(const cl of ORDEM){const b=document.createElement('button');b.setAttribute('role','tab');b.id='aba-'+cl;b.setAttribute('aria-controls','painel');const c=mk(22,25);c.getContext('2d').drawImage(heroi(cl,'baixo',0),0,0);b.append(c,document.createTextNode(HAB[cl].nome));b.onclick=()=>mostra(cl);
- b.onkeydown=e=>{const i=ORDEM.indexOf(cl);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=ORDEM[(i+(e.key==='ArrowRight'?1:ORDEM.length-1))%ORDEM.length];mostra(n);document.getElementById('aba-'+n).focus();e.preventDefault()}};abas.append(b)}
-
 const elenco=document.getElementById('elenco');const mini=[];
 for(const cl of ORDEM){const C=HAB[cl],bt=document.createElement('button');bt.className='heroi';bt.type='button';bt.id='el-'+cl;
  const trio=document.createElement('div');trio.className='trio';for(let tr=0;tr<3;tr++){const c=mk(48,56);c.setAttribute('role','img');c.setAttribute('aria-label',C.evo[tr]);trio.append(c);mini.push({g:c.getContext('2d'),cl,tr})}
  const pa=document.createElement('span');pa.className='papel';pa.textContent=PAPEL[cl];const nm=document.createElement('strong');nm.textContent=C.nome;const ev=document.createElement('span');ev.className='evs';ev.textContent=C.evo.join(' › ');const ps=document.createElement('span');ps.className='evs';ps.textContent='Passiva: '+(PASSIVA[cl]?PASSIVA[cl].nome:'');
- bt.append(trio,pa,nm,ev,ps);bt.onclick=()=>{mostra(cl);document.getElementById('t-hab').scrollIntoView({behavior:parado?'auto':'smooth'})};elenco.append(bt)}
+ bt.append(trio,pa,nm,ev,ps);bt.onclick=()=>abre(cl);elenco.append(bt)}
 
-function mostra(cl){for(const e of elenco.children)e.setAttribute('aria-current',e.id==='el-'+cl);const C=HAB[cl];for(const b of abas.children){const on=b.id==='aba-'+cl;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1}
- document.getElementById('painel').setAttribute('aria-labelledby','aba-'+cl);document.getElementById('c-nome').textContent=C.nome;document.getElementById('c-desc').textContent=C.desc;
+let atual=ORDEM[0];
+function mostra(cl){atual=cl;for(const e of elenco.children)e.setAttribute('aria-current',e.id==='el-'+cl);const C=HAB[cl];document.getElementById('m-pos').textContent=PAPEL[cl]+' · '+(ORDEM.indexOf(cl)+1)+' de '+ORDEM.length;document.getElementById('c-nome').textContent=C.nome;document.getElementById('c-desc').textContent=C.desc;
  document.getElementById('c-evo').innerHTML=C.evo.map((n,i)=>`<b>${n}</b> <span>Nv ${[1,10,20][i]}</span>`).join(' <span aria-hidden="true">&rsaquo;</span> ');
  grade.innerHTML='';cards=[];retratos=[];
  const lista=C.lista.filter(h=>h.tipo!=='exploracao').sort((a,b)=>a.nv-b.nv);
@@ -1954,14 +1973,23 @@ function mostra(cl){for(const e of elenco.children)e.setAttribute('aria-current'
   const rc=mk(48,56);rc.setAttribute('role','img');rc.setAttribute('aria-label','Aparência de '+C.evo[tr]);
   cab.innerHTML=`<div class="txt"><span class="etapa"></span><h3></h3><p></p></div>`;cab.prepend(rc);
   cab.querySelector('.etapa').textContent=['Forma base','Primeira evolução','Evolução final'][tr]+' · Nv '+[1,10,20][tr];cab.querySelector('h3').textContent=C.evo[tr];cab.querySelector('p').textContent=APAR[cl][tr];
-  const gr=document.createElement('div');gr.className='grade';sec.append(cab,gr);grade.append(sec);retratos.push({g:rc.getContext('2d'),cl,tr});return gr});
- {const P=PASSIVA[cl];if(P){const sec=document.createElement('section');sec.className='passiva';const art=document.createElement('article');art.className='card pas';const cv=mk(W,H);cv.getContext('2d',{willReadFrequently:true});cv.setAttribute('role','img');cv.setAttribute('aria-label','Animação: '+P.nome);
+  sec.id='sec-t'+tr;const gr=document.createElement('div');gr.className='grade';sec.append(cab,gr);grade.append(sec);retratos.push({g:rc.getContext('2d'),cl,tr});return gr});
+ {const P=PASSIVA[cl];if(P){const sec=document.createElement('section');sec.className='passiva';sec.id='sec-pas';const art=document.createElement('article');art.className='card pas';const cv=mk(W,H);cv.getContext('2d',{willReadFrequently:true});cv.setAttribute('role','img');cv.setAttribute('aria-label','Animação: '+P.nome);
   art.innerHTML='<div class="info"><div class="linha"><span class="tipo passivo">Passiva</span><h3></h3></div><p></p></div>';art.prepend(cv);art.querySelector('h3').textContent=P.nome;art.querySelector('p').textContent=P.desc;sec.append(art);grade.prepend(sec);cards.push({h:Object.assign({tipo:'passiva',nv:0},P),g:cv.getContext('2d'),vis:true,el:cv,t0:0})}}
  for(const h of lista){const art=document.createElement('article');art.className='card'+(h.nv>=30?' final':h.nv===10||h.nv===20?' evo-card':'');const cv=mk(W,H);cv.getContext('2d',{willReadFrequently:true});cv.setAttribute('role','img');cv.setAttribute('aria-label','Animação: '+h.nome);
   art.innerHTML=`<div class="info"><div class="linha"><h3></h3><span class="nv"></span><span class="tipo ${h.tipo}"></span></div><p></p></div>`;art.prepend(cv);
   art.querySelector('h3').textContent=h.nome;art.querySelector('.nv').textContent=h.tipo==='exploracao'?'Desde o Nv 1':'Nv '+h.nv;art.querySelector('.tipo').textContent=TIPO[h.tipo];art.querySelector('p').textContent=h.desc;
   grupos[tierDe(h)].append(art);cards.push({h,g:cv.getContext('2d'),vis:true,el:cv,t0:Math.random()*2})}
- obs.disconnect();for(const c of cards)obs.observe(c.el);for(const r of retratos)retrato(r,1)}
+ obs.disconnect();for(const c of cards)obs.observe(c.el);for(const r of retratos)retrato(r,1);
+ const sal=document.getElementById('m-saltos');sal.innerHTML='';for(const [id,nm] of [['sec-pas','Passiva'],['sec-t0',C.evo[0]],['sec-t1',C.evo[1]],['sec-t2',C.evo[2]]]){if(!document.getElementById(id))continue;const a=document.createElement('a');a.href='#'+id;a.textContent=nm;a.onclick=e=>{e.preventDefault();document.getElementById(id).scrollIntoView({block:'start'})};sal.append(a)}
+ {const mc=document.getElementById('m-corpo');mc.style.scrollBehavior='auto';mc.scrollTop=0;mc.style.scrollBehavior=''}}
+const modal=document.getElementById('modal');
+function abre(cl){mostra(cl);if(!modal.open){modal.showModal();document.documentElement.classList.add('travado')}const mc=document.getElementById('m-corpo');mc.style.scrollBehavior='auto';mc.scrollTop=0;mc.style.scrollBehavior='';document.getElementById('m-fecha').focus()}
+const passo=d=>{const n=ORDEM[(ORDEM.indexOf(atual)+d+ORDEM.length)%ORDEM.length];mostra(n)};
+document.getElementById('m-ant').onclick=()=>passo(-1);document.getElementById('m-prox').onclick=()=>passo(1);document.getElementById('m-fecha').onclick=()=>modal.close();
+modal.addEventListener('close',()=>{document.documentElement.classList.remove('travado');const b=document.getElementById('el-'+atual);b&&b.focus()});
+modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+modal.addEventListener('keydown',e=>{if(e.target.closest('a'))return;if(e.key==='ArrowRight'){passo(1);e.preventDefault()}else if(e.key==='ArrowLeft'){passo(-1);e.preventDefault()}});
 const obs=new IntersectionObserver(es=>{for(const e of es){const c=cards.find(c=>c.el===e.target);if(c)c.vis=e.isIntersecting}});
 const parado=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function quadro(c,tempo,fixo){TIER=tierDe(c.h);TEMPO=fixo!==undefined?fixo:tempo;const h=c.h,D=duracao(h),raw=fixo!==undefined?fixo:parado?h.dur*.42:(tempo+c.t0)%D,t=fixo!==undefined?fixo:tempoHist(raw,h.paradas||[]),g=c.g;g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;
@@ -1979,7 +2007,7 @@ function retrato(r,tempo){const g=r.g;TIER=r.tr;TEMPO=tempo;g.setTransform(1,0,0
  elipse(g,24,51,14,3,'rgba(0,0,0,.25)');heroiEm(g,r.cl,24,50,{dir:'baixo',comArma:true,tier:r.tr,semSombra:true,esc:2});TIER=0}
 function laco(agora){const tempo=(agora-ini)/1000;for(const c of cards)if(c.vis)quadro(c,tempo);for(const r of retratos)retrato(r,tempo);if(Math.floor(tempo*20)!==laco.q){laco.q=Math.floor(tempo*20);for(const r of mini)retrato(r,tempo)}if(!parado)requestAnimationFrame(laco)}
 mostra(ORDEM[0]);requestAnimationFrame(laco);if(parado)setTimeout(()=>{for(const c of cards)quadro(c,0);for(const r of retratos)retrato(r,0);for(const r of mini)retrato(r,0)},50);
-window.__quadro=(i,t)=>quadro(cards[i],0,t);window.__mostra=mostra;window.__cards=()=>cards.map(c=>({nome:c.h.nome,dur:c.h.dur}));window.__canvas=i=>cards[i].el;
+window.__quadro=(i,t)=>quadro(cards[i],0,t);window.__mostra=mostra;window.__abre=abre;window.__cards=()=>cards.map(c=>({nome:c.h.nome,dur:c.h.dur}));window.__canvas=i=>cards[i].el;
 
 }
 </script>
