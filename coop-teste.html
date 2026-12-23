@@ -59,7 +59,7 @@ const Rede=(()=>{
   if(host)for(const [id,ate] of volta)if(ag>ate){volta.delete(id);tira(id,'semResposta')}}
  function tira(id,motivo){const j=js.get(id);if(!j)return;js.delete(id);for(const o of ligs.values())if(o.id)manda(o,{t:'saiu',id,motivo});avisa('saiu',j,motivo)}
  function solta(l){l.solta=true;ligs.delete(l.c);try{l.c.close()}catch(e){}}
- function caiu(l,motivo){if(!ligs.has(l.c))return;solta(l);if(host)tira(l.id,motivo);else if(l===principal)perdeuAnfitriao()}
+ function caiu(l,motivo){if(!ligs.has(l.c))return;solta(l);if(host){tira(l.id,motivo);if(l.id&&!l.tchau&&!ligs.size&&!oculto())setTimeout(confereLugar,2500)}else if(l===principal)perdeuAnfitriao()}
  function bemVindo(l,j){l.id=j.id;manda(l,{t:'bem',id:j.id,dono:eu.id,js:[...js.values()]})}
  function recebe(l,m,rap){if(l.solta)return;l.visto=agora();if(m.viaR)rap=true;
   if(m.t==='ping'){mandaRapido(l,{t:'pong',h:m.h});return}
@@ -67,7 +67,7 @@ const Rede=(()=>{
   if(l.g!==undefined&&!l.id){ // ligação que eu abri: espera a resposta do anfitrião
    if(m.t==='nao')l.nega(erro(m.motivo));
    else if(m.t==='bem'){for(const o of [...ligs.values()])if(o!==l)solta(o);js=new Map(m.js.map(j=>[j.id,j]));eu=js.get(m.id);dono=m.dono;gen=l.g;host=false;volta.clear();l.id=dono;principal=l;l.pronto()}return}
-  if(m.t==='tchau'){caiu(l,'saiu');return}
+  if(m.t==='tchau'){l.tchau=true;caiu(l,'saiu');return}
   if(m.t==='d'){if(host){m.de=l.id;if(!l.id)return;for(const o of ligs.values())if(o!==l&&o.id&&(!m.para||m.para===o.id))(rap?mandaRapido:manda)(o,m);if(m.para&&m.para!==eu.id)return}else if(l!==principal)return;
    avisa(rap?'rapido':'msg',m.d,m.de);return}
   if(m.t==='fora'){const id=host?l.id:m.id,j=js.get(id);if(host||id===dono){l.fora=m.v;l.foraEm=agora()}if(j)j.fora=m.v;if(host)for(const o of ligs.values())if(o!==l)manda(o,{t:'fora',id,v:m.v});if(j)avisa('fora',j,m.v);return}
@@ -104,7 +104,8 @@ const Rede=(()=>{
   const lim=agora()+3000;while(volta.size&&agora()<lim&&vale())await dorme(100);if(vale())avisa('trocou',true)}
  // fui dado como ausente: entro de novo na sala que os outros continuaram
  async function reentra(v,gers){const antigo=peer;let p=null;try{p=await novoPeer();if(v!==vez){p.destroy();return true}peer=p;await liga(gers,{},6000);if(antigo)antigo.destroy();if(v===vez)avisa('reentrou');return true}catch(e){if(v!==vez)return true;peer=antigo;if(p)p.destroy();return false}}
- async function confereLugar(){if(!host)return;const v=++vez;avisa('trocando','voltei');if(!await reentra(v,todasGer().filter(g=>g!==gen))&&v===vez)avisa('trocou',true)}
+ // perdi todos de uma vez, sem despedida: talvez eles tenham seguido com outro anfitrião
+ async function confereLugar(){if(!host||ligs.size||oculto())return;const v=++vez;avisa('trocando','voltei');if(!await reentra(v,todasGer().filter(g=>g!==gen))&&v===vez)avisa('trocou',true)}
 
  function envia(d,para){for(const l of ligs.values())if(l.id&&(!host||!para||para===l.id))manda(l,{t:'d',d,para,de:eu.id})}
  function rapido(d,para){for(const l of ligs.values())if(l.id&&(!host||!para||para===l.id))mandaRapido(l,{t:'d',d,para,de:eu.id})}
@@ -113,7 +114,7 @@ const Rede=(()=>{
  async function caminho(id){const l=lig(id);if(!l)return null;const st=await l.c.peerConnection.getStats();let par=null;st.forEach(s=>{if(s.type==='candidate-pair'&&s.state==='succeeded'&&(s.nominated||s.selected))par=s});if(!par)return null;
   const a=st.get(par.localCandidateId)||{},b=st.get(par.remoteCandidateId)||{};return {local:a.candidateType,remoto:b.candidateType,rede:a.networkType||'',rapido:!!(l.r&&l.r.readyState==='open')}}
  if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(!eu)return;const v=oculto();if(v){escondeu=agora();tinhaGente=js.size>1}else{ausencia=agora()-escondeu;voltei=agora();for(const l of ligs.values())l.visto=agora()}
-  for(const l of ligs.values())manda(l,{t:'fora',id:eu.id,v});if(!v&&host&&tinhaGente&&ausencia>ANF_FORA-500)setTimeout(()=>{if(host&&!ligs.size)confereLugar()},700)});
+  for(const l of ligs.values())manda(l,{t:'fora',id:eu.id,v});if(!v&&host&&tinhaGente&&ausencia>ANF_FORA-500)setTimeout(confereLugar,700)});
  if(typeof addEventListener!=='undefined')addEventListener('pagehide',e=>{if(!e.persisted)fecha()});
  return {criar,entrar,envia,rapido,on:(ev,f)=>{(ouv[ev]=ouv[ev]||[]).push(f)},get eu(){return eu},get anfitriao(){return host},get dono(){return dono},set ordem(f){ordem=f},jogadores:()=>[...js.values()],atraso:id=>{const l=lig(id);return l&&l.rtt!==undefined?{medio:l.rtt,pior:l.pior}:null},caminho,fechar:fecha}
 })();
