@@ -1803,13 +1803,11 @@ function loop(ag){let dt=Math.max(0,Math.min(.05,(ag-ant)/1000));ant=ag;const re
   TREME=Math.max(0,TREME-real*22);if(FLASH){FLASH.t+=real;if(FLASH.t>FLASH.d)FLASH=null}}
  if(!$('jogo').hidden){desenha();if(ag-ultHud>60){ultHud=ag;hud()}}requestAnimationFrame(loop)}
 function desenhaHeroiPortal(){if(PST.fase!=='suga'&&PST.fase!=='fim')return desenhaHeroi();const x=Math.round(HE.x),y=Math.round(HE.y),s=1-PST.suga*.85,im=heroi(HE.cl,'baixo',0,0,HE.tier);G.save();G.globalAlpha=1-PST.suga*.6;G.translate(x,y-10);G.rotate(PST.suga*PST.suga*14);G.scale(s,s);G.drawImage(im,-11,-11);G.restore();G.globalAlpha=1}
-// clima da mata: folhas caindo e feixes de luz entre as copas (sem estado, só função do tempo)
+// clima da mata: folhas caindo (sem estado, só função do tempo)
 function ambiente(){const L=LUA,cores=L?['#8a9ac8','#6a7aa8','#b8c4e8']:['#e8c04a','#c8862a','#8ac04a','#e89a3a'];
  for(let i=0;i<16;i++){const per=9+hsh(i,1,90)*7,u=((tempo+hsh(i,2,90)*per)%per)/per,x0=CAM.x+hsh(i,3,90)*(VW+60)-30,x=x0+Math.sin(u*9+i)*14+u*30,y=CAM.y-10+u*(VH+20),c=cores[i%cores.length],fl=Math.sin(u*14+i)>0;
   G.globalAlpha=.85*Math.min(1,u*6,(1-u)*6);G.fillStyle=c;G.fillRect(Math.round(x),Math.round(y),fl?2:1,1);if(fl)G.fillRect(Math.round(x)+1,Math.round(y)+1,1,1)}
- G.globalAlpha=1;if(L||SALA.id==='a6')return;G.save();G.globalCompositeOperation='lighter';
- for(let i=0;i<3;i++){const x=CAM.x+((hsh(i,4,91)*VW+tempo*3)%(VW+80))-40,a=.05+.03*Math.sin(tempo*.6+i*2);G.globalAlpha=a;G.fillStyle='#fff2c0';G.beginPath();G.moveTo(x,CAM.y);G.lineTo(x+16,CAM.y);G.lineTo(x+70,CAM.y+VH);G.lineTo(x+40,CAM.y+VH);G.closePath();G.fill()}
- G.restore();G.globalAlpha=1}
+ G.globalAlpha=1}
 function desenha(){if(!SALA)return;CAM.x=Math.round(clamp(HE.x-VW/2,0,AW-VW));CAM.y=Math.round(clamp(HE.y-VH/2-6,0,AH-VH));if(CINE)cineCam();const tx=TREME>0?Math.round((Math.random()-.5)*TREME):0,ty=TREME>0?Math.round((Math.random()-.5)*TREME):0;
  G.setTransform(1,0,0,1,0,0);G.globalAlpha=1;G.globalCompositeOperation='source-over';G.imageSmoothingEnabled=false;G.fillStyle='#163d22';G.fillRect(0,0,VW,VH);
  G.setTransform(1,0,0,1,-CAM.x+tx,-CAM.y+ty);G.drawImage(SALA.chao,0,0);
