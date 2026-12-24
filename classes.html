@@ -901,17 +901,16 @@ const MAG={nome:'Mago',desc:'Fogo, gelo e raio. Frágil, mas com muito dano.',ev
   for(const d of [0,.1,.2]){const u=ap(t,1.05+d,1.45+d);if(u>0&&u<1)anelG(g,90,CHAO_Y-9,2+u*8,3+u*14,1,'#ecd8ff',1-u)}
   loboEm(g,lx,CHAO_Y,{f:t>.45&&t<1.05?anda(t*1.4)-1:0,z,dor:hit?1:0,flash:t>1.05&&t<1.12});if(t>1.45&&t<2.4)estrelas(g,lx,CHAO_Y-18-z,t);
   particulas(g,90,CHAO_Y-9,t,1.05,{n:16,vel:32,R:RA,grav:10,seed:340,dur:.5,brilho:true});numero(g,90,CHAO_Y-8,t,1.07,'0','#c79aff',true)}},
-{nome:'Teleporte',nv:16,tipo:'ataque',desc:'Some numa nuvem de luz e reaparece atrás do inimigo, já atacando.',dur:2.8,paradas:[1.45],
- draw(g,t){const A=apanha(t,[1.45],-7);loboEm(g,104+A.dx,CHAO_Y,{flash:A.flash,dor:A.dor,vira:t>1.6?1:-1});
-  const some=ap(t,.4,.75),volta=ap(t,.95,1.2);
-  if(t<.75){conjura(g,36,CHAO_Y,t,.2,.75,'#c79aff',{h:{alpha:1-some}});}
-  if(some>0&&t<1)particulas(g,36,CHAO_Y-8,t,.45,{n:24,vel:24,R:RA,grav:-30,seed:350,dur:.6,brilho:true});
-  if(t>.4&&t<1.1){g.globalAlpha=.5*(1-ap(t,.6,1.1));heroiEm(g,'mago',36,CHAO_Y,{dir:'dir',tinge:'#c79aff',semSombra:true,alpha:.4*(1-ap(t,.6,1.1))});g.globalAlpha=1}
-  for(let k=0;k<2;k++){const u=ap(t,.45+k*.1,.9+k*.1);if(u>0&&u<1)anelG(g,36,CHAO_Y-8,3+u*14,4+u*12,1.2,'#ecd8ff',1-u)}
-  if(t>.95){const hx=128;for(let k=0;k<2;k++){const u=ap(t,.95+k*.08,1.4+k*.08);if(u>0&&u<1)anelG(g,hx,CHAO_Y-8,16*(1-u)+2,14*(1-u)+2,1.2,'#ecd8ff',u)}
-   const [tx,ty]=conjura(g,hx,CHAO_Y,t,1.1,1.6,'#c79aff',{dir:'esq',h:{alpha:volta},ang:t>1.2?-.1:-1.2});
-   const raio=ap(t,1.35,1.6);if(raio>0&&raio<1){g.globalAlpha=1-raio;R(g,104,Math.round(CHAO_Y-10),hx-104-10,3,'#ecd8ff');R(g,104,Math.round(CHAO_Y-9),hx-104-10,1,'#ffffff');g.globalAlpha=1;luz(g,108,CHAO_Y-9,14,'#c79aff',.7*(1-raio))}}
-  impacto(g,106,CHAO_Y-8,ap(t,1.45,1.75),RA,11);numero(g,104,CHAO_Y-8,t,1.47,'26','#ecd8ff',true)}},
+{nome:'Teleporte',nv:16,tipo:'suporte',desc:'Explode em fumaça onde está, ferindo quem está perto, e reaparece longe dos inimigos.',dur:2.8,paradas:[.55],
+ draw(g,t){const A=apanha(t,[.55],16);loboEm(g,60+A.dx,CHAO_Y,{flash:A.flash,dor:A.dor,vira:t>1.5?1:-1,f:t<.4?anda(t*1.4)-1:0});
+  const some=ap(t,.45,.6),volta=ap(t,1,1.25),hx=140;
+  if(t<.6)conjura(g,36,CHAO_Y,t,.15,.55,'#c79aff',{h:{alpha:1-some}});
+  if(t>.5&&t<2.1)fumaca(g,36,CHAO_Y-7,t-.5,0,{dur:1.6,seed:35,cor:RA,n:14,tam:5,vel:22});
+  impacto(g,36,CHAO_Y-8,ap(t,.5,.85),RA,18);if(t>.5)particulas(g,36,CHAO_Y-8,t,.5,{n:24,vel:34,R:RA,grav:-10,seed:350,dur:.7,brilho:true});
+  for(let k=0;k<2;k++){const u=ap(t,.5+k*.1,.95+k*.1);if(u>0&&u<1)anelG(g,36,CHAO_Y-4,4+u*30,3+u*12,1.2,'#ecd8ff',1-u)}
+  if(t>1){for(let k=0;k<2;k++){const u=ap(t,1+k*.08,1.45+k*.08);if(u>0&&u<1)anelG(g,hx,CHAO_Y-8,16*(1-u)+2,14*(1-u)+2,1.2,'#ecd8ff',u)}
+   heroiEm(g,'mago',hx,CHAO_Y,{dir:'esq',alpha:volta});if(t<1.7)particulas(g,hx,CHAO_Y-8,t,1.05,{n:14,vel:20,R:RA,grav:-20,seed:352,dur:.6,brilho:true})}
+  numero(g,60,CHAO_Y-8,t,.57,'30','#ecd8ff',true)}},
 {nome:'Meteoro',nv:19,tipo:'area',desc:'Escurece o céu e derruba um meteoro numa área enorme.',dur:3.2,paradas:[1.5],tremor:t=>t>1.5&&t<2?3:0,
  draw(g,t){const esc=ap(t,.3,1.1)*(1-ap(t,2.4,3.1));escurece(g,esc*.5,'#2a0818');
   const W3=[[96,-2],[118,4],[140,-4]];if(t>1.5){queimado(g,118,CHAO_Y+1,20,1-ap(t,2.6,3.2));g.globalAlpha=.6*(1-ap(t,2,3));elipse(g,118,CHAO_Y,10,3,'#ff7a3a');elipse(g,118,CHAO_Y,6,2,'#ffd24a');g.globalAlpha=1}
