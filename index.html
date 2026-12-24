@@ -405,9 +405,9 @@ html.pc #jogo>.teclas{display:none}html.pc #desc{position:fixed;left:50%;bottom:
 .avQuem{display:flex;gap:8px;align-items:center}#avHeroi{display:flex;gap:8px;align-items:center}#avHeroi canvas{width:46px;height:46px;image-rendering:pixelated;border:2px solid var(--gold);border-radius:6px;background:#28305a}
 #avHeroi b,#avHeroi span{display:block;white-space:nowrap}#avHeroi b{font:700 15px/1.1 "Baloo 2",sans-serif;color:var(--gold)}#avHeroi span{font:700 12px/1.3 "Baloo 2",sans-serif;color:#c8cce0}
 .avInfo b{font:700 17px/1.1 "Baloo 2",sans-serif;color:var(--gold)}.avInfo p{margin:2px 0 0;font-size:13px;line-height:1.3}
-.avIda{display:flex;gap:8px;align-items:center}.avIda .grande{align-self:center;white-space:nowrap}
-#troca,#novaVersao,#instala{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px 14px;background:rgba(8,8,22,.93);text-align:center}
-#troca h2,#novaVersao h2,#instala h2{margin:0;font:700 clamp(20px,3.4vw,32px)/1.05 "Baloo 2",sans-serif;color:var(--gold)}#troca p,#novaVersao p,#instala p{margin:0;text-wrap:balance;max-width:60ch;min-height:2.6em;font-weight:600;line-height:1.3}
+#avChave{position:absolute;left:8px;top:8px;z-index:4;display:flex;align-items:center;gap:7px;border-color:#c8862a;background:#171b38f2;min-height:46px;padding:0 11px 0 6px;white-space:nowrap}.avMapa:has(#avEsq:not([hidden])) #avChave{left:62px}#avChave[hidden]{display:none}#avChave img{width:36px;height:36px;image-rendering:pixelated}#avChave b{color:var(--gold);font-size:17px}#avChave.certo{background:#6a3a1a;border-color:var(--gold)}.avIda{display:flex;gap:8px;align-items:center}.avIda .grande{align-self:center;white-space:nowrap}
+#sair[hidden],#adeus[hidden]{display:none}.bSaida{position:absolute;right:max(10px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:46px;height:46px;padding:0;border:2px solid #4a5490;border-radius:10px;background:#171b38e6;display:grid;place-items:center;cursor:pointer}.bSaida svg{width:26px;height:26px}.bSaida:hover{border-color:var(--gold)}#bSaiMenu{z-index:3}html #menu .menuTopo{right:calc(max(12px,env(safe-area-inset-right)) + 54px)}#palco #bCanto{display:none;z-index:8}#palco:has(>#cartas:not([hidden]),>#premio:not([hidden]),>#morte:not([hidden]),>#fim:not([hidden]),>#cEspera:not([hidden])):not(:has(>#pausa:not([hidden]))) #bCanto{display:grid}html #cidade #cd-mapa{right:calc(max(10px,env(safe-area-inset-right)) + 56px)}#cd-porta{z-index:3}#cidade.com #cd-porta{display:none}html #sair{z-index:54}html #adeus{z-index:60;background:#0a0c1a}#troca,#novaVersao,#sair,#adeus,#instala{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px 14px;background:rgba(8,8,22,.93);text-align:center}
+#troca h2,#novaVersao h2,#sair h2,#adeus h2,#instala h2{margin:0;font:700 clamp(20px,3.4vw,32px)/1.05 "Baloo 2",sans-serif;color:var(--gold)}#troca p,#novaVersao p,#sair p,#adeus p,#instala p{margin:0;text-wrap:balance;max-width:60ch;min-height:2.6em;font-weight:600;line-height:1.3}
 #novaVersao{z-index:40}
 .trRoda{display:flex;align-items:center;gap:8px;width:100%;max-width:900px}
 .trSeta{flex:none;width:44px;height:64px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--gold);font-size:18px;cursor:pointer}
@@ -416,7 +416,7 @@ html.pc #jogo>.teclas{display:none}html.pc #desc{position:fixed;left:50%;bottom:
 .trCard canvas{width:68px;height:68px;image-rendering:pixelated}.trCard b{font:700 14px/1.1 "Baloo 2",sans-serif;white-space:nowrap}.trCard small{font:700 12px/1.2 "Baloo 2",sans-serif;color:#d8dcf0}.trCard.tem small{color:#ffe27a}
 .trCard.sel{opacity:1;border-color:#ffd24a;transform:scale(1.08);box-shadow:0 0 16px rgba(255,210,74,.55)}
 @media (max-height:420px){.avPino{min-width:84px;padding:3px 7px;transform:translate(-50%,2px)}.avPino.cidade{min-height:34px}.avPino.cidade small{display:none}.avPino.cidade::before{content:"";position:absolute;inset:-6px -4px 0}.avPino b{font-size:13px}#aventura{gap:5px;padding-top:6px;padding-bottom:6px}#aventura h1{font-size:20px}#aventura .volta{min-height:38px;padding:0 10px;font-size:14px}#aventura .grande{min-height:42px;padding:0 18px}}
-@media (max-width:860px){#avVer{display:none}}
+@media (max-width:860px){.avQuem .volta{padding:0 9px}}@media (max-width:740px){#avVer{display:none}.avIda{flex-direction:column-reverse;align-items:stretch;gap:5px}.avIda .volta{min-height:34px}}
 /* introdução */
 #abertura{position:fixed;inset:0;z-index:20;background:#05060e;display:grid;place-items:center;transition:opacity .4s}#abertura[hidden]{display:none}#abertura.sai{opacity:0;pointer-events:none}
 .abQ{position:relative;width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9}#telaAb{width:100%;height:100%;display:block;image-rendering:pixelated}
@@ -498,26 +498,26 @@ html.cel #telaMenu,html.pc #telaMenu{object-fit:cover;object-position:70% 100%}
 <h1>Guardiões <span>Despertos</span></h1>
 <div class="menuBots"><button class="grande" id="bCont" hidden>Continuar</button><button class="grande" id="bNovo">Jogar</button><button class="grande" id="bCoop" hidden>Jogar com amigos</button></div>
 <div class="menuMais"><button type="button" class="bQuali"></button><button type="button" id="bIntro">Ver introdução</button><a href="classes.html">Classes e habilidades</a><button type="button" id="bInst" hidden>Instalar no celular</button></div>
-<div class="menuTopo"><p id="menuAviso" role="status" hidden></p><button type="button" class="volta bNova" hidden>Nova versão disponível: atualizar</button></div>
+<button type="button" class="bSaida" id="bSaiMenu"></button><div class="menuTopo"><p id="menuAviso" role="status" hidden></p><button type="button" class="volta bNova" hidden>Nova versão disponível: atualizar</button></div>
 <p class="menuDica soPc">Setas ou WASD andam. J ou clique ataca, K esquiva, 1 a 0 usam habilidades.</p>
 <p class="creditos">Trilha original. Instrumentos: FluidR3 GM (Frank Wen), licença <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>.</p>
 </div>
 </div>
 </section>
 <section id="escolha" aria-label="Escolha do personagem" hidden>
-<header class="aTopo"><button class="volta" id="bVolta">Menu</button><h1>Escolha seu herói</h1><span class="p1" aria-hidden="true">1P</span></header>
+<header class="aTopo"><button class="volta" id="bVolta">Voltar</button><h1>Escolha seu herói</h1><span class="p1" aria-hidden="true">1P</span></header>
 <div class="aCorpo"><div class="cls" id="classes" role="group" aria-label="Heróis"></div><p id="fichaVazia">Toque num herói</p><div id="ficha" hidden aria-live="polite"></div></div>
 </section>
 <section id="aventura" aria-label="Mapa de aventura" hidden>
 <header class="aTopo"><button class="volta" id="avVolta">Voltar</button><h1>Mapa de aventura</h1><button class="volta" id="avLivro">Livro e recursos</button></header>
-<div class="avMapa"><div id="avRola"><div id="avMundo"><canvas id="telaAv" width="440" height="150" aria-hidden="true"></canvas><div id="avLugares"></div></div></div><button type="button" class="avVira" id="avEsq" aria-label="Ver o mapa mais à esquerda" hidden></button><button type="button" class="avVira" id="avDir" aria-label="Ver o mapa mais à direita" hidden></button></div>
-<div class="avBase"><div class="avQuem"><div id="avHeroi"></div><button class="volta" id="avTroca">Trocar classe</button><button class="volta" id="avVer">Ver habilidades</button></div>
+<div class="avMapa"><button type="button" class="volta" id="avChave" hidden><img alt="" draggable="false"><span>Usar chave</span><b></b></button><div id="avRola"><div id="avMundo"><canvas id="telaAv" width="440" height="150" aria-hidden="true"></canvas><div id="avLugares"></div></div></div><button type="button" class="avVira" id="avEsq" aria-label="Ver o mapa mais à esquerda" hidden></button><button type="button" class="avVira" id="avDir" aria-label="Ver o mapa mais à direita" hidden></button></div>
+<div class="avBase"><div class="avQuem"><div id="avHeroi"></div><button class="volta" id="avTroca">Trocar classe</button><button class="volta" id="avVer">Habilidades</button></div>
 <div class="avInfo"><b id="avNome"></b><p id="avTxt" role="status"></p></div><div class="avIda"><button class="volta" id="avDeNovo" hidden>Jogar de novo</button><button class="grande" id="avIr">Partir</button></div></div>
 </section>
 <section id="cidade" aria-label="Alvorada, a cidade" hidden>
 <div id="cd-palco"><canvas id="cd-tela" role="img" aria-label="Praça de pedra com estátuas em volta de uma árvore de luz, forja, carroça do vendedor e casa do livro"></canvas><div id="cd-zona" aria-hidden="true"></div><div id="cd-anaDica" class="anaDicaV" aria-hidden="true">Toque e arraste</div><div id="cd-placas"></div><div id="cd-ana" class="anaV" hidden aria-hidden="true"><i class="base"></i><i class="seta s1"></i><i class="seta s2"></i><i class="seta s3"></i><i class="seta s4"></i><i class="pino"></i></div><button type="button" id="cd-agir" hidden><kbd>E</kbd><span id="cd-agirT"></span></button>
 <div id="cd-hud"><button type="button" id="cd-eu" aria-label="Abrir a mochila"></button><div><b id="cd-euN"></b><span class="din"><i></i><span id="cd-moedas" aria-label="Moedas">0</span></span></div><div id="cd-cinto" aria-hidden="true"></div></div>
-<button type="button" class="volta" id="cd-mapa">Mapa de aventura</button><button type="button" class="volta" id="cd-sair">Voltar à cidade</button>
+<button type="button" class="bSaida" id="cd-porta"></button><button type="button" class="volta" id="cd-mapa">Mapa de aventura</button><button type="button" class="volta" id="cd-sair">Voltar à cidade</button>
 <div id="cd-dica">Toque no chão para andar, ou em um lugar para entrar</div><div id="cd-leg" role="status" hidden></div><div id="cd-aviso" role="status" hidden></div><div id="cd-est" hidden></div>
 <div id="cd-painel" role="dialog" aria-labelledby="cd-pNome" hidden><div id="cd-cab"><div id="cd-pRosto"></div><div class="f"><b id="cd-pNome"></b><p id="cd-pFala"></p></div><button type="button" id="cd-fecha" aria-label="Fechar"></button></div><div id="cd-corpo"></div></div></div>
 <div id="cdCarrega" role="status"><b>Alvorada</b><div class="trilho"><div id="cdBarra"></div></div><small id="cdTxt"></small></div>
@@ -569,7 +569,7 @@ html.cel #telaMenu,html.pc #telaMenu{object-fit:cover;object-position:70% 100%}
 <div class="camada" id="cEspera" hidden><h2 id="ceTit"></h2><p id="ceTxt"></p><div id="ceLista"></div></div>
 <div class="camada" id="morte" hidden><h2 id="mTit"></h2><p id="mTxt"></p><dl class="stats" id="mStats"></dl><div class="pBots"><button class="grande" id="mBot"></button><button class="volta" id="mMapa" hidden>Mapa de aventura</button></div></div>
 <div id="cine" hidden><i class="lb t"></i><i class="lb b"></i><div id="cineCard" role="status"><span class="ep"></span><b></b><span class="frase"></span></div><p id="cineFala" role="status"></p><button id="cinePula" hidden>Pular</button></div>
-<div class="camada" id="pausa" hidden><h2 id="pTit">Pausa</h2><p id="pTxt" hidden>A partida continua: os inimigos seguem atacando. Se você sair, não dá para voltar a esta partida. Seu progresso fica salvo.</p><button class="grande" id="pCont">Continuar</button><div class="pBots"><button class="volta" id="pClasse">Trocar classe</button><button class="volta" id="pLivro">Livro e recursos</button><button class="volta" id="pMapa">Mapa de aventura</button><button type="button" class="volta bQuali"></button><button class="volta" id="pMenu">Sair para o menu</button><button type="button" class="volta bNova" hidden>Atualizar o jogo</button></div></div>
+<button type="button" class="bSaida" id="bCanto"></button><div class="camada" id="pausa" hidden><h2 id="pTit">Pausa</h2><p id="pTxt" hidden>A partida continua: os inimigos seguem atacando. Se você sair, não dá para voltar a esta partida. Seu progresso fica salvo.</p><button class="grande" id="pCont">Continuar</button><div class="pBots"><button class="volta" id="pClasse">Trocar classe</button><button class="volta" id="pLivro">Livro e recursos</button><button class="volta" id="pMapa">Mapa de aventura</button><button type="button" class="volta bQuali"></button><button class="volta" id="pMenu">Sair para o menu</button><button type="button" class="volta bFecha">Fechar o jogo</button><button type="button" class="volta bNova" hidden>Atualizar o jogo</button></div></div>
 <div id="ctl"><div id="zonaAna" aria-hidden="true"></div><div id="anaDica" class="anaDicaV" aria-hidden="true">Toque e arraste</div><div id="ana" class="anaV" hidden aria-hidden="true"><i class="base"></i><i class="seta s1"></i><i class="seta s2"></i><i class="seta s3"></i><i class="seta s4"></i><i class="pino" id="anaPino"></i></div>
 <button class="bt pausaBt" id="bPausa" aria-label="Pausar"></button>
 <div id="dirCtl"><div id="arco"></div><button class="bt rola" id="bRola" aria-label="Esquiva"></button><button class="bt atk" id="bAtk" aria-label="Ataque"></button></div></div>
@@ -593,6 +593,8 @@ html.cel #telaMenu,html.pc #telaMenu{object-fit:cover;object-position:70% 100%}
 <div id="carrega" hidden role="status"><b>Preparando a aventura</b><div class="trilho"><div id="carregaBarra"></div></div><small>Preparando mapa, heróis e trilha</small></div>
 <div id="troca" role="dialog" aria-label="Trocar classe" hidden><h2>Trocar classe</h2><div class="trRoda"><button type="button" id="trEsq" class="trSeta" aria-label="Classe anterior">&#9664;</button><div id="trLista"></div><button type="button" id="trDir" class="trSeta" aria-label="Próxima classe">&#9654;</button></div><p id="trTxt" role="status"></p><div class="pBots"><button type="button" class="volta" id="trNao">Cancelar</button><button type="button" class="grande" id="trSim"></button></div></div>
 <div id="instala" role="dialog" aria-labelledby="iTit" hidden><h2 id="iTit">Instalar no iPhone</h2><ol data-p="android" hidden><li>Abra este endereço no Chrome.</li><li>Toque nos três pontinhos, no canto de cima.</li><li>Escolha Instalar aplicativo ou Adicionar à tela inicial.</li></ol><ol data-p="iphone"><li>Abra este endereço no Safari.</li><li>Toque em Compartilhar, o quadrado com a seta para cima.</li><li>Escolha Adicionar à Tela de Início.</li></ol><p>O jogo instalado guarda um progresso próprio: o que você já fez aqui continua só aqui no navegador.</p><div class="pBots"><button type="button" class="volta" id="iJa">Já instalei</button><button type="button" class="grande" id="iFecha">Entendi</button></div></div>
+<div id="sair" role="alertdialog" aria-labelledby="sTit" aria-describedby="sTxt" hidden><h2 id="sTit">Sair do jogo?</h2><p id="sTxt"></p><div class="pBots"><button type="button" class="volta" id="sNao">Ficar no jogo</button><button type="button" class="volta" id="sMenu">Ir para o menu</button><button type="button" class="grande" id="sSim">Fechar o jogo</button></div></div>
+<div id="adeus" role="dialog" aria-labelledby="aTit" aria-describedby="aTxt" hidden><h2 id="aTit">Tudo salvo. Até a próxima!</h2><p id="aTxt"></p><button type="button" class="volta" id="aVolta">Voltar ao jogo</button></div>
 <div id="novaVersao" role="alertdialog" aria-labelledby="nTit" aria-describedby="nTxt" hidden><h2 id="nTit">Atualizar o jogo?</h2><p id="nTxt"></p><div class="pBots"><button type="button" class="volta" id="nDepois">Depois</button><button type="button" class="grande" id="nSim">Atualizar agora</button></div></div>
 <button id="cheia" type="button" hidden><span class="fone" aria-hidden="true"></span><b>Toque para jogar</b><small>O jogo roda em tela cheia, com o celular deitado.</small></button>
 <section id="abertura" tabindex="-1" aria-label="Introdução" hidden>
@@ -1230,7 +1232,7 @@ function desenhaPortal(g,x,y,t,o={}){const ru=o.runas||0,ab=o.aberto||0,X0=Math.
 
 // ---------- Fase 1: constantes da sala e estado que o motor usa ----------
 // versão de cada arquivo carregado à parte, escrita por build.py: a página nova nunca usa um arquivo antigo guardado no aparelho
-const ARQ_VER={"alquimista": "4f1f5f3a", "arconte": "1cfe10d3", "bardo": "9b09f32f", "cronomante": "48efe445", "dragao": "9da561a9", "duelista": "66360751", "engenhoqueiro": "385636de", "estoico": "e1ee80c5", "monge": "ef139a1a", "sentinela": "872ccfa8", "vampiro": "8a16bc95", "cidade": "1f11fbef", "abertura": "1dc12023", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e"};
+const ARQ_VER={"alquimista": "4f1f5f3a", "arconte": "1cfe10d3", "bardo": "9b09f32f", "cronomante": "48efe445", "dragao": "9da561a9", "duelista": "66360751", "engenhoqueiro": "385636de", "estoico": "e1ee80c5", "monge": "ef139a1a", "sentinela": "872ccfa8", "vampiro": "8a16bc95", "cidade": "efffa976", "abertura": "1dc12023", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e"};
 let VW=320;const VH=180,AW=560,AH=340,X0=24,X1=AW-24,Y0=40,Y1=AH-18,KY=1.7;
 const cv=document.getElementById('tela');let G=cv.getContext('2d');G.imageSmoothingEnabled=false;
 const uma=(S,e)=>S.has(e)?false:(S.add(e),true);
@@ -3267,6 +3269,8 @@ const garra=(I,x,y,s,cs)=>I.cam(K_,()=>{for(let i=0;i<=16;i++){const u=i/16,w=3*
 const pano=(I,cs)=>I.cam(K_,()=>{for(let y=5;y<20;y++)for(let x=4;x<20;x++){if(y>16&&(x*5+y)%7<3)continue;if(y>18&&x%3)continue;const v=Math.sin(x*.9+y*.15);I.p(x+Math.round(Math.sin(y*.5)),y,cs[v>.5?0:v>-.2?1:2])}});
 const olhoB=(I,ir,br='#fff6f0')=>I.cam(K_,()=>{I.bola(12,12,8,8,[br,br,'#d8ccd8','#a898b0']);I.bola(13,12,4.4,4.4,ir);I.r(12,11,3,3,'#140c1e');I.p(12,11,'#ffffff');for(const [a,b] of [[5,14],[6,16],[7,17]])I.p(a,b,'#c84a5a')});
 const haste=(I,y0,cs=MAD)=>I.haste(5,21,16,y0,2.2,2,cs);
+// chave antiga na diagonal: argola com uma pedra no meio, haste torneada e dentes; cada mapa tem metal, pedra e dentes próprios
+const chaveI=(I,cs,pe,tp)=>{I.cam(K_,()=>{I.haste(11,11,20.5,20.5,2.6,2.6,cs);const D=[[[15.5,3.4],[19,3.4]],[[14.5,2.6],[17,4],[19.6,2.6]],[[16,4.4],[19.4,2.4]]][tp];for(const [x,l] of D)I.haste(x,x,x+l,x-l,2,2,cs);for(let r=6.4;r>3.6;r-=.5)I.arco(8,8,r,r,0,6.3,r>5.8?cs[2]:r>4.6?cs[1]:cs[2]);I.arco(8,8,6,6,2.6,4.9,cs[0]);I.arco(12.5,12.5,1.6,1.6,0,6.3,cs[0]);if(tp===0)for(const [a,b] of [[8,1],[1,8]])I.p(a,b,cs[0]);if(tp===1)for(const [a,b] of [[3,3],[8,1],[1,8]])I.r(a-1,b-1,2,2,cs[1]);if(tp===2)I.arco(4,4,2.4,2.4,2,6,cs[1])});I.bola(8,8,2.7,2.7,pe);I.p(7,7,'#ffffff');I.brilho(19,5,'#ffffff',pe[1])};
 const DES={
  moeda:I=>I.cam(K_,()=>{I.bola(12,12,8,8.4,OURO);I.arco(12,12,5.4,5.8,0,6.3,OURO[2]);for(const [a,b] of [[12,8],[11,9],[12,9],[13,9],[10,11],[11,11],[12,11],[13,11],[14,11],[12,13],[12,15]])I.p(a,b,OURO[3]);I.p(8,8,'#ffffff')}),
  pelo:I=>tufo(I,PEL),presa:I=>garra(I,8,5,1,OSSO),garganta:I=>I.cam(K_,()=>{for(let i=0;i<5;i++){I.r(6+i,4+i*3,11,2,SANG[1]);I.r(6+i,5+i*3,11,1,SANG[2]);I.p(6+i,4+i*3,SANG[0])}I.arco(19,8,2,4,-1.3,1.3,'#ffc0b8');I.arco(21,8,2,6,-1.3,1.3,'#ff8a8a')}),
@@ -3278,6 +3282,7 @@ const DES={
  seda:I=>novelo(I,SED),espinho:I=>I.cam(K_,()=>{for(let i=0;i<5;i++)I.haste(4+i*4,18,3+i*4.4,8-(i===2?5:i%2?1:0),3,.5,['#f0b0c0','#a04a6a','#5a2040']);I.r(3,17,18,4,'#5a2040');I.r(3,17,18,1,'#c87a9a')}),olhoex:I=>olhoB(I,['#ffe8a0','#ff9a3a','#b8401a']),coracao:I=>{I.cam(K_,()=>{I.bola(9,10,5,5,SANG);I.bola(15,10,5,5,SANG);I.poly([[4,12],[20,12],[12,21]],SANG[2])});for(const [a,b,c,d] of [[4,8,18,15],[6,15,19,7],[8,5,15,18]])I.l(a,b,c,d,'#fff0f0')},
  couro:I=>I.cam(K_,()=>{I.poly([[4,5],[10,7],[17,4],[20,11],[18,20],[10,18],[4,20],[6,12]],O.grad(COU,4,4,20,20));for(const [a,b] of [[9,10],[14,9],[12,14],[16,15],[8,16]]){I.r(a,b,2,2,COU[0]);I.p(a+1,b+1,COU[3])}}),lingua:I=>I.cam(K_,()=>{for(let i=0;i<18;i++){const x=12+Math.sin(i*.8)*4;I.r(x-2,3+i,4,2,i%5<3?'#e06a8a':'#a83a5a');I.p(x-2,3+i,'#ffb0c0')}}),luar:I=>I.frasco(12,13,7,['#ffffff','#a8c8ff','#4a6ac8']),lua:I=>{I.fundo&&0;I.lua(12,12,9,['#ffffff','#e8f0ff','#a8b8e8'],.4);I.brilho(18,6,'#ffffff','#a8c8ff')},
  manto:I=>pano(I,VEU),agua:I=>I.gota(12,14,6,['#ffffff','#8ad8e8','#3a86a8','#1c4460']),foice:I=>I.cam(K_,()=>{I.arco(8,18,13,14,-1.7,-.1,'#ffffff');I.arco(8,18,12,13,-1.7,-.1,'#b8d0dc');I.arco(8,18,11,12,-1.65,-.15,'#6a8494')}),rosto:I=>I.cam(K_,()=>{I.bola(12,12,7,9,['#ffffff','#e0e8ec','#a8b8c4','#6a7c8c']);I.arco(9,11,1.6,1,0,3.1,'#4a5a6a');I.arco(15,11,1.6,1,0,3.1,'#4a5a6a')}),
+ ch_bosque:I=>chaveI(I,['#f4fff0','#b8c8c0','#7a9088','#3e5450'],['#d8ffb0','#5ac05a','#22703a'],0),ch_outono:I=>chaveI(I,['#ffe0b8','#e09048','#a85428','#5e2a1a'],['#fff0a0','#ffa03a','#c84a1a'],1),ch_brejo:I=>chaveI(I,['#d8f0f0','#6ab0b0','#34707c','#1e3e50'],['#e0fff0','#5ae8c0','#1a8a88'],2),
  cura:I=>{I.frasco(12,13,7.4,['#ffb0b0','#ff4a5a','#a01838']);I.r(11,12,3,1,'#ffffff')},pforca:I=>{I.frasco(12,13,7.4,['#ffe08a','#ff8a2a','#a83a18']);I.m(9,11,['..a.','.ab.','abbb','.bb.'],{a:'#fff6c0',b:'#ffd84a'})},casca:I=>{I.garrafa(12,4,['#c8a878','#a8743e','#6a4226','#3a2416']);I.r(10,13,5,2,'#5a9a48')},sorte:I=>{I.garrafa(12,4,['#e8ffb0','#8ae05a','#3c9a3a','#1c5a2c']);I.p(12,12,'#1c5a2c')},folego:I=>{I.garrafa(12,4,['#f0f8ff','#8ad4ff','#3a7ac0','#1c3a78'])},fenix:I=>{I.boom(12,13,11,10,['#ffb13a','#d83a18','#5e1420']);I.frasco(12,14,6.4,['#fffbe0','#ffc23a','#e8501a'])}};
 // as 18 formas da arma da Guardiã
 const ARMA={barbaro:I=>I.machado(4,21,18,4,8,LU,K_,1),paladino:I=>I.espada(4,20,20,3,4.4,LU,OURO),cacador:I=>{I.cam(K_,()=>{for(let i=0;i<=30;i++){const a=-1.25+i/30*2.5,X=5+Math.cos(a)*13,Y=12+Math.sin(a)*10.6;I.r(X,Y,2,2,LU[i<10?0:i<20?1:2])}I.r(17,10,3,5,MAD[1])});I.l(9,2,9,22,'#e8ecff');I.flecha(4,12,21,12,LU,['#9fb0e0','#7a90e0','#56659c'])},
@@ -3740,10 +3745,10 @@ function zeraHeroi(cl){VELA_USOU.clear();LACO_F=null;HE.teN=HE.luzN=HE.ecoN=0;HE
 // vida máxima: a conta exata fica em HE.vb e só o que aparece é arredondado, para dar o mesmo número jogando ou voltando ao jogo
 function vidaX(k){HE.vb*=k;HE.max=Math.round(HE.vb)}
 const vidaNv=n=>1+.02*(n-1); // cada nível soma 2% da vida inicial
-function novoJogo(cl,mp='bosque',prog=ENSAIO?null:progresso(cl)){cineLimpa();RESS=3;FORA=null;SORTE=null;abates=0;mortes=0;tempo=0;T0=0;LUA=0;for(const id in SALAS){const s=SALAS[id];s.visto=0;s.limpa=0;s.ativa=0;s.fonteUsada=0;s.boss=null;s.mem=null;s.lutoT=0}if(COOP.on)lutaZera();
+function novoJogo(cl,mp='bosque',prog=ENSAIO?null:progresso(cl),chave=0){cineLimpa();RESS=3;FORA=null;SORTE=null;abates=0;mortes=0;tempo=0;T0=0;LUA=0;for(const id in SALAS){const s=SALAS[id];s.visto=0;s.limpa=0;s.ativa=0;s.fonteUsada=0;s.boss=null;s.mem=null;s.lutoT=0}if(COOP.on)lutaZera();
  Object.assign(PST,{runas:0,aberto:0,fase:'off',suga:0});
  for(const id of ['escolha','menu','aventura','troca'])$(id).hidden=true;$('jogo').hidden=false;for(const id of ['cartas','morte','fim','pausa'])$(id).hidden=true;$('chefe').hidden=true;
- zeraHeroi(cl);SALA=null;entraSala(MAPAS[mp].ini,MAPAS[mp].lado);vesteProgresso(prog);montaHab();PAUSA=false;banner(MAPAS[mp].n,COOP.on?'Lutem juntos: as hordas são maiores.':MAPAS[mp].dica);guardaJornada();if(COOP.on){coopComecou();PAUSA=coopPausa()}$('palco').scrollIntoView({block:'nearest'})}
+ zeraHeroi(cl);SALA=null;if(chave)entraSala(arenaDe(mp).id,ladoArena(arenaDe(mp)));else entraSala(MAPAS[mp].ini,MAPAS[mp].lado);vesteProgresso(prog);montaHab();PAUSA=false;if(!chave)banner(MAPAS[mp].n,COOP.on?'Lutem juntos: as hordas são maiores.':MAPAS[mp].dica);guardaJornada();if(COOP.on){coopComecou();PAUSA=coopPausa()}$('palco').scrollIntoView({block:'nearest'})}
 function posiciona(lado){if(lado==='cama')return OUTN.chegaNaCama();if(lado==='sonho'){HE.x=AW/2;HE.y=AH/2+56;HE.ang=-Math.PI/2;return}if(lado==='baixo'){HE.x=AW/2;HE.y=Y1-12}else if(lado==='cima'){HE.x=AW/2;HE.y=Y0+12}else if(lado==='esq'){HE.x=X0+12;HE.y=AH/2}else{HE.x=X1-12;HE.y=AH/2}HE.ang={baixo:-Math.PI/2,cima:Math.PI/2,esq:0,dir:Math.PI}[lado]}
 function entraSala(id,lado){const s=SALAS[id];furiaZera();if(SALA&&SALA!==s){$('chefe').hidden=true;$('falaJogo').classList.remove('mostra')}if(s.sonho&&FORA===null){FORA=RESS;RESS=3}else if(!s.sonho&&FORA!==null){RESS=FORA;FORA=null}if(s.chefe&&!SEM_DESENHO)furiaBorda();$('npcFala').hidden=true;if(SALA&&SALA.mp!==s.mp&&!s.visto&&!s.sonho&&!SALA.sonho){RESS=3;Object.assign(PST,{runas:0,aberto:0,fase:'off',suga:0});banner(MAPAS[s.mp].n,'Ressurreições renovadas.')}SALA=s;s.visto=1;if(s.paz&&!s.limpa)s.limpa=1;if(s.out)OUTN.entra(s);if(!s.chao)s.chao=chaoSala(s);posiciona(lado);if(COOP.on){coopEspalha(lado);lutaSala()}
  entregaTudo();s.saques=0;IN=[];PJ=[];ARMAD=[];EF=[];PT=[];NUM=[];AGENDA=[];ESC=[];RASTRO=[];if(s.trava&&s.limpa&&PST.fase!=='suga')Object.assign(PST,{fase:'aberto',aberto:1});HE.dash=null;HE.salto=null;HE.rola=0;HE.trava=HE.ergue=HE.giro=HE.z=0;HE.kx=HE.ky=0;LUA=0;
@@ -3995,7 +4000,7 @@ function hordasHud(){const s=SALA;if(!s)return;let tit,sub,k;
 // ---------- menu inicial ----------
 $('telaMenu').width=INICIO.largura;$('telaMenu').height=INICIO.altura;const GM=$('telaMenu').getContext('2d');GM.imageSmoothingEnabled=false;let tMenu=0,antMenu=performance.now();
 function mostraMenu(){anotaFora();if(COOP.sala)coopSai();for(const id of ['jogo','escolha','coop','aventura','troca','cidade'])$(id).hidden=true;$('menu').hidden=false;$('chefe').hidden=true;poeMenu();setTimeout(()=>$($('bCont').hidden?'bNovo':'bCont').focus(),30);setTimeout(abTalvez,60);requestAnimationFrame(loopMenu)}
-function loopMenu(ag){if($('menu').hidden)return;if(pulaQuadro(ag,antMenu))return requestAnimationFrame(loopMenu);const dt=Math.max(0,Math.min(.05,(ag-antMenu)/1000));antMenu=ag;if(AB)return requestAnimationFrame(loopMenu);tMenu+=dt;TEMPO=tMenu;
+function loopMenu(ag){if($('menu').hidden)return;if(pulaQuadro(ag,antMenu))return requestAnimationFrame(loopMenu);const dt=Math.max(0,Math.min(.05,(ag-antMenu)/1000));antMenu=ag;if(AB||FECHOU)return requestAnimationFrame(loopMenu);tMenu+=dt;TEMPO=tMenu;
  INICIO.desenha(GM,tMenu,dt);requestAnimationFrame(loopMenu)}
 $('bNovo').addEventListener('click',()=>{liga();if(temJornada())return abreAventura(ultimaClasse());$('menu').hidden=true;$('escolha').hidden=false;$('ficha').hidden=true;$('fichaVazia').hidden=false;montaEscolha();setTimeout(()=>{const b=$('classes').querySelector('button');b&&b.focus()},30)});
 $('bVolta').addEventListener('click',()=>COOP.sala?coopLobby():temJornada()?abreAventura(ultimaClasse()):mostraMenu());
@@ -4108,7 +4113,7 @@ function cineZoom(){const c=CINE;if(!c||!c.foco)return;const F=c.foco;let i=0;wh
 function cineCam(){const c=CINE,hx=clamp(HE.x-VW/2,0,AW-VW),hy=camY(),bx=clamp(c.P.x-VW/2,0,AW-VW),by=clamp(c.P.y-VH/2+10-(c.alto||0),0,AH-VH);CAM.x=Math.round(hx+(bx-hx)*c.cam);CAM.y=Math.round(hy+(by-hy)*c.cam)}
 function cineFim(){const c=CINE;if(!c)return;for(const ev of c.ev)if(!ev.ok){ev.ok=1;ev.fn()}CINE=null;if(c.e){c.e.pausa=.5;for(const e of IN)if(e.gem===1)e.pausa=1.1;$('chefe').hidden=!!c.e.morto}
  document.documentElement.classList.remove('emCine');$('cine').className='sai';setTimeout(()=>{if(!CINE)$('cine').hidden=true},500)}
-function cinePula(){const c=CINE;if(!c)return;ESC=[];if(c.t<c.rev+.1){c.t=c.rev+.1}else c.t=c.dur-.81}
+function cinePula(){const c=CINE;if(!c)return;ESC=[];if(c.t<c.rev+.1){c.t=c.rev+.1}else c.t=Math.max(c.t,c.dur-.81)} // toques seguidos não podem fazer a cena voltar
 $('cinePula').addEventListener('click',()=>{if(!CINE)return;if(COOP.on)Rede.envia({k:'pula'});cinePula()});
 // sair no meio da apresentação não pode deixá-la rodando na próxima partida
 function cineLimpa(){if(!CINE)return;CINE=null;cavCala();document.documentElement.classList.remove('emCine');$('cine').hidden=true}
@@ -7868,7 +7873,7 @@ $('pMenu').addEventListener('click',()=>{$('pausa').hidden=true;voltaInicio()});
 
 // tela cheia, paisagem e tela sempre acesa
 let trava=null;
-async function acendeTela(){try{if('wakeLock' in navigator&&!trava){trava=await navigator.wakeLock.request('screen');trava.addEventListener('release',()=>{trava=null})}}catch(e){trava=null}}
+async function acendeTela(){if(FECHOU)return;try{if('wakeLock' in navigator&&!trava){trava=await navigator.wakeLock.request('screen');trava.addEventListener('release',()=>{trava=null})}}catch(e){trava=null}}
 async function telaCheia(){if(!CEL)return;try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)await d.requestFullscreen({navigationUI:'hide'})}catch(e){}try{screen.orientation&&screen.orientation.lock&&await screen.orientation.lock('landscape')}catch(e){}acendeTela()}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){acendeTela()}else pausaCel()});
 for(const ev of ['pointerdown','touchend'])addEventListener(ev,()=>{if(CEL&&!trava)acendeTela()},{passive:true});
@@ -7878,7 +7883,7 @@ $('bNovo').addEventListener('click',telaCheia);
 const instalado=()=>matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone===true;
 const podeCheia=()=>CEL&&!!document.documentElement.requestFullscreen&&!instalado();
 function confereCheia(){const fora=podeCheia()&&!document.fullscreenElement;$('cheia').hidden=!fora;if(fora)pausaCel()}
-document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#bInst2,#instala'))return;if(podeCheia()&&!document.fullscreenElement)telaCheia()},true);
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#bInst2,#instala,#sair,#adeus'))return;if(podeCheia()&&!document.fullscreenElement)telaCheia()},true);
 document.addEventListener('fullscreenchange',()=>{confereCheia();if(document.fullscreenElement)try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}});
 $('cheia').addEventListener('click',()=>telaCheia().then(confereCheia));setTimeout(confereCheia,0);$('escolha').addEventListener('click',e=>{if(e.target.closest('.grande'))telaCheia()});
 
@@ -7944,7 +7949,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='617166a0';
+const VERSAO_COOP='110ae67a';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
@@ -7969,12 +7974,13 @@ function coopMostra(){if(!COOP.sala||!Rede.eu)return;const box=$('cJogs');box.te
  if(coopEmJogo()){b.textContent='Partida em andamento';b.disabled=true;$('cDica').textContent='A partida já começou com outro grupo. Escolha seu herói e espere aqui: você entra na próxima.'}
  else if(Rede.anfitriao){b.textContent='Começar';b.disabled=!coopTodos();$('cDica').textContent=js.length<2?'Passe o código para seus amigos. Todos precisam estar no mesmo Wi-Fi.':coopTodos()?'Todos prontos.':emT.length?'Esperando a troca de itens terminar.':'Esperando todos escolherem o herói e tocarem em Pronto.'}
  else{b.textContent=eu.pronto?'Cancelar pronto':'Pronto';b.disabled=!eu.cl;$('cDica').textContent=eu.pronto?'Esperando o anfitrião começar.':'Escolha seu herói e toque em Pronto.'}}
-function coopInicia(){tcCai('A partida começou.');tcMostra(false);COOP.on=true;COOP.vazio=false;COOP.am={};for(const j of Rede.jogadores()){const q=COOP.quem[j.id];if(!q||!q.cl)continue;clsPede(q.cl);if(!COOP.entrando)q.joga=true}$('coop').hidden=true;$('escolha').hidden=true;const mp=MAPAS[COOP.mp]?COOP.mp:'bosque';preparaJogo(euCoop().cl,()=>novoJogo(euCoop().cl,mp),undefined,mp)}
+function coopInicia(){tcCai('A partida começou.');tcMostra(false);COOP.on=true;COOP.vazio=false;COOP.am={};for(const j of Rede.jogadores()){const q=COOP.quem[j.id];if(!q||!q.cl)continue;clsPede(q.cl);if(!COOP.entrando)q.joga=true}$('coop').hidden=true;$('escolha').hidden=true;const mp=MAPAS[COOP.mp]?COOP.mp:'bosque',ch=COOP.ch;COOP.ch=0;preparaJogo(euCoop().cl,()=>novoJogo(euCoop().cl,mp,undefined,ch),undefined,mp)}
 // o anfitrião escolhe o mapa entre os que a classe dele já abriu; os amigos acompanham com qualquer classe
-function coopComeca(mp){if(!coopTodos())return coopLobby();COOP.mp=mp;COOP.run=Math.random().toString(36).slice(2,10);Rede.envia({k:'comeca',run:COOP.run,mp});coopInicia()}
+// só o anfitrião gasta a chave, e só depois de confirmar que todos estão prontos
+function coopComeca(mp,chave){if(!coopTodos())return coopLobby();COOP.ch=chave&&gastaChave(euCoop().cl,mp)?1:0;COOP.mp=mp;COOP.run=Math.random().toString(36).slice(2,10);Rede.envia({k:'comeca',run:COOP.run,mp,ch:COOP.ch});coopInicia()}
 function coopSai(){tcCai('Você saiu da sala.');tcMostra(false);if(COOP.on){coopGuardaPerfil();guardaJornada()}COOP.entrando=COOP.troca=false;COOP.hostFora=false;LT.cartas=null;$('cFaixa').hidden=$('cEspera').hidden=$('cartas').hidden=true;$('tCarta').textContent='';COOP.on=COOP.sala=COOP.vazio=false;COOP.am={};COOP.pj=[];$('amigos').textContent='';document.documentElement.classList.remove('emCoop');Rede.fechar()}
 // chamado no fim de novoJogo: cada um começa num ponto
-function coopComecou(){const js=Rede.jogadores().map(j=>j.id).sort(),i=js.indexOf(Rede.eu.id);const d=(i-(js.length-1)/2)*30;if(MAPAS[SALA.mp].lado==='baixo'){HE.x=AW/2+d;HE.y=Y1-14}else{HE.x=X0+30;HE.y=AH/2+d}document.documentElement.classList.add('emCoop');
+function coopComecou(){const js=Rede.jogadores().map(j=>j.id).sort(),i=js.indexOf(Rede.eu.id);const d=(i-(js.length-1)/2)*30;if((SALA.trava?ladoArena(SALA):MAPAS[SALA.mp].lado)==='baixo'){HE.x=AW/2+d;HE.y=Y1-14}else{HE.x=X0+30;HE.y=AH/2+d}document.documentElement.classList.add('emCoop');
  const box=$('amigos');box.textContent='';if(COOP.entrando){coopPedeEntrada();return}for(const id of js)if(id!==Rede.eu.id)coopEtiqueta(id)}
 function coopEtiqueta(id){const j=Rede.jogadores().find(x=>x.id===id),d=document.createElement('div');d.className='amigo';d.hidden=true;d.style.setProperty('--jog',COR_JOG[id]);d.innerHTML='<i class="ponta"></i><b></b><span class="vd"><i></i></span><small></small>';d.querySelector('b').textContent=j?j.nome:'';$('amigos').append(d);
  COOP.am[id]={id,b:[],dif:Infinity,el:d,ponta:d.querySelector('.ponta'),vd:d.querySelector('.vd i'),hab:d.querySelector('small'),habT:0}}
@@ -8012,7 +8018,7 @@ Rede.on('rapido',(d,de)=>{if(d.k==='h'&&COOP.on&&!COOP.am[de])coopChegou(de);con
  else if(d.k==='pj'&&d.sala===SALA.id&&COOP.pj.length<120)COOP.pj.push(Object.assign({t:0,dist:0},d))});
 Rede.on('msg',(d,de)=>{if(!COOP.sala)return;
  if(d.k==='quem'){COOP.quem[de]=d.v;if(COOP.on&&d.v&&d.v.cl)clsPede(d.v.cl);coopMostra()}
- else if(d.k==='comeca'&&de===Rede.dono&&!COOP.on){COOP.run=d.run;COOP.mp=d.mp;$('troca').hidden=true;coopInicia()}
+ else if(d.k==='comeca'&&de===Rede.dono&&!COOP.on){COOP.run=d.run;COOP.mp=d.mp;COOP.ch=d.ch?1:0;$('troca').hidden=true;coopInicia()}
  else if(d.k==='hab'&&COOP.on){const a=COOP.am[de];if(!a||!SALA||d.sala!==SALA.id)return;a.hab.textContent=d.n;a.habT=performance.now()+1100;const c=COR_CL[(COOP.quem[de]||{}).cl]||'#ffffff';anel(d.x,d.y,4,34,.45,c,2,0);faiscas(d.x,d.y-8,10,['#ffffff',c,c],50,20,8)}});
 Rede.on('entrou',j=>{if(!COOP.sala)return;delete LT.ack[j.id];coopConta();if(COOP.on)mostraNome(j.nome+' entrou na sala')});
 Rede.on('saiu',j=>{if(!COOP.sala)return;delete COOP.quem[j.id];if(LT.cartas)delete LT.cartas.feito[j.id];const a=COOP.am[j.id];if(a){a.el.remove();delete COOP.am[j.id]}if(COOP.on)banner(j.nome+' saiu','');else{coopAviso(j.nome+' saiu da sala.');coopMostra()}});
@@ -8021,7 +8027,7 @@ Rede.on('fora',(j,v)=>{const a=COOP.am[j.id];if(a)a.fora=v;if(COOP.on)mostraNome
 // ---------- botões ----------
 $('bCoop').hidden=false;
 $('bCoop').addEventListener('click',()=>{liga();telaCheia();coopAbre()});
-$('cVolta').addEventListener('click',mostraMenu);
+$('cVolta').addEventListener('click',()=>COOP.sala?pedeSair():mostraMenu());
 $('cCria').addEventListener('click',()=>coopTenta(o=>Rede.criar(o)));
 $('cEntra').addEventListener('submit',e=>{e.preventDefault();$('cCodigo').blur();const c=$('cCodigo').value.toUpperCase().replace(/[^A-Z]/g,'');coopTenta(async o=>{await Rede.entrar(c,o);return c})});
 $('cHeroi').addEventListener('click',()=>{euCoop().pronto=false;coopConta();$('coop').hidden=true;$('escolha').hidden=false;$('ficha').hidden=!euCoop().cl;$('fichaVazia').hidden=!!euCoop().cl;montaEscolha()});
@@ -8414,16 +8420,16 @@ const LUG_CID=[31,136];
 const LUGARES={bosque:[68,96],outono:[164,62],brejo:[252,112]};
 const partidaEm=(cl,mp)=>AV.coop?null:partidaDe(cl,mp);
 function some3(...ids){for(const id of ids)$(id).hidden=true}
-function abreAventura(cl,coop=0){anotaFora();if(!HAB[cl])cl='barbaro';AV.cl=cl;AV.coop=coop;some3('menu','escolha','jogo','coop','fim','morte','pausa','cidade');$('aventura').hidden=false;const g=!coop&&partidaGuardada(cl),l=mapasDe(cl);AV.mp=g&&l.includes(SALAS[g.sala].mp)?SALAS[g.sala].mp:l[l.length-1];montaAventura();requestAnimationFrame(loopAventura);setTimeout(()=>$('avIr').focus(),30)}
+function abreAventura(cl,coop=0){anotaFora();if(!HAB[cl])cl='barbaro';AV.cl=cl;AV.coop=coop;CHV_CERTO='';some3('menu','escolha','jogo','coop','fim','morte','pausa','cidade');$('aventura').hidden=false;const g=!coop&&partidaGuardada(cl),l=mapasDe(cl);AV.mp=g&&l.includes(SALAS[g.sala].mp)?SALAS[g.sala].mp:l[l.length-1];montaAventura();requestAnimationFrame(loopAventura);setTimeout(()=>$('avIr').focus(),30)}
 function montaAventura(){const cl=AV.cl,p=progresso(cl),box=$('avLugares');box.innerHTML='';
  const h=$('avHeroi');h.innerHTML='';const t=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=EVO[cl][(p||{}).tier||0];s.textContent='Nível '+nivelDe(cl)+(p?'':' · começando agora');t.append(b,s);h.append(rosto(cl,48),t);
  for(const id in MAPAS){const m=MAPAS[id],ab=aberto(cl,id),b=document.createElement('button');b.type='button';b.className='avPino'+(ab?'':' trava')+(id===AV.mp?' sel':'')+(venceu(cl,id)?' venc':'');b.style.left=LUGARES[id][0]/AW2*100+'%';b.style.top=LUGARES[id][1]/AH2*100+'%';b.setAttribute('aria-pressed',String(id===AV.mp));
-  const n=document.createElement('b'),q=document.createElement('small');n.textContent=ab?m.n:'Bloqueado';q.textContent=ab?venceu(cl,id)?'Vencido':'Nível '+m.niv+' ou mais':'Vença: '+MAPAS[m.req].n;b.append(n,q);b.addEventListener('click',()=>{if(!ab){$('avTxt').textContent=trancado(id);return}AV.mp=id; montaAventura()});box.append(b)}
+  const n=document.createElement('b'),q=document.createElement('small');n.textContent=ab?m.n:'Bloqueado';q.textContent=ab?venceu(cl,id)?'Vencido':'Nível '+m.niv+' ou mais':'Vença: '+MAPAS[m.req].n;b.append(n,q);b.addEventListener('click',()=>{if(!ab){$('avTxt').textContent=trancado(id);return}AV.mp=id;CHV_CERTO='';montaAventura()});box.append(b)}
  if(!AV.coop){const b=document.createElement('button'),n=document.createElement('b'),q=document.createElement('small');b.type='button';b.className='avPino cidade';b.id='avCidade';b.style.left=LUG_CID[0]/AW2*100+'%';n.textContent='Alvorada';q.textContent='Entrar na cidade';b.append(n,q);b.addEventListener('click',()=>{liga();telaCheia();abreCidade(AV.cl)});box.append(b)}
  // a base guarda o espaço do destino com mais texto: assim o mapa não muda de tamanho ao escolher outro
  const base=document.querySelector('.avBase');base.style.minHeight='';let alto=0;for(const id in MAPAS){poeDestino(id,mapasDe(cl).includes(id));alto=Math.max(alto,base.getBoundingClientRect().height)}base.style.minHeight=Math.ceil(alto)+'px';poeDestino(AV.mp,1);mostraLugar()}
 const trancado=id=>'Caminho fechado. Vença antes, com esta classe: '+MAPAS[MAPAS[id].req].n+'.';
-function poeDestino(id,ab){const cl=AV.cl,m=MAPAS[id],g=ab&&partidaEm(cl,id);$('avNome').textContent=m.n;$('avTxt').textContent=g?'Você parou em: '+SALAS[g.sala].nome+'.':ab?m.txt:trancado(id);$('avIr').textContent=g?'Continuar':AV.coop?'Começar':'Partir';$('avDeNovo').hidden=!g||!venceu(cl,id);$('avTroca').hidden=!!AV.coop}
+function poeDestino(id,ab){const cl=AV.cl,m=MAPAS[id],g=ab&&partidaEm(cl,id);$('avNome').textContent=m.n;$('avTxt').textContent=g?'Você parou em: '+SALAS[g.sala].nome+'.':ab?m.txt:trancado(id);$('avIr').textContent=g?'Continuar':AV.coop?'Começar':'Partir';$('avDeNovo').hidden=!g||!venceu(cl,id);$('avTroca').hidden=!!AV.coop;poeChave(cl,id,ab)}
 addEventListener('resize',()=>{if(!$('aventura').hidden)montaAventura()});
 function comecaCom(cl){if(!temJornada())return preparaJogo(cl);abreAventura(cl)}
 $('avIr').addEventListener('click',()=>{liga();telaCheia();if(AV.coop){$('aventura').hidden=true;return coopComeca(AV.mp)}const g=partidaEm(AV.cl,AV.mp),{cl,mp}=AV;preparaJogo(cl,()=>g?continuaPartida(g):novoJogo(cl,mp),undefined,mp)});
@@ -9078,7 +9084,7 @@ function voltaSozinho(){const d=le(CHAVE_DENTRO),v=le(CHAVE_VOLTEI)||0;anotaFora
  poeG(CHAVE_VOLTEI,Date.now());$('menu').hidden=true;preparaJogo(g.cl,()=>{continuaPartida(g);pausaCel()},()=>mostraMenu(),mapaDe(g.sala))}
 setInterval(anotaDentro,3000);addEventListener('pagehide',anotaDentro);
 // minimizado: o som para junto, e o navegador fica com menos motivo para fechar a página
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){anotaDentro();if(AC&&AC.state==='running')AC.suspend().catch(()=>{})}else if(AC&&AC.state!=='running')AC.resume().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){anotaDentro();if(AC&&AC.state==='running')AC.suspend().catch(()=>{})}else if(AC&&!FECHOU&&AC.state!=='running')AC.resume().catch(()=>{})});
 document.addEventListener('pointerdown',()=>{if(!$('jogo').hidden)liga()},true);
 voltaSozinho();
 
@@ -9095,6 +9101,53 @@ $('bInst').addEventListener('click',pedeInstala);$('bInst2').addEventListener('c
 $('iFecha').addEventListener('click',()=>{$('instala').hidden=true});
 $('iJa').addEventListener('click',()=>{poeG(CHAVE_INST,1);$('instala').hidden=true;mostraInstala()});
 matchMedia('(display-mode: fullscreen), (display-mode: standalone)').addEventListener?.('change',mostraInstala);mostraInstala();
+
+// ---------- fechar o jogo: de qualquer tela, com tudo guardado antes ----------
+// O navegador só deixa a página se fechar sozinha em alguns casos (em geral, instalada). Quando não deixa, fica a despedida, sem som e fora da tela cheia.
+let FECHOU=0;
+const PORTA_IC='<svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M2 1h8v3H8V3H4v10h4v-1h2v3H2z" fill="#fff6d8"/><path d="M7 7h4V5h1v1h1v1h1v2h-1v1h-1v1h-1V9H7z" fill="#ffd24a"/></svg>';
+for(const b of document.querySelectorAll('.bSaida')){b.innerHTML=PORTA_IC;b.setAttribute('aria-label','Sair ou fechar o jogo');b.title='Sair ou fechar o jogo'}
+let sairFoco=null;
+function pedeSair(){if(!$('sair').hidden||FECHOU)return;const g=COOP.sala||COOP.on,luta=!$('jogo').hidden;sairFoco=document.activeElement;
+ $('sTxt').textContent=g?'Você sai da sala dos amigos'+(luta&&COOP.on?' e não volta a esta partida':'')+'. Seu progresso fica salvo.':luta&&$('fim').hidden&&!(HE.morto>0&&RESS<=0)?'Sua partida fica guardada. Para voltar a ela, toque em Continuar no menu.':'Seu progresso fica salvo.';
+ $('sMenu').hidden=!$('menu').hidden;$('sair').hidden=false;if(typeof anaSolta==='function')anaSolta();setTimeout(()=>$('sNao').focus(),30)}
+function sairFica(){$('sair').hidden=true;if(sairFoco&&sairFoco.isConnected)sairFoco.focus({preventScroll:true})}
+function vaiMenu(){$('sair').hidden=$('pausa').hidden=true;fechaPremio();if(!$('jogo').hidden)voltaInicio();else mostraMenu()}
+function fechaJogo(){vaiMenu();gravaBolsa();FECHOU=1;$('adeus').hidden=false;$('aTxt').textContent=instalado()&&CEL?'Agora é só ir para a tela inicial do celular.':CEL?'Agora é só fechar esta aba do navegador.':'Agora é só fechar esta aba.';
+ try{AC&&AC.suspend().catch(()=>{})}catch(e){}try{trava&&trava.release().catch(()=>{})}catch(e){}
+ const fim=()=>{try{window.close()}catch(e){}setTimeout(()=>{if(FECHOU)$('aVolta').focus()},60)};if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().then(fim,fim);else fim()}
+function voltaDoAdeus(){FECHOU=0;$('adeus').hidden=true;try{AC&&AC.resume().catch(()=>{})}catch(e){}telaCheia().then(confereCheia)}
+for(const b of document.querySelectorAll('.bSaida,.bFecha'))b.addEventListener('click',e=>{e.stopPropagation();pedeSair()});
+$('sNao').addEventListener('click',sairFica);$('sMenu').addEventListener('click',vaiMenu);$('sSim').addEventListener('click',fechaJogo);$('aVolta').addEventListener('click',voltaDoAdeus);
+// com a pergunta aberta, o teclado só fala com ela
+addEventListener('keydown',e=>{const c=!$('sair').hidden?$('sair'):!$('adeus').hidden?$('adeus'):null;if(!c)return;e.stopImmediatePropagation();if(e.code==='Escape'&&c.id==='sair'){e.preventDefault();if(!e.repeat)sairFica()}
+ else if(e.code==='Tab'||/^Arrow(Left|Right)$/.test(e.code)){e.preventDefault();const l=[...c.querySelectorAll('button')].filter(b=>!b.hidden),i=l.indexOf(document.activeElement),v=e.shiftKey||e.code==='ArrowLeft'?-1:1;l[(i+v+l.length)%l.length].focus()}},true);
+Object.assign(window.__F,{pedeSair,fechou:()=>FECHOU});
+
+// ---------- chaves: feitas pelo chaveiro da cidade, abrem direto a arena do chefe final de um mapa ----------
+// Moram na bolsa, junto das moedas, e servem a todos os heróis. Mapa novo ganha chave sozinho: basta ter sala com `trava` e chefe em CHEFES_L (e o ícone ch_<mapa>).
+// Regra do usuário: só existe chave de chefe já vencido; quem não venceu não vê a chave nem fica sabendo que ela existe.
+const CHAVE_MAX=50;
+const arenaDe=mp=>Object.values(SALAS).find(s=>s.mp===mp&&s.trava),ladoArena=s=>Object.keys(s.saidas||{}).find(d=>(SALAS[s.saidas[d]]||{}).mp===s.mp)||'baixo';
+const donoDe=mp=>{const s=arenaDe(mp);return s&&CHEFES_L.find(c=>c.id===s.chefe)};
+const mapasChave=()=>Object.keys(MAPAS).filter(m=>{const c=donoDe(m);return c&&vitorias(c.id)>0});
+const chavesDe=mp=>Math.max(0,Math.floor(((JOR.bolsa||{}).chaves||{})[mp])||0),nomeChave=mp=>'Chave do '+MAPAS[mp].curto,precoChave=mp=>donoDe(mp).moedas;
+function faltaChave(mp,n=1){if(!mapasChave().includes(mp))return 'Ainda não.';if(chavesDe(mp)+n>CHAVE_MAX)return chavesDe(mp)>=CHAVE_MAX?'Você já tem o máximo.':'Só cabem mais '+(CHAVE_MAX-chavesDe(mp))+'.';const f=precoChave(mp)*n-moedasDe();return f>0?f===1?'Falta 1 moeda.':'Faltam '+f+' moedas.':''}
+function mudaChave(b,mp,n){b.chaves=Object.assign({},b.chaves);b.chaves[mp]=Math.max(0,Math.floor(b.chaves[mp])||0)+n}
+function compraChave(mp,n=1){return mudaBolsa(b=>{if(faltaChave(mp,n))return false;b.moedas-=precoChave(mp)*n;mudaChave(b,mp,n)})}
+// a classe precisa ter vencido o mapa: a chave poupa a repetição, não a primeira vez
+const podeChave=(cl,mp)=>chavesDe(mp)>0&&venceu(cl,mp)&&!!donoDe(mp);
+function gastaChave(cl,mp){return mudaBolsa(b=>{if(!podeChave(cl,mp))return false;mudaChave(b,mp,-1)})}
+
+// ---------- no mapa de aventura ----------
+let CHV_CERTO='';
+function poeChave(cl,mp,ab){const b=$('avChave'),n=chavesDe(mp),v=ab&&podeChave(cl,mp);b.hidden=!v;if(CHV_CERTO!==cl+mp)CHV_CERTO='';if(!v)return;const im=b.querySelector('img'),s=iconeItem('ch_'+mp);if(im.src!==s)im.src=s;b.querySelector('b').textContent='x'+n;b.classList.toggle('certo',!!CHV_CERTO);b.querySelector('span').textContent=CHV_CERTO?'Usar mesmo':'Usar chave';b.setAttribute('aria-label','Usar chave: ir direto ao chefe. '+nomeChave(mp)+', você tem '+n)}
+// a chave só é gasta quando a partida começa de verdade: se o carregamento falhar, ela continua na bolsa
+$('avChave').addEventListener('click',()=>{liga();const {cl,mp}=AV;if(!podeChave(cl,mp))return montaAventura();
+ // partida parada no caminho: usar a chave começa outra, então pede um segundo toque
+ const g=partidaEm(cl,mp);if(g&&CHV_CERTO!==cl+mp){CHV_CERTO=cl+mp;poeChave(cl,mp,1);$('avTxt').textContent='A partida parada em '+SALAS[g.sala].nome+' dá lugar a outra.';return}
+ CHV_CERTO='';telaCheia();if(AV.coop){$('aventura').hidden=true;return coopComeca(mp,1)}preparaJogo(cl,()=>novoJogo(cl,mp,undefined,gastaChave(cl,mp)),undefined,mp)});
+Object.assign(window.__F,{chavesDe,compraChave,gastaChave,podeChave,mapasChave,faltaChave,arenaDe,CHAVE_MAX});
 
 // ---------- introdução: passa sozinha na primeira vez que alguém chega ao menu; depois, só pelo botão ----------
 // A cena (jogo-classes/abertura.*.js) é baixada à parte e some da memória quando acaba. A trilha foi escrita para ela:
