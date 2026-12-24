@@ -7307,7 +7307,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='7380f7ff';
+const VERSAO_COOP='17fe0358';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
@@ -7736,8 +7736,12 @@ function abreAventura(cl,coop=0){anotaFora();if(!HAB[cl])cl='barbaro';AV.cl=cl;A
 function montaAventura(){const cl=AV.cl,p=progresso(cl),box=$('avLugares');box.innerHTML='';
  const h=$('avHeroi');h.innerHTML='';const t=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=EVO[cl][(p||{}).tier||0];s.textContent='Nível '+nivelDe(cl)+(p?'':' · começando agora');t.append(b,s);h.append(rosto(cl,48),t);
  for(const id in MAPAS){const m=MAPAS[id],ab=aberto(cl,id),b=document.createElement('button');b.type='button';b.className='avPino'+(ab?'':' trava')+(id===AV.mp?' sel':'')+(venceu(cl,id)?' venc':'');b.style.left=LUGARES[id][0]/320*100+'%';b.style.top=LUGARES[id][1]/150*100+'%';b.setAttribute('aria-pressed',String(id===AV.mp));
-  const n=document.createElement('b'),q=document.createElement('small');n.textContent=ab?m.n:'Bloqueado';q.textContent=ab?venceu(cl,id)?'Vencido':'Nível '+m.niv+' ou mais':'Vença: '+MAPAS[m.req].n;b.append(n,q);b.addEventListener('click',()=>{if(!ab){$('avTxt').textContent='Vença o chefe do '+MAPAS[m.req].n+' com esta classe para abrir este caminho.';return}AV.mp=id;montaAventura()});box.append(b)}
- const m=MAPAS[AV.mp],g=partidaEm(cl,AV.mp);$('avNome').textContent=m.n;$('avTxt').textContent=g?'Você parou em: '+SALAS[g.sala].nome+'.':m.txt;$('avIr').textContent=g?'Continuar':AV.coop?'Começar':'Partir';$('avDeNovo').hidden=!g;$('avTroca').hidden=!!AV.coop}
+  const n=document.createElement('b'),q=document.createElement('small');n.textContent=ab?m.n:'Bloqueado';q.textContent=ab?venceu(cl,id)?'Vencido':'Nível '+m.niv+' ou mais':'Vença: '+MAPAS[m.req].n;b.append(n,q);b.addEventListener('click',()=>{if(!ab){$('avTxt').textContent=trancado(id);return}AV.mp=id;montaAventura()});box.append(b)}
+ // a base guarda o espaço do destino com mais texto: assim o mapa não muda de tamanho ao escolher outro
+ const base=document.querySelector('.avBase');base.style.minHeight='';let alto=0;for(const id in MAPAS){poeDestino(id,mapasDe(cl).includes(id));alto=Math.max(alto,base.getBoundingClientRect().height)}base.style.minHeight=Math.ceil(alto)+'px';poeDestino(AV.mp,1)}
+const trancado=id=>'Caminho fechado. Vença antes, com esta classe: '+MAPAS[MAPAS[id].req].n+'.';
+function poeDestino(id,ab){const cl=AV.cl,m=MAPAS[id],g=ab&&partidaEm(cl,id);$('avNome').textContent=m.n;$('avTxt').textContent=g?'Você parou em: '+SALAS[g.sala].nome+'.':ab?m.txt:trancado(id);$('avIr').textContent=g?'Continuar':AV.coop?'Começar':'Partir';$('avDeNovo').hidden=!g;$('avTroca').hidden=!!AV.coop}
+addEventListener('resize',()=>{if(!$('aventura').hidden)montaAventura()});
 function comecaCom(cl){if(!temJornada())return preparaJogo(cl);abreAventura(cl)}
 $('avIr').addEventListener('click',()=>{liga();telaCheia();if(AV.coop){$('aventura').hidden=true;return coopComeca(AV.mp)}const g=partidaEm(AV.cl,AV.mp),{cl,mp}=AV;preparaJogo(cl,()=>g?continuaPartida(g):novoJogo(cl,mp),undefined,mp)});
 $('avDeNovo').addEventListener('click',()=>{liga();telaCheia();const {cl,mp}=AV;preparaJogo(cl,()=>novoJogo(cl,mp),undefined,mp)});
