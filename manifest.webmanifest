@@ -1,7 +1,7 @@
 {
  "name": "Guardiões Despertos",
  "short_name": "Guardiões",
- "description": "Ação em pixel art: limpe o bosque, derrote os chefes e atravesse o portal.",
+ "description": "Ação em pixel art: limpe o bosque, derrote os chefes e siga a trilha.",
  "start_url": "./",
  "scope": "./",
  "display": "fullscreen",
