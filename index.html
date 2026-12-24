@@ -1050,7 +1050,7 @@ function desenhaPortal(g,x,y,t,o={}){const ru=o.runas||0,ab=o.aberto||0,X0=Math.
 
 // ---------- Fase 1: constantes da sala e estado que o motor usa ----------
 // versão de cada arquivo carregado à parte, escrita por build.py: a página nova nunca usa um arquivo antigo guardado no aparelho
-const ARQ_VER={"alquimista": "4f1f5f3a", "arconte": "1cfe10d3", "bardo": "9b09f32f", "cronomante": "48efe445", "dragao": "214f7e29", "duelista": "9d2e7c99", "engenhoqueiro": "385636de", "estoico": "e1ee80c5", "monge": "ef139a1a", "sentinela": "5fa61081", "vampiro": "939a9e02", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e"};
+const ARQ_VER={"alquimista": "4f1f5f3a", "arconte": "1cfe10d3", "bardo": "9b09f32f", "cronomante": "48efe445", "dragao": "9da561a9", "duelista": "66360751", "engenhoqueiro": "385636de", "estoico": "e1ee80c5", "monge": "ef139a1a", "sentinela": "872ccfa8", "vampiro": "939a9e02", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e"};
 let VW=320;const VH=180,AW=560,AH=340,X0=24,X1=AW-24,Y0=40,Y1=AH-18,KY=1.7;
 const cv=document.getElementById('tela'),G=cv.getContext('2d');G.imageSmoothingEnabled=false;
 const uma=(S,e)=>S.has(e)?false:(S.add(e),true);
@@ -2961,7 +2961,7 @@ Object.assign(TIPOS,{
  filhote:{vida:28,vel:74,dano:4,raio:5,esc:.72,tinte:areia,cdMul:.55,xp:5},
  uivador:{vida:55,vel:44,dano:5,raio:7,esc:1,tinte:neve,xp:14,longe:95,cdMul:3},
  presa:{vida:580,vel:54,dano:14,raio:15,esc:2,tinte:cinzaVelho,chefe:1,xp:60,nome:'Lobos Gêmeos',alvo:'os Lobos Gêmeos',sub:'Semi-chefes da toca'},
- guardia:{vida:2300,vel:58,dano:18,raio:19,esc:2.6,tinte:lunar,chefe:1,xp:0,nome:'Guardiã da Lua Cinzenta',sub:'Guardiã desperta do Bosque'}});
+ guardia:{vida:2000,vel:58,dano:16,raio:19,esc:2.6,tinte:lunar,chefe:1,xp:0,nome:'Guardiã da Lua Cinzenta',sub:'Guardiã desperta do Bosque'}});
 Object.assign(TIPOS.lobo,{xp:10,dano:8});Object.assign(TIPOS.alfa,{xp:30,dano:14,tinte:sombrio});
 const DURO=new Set(['preso','atord','congel','sono','prisao','medo','confuso']);
 
@@ -3221,12 +3221,15 @@ function desenhaFonte(s){const x=AW/2,y=AH/2-6;sombra(G,x,y+8,44);elipse(G,x,y,2
 // ---------- jogo ----------
 let SALA=null,TRANS=null,LUA=0,PEGOU=new Set(),RESS=3,T0=0,mortes=0;
 const PST={runas:0,aberto:0,fase:'off',suga:0};
+// equilíbrio medido com mede-equilibrio.mjs: quem é frágil bate mais forte
+const FORCA_CL={ladino:1.4,cacador:1.2,mago:1.2,engenhoqueiro:1.2,cronomante:1.2,duelista:1.12,dragao:1.12,sentinela:1.1};
+const VIDA_CL={ladino:195,monge:185,dragao:245,cacador:170,mago:165};
 function novoJogo(cl){cineLimpa();HE.cl=cl;HE.tier=0;HE.max=160;HE.vida=160;HE.en=HE.enMax;HE.fol=100;HE.nivel=1;HE.xp=0;HE.buf={};HE.forma=null;HE.morto=0;HE.semArma=0;HE.inv=0;HE.kx=HE.ky=0;HE.lento=0;HE.golpe=null;HE.olhaT=0;HE.olhaE=null;HE.dash=null;HE.salto=null;HE.rola=0;HE.trava=HE.ergue=HE.giro=HE.z=0;
- Object.assign(MOD,{dano:1,cd:1,vel:1,fol:30,en:1,crit:.1,cura:0,f:{}});PEGOU=new Set();RESS=3;abates=0;mortes=0;tempo=0;T0=0;LUA=0;
+ Object.assign(MOD,{dano:FORCA_CL[cl]||1,cd:1,vel:1,fol:30,en:1,crit:.1,cura:0,f:{}});PEGOU=new Set();RESS=3;abates=0;mortes=0;tempo=0;T0=0;LUA=0;
  for(const c in CD)CD[c].fill(0);AL=[];for(const id in SALAS){const s=SALAS[id];s.visto=0;s.limpa=0;s.ativa=0;s.fonteUsada=0;s.boss=null;s.mem=null;s.lutoT=0}for(const k in pegas)delete pegas[k];if(COOP.on)lutaZera();
  Object.assign(PST,{runas:0,aberto:0,fase:'off',suga:0});
  $('escolha').hidden=true;$('menu').hidden=true;$('jogo').hidden=false;for(const id of ['cartas','morte','fim'])$(id).hidden=true;$('chefe').hidden=true;
- passivaReset();entraSala('a1','esq');montaHab();PAUSA=false;banner('Bosque dos Lobos',COOP.on?'Lutem juntos: as hordas são maiores.':'Limpe as áreas e encontre a Guardiã.');if(COOP.on){coopComecou();PAUSA=coopPausa()}$('palco').scrollIntoView({block:'nearest'})}
+ passivaReset();if(VIDA_CL[cl])HE.max=HE.vida=VIDA_CL[cl];entraSala('a1','esq');montaHab();PAUSA=false;banner('Bosque dos Lobos',COOP.on?'Lutem juntos: as hordas são maiores.':'Limpe as áreas e encontre a Guardiã.');if(COOP.on){coopComecou();PAUSA=coopPausa()}$('palco').scrollIntoView({block:'nearest'})}
 function posiciona(lado){if(lado==='baixo'){HE.x=AW/2;HE.y=Y1-12}else if(lado==='cima'){HE.x=AW/2;HE.y=Y0+12}else if(lado==='esq'){HE.x=X0+12;HE.y=AH/2}else{HE.x=X1-12;HE.y=AH/2}HE.ang={baixo:-Math.PI/2,cima:Math.PI/2,esq:0,dir:Math.PI}[lado]}
 function entraSala(id,lado){const s=SALAS[id];SALA=s;s.visto=1;if(!s.chao)s.chao=chaoSala(s);posiciona(lado);if(COOP.on){coopEspalha(lado);lutaSala()}
  IN=[];PJ=[];ARMAD=[];EF=[];PT=[];NUM=[];AGENDA=[];ESC=[];RASTRO=[];HE.dash=null;HE.salto=null;HE.rola=0;HE.trava=HE.ergue=HE.giro=HE.z=0;HE.kx=HE.ky=0;LUA=0;
@@ -3479,7 +3482,7 @@ $('bNovo').addEventListener('click',()=>{liga();$('menu').hidden=true;$('escolha
 $('bVolta').addEventListener('click',()=>COOP.sala?coopLobby():mostraMenu());
 
 setTimeout(mostraMenu,0);requestAnimationFrame(loop);
-window.__F={get tempo(){return tempo},CARTAS,pegas,sorteiaOferta,cartasDaSala,HAB,limpaCD:()=>{for(const c in CD)CD[c].fill(0)},fazCarta,CL,heroi,PAS,AL:()=>AL,feriHeroi,HE,SALAS,MOD,PST,ARMAD:()=>ARMAD,novoJogo,usa,ataque,abreCartas,pegaCarta,ganhaXp,IN:()=>IN,sala:()=>SALA,vai,entraSala,ress:()=>RESS,caiu,ressuscita,limpa,dano,vivos,COOP,Rede,get LT(){return LT},cura,ferida:()=>clx('ferida')?clx('ferida')():0,parado:()=>PARADO,novoInimigo,get cine(){return CINE},atualizaInimigo};
+window.__F={semTela(cl){SEM_DESENHO=1;PREPARADAS[cl]=1;for(const id in SALAS)SALAS[id].chao=SALAS[id].chao||SALAS.a6.chao},get tempo(){return tempo},CARTAS,pegas,sorteiaOferta,cartasDaSala,HAB,limpaCD:()=>{for(const c in CD)CD[c].fill(0)},fazCarta,CL,heroi,PAS,AL:()=>AL,feriHeroi,HE,SALAS,MOD,PST,ARMAD:()=>ARMAD,novoJogo,usa,ataque,abreCartas,pegaCarta,ganhaXp,IN:()=>IN,sala:()=>SALA,vai,entraSala,ress:()=>RESS,caiu,ressuscita,limpa,dano,vivos,COOP,Rede,get LT(){return LT},cura,ferida:()=>clx('ferida')?clx('ferida')():0,parado:()=>PARADO,novoInimigo,get cine(){return CINE},atualizaInimigo};
 
 // ---------- semi-chefe da toca: os Lobos Gêmeos ----------
 // Os dois usam o tipo 'presa'; gem diz qual é qual. Cercam o herói, revezam os ataques e às vezes saltam juntos.
@@ -5205,7 +5208,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='843effaa';
+const VERSAO_COOP='64117d67';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Feche e abra o jogo para atualizar.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
