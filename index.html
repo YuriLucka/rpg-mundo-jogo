@@ -4441,7 +4441,7 @@ const VELHO=`
 ...pppp..pppp...`;
 const VP={g:'#2e4a34',G:'#4a7048',f:'#e0a880',e:'#2a1a3a',n:'#c88060',w:'#ece6da',b:'#c8902a',d:'#22382a',p:'#4a3020'};
 const velho=f=>pose('velho',''+f,()=>{const L=VELHO.trim().split('\n'),im=mk(20,24),k=im.getContext('2d');L.forEach((l,j)=>[...('.'.repeat(j?0:6)+l)].forEach((c,i)=>{if(c!=='.')px(k,i+2,j+1+(f&&j<15?1:0),VP[c])}));contornar(im);return im});
-const CONV={i:-1,t:0,L:['Daqui para cima, as folhas não caem mais. Ficam presas, esperando.','A tecelã da vila adoeceu junto com a mata. Costurou uma aranha para se proteger e nunca mais saiu dela.','O caçador entrou para buscá-la. Faz três outonos. Às vezes ainda escuto ele pedir por favor.','Se ouvir alguém cantarolar, pise leve. Ela não enxerga, mas sente cada passo.']};
+const CONV={i:-1,t:0,L:['Daqui para cima, as folhas não caem mais. Ficam presas, esperando.','A tecelã da vila adoeceu junto com a mata. Costurou uma aranha para se proteger e nunca mais saiu dela.','O caçador entrou para buscá-la. Faz três outonos. Às vezes ainda escuto ele gritar: pare.','Se ouvir alguém cantarolar, pise leve. Ela não enxerga, mas sente cada passo.']};
 function npcTick(dt){const s=SALA;if(!s.npc)return;const [x,y]=s.npc,perto=Math.hypot(HE.x-x,HE.y-y)<54&&!(HE.morto>0);const el=$('npcFala');
  if(!perto){if(!el.hidden)el.hidden=true;if(CONV.i>=0){CONV.t=0;if(CONV.i>=CONV.L.length)CONV.i=-1}return}
  if(CONV.i>=CONV.L.length){el.hidden=true;return}CONV.t-=dt;if(CONV.t<=0){CONV.i++;if(CONV.i>=CONV.L.length){el.hidden=true;return}CONV.t=2.4+CONV.L[CONV.i].length*.045;el.querySelector('p').textContent=CONV.L[CONV.i];somPasso()}el.hidden=false}
@@ -4623,7 +4623,7 @@ function fanTarefas(){const T=[],P=[['anda',0,1],['andaM',0,0],['puxa',0,0],['pu
 
 // ---------- decisões ----------
 const FAN_SEQ=['puxa','puxa','sobe','joga','puxa','sobe'],FAN_SEQ2=['pisa','facao','arco','cabeca','pisa','arco','facao','cabeca'];
-const FAN_FALA=['Por favor...','Por favor.','Não para. Por favor.','Por favor. Corre.'];
+const FAN_FALA=['Pare...','Pare.','Já chega. Pare.','Pare... pare...'];
 function fanIA(e,dt){const al=e.ah=chefeAlvo(e,dt),dx=al.x-e.x,dy=al.y-e.y,d=Math.hypot(dx,dy)||1,cc=presoCC(e);
  e.falaT=(e.falaT??5)-dt;if(e.falaT<=0&&e.est==='anda'){e.falaT=9+Math.random()*4;e.falaN=(e.falaN||0)+1;faz('fala',FAN_FALA[e.falaN%4])}
  if(e.seg)return fanIA2(e,dt,al);
@@ -4662,7 +4662,7 @@ function fanArco(e){const h=e.ah,x=e.cx-70,y=e.cy,a=Math.atan2(h.y-y,h.x-x);est(
 Object.assign(FX_,{
  flechas(x,y,a,v){somGolpe();for(const k of [-.16,0,.16]){const b=a+k;let ok=0;ef({dur:.72,camada:1,up(e){if(ok)return;const r=14+330*e.t,X=x+cos(b)*r,Y=y+sin(b)*r;if(Math.hypot(HE.x-X,HE.y-Y)<9){if(HE.inv>0||HE.rola>0)return;ok=1;e.t=e.dur;feriHeroi(v,null)}},dr(e){const r=14+330*e.t,q=Math.max(0,1-e.t*3)*46;sombra(G,x+cos(b)*r,y+sin(b)*r,5);flechaPx(G,x+cos(b)*r,y+sin(b)*r-7-q,b+(q>0?sin(0):0),9)}})}},
  armad(x,y,P,v){for(let i=0;i<P.length;i+=2){const X=P[i],Y=P[i+1];let f=0;ef({dur:.5,camada:1,dr(e){const u=e.t/.5;armadilha(lerp(x,X,u),lerp(y,Y,u)-sin(u*PI)*30,1)}});depois(.5,()=>{somMetal();po(X,Y,6,18);ef({dur:11,camada:0,arm:1,up(e){if(f){if(e.t<e.dur-.8)e.t=e.dur-.8;return}if(e.t>.35&&nHR(X,Y,9)&&!(HE.inv>0||HE.rola>0||HE.salto)){f=1;feriHeroi(v*.8,null);HE.inv=0;HE.x=X;HE.y=Y;prendeHeroi(1.2,'ferro');HE.inv=.6;somMetal()}},dr(e){G.globalAlpha=.3;elipse(G,X,Y+2,13,5,'#120810');G.globalAlpha=1;if(!f)armadilha(X,Y,0);const k=.3+.3*sin(tempo*6);G.globalAlpha=k;for(let i=0;i<10;i++){const a=i*.628;px(G,X+cos(a)*13,Y+1+sin(a)*6,'#ff5a4a')}G.globalAlpha=1}})})}},
- fioB(){somRuna(5)},cortaFio(x,y){treme(5);somFio();ef({dur:.5,camada:1,dr(e){impacto(G,x+16,y-68,e.t/.5,RG,18)}});falaJogo('Agora. Por favor.')},
+ fioB(){somRuna(5)},cortaFio(x,y){treme(5);somFio();ef({dur:.5,camada:1,dr(e){impacto(G,x+16,y-68,e.t/.5,RG,18)}});falaJogo('Agora. Pare.')},
  varre(x,y,k){somGolpe();treme(5);ef({dur:.45,camada:1,dr(e){const u=Math.min(1,e.t/.4),X=x+k*lerp(150,-150,u);smear(G,X+k*10,y-26,18,46,k>0?2.9-u*.4:.25+u*.4,k>0?1.2:1.95,['#ffffff','#d8fff0','#9ad8c0'],1-ap(e.t,.36,.45));for(let i=0;i<6;i++)px(G,X+k*i*5,y+sin(i*3)*3,TERRA[i%3])}})},
  cabecada(x,y,v){treme(10);somExplosao(1);po(x,y,16,46);ondaEm(x,y,6,60,.6);if(nHR(x,y,26))feriHeroi(v*1.4,null)}});
 
@@ -4709,7 +4709,7 @@ function fanEntra(s){const P={x:AW/2,y:Y0+92},e=novoInimigo('fantoche',P.x,P.y);
  const [c,em]=abre('fantoche',P,9.2,6.7,[[0,1,cab],[1.6,1.6,cab],[3,1.75,cab],[3.2,2.7,cab],[4.6,2.7,cab],[4.9,1.1,alto],[6.5,1.25,alto],[6.7,1.5,cab],[8.4,1.45,cab],[9.1,1,cab]],{e,des(){
   const t=c.t,x=P.x,y=P.y,q=Math.round(sin(t*1.6)*4)/4,o=t<3.1?{cc:1,co:1,h:.25,olho:0}:t<3.4?{co:1,h:.5,olho:2}:t<6.7?{h:.3+q*.1,olho:2}:{h:-.2,a1:-.9,b1:-1,a2:.9,b2:1,olho:1};o.sang=0;
   fanCorpo(e,o,x+(t>6.7&&t<7.2?Math.round(sin(t*70)*2):0),y,7+Math.round(sin(t*2.2)*1.4)+(t>6.7?9*sai(ap(t,6.7,6.9)):0),1)}});
- escuro_(.4,9);afasta(P.x,P.y,60,34);em(.3,()=>muSting('presaOlhos'));em(1.5,()=>rd(2.4,'lowpass',160,1,.2,60));em(3.1,()=>{somMetal();treme(3)});em(3.5,()=>falaC('Por favor...'));em(4.9,()=>{cavCala();muSting('presaOlhos');rd(1.6,'lowpass',120,1,.35,50)});
+ escuro_(.4,9);afasta(P.x,P.y,60,34);em(.3,()=>muSting('presaOlhos'));em(1.5,()=>rd(2.4,'lowpass',160,1,.2,60));em(3.1,()=>{somMetal();treme(3)});em(3.5,()=>falaC('Pare...'));em(4.9,()=>{cavCala();muSting('presaOlhos');rd(1.6,'lowpass',120,1,.35,50)});
  cef(c,1,t=>{const k=ap(t,4.9,5.3)*(1-ap(t,6.5,6.75));if(k<=0)return;const Y=CAM.y;for(let y=0;y<62;y++)for(let x=-110;x<110;x+=1){const d=1.1-Math.hypot(x/104,(y-6)/54)+(nzB((x+200)/12,y/9,680)-.5)*.5;if(d>BAY[y&3][(x+128)&3]/16*.5)px(G,P.x+x,Y+y,d>.45?'#07040e':'#120818')}G.globalAlpha=1;seisOlhos(P.x,Y+30,t,ap(t,5.2,5.8)*(t>6.05&&t<6.15?0:1)*(1-ap(t,6.4,6.6)))});
  em(6.7,()=>{treme(11);flash('#ffffff',.45,.25);muSting('presa')||somChefe();folhasEm(P.x,P.y-50,34,90);PARADA=.12});em(6.95,()=>cartaoC(CINE_TXT.fantoche.ep,'Fantoche',CINE_TXT.fantoche.frase))}
 const escuro_=(a,d,c)=>ESC.push({t:d,a});
@@ -4722,19 +4722,19 @@ function fanCena2(e,X,Y){if(CINE)return;const x0=e.x,y0=e.y,P={x:X,y:Y},peit=()=
   const o=er>.1?{h:T10(t)<5?-.4:-.2,a1:lerp(-.4,-1.9,er),b1:lerp(.1,-2.1,er),a2:lerp(.4,1.9,er),b2:lerp(-.1,2.1,er),p1:-.4,p2:.4,abre:Math.round(ap(t,5.2,6.2)*4)/4,olho:2}:{h:t<1.8?.5:-.08,a1:-.4,b1:.2,a2:.4,b2:-.2,p1:-1,j1:.9,p2:1,j2:-.9,olho:2};o.sang=3;
   const im=fanCorpo(e,o,x+tr,y,z,v,er>.05?0:2);if(t>1.8&&er<1)luz(G,x,y-z-62,22,'#7ac8ff',.35);if(er>0)luz(G,x,y-z-50,44*ap(t,5,6.2),'#ffe8c0',.5);
   im.fio.forEach(([a,b],i)=>{const q=3.7+i*.14;if(t>q&&t<q+.25)linhaCor(x+a*v,y-z+b,x+a*v,CAM.y-8,sin((t-q)*90)*3,1-(t-q)/.25,'#ffffff','#ffffff')})}});
- afasta(X,Y,64,30);PARADA=0;treme(8);escuro_(.45,10.4);em(.5,()=>{po(X,Y,14,30);somExplosao(.5);muSting('sangue')});em(1.9,()=>falaC('Por favor. Corre.'));for(let i=0;i<5;i++)em(3.7+i*.14,()=>{somFio();treme(3)});em(3.9,cavCala);em(4.9,()=>rd(1.5,'lowpass',200,1,.4,90));for(let i=0;i<4;i++)em(5+i*.3,()=>folhasEm(X,Y-50,14,60));
+ afasta(X,Y,64,30);PARADA=0;treme(8);escuro_(.45,10.4);em(.5,()=>{po(X,Y,14,30);somExplosao(.5);muSting('sangue')});em(1.9,()=>falaC('Pare. Enquanto dá tempo.'));for(let i=0;i<5;i++)em(3.7+i*.14,()=>{somFio();treme(3)});em(3.9,cavCala);em(4.9,()=>rd(1.5,'lowpass',200,1,.4,90));for(let i=0;i<4;i++)em(5+i*.3,()=>folhasEm(X,Y-50,14,60));
  em(6.3,()=>{treme(16);flash('#fff2c8',.8,.4);somExplosao(1.2);PARADA=.15;folhasEm(X,Y-60,44,120);folhasEm(X,Y-60,30,80);faiscas(X,Y-60,30,RS,110,90,10);e.seg=1;e.sang=3});em(7.5,()=>{treme(6);muSting('cavaleiro')||muSting('presa')||somChefe()});em(7.7,()=>cartaoC('Segunda fase','Fantoche','Os fios não soltam nem o que quebrou.'));em(10.3,()=>{e.inv=.5;e.t=0;est(e,'pausa',{pausa:.6})})}
 const FAN_CAI={peito:[0,-12,0],cab:[34,-6,1.6],arco:[-54,-6,-.9],facao:[60,-10,.8],p1:[-24,-9,-1.2],p2:[18,-6,1.2]};
 function fanRestos(x,y,k=1){for(const n of ['arco','p1','facao','p2','peito','cab']){const [a,b,g]=FAN_CAI[n],im=peca(n[0]==='p'&&n!=='peito'?'perna':n,g,g*1.1,0,4,0);G.globalAlpha=.26*k;elipse(G,x+a,y+b+10,n==='peito'?20:12,4,'#120810');poe(G,im,x+a,y+b,{ox:im.ox,oy:im.oy,alpha:k})}}
 function fanMorre(e){if(CINE)return;if(e.cx===undefined){e.cx=e.x;e.cy=e.y}const X=Math.round(clamp(e.cx,X0+80,X1-80)),Y=Math.round(e.cy),s=SALA,de={};e.est='anda';e.t=0;for(const n in FP)de[n]=fanLugar(n,e);
  const cabX=X+34,cabY=Y-6,norte=[AW/2,Y0-20],fio=v=>[lerp(X-6,norte[0],v)+sin(v*10)*17*(1-v)*Math.min(1,v*5)+sin(v*26+c.t*2)*1.3,lerp(Y-4,norte[1],v)];
- const [c,em]=abre('fanFim',{x:X,y:Y},9.6,4,[[0,1,()=>[X,Y-50]],[1.4,1.15,()=>[X,Y-40]],[2.7,2.5,()=>[cabX-8,cabY-6]],[5.4,2.6,()=>[cabX-8,cabY-6]],[6.4,1.5,()=>[X,Y-50]],[8.6,1.2,()=>[AW/2,Y0+20]],[9.5,1,()=>[AW/2,Y0+20]]],{e,cls:'luto',des(){const t=c.t,cz=cruzeta(clamp(-ap(t,.6,1.5)*1.3,-1.5,0)),cy=Y-126-ap(t,1.3,2.4)*130;
+ const [c,em]=abre('fanFim',{x:X,y:Y},12,4,[[0,1,()=>[X,Y-50]],[1.4,1.15,()=>[X,Y-40]],[2.7,2.5,()=>[cabX-8,cabY-6]],[7.8,2.6,()=>[cabX-8,cabY-6]],[8.8,1.5,()=>[X,Y-50]],[11,1.2,()=>[AW/2,Y0+20]],[11.9,1,()=>[AW/2,Y0+20]]],{e,cls:'luto',des(){const T=c.t,t=T<5?T:Math.max(5,T-2.4),cz=cruzeta(clamp(-ap(t,.6,1.5)*1.3,-1.5,0)),cy=Y-126-ap(t,1.3,2.4)*130;
   for(const [i,n] of ['arco','p1','p2','facao','peito','cab'].entries()){const q=.35+i*.17,u=entra(ap(t,q,q+.38)),[a,b,g]=FAN_CAI[n],x=lerp(de[n][0],X+a,u),y=lerp(de[n][1],Y+b,u),im=peca(n[0]==='p'&&n!=='peito'?'perna':n,g*u,g*1.1*u,0,4,n==='cab'?(t>5.2?0:2):1);G.globalAlpha=.26;elipse(G,x,Y+b+10,n==='peito'?20:12,4,'#120810');G.globalAlpha=1;poe(G,im,x,y,{ox:im.ox,oy:im.oy});
    if(t<q+.7){const [ex,ey]=cz.e(FP[n][2]);if(t<q)seda(x,y-16,X+ex,cy+ey);else{const v=ap(t,q,q+.7);seda(de[n][0]+sin(v*16)*12,de[n][1]-20-v*46,X+ex,cy+ey,9*sin(v*20),1-v)}}}
-  if(t<2.4)poe(G,cz,X,cy,{ox:cz.ox,oy:cz.oy});const k=(.45+.25*sin(t*4))*(1-ap(t,5.2,5.6));if(k>0){luz(G,X,Y-11,17,'#7ac8ff',k);elipse(G,X,Y-11,1.8,2.2,'#d8f4ff')}
+  if(t<2.4)poe(G,cz,X,cy,{ox:cz.ox,oy:cz.oy});const k=(.45+.25*sin(T*4))*(1-ap(t,5.2,5.6));if(k>0){luz(G,X,Y-11,17,'#7ac8ff',k);elipse(G,X,Y-11,1.8,2.2,'#d8f4ff')}
   if(t>5.2&&t<8.4){const u=ap(t,5.2,8.4),x=X+sin(u*9)*13,y=Y-12-u*150;luz(G,x,y,26,'#9ae0ff',.7*(1-u*.5));elipse(G,x,y,3.4,3.8,'#c8f0ff');elipse(G,x,y-.6,1.8,2,'#ffffff');for(let i=1;i<9;i++){const v=u-i*.018;if(v>0)px(G,X+sin(v*9)*13,Y-12-v*150+i,i%2?'#7ac8ff':'#ffffff')}}
   if(t>5.8){const u=ap(t,5.8,6.8),w=ap(t,7.4,9.3);for(let i=0;i<190*u;i++){const v=i/190;if(v<w*.94)continue;const [x,y]=fio(v);R(G,x|0,y+1|0,2,1,'#3e0c16');R(G,x|0,y|0,2,1,i%6<2?'#f8a27a':'#dc3a34')}}}});
- HE.inv=Math.max(HE.inv,1);afasta(X,Y-6,84,46);escuro_(.35,9.4);for(let i=0;i<6;i++)em(.7+i*.17,()=>{somFio();po(X+Object.values(FAN_CAI)[[2,4,5,3,0,1][i]][0],Y,7,20);treme(3)});em(1.6,()=>muSting('memorial'));em(3.3,()=>falaC('Obrigado.'));em(5.2,cavCala);em(7.4,()=>rd(1.6,'bandpass',500,.6,.12,900));em(9.4,()=>{s.restos=[X,Y];$('chefe').hidden=true})}
+ HE.inv=Math.max(HE.inv,1);afasta(X,Y-6,84,46);escuro_(.35,11.8);for(let i=0;i<6;i++)em(.7+i*.17,()=>{somFio();po(X+Object.values(FAN_CAI)[[2,4,5,3,0,1][i]][0],Y,7,20);treme(3)});em(1.6,()=>muSting('memorial'));em(2.9,()=>falaC('Não era com você.'));em(4.7,cavCala);em(5.1,()=>falaC('Por favor... pare ela.'));em(7.7,cavCala);em(9.8,()=>rd(1.6,'bandpass',500,.6,.12,900));em(11.8,()=>{s.restos=[X,Y];$('chefe').hidden=true})}
 CINE_TXT.fantoche={ep:'Subchefe',frase:'A flecha é dele. A mira, não.'};
 
 // ---------- A Tecelã: chefe da Mata do Outono ----------
@@ -6367,7 +6367,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='a8c3f6e2';
+const VERSAO_COOP='fb087d8e';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
