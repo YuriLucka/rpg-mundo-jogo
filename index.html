@@ -367,11 +367,11 @@ html.pc #jogo>.teclas{display:none}html.pc #desc{position:fixed;left:50%;bottom:
 .pBots{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
 .pBots .grande{align-self:center}
 .bNova{border-color:var(--gold)!important;color:var(--gold)!important}
-#menuAviso{margin:0;color:#c8ffd0;font-weight:700}
+#menuAviso{margin:0;color:#c8ffd0;font-weight:700;padding:4px 12px;border-radius:6px;background:rgba(12,14,30,.82);max-width:92vw;text-wrap:balance}
 .temNova::after{content:"";position:absolute;right:3px;top:3px;width:10px;height:10px;background:#ffd24a;box-shadow:0 0 0 2px #1b1426}
 .nvSel{position:absolute;right:2px;top:2px;font:700 11px/1 Numeros,"Pixelify Sans",sans-serif;color:#1b1426;background:#ffd24a;border-radius:3px;padding:2px 3px}
 #aventura{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;gap:8px;padding:10px calc(12px + env(safe-area-inset-right)) 10px calc(12px + env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 0,#28305a,#0a0c1a 70%);overflow:hidden}
-#aventura[hidden],#troca[hidden],#novaVersao[hidden]{display:none}
+#aventura[hidden],#troca[hidden],#novaVersao[hidden],#instala[hidden]{display:none}#instala ol{margin:0;padding-left:1.4em;text-align:left;font-weight:600;line-height:1.5}
 .avMapa{position:relative;flex:1;min-height:0;aspect-ratio:320/150;max-width:100%;align-self:center;border:3px solid #c89a3a;box-shadow:0 0 0 3px #1b1426}
 .avMapa canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 .avPino{position:absolute;transform:translate(-50%,6px);display:flex;flex-direction:column;align-items:center;gap:1px;min-width:92px;min-height:44px;padding:5px 9px;border:2px solid #6a5a34;border-radius:6px;background:rgba(20,16,34,.86);color:#fff;cursor:pointer;white-space:nowrap}
@@ -382,8 +382,8 @@ html.pc #jogo>.teclas{display:none}html.pc #desc{position:fixed;left:50%;bottom:
 #avHeroi b,#avHeroi span{display:block;white-space:nowrap}#avHeroi b{font:700 15px/1.1 Numeros,"Pixelify Sans",sans-serif;color:var(--gold)}#avHeroi span{font:700 12px/1.3 "Nunito Sans",sans-serif;color:#c8cce0}
 .avInfo b{font:700 17px/1.1 Numeros,"Pixelify Sans",sans-serif;color:var(--gold)}.avInfo p{margin:2px 0 0;font-size:13px;line-height:1.3}
 .avIda{display:flex;gap:8px;align-items:center}.avIda .grande{align-self:center;white-space:nowrap}
-#troca,#novaVersao{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px 14px;background:rgba(8,8,22,.93);text-align:center}
-#troca h2,#novaVersao h2{margin:0;font:700 clamp(20px,3.4vw,32px)/1.05 Numeros,"Pixelify Sans",sans-serif;color:var(--gold)}#troca p,#novaVersao p{margin:0;text-wrap:balance;max-width:60ch;min-height:2.6em;font-weight:600;line-height:1.3}
+#troca,#novaVersao,#instala{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px 14px;background:rgba(8,8,22,.93);text-align:center}
+#troca h2,#novaVersao h2,#instala h2{margin:0;font:700 clamp(20px,3.4vw,32px)/1.05 Numeros,"Pixelify Sans",sans-serif;color:var(--gold)}#troca p,#novaVersao p,#instala p{margin:0;text-wrap:balance;max-width:60ch;min-height:2.6em;font-weight:600;line-height:1.3}
 #novaVersao{z-index:40}
 .trRoda{display:flex;align-items:center;gap:8px;width:100%;max-width:900px}
 .trSeta{flex:none;width:44px;height:64px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--gold);font-size:18px;cursor:pointer}
@@ -404,7 +404,7 @@ html.pc #jogo>.teclas{display:none}html.pc #desc{position:fixed;left:50%;bottom:
 <p class="menuSub">Bosque dos Lobos e Mata do Outono</p>
 <h1>Guardiões Despertos</h1>
 <div class="menuBots"><button class="grande" id="bCont" hidden>Continuar</button><button class="grande" id="bNovo">Jogar</button><button class="grande" id="bCoop" hidden>Jogar com amigos</button></div>
-<p id="menuAviso" role="status" hidden></p><button type="button" class="volta bNova" hidden>Nova versão disponível: atualizar</button>
+<p id="menuAviso" role="status" hidden></p><button type="button" class="volta" id="bInst" hidden>Instalar no celular</button><button type="button" class="volta bNova" hidden>Nova versão disponível: atualizar</button>
 <p class="menuDica">Vá o mais longe que puder. Você tem 3 ressurreições.</p>
 <p class="menuLink"><a href="classes.html">Ver todas as classes e habilidades</a></p>
 <p class="menuDica soPc">Setas ou WASD andam. J ou clique ataca, K esquiva, 1 a 0 usam habilidades.</p>
@@ -483,6 +483,7 @@ html.pc #jogo>.teclas{display:none}html.pc #desc{position:fixed;left:50%;bottom:
 </main>
 <div id="carrega" hidden role="status"><b>Preparando a aventura</b><div class="trilho"><div id="carregaBarra"></div></div><small>Preparando mapa, heróis e trilha</small></div>
 <div id="troca" role="dialog" aria-label="Trocar classe" hidden><h2>Trocar classe</h2><div class="trRoda"><button type="button" id="trEsq" class="trSeta" aria-label="Classe anterior">&#9664;</button><div id="trLista"></div><button type="button" id="trDir" class="trSeta" aria-label="Próxima classe">&#9654;</button></div><p id="trTxt" role="status"></p><div class="pBots"><button type="button" class="volta" id="trNao">Cancelar</button><button type="button" class="grande" id="trSim"></button></div></div>
+<div id="instala" role="dialog" aria-labelledby="iTit" hidden><h2 id="iTit">Instalar no iPhone</h2><ol><li>Abra este endereço no Safari.</li><li>Toque em Compartilhar, o quadrado com a seta para cima.</li><li>Escolha Adicionar à Tela de Início.</li></ol><p>O jogo instalado guarda um progresso próprio: o que você já fez aqui continua só aqui no navegador.</p><div class="pBots"><button type="button" class="volta" id="iJa">Já instalei</button><button type="button" class="grande" id="iFecha">Entendi</button></div></div>
 <div id="novaVersao" role="alertdialog" aria-labelledby="nTit" aria-describedby="nTxt" hidden><h2 id="nTit">Atualizar o jogo?</h2><p id="nTxt"></p><div class="pBots"><button type="button" class="volta" id="nDepois">Depois</button><button type="button" class="grande" id="nSim">Atualizar agora</button></div></div>
 <button id="cheia" type="button" hidden><span class="fone" aria-hidden="true"></span><b>Toque para jogar</b><small>O jogo roda em tela cheia, com o celular deitado.</small></button>
 <div id="gire" role="alert"><div class="fone" aria-hidden="true"></div><b>Gire o celular</b><p>Guardiões Despertos é jogado com o celular deitado.</p></div>
@@ -3558,7 +3559,7 @@ function hordasHud(){const s=SALA;if(!s)return;let tit,sub,k;
 // ---------- menu inicial ----------
 const GM=$('telaMenu').getContext('2d');GM.imageSmoothingEnabled=false;let tMenu=0,antMenu=performance.now();
 const CLS_MENU=['barbaro','paladino','cacador','mago','necromante','ladino','druida'];
-function mostraMenu(){if(COOP.sala)coopSai();for(const id of ['jogo','escolha','coop','aventura','troca'])$(id).hidden=true;$('menu').hidden=false;$('chefe').hidden=true;$('bCont').hidden=!partidaGuardada();setTimeout(()=>$($('bCont').hidden?'bNovo':'bCont').focus(),30);requestAnimationFrame(loopMenu)}
+function mostraMenu(){anotaFora();if(COOP.sala)coopSai();for(const id of ['jogo','escolha','coop','aventura','troca'])$(id).hidden=true;$('menu').hidden=false;$('chefe').hidden=true;$('bCont').hidden=!partidaGuardada();setTimeout(()=>$($('bCont').hidden?'bNovo':'bCont').focus(),30);requestAnimationFrame(loopMenu)}
 function loopMenu(ag){if($('menu').hidden)return;const dt=Math.max(0,Math.min(.05,(ag-antMenu)/1000));antMenu=ag;tMenu+=dt;TEMPO=tMenu;
  const s=SALAS.a6;if(!s.chao)s.chao=chaoSala(s);const ox=PX_-160,oy=PY_-108;GM.setTransform(1,0,0,1,0,0);GM.globalAlpha=1;GM.drawImage(s.chao,-ox,-oy);for(const t of s.chao.arv||[])GM.drawImage(t.im,t.x-t.ox-ox,t.y-t.oy-oy);
  desenhaPortal(GM,160,108,tMenu,{runas:1,aberto:1,puxa:.3});
@@ -5910,7 +5911,7 @@ function sfDecodifica(k){const r=SF.raw[k];if(!r||SF.buf[k])return;SF.buf[k]={};
  const um=()=>{if(--falta===0){SF.keys[k]=Object.keys(SF.buf[k]).map(Number).sort((a,b)=>a-b);SF.ok[k]=1}};
  for(const m in r){const bin=atob(r[m]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
   const p=abreSom().decodeAudioData(u.buffer,b=>{SF.buf[k][m]=b;um()},um);if(p&&p.catch)p.catch(()=>{})}
- delete SF.raw[k]}
+ delete SF.raw[k];if(window.__SF)window.__SF[k]=1}
 const sfTem=l=>l.every(k=>SF.ok[k]);
 function muInit(){if(MU.g||!AC)return;MU.f=AC.createBiquadFilter();MU.f.type='lowpass';MU.f.frequency.value=18000;
  // compressor e ganho: deixa a orquestra cheia sem estourar
@@ -7295,7 +7296,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='23a21b1d';
+const VERSAO_COOP='f547a82e';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
@@ -7720,7 +7721,7 @@ const AV={cl:'barbaro',mp:'bosque',coop:0};
 const LUGARES={bosque:[68,96],outono:[164,62],brejo:[252,112]};
 const partidaEm=(cl,mp)=>{const g=partidaGuardada();return g&&g.cl===cl&&SALAS[g.sala].mp===mp&&!AV.coop?g:null};
 function some3(...ids){for(const id of ids)$(id).hidden=true}
-function abreAventura(cl,coop=0){if(!HAB[cl])cl='barbaro';AV.cl=cl;AV.coop=coop;some3('menu','escolha','jogo','coop','fim','morte','pausa');$('aventura').hidden=false;const g=!coop&&partidaGuardada(),l=mapasDe(cl);AV.mp=g&&g.cl===cl&&l.includes(SALAS[g.sala].mp)?SALAS[g.sala].mp:l[l.length-1];montaAventura();requestAnimationFrame(loopAventura);setTimeout(()=>$('avIr').focus(),30)}
+function abreAventura(cl,coop=0){anotaFora();if(!HAB[cl])cl='barbaro';AV.cl=cl;AV.coop=coop;some3('menu','escolha','jogo','coop','fim','morte','pausa');$('aventura').hidden=false;const g=!coop&&partidaGuardada(),l=mapasDe(cl);AV.mp=g&&g.cl===cl&&l.includes(SALAS[g.sala].mp)?SALAS[g.sala].mp:l[l.length-1];montaAventura();requestAnimationFrame(loopAventura);setTimeout(()=>$('avIr').focus(),30)}
 function montaAventura(){const cl=AV.cl,p=progresso(cl),box=$('avLugares');box.innerHTML='';
  const h=$('avHeroi');h.innerHTML='';const t=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=EVO[cl][(p||{}).tier||0];s.textContent='Nível '+nivelDe(cl)+(p?'':' · começando agora');t.append(b,s);h.append(rosto(cl,48),t);
  for(const id in MAPAS){const m=MAPAS[id],ab=aberto(cl,id),b=document.createElement('button');b.type='button';b.className='avPino'+(ab?'':' trava')+(id===AV.mp?' sel':'')+(venceu(cl,id)?' venc':'');b.style.left=LUGARES[id][0]/320*100+'%';b.style.top=LUGARES[id][1]/150*100+'%';b.setAttribute('aria-pressed',String(id===AV.mp));
@@ -7853,7 +7854,38 @@ for(const b of document.querySelectorAll('.bNova'))b.addEventListener('click',pe
 $('nDepois').addEventListener('click',()=>{$('novaVersao').hidden=true});
 $('nSim').addEventListener('click',()=>{if(CONFIRMOU)return;CONFIRMOU=true;$('nSim').textContent='Atualizando...';guardaPartida();guardaJornada();if(COOP.on)coopGuardaPerfil();try{sessionStorage.setItem(MARCA_ATUAL,'1')}catch(e){}
  if(!NOVA||NOVA.state==='redundant')return location.reload();const c=new MessageChannel(),jaAtivo=NOVA.state==='activated';c.port1.onmessage=()=>{if(jaAtivo)location.reload()};NOVA.postMessage({k:'assume'},[c.port2]);setTimeout(()=>location.reload(),6000)});
-try{if(sessionStorage.getItem(MARCA_ATUAL)){sessionStorage.removeItem(MARCA_ATUAL);$('menuAviso').textContent='Jogo atualizado. Seu progresso está salvo.';$('menuAviso').hidden=false;setTimeout(()=>{$('menuAviso').hidden=true},9000)}}catch(e){}
+let ATUALIZOU=false;
+try{if(sessionStorage.getItem(MARCA_ATUAL)){ATUALIZOU=true;sessionStorage.removeItem(MARCA_ATUAL);$('menuAviso').textContent='Jogo atualizado. Seu progresso está salvo.';$('menuAviso').hidden=false;setTimeout(()=>{$('menuAviso').hidden=true},9000)}}catch(e){}
+
+// ---------- volta direto para a partida: em segundo plano o celular pode descartar a página, e ao reabrir ela recarrega do zero ----------
+// Enquanto se joga, fica anotado que há alguém dentro da partida. Sair pelo menu apaga a anotação. Se ela ainda existe quando a página abre,
+// ninguém saiu por vontade própria: a partida guardada volta sozinha, em pausa. Em grupo não há como voltar, então o menu explica o que houve.
+const CHAVE_DENTRO='gd-dentro',CHAVE_VOLTEI='gd-voltei',VOLTA_MIN=30;
+function anotaDentro(){if($('jogo').hidden||ENSAIO||!$('carrega').hidden)return;poeG(CHAVE_DENTRO,{t:Date.now(),g:COOP.on?1:0})}
+function anotaFora(){try{localStorage.removeItem(CHAVE_DENTRO)}catch(e){}}
+function avisoMenu(s,ms=9000){$('menuAviso').textContent=s;$('menuAviso').hidden=false;setTimeout(()=>{$('menuAviso').hidden=true},ms)}
+function voltaSozinho(){const d=le(CHAVE_DENTRO),v=le(CHAVE_VOLTEI)||0;anotaFora();if(!d||ATUALIZOU||Date.now()-d.t>VOLTA_MIN*6e4)return;
+ if(d.g)return avisoMenu('O celular fechou o jogo em segundo plano e você saiu da sala. Seu progresso está salvo.',14000);
+ const g=partidaGuardada();if(!g)return;
+ if(Date.now()-v<45e3)return avisoMenu('Sua partida está guardada: toque em Continuar.'); // reabriu duas vezes seguidas: espera um toque em vez de insistir
+ poeG(CHAVE_VOLTEI,Date.now());$('menu').hidden=true;preparaJogo(g.cl,()=>{continuaPartida(g);pausaCel()},()=>mostraMenu(),mapaDe(g.sala))}
+setInterval(anotaDentro,3000);addEventListener('pagehide',anotaDentro);
+// minimizado: o som para junto, e o navegador fica com menos motivo para fechar a página
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){anotaDentro();if(AC&&AC.state==='running')AC.suspend().catch(()=>{})}else if(AC&&AC.state!=='running')AC.resume().catch(()=>{})});
+document.addEventListener('pointerdown',()=>{if(!$('jogo').hidden)liga()},true);
+voltaSozinho();
+
+// ---------- instalar no celular: só um convite no menu, para quem quiser ----------
+// Android: o navegador avisa quando dá para instalar, e só avisa se o jogo ainda não estiver instalado. iPhone: não há aviso, então o botão mostra o caminho.
+let CONVITE=null;const CHAVE_INST='gd-instalado';
+const ehIphone=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+function mostraInstala(){$('bInst').hidden=!CEL||instalado()||!(CONVITE||(ehIphone&&!le(CHAVE_INST)))}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();CONVITE=e;mostraInstala()});
+addEventListener('appinstalled',()=>{CONVITE=null;mostraInstala();if(!$('menu').hidden)avisoMenu('Jogo instalado. Procure o ícone na tela inicial.')});
+$('bInst').addEventListener('click',async()=>{if(!CONVITE){$('instala').hidden=false;return setTimeout(()=>$('iFecha').focus(),30)}const c=CONVITE;CONVITE=null;try{await c.prompt();await c.userChoice}catch(e){}mostraInstala()});
+$('iFecha').addEventListener('click',()=>{$('instala').hidden=true});
+$('iJa').addEventListener('click',()=>{poeG(CHAVE_INST,1);$('instala').hidden=true;mostraInstala()});
+matchMedia('(display-mode: fullscreen), (display-mode: standalone)').addEventListener?.('change',mostraInstala);mostraInstala();
 
 }
 </script>
