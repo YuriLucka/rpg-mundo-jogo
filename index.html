@@ -1050,7 +1050,7 @@ function desenhaPortal(g,x,y,t,o={}){const ru=o.runas||0,ab=o.aberto||0,X0=Math.
 
 // ---------- Fase 1: constantes da sala e estado que o motor usa ----------
 // versão de cada arquivo carregado à parte, escrita por build.py: a página nova nunca usa um arquivo antigo guardado no aparelho
-const ARQ_VER={"alquimista": "32dcf599", "arconte": "3dd62619", "bardo": "614ec714", "cronomante": "794ca6c2", "dragao": "0a1d0ed7", "duelista": "f6d4d0c0", "engenhoqueiro": "26760ca9", "estoico": "e1ee80c5", "monge": "f0ac6b4f", "sentinela": "6fccf2d6", "vampiro": "f6af472f", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e"};
+const ARQ_VER={"alquimista": "32dcf599", "arconte": "1cfe10d3", "bardo": "614ec714", "cronomante": "794ca6c2", "dragao": "0a1d0ed7", "duelista": "f6d4d0c0", "engenhoqueiro": "26760ca9", "estoico": "e1ee80c5", "monge": "f0ac6b4f", "sentinela": "6fccf2d6", "vampiro": "f6af472f", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e"};
 let VW=320;const VH=180,AW=560,AH=340,X0=24,X1=AW-24,Y0=40,Y1=AH-18,KY=1.7;
 const cv=document.getElementById('tela'),G=cv.getContext('2d');G.imageSmoothingEnabled=false;
 const uma=(S,e)=>S.has(e)?false:(S.add(e),true);
@@ -2349,6 +2349,47 @@ Object.assign(ICONES_HAB.carta,{
  es8c:I=>{I.fundo(FUN);for(const [x,y,r,c] of [[6,7,5.6,'#ffe27a'],[17,5,4.8,'#ff8aa0'],[17,16,6,'#7ae8ff']]){for(let i=0;i<10;i++){const a=i*.628;I.l(x+Math.cos(a)*r*.45,y+Math.sin(a)*r*.45,x+Math.cos(a)*r,y+Math.sin(a)*r,c)}I.bola(x,y,1.4,1.4,['#ffffff','#ffffff','#ffffff'])}I.l(5,23,6,14,'#ff9a3a');I.l(6,14,6,11,'#ffe27a');I.chama(4,23,5,6)},
  es9a:I=>{I.fundo(FUFOGO,12,12);I.boom(12,15,12,14,['#ffe27a','#ff9a3a','#d83a18','#5a1418']);for(const [x,w,h] of [[2,5,9],[7,5,13],[17,5,13],[22,5,9]])I.chama(x,23,w,h);whisky_(I,8,5,9,16,.0);I.cam(K_,()=>I.poly([[7,2],[9,4],[12,1],[15,4],[17,2],[16,6],[8,6]],OURO[1]))}
 });
+// ---------- miniaturas das evoluções da Arconte ----------
+const FAR1=['#4a5aa8','#33408a','#1f2866','#101640'],FAR2=['#a87a30','#7a4e22','#4a2c1c','#241410'],FAR3=['#8a3048','#5e2040','#361434','#1a0a20'],AR_PENA=['#ffffff','#d0dcf0','#8c9cb8'],AR_MARM=['#ffffff','#dcd8f0','#a8a4c8'];
+const brasasAr_=(I,x,y,n=5,q=n)=>{for(let i=0;i<n;i++){const X=x+i*4,Y=y+Math.round(Math.abs(i-(n-1)/2)*.8),on=i<q;I.cam('#14060c',()=>{I.p(X,Y-1,on?'#ff8aa0':'#4a3040');I.r(X-1,Y,3,1,on?'#e8304a':'#3a2430');I.p(X,Y+1,on?'#a01830':'#2a1a24')})}};
+// coluna de mármore, com capitel e base de ouro
+const marmAr_=(I,x,t,b,w=5)=>I.cam('#1c1838',()=>{I.r(x,t+2,w,b-t-3,AR_MARM[1]);I.r(x,t+2,1,b-t-3,AR_MARM[0]);for(let i=2;i<w;i+=2)I.r(x+i,t+2,1,b-t-3,AR_MARM[2]);I.r(x-1,t,w+2,2,OURO[1]);I.r(x-1,t,w+2,1,OURO[0]);I.r(x-1,b-1,w+2,2,OURO[2])});
+// pena de aço: da raiz (x0,y0) à ponta (x1,y1)
+const penaAr_=(I,x0,y0,x1,y1,w=4,c=AR_PENA)=>{I.cam('#1c2038',()=>{const mx=(x0+x1)/2,my=(y0+y1)/2;I.haste(x0,y0,mx,my,1.4,w,c);I.haste(mx,my,x1,y1,w,.5,c)});I.l(x0,y0,x0+(x1-x0)*.8,y0+(y1-y0)*.8,'#ffc83a')};
+const cacoAr_=(I,x,y,a,n=4,c=['#ffffff','#fff0b0','#ffc23a'])=>I.cam('#6a4010',()=>{const u=Math.cos(a),v=Math.sin(a);I.poly([[x-u*n,y-v*n],[x-v*n*.45,y+u*n*.45],[x+u*n,y+v*n],[x+v*n*.45,y-u*n*.45]],I.grad(c,x-n,y-n,x+n,y+n))});
+// cristal em pontas, de pé
+const cristalAr_=(I,x,y,k=1)=>{for(const [d,w,h,l] of [[-3,5,13,-2],[4,5,11,2],[0,7,17,0],[-7,4,8,-2],[7,4,7,2]])I.cam('#1c2464',()=>{const a=x+(d-w/2)*k,b=x+(d+w/2)*k,p=x+(d+l)*k,t=y-h*k;I.poly([[a,y],[a,y-h*.65*k],[p,t],[b,y-h*.65*k],[b,y]],'#8fb4f0');I.poly([[a,y],[a,y-h*.65*k],[p,t],[x+(d+.3)*k,y-h*.55*k],[x+(d+.3)*k,y]],'#d8f0ff');I.l(a+1,y-h*.6*k,p,t+1,'#ffffff')})};
+const aureoAr_=(I,x,y,r,n=8)=>{I.cam('#2a2440',()=>{for(let i=0;i<n;i++){const a=i/n*6.283;I.haste(x+Math.cos(a)*r,y+Math.sin(a)*r,x+Math.cos(a+.35)*(r+4.4),y+Math.sin(a+.35)*(r+4.4),2.4,.5,ACO)}});for(const [q,c] of [[r+.5,OURO[2]],[r-.4,OURO[0]]])I.arco(x,y,q,q,.3,6.1,c)};
+const chamaSAr_=(I,x,y,w,h)=>I.chama(x,y,w,h,['#ffffff','#fff6c0','#ffe27a','#ffb13a','#e87a20']);
+const balancaAr_=(I,x,y)=>I.cam('#3a1e08',()=>{I.r(x-1,y+1,2,16,OURO[1]);I.r(x-1,y+1,1,16,OURO[0]);I.r(x-9,y+3,18,2,OURO[1]);I.r(x-9,y+3,18,1,OURO[0]);I.bola(x-.5,y+1,1.8,1.8,OURO);for(const s of [-8,7]){I.l(x+s,y+5,x+s-3,y+11,OURO[2]);I.l(x+s,y+5,x+s+3,y+11,OURO[2]);I.r(x+s-3,y+11,7,1,OURO[0]);I.r(x+s-2,y+12,5,2,OURO[2])}});
+Object.assign(ICONES_HAB.carta,{
+ ar0b:I=>{I.fundo(FAR1,16,12);I.tracos('#8a9af0',[[0,6,5],[0,18,5]]);for(const [x,c] of [[3,['#d8b060','#a87a30','#7a4e22']],[9,['#ffe9a0','#ffc83a','#b87818']]])I.corte(x-6,12,11,-55,55,3,c);I.corte(7,12,14,-58,58,5,['#ffffff','#fff6c0','#ffd84a'])},
+ ar0c:I=>{I.fundo(FAR2,12,10);I.boom(12,18,9,12,['#ffffff','#fff6c0','#ffd84a','#c87a20']);I.espada(12,0,12,20,7,['#ffffff','#fffbe0','#ffe27a'],OURO,'#4a2408');I.espada(3,20,7,12,2.4,ACO,OURO);racha_(I,12,21,['#ffffff','#ffd84a','#8a4a18'])},
+ ar1b:I=>{I.fundo(FAR1,12,16);vulto_(I,6,9);I.lanca(1,4,19,20,LUZ_,'#5a3a10',4);I.arco(12,19,9,2.8,0,6.3,'#ffd84a');brasasAr_(I,4,3,5,3)},
+ ar1c:I=>{I.fundo(FAR2,12,22);for(const [x,y] of [[4,13],[12,20],[20,15]]){I.boom(x,y,4,7,['#ffffff','#fff6c0','#ffd84a']);I.lanca(x+2,y-14,x,y,LUZ_,'#5a3a10',4)}I.r(0,22,24,2,'#6a3a1c')},
+ ar2a:I=>{I.fundo(FAR1,12,20);for(const [x,b] of [[2,14],[10,14],[18,14]])marmAr_(I,x,2,b,4);for(const [x,b] of [[1,22],[9,22],[17,22]])marmAr_(I,x,9,b,5)},
+ ar2b:I=>{I.fundo(FAR1,12,12);I.coluna(12,0,22,6);marmAr_(I,8,3,20,8);I.arco(12,21,11,2.4,0,6.3,'#ffd84a');for(const [x,y] of [[3,10],[21,9],[3,17],[21,16]])I.brilho(x,y,'#ffffff','#ffd84a')},
+ ar2c:I=>{I.fundo(FAR1,16,16);chao_(I,20,['#8a7aa8','#5a4a80','#342a58']);marmAr_(I,1,6,20,5);I.cam('#1c1838',()=>{I.haste(9,18,20,9,6,6,AR_MARM);I.haste(8,19,10,17,8,8,[OURO[0],OURO[1],OURO[2]]);I.haste(19,10,21,8,8,8,[OURO[0],OURO[1],OURO[2]])});volta_(I,11,18,14,-1.7,-1,'#ffffff');for(const [x,y] of [[15,20],[20,18],[22,21]])I.cam('#1c1838',()=>I.r(x,y,2,2,AR_MARM[0]))},
+ ar3a:I=>{I.fundo(FAR1,12,18);chao_(I,17,['#7a6a98','#4e4270','#2e2648']);for(const [a,b,c,d] of [[8,4,4,19],[15,2,12,21],[22,6,19,19]])penaAr_(I,a,b,c,d,5)},
+ ar3b:I=>{I.fundo(FAR1,12,12);volta_(I,12,12,10.6,-2.8,-.3,'#ffffff');volta_(I,12,12,10.6,.3,2.8,'#ffd84a');I.asa(11,14,-1,.8,ACO);I.asa(13,14,1,.8,ACO);I.cam(K_,()=>I.bola(12,13,2,3.4,LUZ_))},
+ ar3c:I=>{I.fundo(['#6a9ac8','#4470a8','#284a80','#142850'],12,12);for(const [r,a] of [[11,.2],[7,2],[4,4]])I.arco(12,13,r,r*.7,a,a+4,'#c8e8ff');for(let i=0;i<5;i++){const a=i*1.257+.3,x=12+Math.cos(a)*8,y=12+Math.sin(a)*7;penaAr_(I,x-Math.cos(a+1.9)*4,y-Math.sin(a+1.9)*4,x+Math.cos(a+1.9)*4,y+Math.sin(a+1.9)*4,3.4)}},
+ ar4a:I=>{I.fundo(FAR3,12,14);I.boom(12,15,5,9,['#ffffff','#fff6c0','#ffd84a','#c84a40']);for(let i=0;i<7;i++){const a=i*.9+.2;cacoAr_(I,12+Math.cos(a)*7.6,15+Math.sin(a)*6,a,3)}brasasAr_(I,4,3)},
+ ar4b:I=>{I.fundo(FAR1,12,14);vulto_(I,5,6);cristalAr_(I,12,22,1.15);I.brilho(6,8,'#ffffff','#bfe4ff');I.brilho(19,10,'#ffffff','#bfe4ff')},
+ ar4c:I=>{I.fundo(FAR3,4,6);for(const [a,b] of [[[4,5],[18,9]],[[18,9],[7,19]]])for(let o=-1;o<2;o++)I.l(a[0],a[1]+o,b[0],b[1]+o,o?'#e88a20':'#fff6c0');for(const [x,y,r] of [[4,5,4],[18,9,5],[7,19,6]]){I.boom(x,y,r*.6,r+1,['#ffffff','#fff6c0','#ffd84a']);for(let i=0;i<3;i++){const a=i*2.1+x;cacoAr_(I,x+Math.cos(a)*r,y+Math.sin(a)*r*.8,a,2)}}},
+ ar5a:I=>{I.fundo(FAR1);for(const [r,c] of [[11,'#c8943a'],[10,'#ffe27a'],[9,'#ffffff']])I.arco(12,12,r,r,0,6.3,c);I.escudo(12,12,10,12,['#ffffff','#fff6c0','#ffd84a','#d8961e'],'#5a3a10');I.cam('#5a3a10',()=>I.m(9,8,['aaaaaa','.b..b.','..bb..','..cc..','.cccc.','aaaaaa'],{a:'#c8881e',b:'#ffffff',c:'#ffb13a'}))},
+ ar5b:I=>{I.fundo(FAR3,7,12);I.escudo(6,12,11,16,['#ffffff','#fff6c0','#ffd84a','#d8961e'],'#5a3a10');vulto_(I,12,8);for(const [x,h] of [[14,7],[18,10],[22,7]])chamaSAr_(I,x,23,4,h);brasasAr_(I,12,4,3)},
+ ar5c:I=>{I.fundo(FAR1);I.boom(12,12,5,9,['#ffffff','#fff6c0','#ffd84a','#5a6ac0']);for(let i=0;i<8;i++){const a=i*.785+.2;penaAr_(I,12+Math.cos(a)*4,12+Math.sin(a)*4,12+Math.cos(a)*11.4,12+Math.sin(a)*11.4,3.4)}},
+ ar6a:I=>{I.fundo(FAR1);aureoAr_(I,12,12,7.4,9);seta_(I,14,12,18,12,'#ffffff');seta_(I,10,12,6,12,'#ffffff')},
+ ar6b:I=>{I.fundo(FAR3);aureoAr_(I,12,14,5.6,7);brasasAr_(I,4,2);I.cam('#14060c',()=>I.bola(12,14,2.6,2.6,['#ff8aa0','#e8304a','#a01830']))},
+ ar6c:I=>{I.fundo(FAR1,16,9);I.tracos('#ffe27a',[[0,14,6],[0,18,8],[2,22,8]]);I.l(1,23,9,15,'#ffffff');I.l(0,20,8,13,'#c8943a');aureoAr_(I,15,9,4.6,7)},
+ ar7a:I=>{I.fundo(FAR2,12,18);for(const [r,c] of [[11.6,'#c87a20'],[10.4,'#ffe27a']])I.arco(12,17,r,r*.42,0,6.3,c);for(const [x,y,w,h] of [[7,16,4,8],[17,16,4,8],[12,15,5,13],[3,19,4,8],[21,19,4,8],[12,22,5,9]])chamaSAr_(I,x,y,w,h)},
+ ar7b:I=>{I.fundo(FAR3,12,20);vulto_(I,6,3);I.cam('#14060c',()=>{I.bola(12,18,5,4,['#8a8aa8','#5a5a78','#34344e']);I.l(12,12,12,14,'#a8a8c0')});for(const x of [3,8,16,21])chamaSAr_(I,x,23,4,x===3||x===21?11:6)},
+ ar7c:I=>{I.fundo(FAR2,12,12);for(const [x,w,h] of [[4,4,8],[20,4,8],[12,11,23]])chamaSAr_(I,x,23,w,h);I.r(0,22,24,2,'#c87a20');for(const [x,y] of [[4,9],[20,7],[6,4]])I.p(x,y,'#ffe27a')},
+ ar8a:I=>{I.fundo(FAR1);const o=[OURO[0],OURO[1],OURO[2]];for(const [x,y] of [[1,1],[12,0],[23,1],[1,22],[12,23],[23,22]])I.corrente(x,y,12,12,o);I.cam('#3a1e08',()=>I.bola(12,12,4,4,OURO));I.bola(12,12,1.6,1.6,['#ffffff','#fff6c0'])},
+ ar8b:I=>{I.fundo(FUFOGO,12,14);const o=['#fff6c0','#ff9a3a','#c83a18'];for(const [x,h] of [[4,8],[11,11],[18,8]])chamaSAr_(I,x,14,6,h);I.corrente(0,14,23,14,o);for(const [x,h] of [[3,6],[9,8],[15,7],[21,6]])chamaSAr_(I,x,23,5,h)},
+ ar8c:I=>{I.fundo(FAR3);for(const [a,b] of [[2,22],[22,2]]){I.cam('#5a1a10',()=>{I.haste(12,12,a,2,3.4,.5,LUZ_);I.haste(12,12,b,22,3.4,.5,LUZ_)})}I.boom(12,12,4,8,['#ffffff','#fff6c0','#ffd84a']);for(const [x,y,a] of [[12,3,1.57],[12,21,1.57],[3,12,0],[21,12,0]])cacoAr_(I,x,y,a,3)},
+ ar9a:I=>{I.fundo(['#c8a050','#7a4a8a','#34245e','#120a2c'],12,20);for(const x of [4,20])I.coluna(x,0,19,2);chao_(I,19,['#6a4a7a','#42305a','#241a3a']);I.boom(12,19,6,11,['#ffffff','#fff6c0','#ffd84a']);I.cam('#3a1e08',()=>{I.r(11,2,3,17,OURO[1]);I.r(11,2,1,17,OURO[0]);I.haste(2,9,22,3,2.4,2.4,OURO);I.bola(12,5,2,2,OURO);for(const [x,y] of [[3,9],[21,4]]){I.l(x,y,x-3,y+6,OURO[2]);I.l(x,y,x+3,y+6,OURO[2]);I.r(x-3,y+6,7,1,OURO[0]);I.r(x-2,y+7,5,2,OURO[2])}});I.r(2,13,3,2,'#e8304a');I.p(2,13,'#ff8aa0');racha_(I,12,20,['#ffffff','#ffd84a','#8a4a18'])}
+});
 
 return iconeHab})();
 // ---------- passivas: uma por classe, sempre ativas ----------
@@ -3599,16 +3640,16 @@ const HAB_NOVAS={
   {n:'Mesa Virada',d:'Vira uma mesa na frente, que segura quase todo o dano por 3 segundos. Depois a mesa voa derrubando quem estiver no caminho.',cd:12,c:35},
   {n:'Saideira',d:'Joga uma garrafa em chamas: o chão pega fogo por 5 segundos e o Whisky recarrega 7 segundos na hora.',cd:14,c:45},
   {n:'Última Rodada',d:'Por 8 segundos não cai abaixo de 1 de vida e cada golpe cura um pouco. No fim apaga a ferida e o que segurou explode em volta.',cd:35,c:85}],
- arconte:[{n:'Lâmina da Sentença',d:'Dois cortes com a espada de luz. Cada corte marca Culpa em dobro no inimigo.',cd:2.5,c:12},
-  {n:'Lança Punitiva',d:'Ergue a mão, uma lança de luz se forma no ar e atravessa a fila inteira, deixando os inimigos queimando.',cd:6,c:18},
+ arconte:[{n:'Lâmina da Sentença',d:'Dois cortes com a espada de luz. Cada corte deixa duas marcas de Culpa. Na quinta marca, a Sentença cai do céu.',cd:2.5,c:12},
+  {n:'Lança Punitiva',d:'Uma lança de luz se forma no ar e atravessa a fila inteira. Quem é atingido queima por 3 segundos.',cd:6,c:18},
   {n:'Colunas de Juízo',d:'Crava a espada no chão e colunas de luz brotam uma atrás da outra, em linha reta, castigando tudo no caminho.',cd:10,c:22},
-  {n:'Asas de Lâmina',d:'Abre as asas de metal, cruza o campo num voo rasante e as penas caem como lâminas sobre quem fica embaixo.',cd:7,c:25},
-  {n:'Estilhaçar',d:'Fecha o punho: todo inimigo com Culpa vira cristal de luz e explode em fragmentos que ferem quem estiver perto.',cd:8,c:28},
-  {n:'Bênção Severa',d:'Envolve-se num escudo de luz por 4 segundos. O escudo segura os golpes e quem bate nele pega fogo sagrado.',cd:9,c:30},
-  {n:'Auréola de Espinhos',d:'A auréola partida desce e se abre num anel de lâminas que gira em volta dela, cortando todos por perto.',cd:12,c:40},
+  {n:'Asas de Lâmina',d:'Abre as asas de metal e cruza o campo num voo rasante. As penas caem como lâminas pelo caminho.',cd:7,c:25},
+  {n:'Estilhaçar',d:'A Culpa de todos vira cristal e explode: quanto mais marcas, mais dano. Se ninguém tiver Culpa, acusa quem está em volta.',cd:8,c:28},
+  {n:'Bênção Severa',d:'Por 6 segundos, um escudo de luz corta 40% do dano. Quem bate nele queima e recebe Culpa.',cd:9,c:30},
+  {n:'Auréola de Espinhos',d:'Por 5 segundos, um anel de lâminas gira em volta, cortando e marcando Culpa em todos por perto.',cd:12,c:40},
   {n:'Fogo Expiatório',d:'O chão à frente pega fogo branco por 5 segundos. Quanto mais Culpa o inimigo carrega, mais forte ele queima.',cd:12,c:35},
-  {n:'Correntes de Luz',d:'Lança correntes douradas que prendem vários inimigos, arrasta todos até ela e termina com um corte em arco.',cd:14,c:45},
-  {n:'Juízo Final',d:'Sobe ao céu de asas abertas e o dia escurece. Colunas de luz chovem sobre o campo e, no fim, todos os culpados se estilhaçam de uma vez.',cd:35,c:85}],
+  {n:'Correntes de Luz',d:'Correntes douradas prendem até seis inimigos, arrastam todos para perto e terminam num corte em volta.',cd:14,c:45},
+  {n:'Juízo Final',d:'O dia escurece e colunas de luz caem sobre cada inimigo. No fim, todos os culpados se estilhaçam de uma vez.',cd:35,c:85}],
  vampiro:[{n:'Garras da Noite',d:'Dois rasgos rápidos com as garras. Cada rasgo puxa um fio de sangue de volta para ele.',cd:2.5,c:12},
   {n:'Nuvem de Morcegos',d:'Desfaz o corpo numa nuvem de morcegos que atravessa os inimigos mordendo tudo. Enquanto é nuvem, nada o acerta.',cd:6,c:18},
   {n:'Mordida',d:'Salta no pescoço do inimigo e bebe: três goles de sangue que curam bastante.',cd:10,c:22},
@@ -4127,6 +4168,17 @@ cartasEvo('estoico','es',{0:'maoPesada',2:'barril2'},[
  [['Mesa de Carvalho','Segura por mais tempo.'],['Farpas','Cada golpe que ela segura solta farpas.'],['Taverna Abaixo','Depois da mesa, vem o balcão inteiro voando.']],
  [['Garrafa Cheia','A poça de fogo fica maior.'],['Vidro no Chão','Os cacos deixam lento e ferem.'],['Fogo de Festa','A poça solta fogos que caem nos inimigos.']],
  [['Pendura','A explosão final deixa o campo em chamas.']]]);
+cartasEvo('arconte','ar',{0:'veredito',1:'lancas3'},[
+ [['Veredito','Dá três cortes.'],['Onda da Lei','Cada corte lança uma lâmina de luz.'],['Sentença Dupla','Uma espada de luz gigante repete o último corte.']],
+ [['Três Lanças','Lança três em leque.'],['Culpa Cravada','Quem tem Culpa fica preso um instante.'],['Céu de Lanças','Depois da fila, lanças caem sobre os atingidos.']],
+ [['Duas Fileiras','As colunas brotam em duas linhas.'],['Colunas Firmes','Ficam de pé, ferindo quem encosta.'],['Templo','No fim, as colunas tombam sobre os inimigos.']],
+ [['Penas Presas','As penas cravadas ferem quem pisa.'],['Segundo Voo','Cruza o campo de novo, na volta.'],['Vendaval de Penas','As penas do chão sobem e voam nos inimigos.']],
+ [['Cacos de Culpa','Os fragmentos marcam Culpa em quem está perto.'],['Cristal Preso','Quem aguenta fica preso no cristal.'],['Reação da Culpa','Cada explosão dispara outra em quem está perto.']],
+ [['Bênção Longa','O escudo dura mais.'],['Fogo Severo','Quem bate recebe Culpa em dobro e fica tonto.'],['Graça Partida','No fim, o escudo explode em penas de luz.']],
+ [['Anel Largo','O anel cobre uma área maior.'],['Espinhos de Culpa','Cada corte marca Culpa em dobro.'],['Auréola Solta','No fim, o anel sai voando e caça um alvo.']],
+ [['Chão Sagrado','Cobre mais chão e dura mais.'],['Peso do Pecado','Quem queima anda devagar.'],['Pira','A cada segundo, uma labareda sobe no mais culpado.']],
+ [['Mais Elos','Prende mais inimigos, de mais longe, e marca Culpa.'],['Elos em Brasa','As correntes queimam enquanto puxam.'],['Execução','O corte final sai em cruz e estilhaça a Culpa.']],
+ [['Última Palavra','Uma balança de luz desce e pesa sobre os que restam.']]]);
 
 // ---------- celular (no computador o jogo usa teclado e mouse): em paisagem; analógico flutuante, botões à direita, tela sempre acesa ----------
 const CEL=matchMedia('(pointer:coarse)').matches||/[?&]cel\b/.test(location.search);
@@ -4247,7 +4299,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='7411037f';
+const VERSAO_COOP='4b67cc4c';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Feche e abra o jogo para atualizar.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
