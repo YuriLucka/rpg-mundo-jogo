@@ -517,7 +517,7 @@ html.cel #telaMenu,html.pc #telaMenu{object-fit:cover;object-position:70% 100%}
 @media (min-width:1000px) and (min-height:560px){.pe p,#tcCaixa p{font-size:18px}#tc small,.lado header small,#cidade .risca{font-size:16px}#cidade .fixas{grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:9px}#cidade .fixas .ld .n{font-size:13px}#tc h2{font-size:30px}}@media (max-height:350px){#menu .menuMais{gap:0 14px;max-width:50vw}#menu .menuMais>*{font-size:13px;min-height:32px}#menu .creditos{font-size:10px;pointer-events:none}#menu .creditos a{pointer-events:auto}}@media (max-height:350px){html.cel .naSala .cPalco{min-height:52px}html.cel .naSala #cSala{gap:5px}html.cel .naSala .cPe{margin-top:4px}html.cel .naSala #cCod span{width:38px;height:40px;font-size:26px}html.cel .naSala .cBots .grande{min-height:44px;padding-top:0;padding-bottom:0}}@media (prefers-reduced-motion:reduce){.chegou,#tc .ld.mudou{animation:none}}
 
 /* ---------- interface ---------- */
-[hidden].bInst,#ajustes[hidden]{display:none}.soLe{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.soCel{display:none}html.cel .soCel{display:block}
+[hidden].bInst,#ajustes[hidden]{display:none}#lvCod{display:block;margin:8px 0;width:100%;resize:none;font:400 14px/1.35 monospace;color:#f3eedf;background:#12152a;border:2px solid #6a7098;border-radius:6px;padding:8px;word-break:break-all;user-select:text;-webkit-user-select:text}#lvMsg{min-height:2.8em;margin-top:6px;font-weight:600;color:#ffe27a}.soLe{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.soCel{display:none}html.cel .soCel{display:block}
 html #barras{flex-direction:row;gap:12px;align-items:flex-start;width:min(256px,32%)}.jpBs{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.jpBs .fina{height:8px}
 .jpRos{position:relative;flex:none;width:50px;height:50px;display:block;border:2px solid var(--gold);border-radius:8px;background:#20244a;box-shadow:0 0 0 2px #0a0c1a}.jpRos canvas{width:100%;height:100%;display:block;image-rendering:pixelated;border-radius:6px}.jpRos #rostoH{display:block;width:100%;height:100%}
 #tNivel{position:absolute;right:-8px;bottom:-5px;min-width:22px;height:21px;padding:0 3px;border-radius:6px;background:var(--gold);color:#2a1a08;font:800 14px/21px "Baloo 2",sans-serif;text-align:center;box-shadow:0 0 0 2px #0a0c1a;z-index:1}.jpRos .bar{position:absolute;left:-2px;right:-2px;bottom:-11px;height:6px;border-width:1px;border-radius:3px}#bXp,#pXp{background:linear-gradient(#fff2a0,#d8a020)}
@@ -645,7 +645,8 @@ html.pc #palco{position:fixed;inset:0;margin:auto;width:min(100vw,calc(100dvh*va
 <div id="troca" role="dialog" aria-label="Trocar classe" hidden><h2>Trocar classe</h2><div class="trRoda"><button type="button" id="trEsq" class="trSeta" aria-label="Classe anterior">&#9664;</button><div id="trLista"></div><button type="button" id="trDir" class="trSeta" aria-label="Próxima classe">&#9654;</button></div><p id="trTxt" role="status"></p><div class="pBots"><button type="button" class="volta" id="trNao">Cancelar</button><button type="button" class="grande" id="trSim"></button></div></div>
 <div id="instala" role="dialog" aria-labelledby="iTit" hidden><h2 id="iTit">Instalar no iPhone</h2><ol data-p="android" hidden><li>Abra este endereço no Chrome.</li><li>Toque nos três pontinhos, no canto de cima.</li><li>Escolha Instalar aplicativo ou Adicionar à tela inicial.</li></ol><ol data-p="iphone"><li>Abra este endereço no Safari.</li><li>Toque em Compartilhar, o quadrado com a seta para cima.</li><li>Escolha Adicionar à Tela de Início.</li></ol><p>O jogo instalado guarda um progresso próprio: o que você já fez aqui continua só aqui no navegador.</p><div class="pBots"><button type="button" class="volta" id="iJa">Já instalei</button><button type="button" class="grande" id="iFecha">Entendi</button></div></div>
 <div id="ajustes" role="dialog" aria-labelledby="ajTit" hidden><div class="cx jan"><h2 id="ajTit">Ajustes</h2><button type="button" id="ajFecha" aria-label="Fechar">×</button>
-<div data-v="op" class="ajOp"><div class="ajLi"><span>Som</span><span class="ajSeg"><button type="button" data-som="1">Ligado</button><button type="button" data-som="0">Desligado</button></span></div><div class="ajLi"><span>Gráficos</span><span class="ajSeg"><button type="button" class="bQuali" data-q="0">Detalhado</button><button type="button" class="bQuali" data-q="1">Simples</button></span></div><div class="ajG"><button type="button" id="ajComo">Como jogar</button><button type="button" id="bIntro">Ver introdução</button></div><div class="ajG" id="ajInicio"><button type="button" id="ajCred">Créditos</button><button type="button" id="bInst" hidden>Instalar no celular</button></div></div>
+<div data-v="op" class="ajOp"><div class="ajLi"><span>Som</span><span class="ajSeg"><button type="button" data-som="1">Ligado</button><button type="button" data-som="0">Desligado</button></span></div><div class="ajLi"><span>Gráficos</span><span class="ajSeg"><button type="button" class="bQuali" data-q="0">Detalhado</button><button type="button" class="bQuali" data-q="1">Simples</button></span></div><div class="ajG"><button type="button" id="ajComo">Como jogar</button><button type="button" id="bIntro">Ver introdução</button></div><div class="ajG" id="ajInicio"><button type="button" id="ajCred">Créditos</button><button type="button" id="bInst" hidden>Instalar no celular</button><button type="button" id="ajLeva">Passar progresso</button></div></div>
+<div data-v="leva" class="lvv" hidden><p>Leve seu progresso para outro aparelho ou para o aplicativo.</p><textarea id="lvCod" rows="2" aria-label="Código do progresso" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Cole aqui o código do outro aparelho"></textarea><div class="ajG"><button type="button" id="lvCopia">Copiar meu código</button><button type="button" id="lvUsa">Usar este código</button></div><p id="lvMsg" role="status"></p></div>
 <div data-v="como" hidden><ul class="soPc"><li>Setas ou WASD andam.</li><li>J ou clique ataca. K esquiva.</li><li>1 a 0 usam as habilidades. Passe o mouse para ler cada uma.</li><li>Q, E e R usam as poções. Esc pausa.</li></ul><ul class="soCel"><li>Arraste o dedo no lado esquerdo para andar.</li><li>O botão maior ataca. Segure para continuar atacando.</li><li>O botão do corredor esquiva e gasta fôlego.</li><li>Os botões em volta são as habilidades. As poções ficam no alto.</li></ul><a href="classes.html">Classes e habilidades</a></div>
 <div data-v="cred" hidden><p>Trilha original. Instrumentos: FluidR3 GM (Frank Wen), licença <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>.</p></div></div></div>
 <div id="sair" role="alertdialog" aria-labelledby="sTit" aria-describedby="sTxt" hidden><div class="cx jan"><h2 id="sTit">Sair do jogo?</h2><p id="sTxt"></p><div class="sOp"><button type="button" class="volta" id="sVila">Ir para a vila</button><button type="button" class="volta" id="sMenu">Ir para o início</button><button type="button" class="volta" id="sSim">Fechar o jogo</button><button type="button" class="grande" id="sNao">Ficar no jogo</button></div></div></div>
@@ -8297,13 +8298,13 @@ let trava=null;
 async function acendeTela(){if(FECHOU)return;try{if('wakeLock' in navigator&&!trava){trava=await navigator.wakeLock.request('screen');trava.addEventListener('release',()=>{trava=null})}}catch(e){trava=null}}
 // aparelho que recusa, ignora ou não responde ao pedido de tela cheia joga sem ela: o aviso nunca prende ninguém
 let SEM_CHEIA=false;
-async function telaCheia(decide){if(!CEL)return;const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen){try{await Promise.race([d.requestFullscreen({navigationUI:'hide'}),new Promise(r=>setTimeout(r,1500))])}catch(e){}if(decide===true&&!document.fullscreenElement)SEM_CHEIA=true}try{screen.orientation&&screen.orientation.lock&&await screen.orientation.lock('landscape')}catch(e){}acendeTela()}
+async function telaCheia(decide){if(!CEL)return;const d=document.documentElement;if(!window.GD_APP&&!document.fullscreenElement&&d.requestFullscreen){try{await Promise.race([d.requestFullscreen({navigationUI:'hide'}),new Promise(r=>setTimeout(r,1500))])}catch(e){}if(decide===true&&!document.fullscreenElement)SEM_CHEIA=true}try{screen.orientation&&screen.orientation.lock&&await screen.orientation.lock('landscape')}catch(e){}acendeTela()}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){acendeTela()}else pausaCel()});
 for(const ev of ['pointerdown','touchend'])addEventListener(ev,()=>{if(CEL&&!trava)acendeTela()},{passive:true});
 $('bNovo').addEventListener('click',telaCheia);
 // sempre em tela cheia e deitado: qualquer toque retoma a tela cheia; se o jogador sair dela, o jogo pausa e pede um toque
 // instalado como app (tela cheia pelo próprio sistema) não precisa pedir tela cheia
-const instalado=()=>matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone===true;
+const instalado=()=>!!window.GD_APP||matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone===true;
 const podeCheia=()=>CEL&&!SEM_CHEIA&&!!document.documentElement.requestFullscreen&&!instalado();
 function confereCheia(){const fora=podeCheia()&&!document.fullscreenElement;$('cheia').hidden=!fora;if(fora)pausaCel()}
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#bInst2,#instala,#sair,#adeus'))return;if(podeCheia()&&!document.fullscreenElement)telaCheia()},true);
@@ -8372,7 +8373,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='02af2c4f';
+const VERSAO_COOP='6564c632';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
@@ -9618,6 +9619,8 @@ matchMedia('(display-mode: fullscreen), (display-mode: standalone)').addEventLis
 // ---------- fechar o jogo: de qualquer tela, com tudo guardado antes ----------
 // O navegador só deixa a página se fechar sozinha em alguns casos (em geral, instalada). Quando não deixa, fica a despedida, sem som e fora da tela cheia.
 let FECHOU=0;
+// no aplicativo da loja quem fecha é o próprio Android
+const sairDoApp=()=>{try{if(window.GD_APP){Capacitor.Plugins.App.exitApp();return true}}catch(e){}return false};
 const PORTA_IC='<svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M2 1h8v3H8V3H4v10h4v-1h2v3H2z" fill="#fff6d8"/><path d="M7 7h4V5h1v1h1v1h1v2h-1v1h-1v1h-1V9H7z" fill="#ffd24a"/></svg>';
 for(const b of document.querySelectorAll('.pSai'))b.insertAdjacentHTML('afterbegin',PORTA_IC);
 for(const b of document.querySelectorAll('.bSaida')){b.innerHTML=PORTA_IC;b.setAttribute('aria-label','Sair ou fechar o jogo');b.title='Sair ou fechar o jogo'}
@@ -9629,7 +9632,7 @@ function sairFica(){$('sair').hidden=true;if(sairFoco&&sairFoco.isConnected)sair
 function vaiMenu(){$('sair').hidden=$('pausa').hidden=true;fechaPremio();if(!$('jogo').hidden)voltaInicio();else mostraMenu()}
 function fechaJogo(){vaiMenu();gravaBolsa();FECHOU=1;$('adeus').hidden=false;$('aTxt').textContent=instalado()&&CEL?'Agora é só ir para a tela inicial do celular.':CEL?'Agora é só fechar esta aba do navegador.':'Agora é só fechar esta aba.';
  try{AC&&AC.suspend().catch(()=>{})}catch(e){}try{trava&&trava.release().catch(()=>{})}catch(e){}
- const fim=()=>{try{window.close()}catch(e){}setTimeout(()=>{if(FECHOU)$('aVolta').focus()},60)};if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().then(fim,fim);else fim()}
+ const fim=()=>{if(sairDoApp())return;try{window.close()}catch(e){}setTimeout(()=>{if(FECHOU)$('aVolta').focus()},60)};if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().then(fim,fim);else fim()}
 function voltaDoAdeus(){FECHOU=0;$('adeus').hidden=true;try{AC&&AC.resume().catch(()=>{})}catch(e){}telaCheia().then(confereCheia)}
 for(const b of document.querySelectorAll('.bSaida,.bFecha'))b.addEventListener('click',e=>{e.stopPropagation();pedeSair()});
 $('sNao').addEventListener('click',sairFica);$('sMenu').addEventListener('click',vaiMenu);$('sSim').addEventListener('click',fechaJogo);$('aVolta').addEventListener('click',voltaDoAdeus);
@@ -9658,6 +9661,8 @@ function passoAtras(){
  if(aVista('escolha')){$('bVolta').click();return}
  pedeSair()}
 addEventListener('popstate',()=>{passoAtras();if(!FECHOU)seguraVoltar()});
+// no aplicativo, o botão de voltar do Android chega por aqui
+if(window.GD_APP)try{Capacitor.Plugins.App.addListener('backButton',passoAtras)}catch(e){}
 // quem fechou pelo botão e voltou pelo ícone encontra o jogo, não a despedida
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&FECHOU){FECHOU=0;$('adeus').hidden=true;confereCheia()}});
 
@@ -9696,7 +9701,7 @@ somOn=le(CHAVE_SOM)!==2;jpSom();for(const b of document.querySelectorAll('[data-
 
 // ajustes: abre por cima de qualquer tela
 let jpFoco=null;
-function ajVista(v){for(const e of document.querySelectorAll('#ajustes [data-v]'))e.hidden=e.dataset.v!==v;$('ajTit').textContent={op:'Ajustes',como:'Como jogar',cred:'Créditos'}[v];$('ajFecha').setAttribute('aria-label',v==='op'?'Fechar':'Voltar')}
+function ajVista(v){for(const e of document.querySelectorAll('#ajustes [data-v]'))e.hidden=e.dataset.v!==v;$('ajTit').textContent={op:'Ajustes',como:'Como jogar',cred:'Créditos',leva:'Passar progresso'}[v];$('ajFecha').setAttribute('aria-label',v==='op'?'Fechar':'Voltar')}
 function abreAjustes(){jpFoco=document.activeElement;ajVista('op');$('ajInicio').hidden=$('menu').hidden;$('bIntro').hidden=$('menu').hidden;$('ajustes').hidden=false;if(typeof anaSolta==='function')anaSolta();setTimeout(()=>$('ajFecha').focus(),30)}
 function fechaAjustes(){if(document.querySelector('#ajustes [data-v=op]').hidden)return ajVista('op');$('ajustes').hidden=true;if(jpFoco&&jpFoco.isConnected)jpFoco.focus({preventScroll:true})}
 for(const b of document.querySelectorAll('.bAjuste'))b.addEventListener('click',e=>{e.stopPropagation();abreAjustes()});
@@ -9717,6 +9722,30 @@ $('sVila').addEventListener('click',vaiVila);
 // na vila, o retrato troca de herói
 $('cd-eu').insertAdjacentHTML('afterend','<i class="jpTroca">'+JP_IC.troca+'</i>');$('cd-eu').setAttribute('aria-label','Trocar de herói');
 Object.assign(window.__F,{poeSom,som:()=>somOn,abreAjustes,vaiVila,pausaCel});
+
+// ---------- passar progresso: um código leva a jornada para outro aparelho, ou do navegador para o aplicativo ----------
+// O aplicativo não enxerga o que o navegador guardou. O código é a jornada inteira, comprimida. Usar um código troca o progresso do aparelho,
+// então pede confirmação dizendo o que vem e o que sai, e o que saiu fica em gd-antes-codigo.
+const LEVA_MARCA='GD1.',CHAVE_ANTES='gd-antes-codigo';let LEVA_J=null;
+async function levaFluxo(b,F){return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(F)).arrayBuffer())}
+async function levaCodigo(){const b=await levaFluxo(new TextEncoder().encode(JSON.stringify(leJornada())),new CompressionStream('gzip'));let s='';for(let i=0;i<b.length;i+=4096)s+=String.fromCharCode(...b.subarray(i,i+4096));return LEVA_MARCA+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function levaLe(t){t=t.replace(/\s+/g,'');if(!t.startsWith(LEVA_MARCA))return null;try{const s=atob(t.slice(LEVA_MARCA.length).replace(/-/g,'+').replace(/_/g,'/')),j=JSON.parse(new TextDecoder().decode(await levaFluxo(Uint8Array.from(s,c=>c.charCodeAt(0)),new DecompressionStream('gzip'))));
+ return j&&j.cls&&typeof j.cls==='object'&&Object.keys(j.cls).some(c=>HAB[c]&&j.cls[c]&&j.cls[c].xp>=0)?j:null}catch(e){return null}}
+const levaResumo=j=>{const l=Object.keys(j.cls||{}).filter(c=>j.cls[c]);return l.length?l.length+(l.length>1?' heróis':' herói'):'nenhum herói'};
+const levaPartidas=()=>Object.keys(localStorage).filter(k=>/^gd-(partida|perfil)/.test(k));
+const levaDiz=s=>{$('lvMsg').textContent=s};
+function levaZera(){LEVA_J=null;$('lvUsa').textContent='Usar este código'}
+$('ajLeva').addEventListener('click',()=>{$('lvCod').value='';levaZera();levaDiz('');ajVista('leva')});
+$('lvCod').addEventListener('input',()=>{levaZera();levaDiz('')});
+$('lvCopia').addEventListener('click',async()=>{levaZera();if(!temJornada())return levaDiz('Ainda não há progresso neste aparelho.');gravaBolsa();
+ let c;try{c=await levaCodigo()}catch(e){return levaDiz('Este navegador é antigo demais para criar o código.')}
+ $('lvCod').value=c;try{await navigator.clipboard.writeText(c);levaDiz('Código copiado. Cole no outro aparelho.')}catch(e){$('lvCod').focus();$('lvCod').select();levaDiz('Copie o código acima e cole no outro aparelho.')}});
+$('lvUsa').addEventListener('click',async()=>{
+ if(LEVA_J){const j=LEVA_J;LEVA_J=null;try{localStorage.setItem(CHAVE_ANTES,JSON.stringify({t:Date.now(),j:leJornada(),p:Object.fromEntries(levaPartidas().map(k=>[k,le(k)]))}))}catch(e){return levaDiz('Sem espaço no aparelho. Nada foi trocado.')}
+  JOR=j;gravaJornada();for(const k of levaPartidas())localStorage.removeItem(k);anotaFora();SEM_JOR=true;return location.reload()}
+ const t=$('lvCod').value;if(!t.trim())return levaDiz('Cole o código no espaço acima.');const j=await levaLe(t);if(!j)return levaDiz('Código incompleto ou inválido. Copie de novo no outro aparelho.');
+ LEVA_J=j;$('lvUsa').textContent='Trocar agora';levaDiz(temJornada()?'O código traz '+levaResumo(j)+'. O progresso deste aparelho ('+levaResumo(leJornada())+') será trocado por ele.':'O código traz '+levaResumo(j)+'.')});
+Object.assign(window.__F,{levaCodigo,levaLe});
 
 // ---------- chaves: feitas pelo chaveiro da cidade, abrem direto a arena do chefe final de um mapa ----------
 // Moram na bolsa, junto das moedas, e servem a todos os heróis. Mapa novo ganha chave sozinho: basta ter sala com `trava` e chefe em CHEFES_L (e o ícone ch_<mapa>).
