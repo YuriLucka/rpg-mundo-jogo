@@ -1565,7 +1565,7 @@ function pontoAlvo(d=80,alc=150){const e=mira(alc);return e?[e.x,e.y]:frente(d)}
 
 // ---------- dano ----------
 function danoVelho(e,v,o={}){if(!e||e.morto)return;let m=1;
- if(!o.semBonus){if(HE.buf.forca>0)m*=1.5;if(HE.buf.furia>0)m*=1+(1-HE.vida/HE.max)*1.5;if(HE.forma==='avatar')m*=1.6}
+ /* os bônus somam, não multiplicam: juntos, passavam de 6 vezes o dano */if(!o.semBonus)m+=(HE.buf.forca>0?.5:0)+(HE.buf.furia>0?(1-HE.vida/HE.max)*1.5:0)+(HE.forma==='avatar'?.6:0)
  if(o.vsAlfa&&e.tipo==='alfa')m*=1.6;const crit=!o.semCrit&&(o.crit||Math.random()<.1);if(crit)m*=2;
  if(e.st.marca&&!o.marca)e.st.marca.n++;
  const val=Math.max(1,Math.round(v*m));
@@ -1777,7 +1777,7 @@ function miraAlcance(){const r=alcAtk();let b=null,bd=1e9;for(const e of vivos()
 function ataque(){if(HE.teia>0&&!PAUSA&&OUTN.debate())return;if(PAUSA||HE.morto>0||HE.cdAtk>0||HE.salto||HE.dash||HE.trava>0||HE.rola>0)return;const cl=HE.cl;let cd=.42;HE.alvoA=miraAlcance();const m={alc:0,e:HE.alvoA};PELE_ATQ=peleDe();ECO_V=0;try{cd=ltMeu(()=>comMira(m,()=>golpeBasico(cl,cd)))}finally{PELE_ATQ=0}if(HE.buf.luar>0)comMira(m,armaAtaque);poeEco();HE.alvoA=null;if(HE.arma==='presa')cd/=PRESSA;if(HE.buf.furia>0)cd*=.45;HE.cdAtk=cd;if(SALA&&SALA.fio===0&&!NA_COPIA)OUTN.viFio()}
 function golpeBasico(cl,cd){if(noAuge()&&EVOC[cl]&&!NA_COPIA)return EVOC[cl].bate();
  if(HE.forma==='urso'){ursoBate();cd=.48}
- else if(HE.forma==='avatar'){mira(50);corte(42,2.3,30,{R:RS,emp:120});cd=.5;somGolpe()}
+ else if(HE.forma==='avatar'){mira(50);corte(42,2.3,20,{R:RS,emp:120});cd=.5;somGolpe()}
  else if(clx('ataque'))cd=clx('ataque')()||cd;
  else switch(cl){
   case 'barbaro':{const l=furiaLonga();mira(l?58:44);corte(l?42:27,l?2.6:1.9,14,l?{R:RS}:{})}cd=.5;somGolpe();break;
@@ -1878,7 +1878,7 @@ function atualizaHeroi(dt){for(const k in HE.buf){HE.buf[k]-=dt;if(HE.buf[k]<=0)
  if(HE.olhaT>0){HE.olhaT-=dt;const e=HE.olhaE;if(e&&!e.morto&&e.vida>0){HE.olhaA=Math.atan2(e.y-HE.y,e.x-HE.x);if(!HE.dash&&!HE.salto&&!(HE.rola>0))HE.ang=HE.olhaA}}
  if(HE.golpe){HE.golpe.t+=dt;if(HE.golpe.t>HE.golpe.dur+.15)HE.golpe=null}
  HE.fol=Math.min(100,HE.fol+30*dt);HE.en=Math.min(HE.enMax,HE.en+(clx('regen')!=null&&clx('regen')!==undefined&&typeof clx('regen')==='number'?clx('regen'):HE.cl==='barbaro'?5:10)*MOD.en*armaEn()*dt);
- if(HE.forma){HE.formaT-=dt;if(HE.forma==='avatar'){HE.choque-=dt;if(HE.choque<=0){HE.choque=1.2;treme(3);{const X=HE.x,Y=HE.y;anel(X,Y,6,60,.4,'#ff5a3a',4,0);anel(X,Y,4,46,.5,'#ffb08a',2,0);racha(X,Y,8,16,1.5,'#ff5a3a');for(let i=0;i<9;i++){const b=i*.698,q=26+(i%3)*12;ef({dur:.7,camada:1,dr(o){pedraSobe(G,X+Math.cos(b)*q,Y+Math.sin(b)*q/KY,o.t,q*.003,10)}})}}for(const e of emRaio(HE.x,HE.y,58))dano(e,22,{emp:100});if(evoDe('barbaro',9))machadosDoChao()}if(Math.random()<.4)PT.push({x:HE.x+(Math.random()-.5)*14,y:HE.y,z:Math.random()*20,vx:0,vy:0,vz:30,g:0,t:0,d:.6,R:RS})}
+ if(HE.forma){HE.formaT-=dt;if(HE.forma==='avatar'){HE.choque-=dt;if(HE.choque<=0){HE.choque=1.2;treme(3);{const X=HE.x,Y=HE.y;anel(X,Y,6,60,.4,'#ff5a3a',4,0);anel(X,Y,4,46,.5,'#ffb08a',2,0);racha(X,Y,8,16,1.5,'#ff5a3a');for(let i=0;i<9;i++){const b=i*.698,q=26+(i%3)*12;ef({dur:.7,camada:1,dr(o){pedraSobe(G,X+Math.cos(b)*q,Y+Math.sin(b)*q/KY,o.t,q*.003,10)}})}}for(const e of emRaio(HE.x,HE.y,58))dano(e,18,{emp:100});if(evoDe('barbaro',9))machadosDoChao()}if(Math.random()<.4)PT.push({x:HE.x+(Math.random()-.5)*14,y:HE.y,z:Math.random()*20,vx:0,vy:0,vz:30,g:0,t:0,d:.6,R:RS})}
   if(HE.formaT<=0){nuvem(HE.x,HE.y-8,.6,{cor:{urso:RFol,colosso:['#ffffff','#d8fff8','#7ae8ff','#3ab0d8'],bruto:['#f4ffb0','#c8e05a','#94a83a'],automato:['#ffffff','#f0c860','#8a8172']}[HE.forma]||RS,n:8});HE.forma=null}}
  if(HE.buf.furia>0&&Math.random()<.3)PT.push({x:HE.x+(Math.random()-.5)*10,y:HE.y,z:Math.random()*14,vx:0,vy:0,vz:24,g:0,t:0,d:.5,R:RS});
  if(HE.buf.redemo>0){HE.redT+=dt;if(HE.redT>=.22){HE.redT=0;for(const e of emRaio(HE.x,HE.y,34))dano(e,10,{emp:30});somGolpe();poeiraEm(HE.x,HE.y,4,22)}for(const e of emRaio(HE.x,HE.y,72))if(e.tipo!=='boneco'&&!e.chefe){const dx=HE.x-e.x,dy=HE.y-e.y,d=Math.hypot(dx,dy)||1;if(d>16){e.x+=dx/d*45*dt;e.y+=dy/d*45*dt}}}
@@ -8261,7 +8261,8 @@ evolui('barbaro',8,(n,base)=>{base();const aa=HE.ang,x0=HE.x,y0=HE.y,no=(x,y)=>x
   mgTarde(1.55,()=>{treme(12);flash('#ffe0a0',.4);somExplosao(1.2);const S=new Set();for(let d=14;d<=86;d+=9){const x=x0+Math.cos(aa)*d,y=y0+Math.sin(aa)*d;racha(x,y,5,12,2.5,'#ffb13a');poeiraEm(x,y,6,24);for(const e of emRaio(x,y,20))if(uma(S,e))dano(e,64,{emp:160,de:[x0,y0],pesado:1,cor:'#ffd24a'})}})}})});
 
 // 10. Avatar da Fúria: a cada onda (motor), machados de espírito rompem do chão
-function machadosDoChao(){solto(()=>{const x=HE.x,y=HE.y,l=mgPerto(x,y,110);for(let i=0;i<8;i++){const e=i%2?null:l[(i>>1)%(l.length||1)],a=i*.785+tempo,r=38+(i%2)*22,X=clamp(e?e.x:x+Math.cos(a)*r,X0,X1),Y=clamp(e?e.y:y+Math.sin(a)*r/KY,Y0,Y1);mgTarde(.06+i*.04,()=>{ef({dur:.6,camada:1,dr(q,u){const s=u<.3?sai(u/.3):1-ap(u,.65,1);if(s<=.05)return;G.globalAlpha=Math.min(1,s*1.4);forma(G,X,Y+4-14*s,-Math.PI/2+Math.sin(i)*.25,-5,15,-7,7,tintaFuria,1.5*s);G.globalAlpha=1;luz(G,X,Y-12*s,16,'#ff5a3a',.4*s);elipse(G,X,Y+2,7*s,2.6*s,'#5a0a14')}});faiscas(X,Y,5,RS,40,80,3);for(const q of emRaio(X,Y,13))dano(q,16,{emp:25,de:[X,Y+4],cor:'#ff8a6a'})})}})}
+/* quatro machados miram o mesmo alvo, mas cada inimigo só leva um por onda */
+function machadosDoChao(){solto(()=>{const S=new Set(),x=HE.x,y=HE.y,l=mgPerto(x,y,110);for(let i=0;i<8;i++){const e=i%2?null:l[(i>>1)%(l.length||1)],a=i*.785+tempo,r=38+(i%2)*22,X=clamp(e?e.x:x+Math.cos(a)*r,X0,X1),Y=clamp(e?e.y:y+Math.sin(a)*r/KY,Y0,Y1);mgTarde(.06+i*.04,()=>{ef({dur:.6,camada:1,dr(q,u){const s=u<.3?sai(u/.3):1-ap(u,.65,1);if(s<=.05)return;G.globalAlpha=Math.min(1,s*1.4);forma(G,X,Y+4-14*s,-Math.PI/2+Math.sin(i)*.25,-5,15,-7,7,tintaFuria,1.5*s);G.globalAlpha=1;luz(G,X,Y-12*s,16,'#ff5a3a',.4*s);elipse(G,X,Y+2,7*s,2.6*s,'#5a0a14')}});faiscas(X,Y,5,RS,40,80,3);for(const q of emRaio(X,Y,13))if(uma(S,q))dano(q,16,{emp:25,de:[X,Y+4],cor:'#ff8a6a'})})}})}
 evolui('barbaro',9,(n,base)=>base());
 Object.assign(HAB.barbaro[0],{d:'Gira com o machado e corta duas vezes quem estiver colado nele.'});
 Object.assign(HAB.barbaro[1],{d:'Um berro que espanta os inimigos por 3 segundos e aumenta o próprio dano em 50% por 8.'});
@@ -9063,7 +9064,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='1dcd05d3';
+const VERSAO_COOP='51d483b7';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
