@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0a0c1a">
+<script>(()=>{if(location.protocol!=='https:'&&location.hostname!=='localhost')return;try{const L=localStorage,S=sessionStorage,Z='1',FICA=/^gd-(zera|zera-t|reserva|zera-aviso)$/,nossas=()=>Object.keys(L).filter(k=>/^gd-/.test(k)&&!FICA.test(k)),ja=L.getItem('gd-zera')===Z,ha=+L.getItem('gd-zera-t')||0;
+if(ja&&(S.getItem('gd-zera')===Z||Date.now()-ha>6e4)){S.setItem('gd-zera',Z)}
+else{const ks=nossas();if(!ja&&ks.length){try{L.setItem('gd-reserva',JSON.stringify({t:Date.now(),d:Object.fromEntries(ks.map(k=>[k,L.getItem(k)]))}))}catch(e){}L.setItem('gd-zera-aviso','1')}for(const k of ks)L.removeItem(k);if(ks.length)L.setItem('gd-zera-t',String(Date.now()));L.setItem('gd-zera',Z);S.setItem('gd-zera',Z)}
+// outra aba ainda na versão antiga pode gravar o progresso velho ao sair: apaga de novo
+if(Date.now()-(+L.getItem('gd-zera-t')||0)<6e4){const fim=Date.now()+6e4;addEventListener('storage',e=>{if(Date.now()>fim||!e.key||e.newValue===null||e.newValue.includes('"zr":1')||!/^gd-(jornada|partida|perfil)/.test(e.key))return;L.removeItem(e.key);const n=+S.getItem('gd-zera-n')||0;if(e.key==='gd-jornada'&&n<2){S.setItem('gd-zera-n',String(n+1));location.reload()}})}}catch(e){}})()</script>
 <link rel="icon" type="image/png" href="icones/guardiao-192.png">
 <link rel="apple-touch-icon" href="icones/guardiao-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -409,7 +414,7 @@ html.pc #jogo>.teclas{display:none}html.pc #desc{position:fixed;left:50%;bottom:
 #avChave{display:flex;align-items:center;gap:7px;border-color:#c8862a;background:#171b38f2;min-height:46px;padding:0 11px 0 6px;white-space:nowrap}#avChave[hidden]{display:none}#avChave img{width:36px;height:36px;image-rendering:pixelated}#avChave b{color:var(--gold);font-size:17px}#avChave.certo{background:#6a3a1a;border-color:var(--gold)}.avIda{display:flex;gap:8px;align-items:center}.avIda .grande{align-self:center;white-space:nowrap}
 #sair[hidden],#adeus[hidden]{display:none}.bSaida{position:absolute;right:max(10px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:46px;height:46px;padding:0;border:2px solid #4a5490;border-radius:10px;background:#171b38e6;display:grid;place-items:center;cursor:pointer}.bSaida svg{width:26px;height:26px}.bSaida:hover{border-color:var(--gold)}#bSaiMenu{z-index:3}html #menu .menuTopo{right:calc(max(12px,env(safe-area-inset-right)) + 54px)}#palco #bCanto{display:none;z-index:8}#palco:has(>#cartas:not([hidden]),>#premio:not([hidden]),>#morte:not([hidden]),>#fim:not([hidden]),>#cEspera:not([hidden])):not(:has(>#pausa:not([hidden]))) #bCanto{display:grid}html #cidade #cd-mapa{right:calc(max(10px,env(safe-area-inset-right)) + 56px)}#cd-porta{z-index:3}#cidade.com #cd-porta{display:none}html #sair{z-index:54}html #adeus{z-index:60;background:#0a0c1a}#troca,#novaVersao,#sair,#adeus,#instala{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px 14px;background:rgba(8,8,22,.93);text-align:center}
 #troca h2,#novaVersao h2,#sair h2,#adeus h2,#instala h2{margin:0;font:700 clamp(20px,3.4vw,32px)/1.05 "Baloo 2",sans-serif;color:var(--gold)}#troca p,#novaVersao p,#sair p,#adeus p,#instala p{margin:0;text-wrap:balance;max-width:60ch;min-height:2.6em;font-weight:600;line-height:1.3}
-#novaVersao{z-index:40}
+#novaVersao{z-index:40}#obriga{position:fixed;inset:0;z-index:61;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:10px;padding:12px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));background:#0a0c1a;color:#e8ecff;text-align:center;overflow-y:auto}#obriga[hidden]{display:none}#obriga h2{margin:0;font:700 clamp(20px,3.4vw,32px)/1.05 "Baloo 2",sans-serif;color:var(--gold)}#obriga p{margin:0;max-width:62ch;font-weight:600;line-height:1.35;text-wrap:balance}#obriga p[hidden]{display:none}
 .trRoda{display:flex;align-items:center;gap:8px;width:100%;max-width:900px}
 .trSeta{flex:none;width:44px;height:64px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--gold);font-size:18px;cursor:pointer}
 #trLista{flex:1;min-width:0;position:relative;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:12px 6px;scrollbar-width:thin;scrollbar-color:#ffd24a #10142a;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -615,7 +620,7 @@ html.cel #telaMenu,html.pc #telaMenu{object-fit:cover;object-position:70% 100%}
 <div id="instala" role="dialog" aria-labelledby="iTit" hidden><h2 id="iTit">Instalar no iPhone</h2><ol data-p="android" hidden><li>Abra este endereço no Chrome.</li><li>Toque nos três pontinhos, no canto de cima.</li><li>Escolha Instalar aplicativo ou Adicionar à tela inicial.</li></ol><ol data-p="iphone"><li>Abra este endereço no Safari.</li><li>Toque em Compartilhar, o quadrado com a seta para cima.</li><li>Escolha Adicionar à Tela de Início.</li></ol><p>O jogo instalado guarda um progresso próprio: o que você já fez aqui continua só aqui no navegador.</p><div class="pBots"><button type="button" class="volta" id="iJa">Já instalei</button><button type="button" class="grande" id="iFecha">Entendi</button></div></div>
 <div id="sair" role="alertdialog" aria-labelledby="sTit" aria-describedby="sTxt" hidden><h2 id="sTit">Sair do jogo?</h2><p id="sTxt"></p><div class="pBots"><button type="button" class="volta" id="sNao">Ficar no jogo</button><button type="button" class="volta" id="sMenu">Ir para o menu</button><button type="button" class="grande" id="sSim">Fechar o jogo</button></div></div>
 <div id="adeus" role="dialog" aria-labelledby="aTit" aria-describedby="aTxt" hidden><h2 id="aTit">Tudo salvo. Até a próxima!</h2><p id="aTxt"></p><button type="button" class="volta" id="aVolta">Voltar ao jogo</button></div>
-<div id="novaVersao" role="alertdialog" aria-labelledby="nTit" aria-describedby="nTxt" hidden><h2 id="nTit">Atualizar o jogo?</h2><p id="nTxt"></p><div class="pBots"><button type="button" class="volta" id="nDepois">Depois</button><button type="button" class="grande" id="nSim">Atualizar agora</button></div></div>
+<div id="obriga" role="alertdialog" aria-labelledby="oTit" aria-describedby="oTxt" hidden><h2 id="oTit">Atualização obrigatória</h2><p id="oTxt">O jogo se atualizou sozinho desta vez. A versão antiga podia fechar no meio da partida ou não abrir pelo ícone, e para corrigir isso em todos os aparelhos foi preciso limpar tudo. Por isso, o progresso recomeça do zero.</p><p>As próximas atualizações voltam a esperar você tocar no botão.</p><p id="oIcone" hidden>Se o ícone do jogo no celular estiver diferente, remova o ícone e instale de novo.</p><div class="pBots"><button type="button" class="grande" id="oSim">Entendi</button></div></div><div id="novaVersao" role="alertdialog" aria-labelledby="nTit" aria-describedby="nTxt" hidden><h2 id="nTit">Atualizar o jogo?</h2><p id="nTxt"></p><div class="pBots"><button type="button" class="volta" id="nDepois">Depois</button><button type="button" class="grande" id="nSim">Atualizar agora</button></div></div>
 <button id="cheia" type="button" hidden><span class="fone" aria-hidden="true"></span><b>Toque para jogar</b><small>O jogo roda em tela cheia, com o celular deitado.</small></button>
 <section id="abertura" tabindex="-1" aria-label="Introdução" hidden>
 <div class="abQ"><canvas id="telaAb" width="640" height="360" aria-hidden="true"></canvas><h2 id="abTit" aria-hidden="true">Guardiões<br>Despertos</h2><p id="abFala" aria-live="polite"></p>
@@ -8064,7 +8069,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='7534f225';
+const VERSAO_COOP='81de255c';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
@@ -8370,7 +8375,9 @@ Rede.on('msg',(d,de)=>{if(!COOP.on||!SALA||de!==Rede.dono)return;
 // ---------- jogar com amigos: entrar no meio, voltar à sala e trocar o anfitrião ----------
 const coopEmJogo=()=>!COOP.on&&!!Rede.eu&&Rede.jogadores().some(j=>COOP.quem[j.id]&&COOP.quem[j.id].joga);
 Rede.ordem=id=>COOP.quem[id]&&COOP.quem[id].joga?0:1; // quem está jogando assume antes de quem só está na sala de espera
-const le=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},poeG=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const le=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+// zr marca o que foi gravado depois da limpeza geral: assim o início da página distingue do que uma aba antiga ainda possa gravar
+poeG=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v&&typeof v==='object'&&!Array.isArray(v)?{...v,zr:1}:v))}catch(e){}};
 // o código da última sala já vem preenchido por 3 horas, para quem saiu e quer voltar
 function guardaSala(){poeG('gd-sala',{c:COOP.cod,t:Date.now()})}
 function salaGuardada(){const s=le('gd-sala');return s&&Date.now()-s.t<108e5?s.c:''}
@@ -9264,6 +9271,9 @@ $('nSim').addEventListener('click',()=>{if(CONFIRMOU)return;CONFIRMOU=true;$('nS
  if(!NOVA||NOVA.state==='redundant')return location.reload();const c=new MessageChannel(),jaAtivo=NOVA.state==='activated';c.port1.onmessage=()=>{if(jaAtivo)location.reload()};NOVA.postMessage({k:'assume'},[c.port2]);setTimeout(()=>location.reload(),6000)});
 let ATUALIZOU=false;
 try{if(sessionStorage.getItem(MARCA_ATUAL)){ATUALIZOU=true;sessionStorage.removeItem(MARCA_ATUAL);$('menuAviso').textContent='Jogo atualizado. Seu progresso está salvo.';$('menuAviso').hidden=false;setTimeout(()=>{$('menuAviso').hidden=true},9000)}}catch(e){}
+// aviso da atualização obrigatória: aparece uma vez, por cima de tudo, até o jogador confirmar que leu
+try{if(localStorage.getItem('gd-zera-aviso')){$('oIcone').hidden=!CEL;$('obriga').hidden=false;setTimeout(()=>$('oSim').focus(),60)}}catch(e){}
+$('oSim').addEventListener('click',()=>{try{localStorage.removeItem('gd-zera-aviso')}catch(e){}$('obriga').hidden=true});
 
 // ---------- volta direto para a partida: em segundo plano o celular pode descartar a página, e ao reabrir ela recarrega do zero ----------
 // Enquanto se joga, fica anotado que há alguém dentro da partida. Sair pelo menu apaga a anotação. Se ela ainda existe quando a página abre,
@@ -11706,7 +11716,7 @@ function abFecha(viu){if(!AB)return;const jogou=AB.fase==='toca';AB=null;if(viu|
  if(MU.ab&&AC){const n=AC.currentTime;for(const g of [MU.ab,MU.ab.rv]){g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(0,n+.7)}}
  $('abertura').classList.add('sai');setTimeout(()=>{if(!AB)$('abertura').hidden=true},$('menu').hidden?0:420);if(!$('menu').hidden)$($('bCont').hidden?'bNovo':'bCont').focus()}
 // saiu da tela cheia ou virou o aparelho: cena e som esperam juntos
-const abTampada=()=>!$('cheia').hidden||(CEL&&matchMedia('(orientation:portrait)').matches);
+const abTampada=()=>!$('obriga').hidden||!$('cheia').hidden||(CEL&&matchMedia('(orientation:portrait)').matches);
 function abQuadro(ag){const a=AB;if(!a)return;if($('menu').hidden)return abFecha(false);requestAnimationFrame(abQuadro);const dt=clamp((ag-a.ant)/1000,0,.1);a.ant=ag;
  if(!a.obra&&AB_SRC){try{a.obra=abMonta(AB_SRC)}catch(e){console.error('abertura',e);return abFecha(!a.auto)}}
  if(!a.obra)return;const O=a.obra;
