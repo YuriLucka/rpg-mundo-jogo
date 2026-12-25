@@ -241,6 +241,9 @@ html.cel #ctl{display:block}
 .hab.sem:not(.espera){filter:saturate(.25) brightness(.8)}
 .hab.sem:not(.espera)::after{content:"";position:absolute;left:10px;right:10px;bottom:5px;height:3px;border-radius:2px;background:#5aa0e0;opacity:.8}
 .hab.pronta{animation:pronta 1.8s ease-in-out infinite}
+html.cel .hab.pronta{animation:none;box-shadow:0 5px 0 #07081a,0 0 0 2px rgba(0,0,0,.55),0 0 10px color-mix(in srgb,var(--cl,#ffd24a) 55%,transparent),inset 0 -5px 0 rgba(0,0,0,.35)}
+html.cel .bt,html.cel .bt svg,html.cel .hab.sem:not(.espera),html.cel .rola.sem{filter:none}html.cel .hab.sem:not(.espera) .nm,html.cel .rola.sem>img{opacity:.5}
+html.cel #ficha .jogar,html.cel #ficha .fHeroi canvas,html.cel #cidade .evPara canvas{animation-timing-function:steps(3)}
 @keyframes pronta{50%{box-shadow:0 5px 0 #07081a,0 0 0 2px rgba(0,0,0,.55),0 0 14px color-mix(in srgb,var(--cl,#ffd24a) 65%,transparent),inset 0 -5px 0 rgba(0,0,0,.35)}}
 .hab.nova{animation:nova .5s ease-out 3}
 @keyframes nova{0%{transform:scale(1.35);box-shadow:0 0 0 6px #fff,0 0 30px var(--cl,#ffd24a)}}
@@ -658,6 +661,10 @@ html.pc #palco{position:fixed;inset:0;margin:auto;width:min(100vw,calc(100dvh*va
 <script>
 {
 const OUT='#1b1426',PELE='#f6c8a0';
+// modo seguro: no Android, e em quem viu o jogo cair com a tela aberta, os desenhos ficam fora da placa de vídeo.
+// Alguns celulares (Xiaomi) encerram o navegador inteiro, sem aviso, quando há recursos de vídeo demais abertos.
+const SEGURO=(()=>{try{const v=JSON.parse(localStorage.getItem('gd-vivo')||'null');if(v&&v.v&&!v.s&&Date.now()-v.t<18e5)localStorage.setItem('gd-seguro','1');return /Android/i.test(navigator.userAgent)||localStorage.getItem('gd-seguro')==='1'}catch(e){return /Android/i.test(navigator.userAgent)}})();
+if(SEGURO){const gc=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,a){return gc.call(this,t,t==='2d'&&this.id!=='telaAv'?Object.assign({},a,{willReadFrequently:true}):a)}}
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const R=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
 const hsh=(x,y,s=0)=>{let n=(x*374761393+y*668265263+s*974634127)>>>0;n=Math.imul(n^(n>>>13),1274126177)>>>0;return ((n^(n>>>16))&0xffff)/65535};
@@ -8365,7 +8372,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='1f0d5ffa';
+const VERSAO_COOP='02af2c4f';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
@@ -8747,7 +8754,9 @@ $('bCont').addEventListener('click',()=>{const g=partidaGuardada();liga();if(!g)
 function poeMenu(){const g=partidaGuardada(),j=temJornada(),b=$('bCont'),cl=g?g.cl:j?ultimaClasse():'';INICIO.quem(cl||'paladino',Object.keys(MAPAS).filter(m=>m!=='sonho'&&Object.keys(JOR.cls||{}).some(c=>venceu(c,m))).length);b.hidden=!cl;b.textContent='Continuar';if(cl){const s=document.createElement('small'),p=progresso(cl)||{};s.textContent=CL[cl].nome+', nível '+nivelXp(Math.max(p.xp||0,g?g.xp:0))+'. '+(g?jpEm(mapaDe(g.sala),'Volta para '):'Abre na vila');b.append(s)}$('bNovo').textContent=j?'Mapa e heróis':'Jogar';$('bNovo').hidden=j&&!g}
 
 // voltar do celular (botão ou gesto na beira da tela) pausa a partida em vez de sair da página
-function seguraVoltar(){try{if(!(history.state&&history.state.gd))history.pushState({gd:1},'')}catch(e){}}
+// vários passos de folga: dois gestos seguidos, sem toque no meio, também não saem do jogo
+const FOLGA_VOLTAR=5;
+function seguraVoltar(){try{for(let n=(history.state&&history.state.gd)||0;n<FOLGA_VOLTAR;)history.pushState({gd:++n},'')}catch(e){}}
 
 
 // ---------- preparo na tela de carregamento: mapas e desenhos das habilidades ficam prontos antes de jogar ----------
@@ -9657,13 +9666,13 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 const CHAVE_VIVO='gd-vivo';let nasceu=Date.now(),erroJ='';
 addEventListener('error',e=>{if(e.message&&!erroJ)erroJ='E'+(e.lineno||0)});addEventListener('unhandledrejection',()=>{if(!erroJ)erroJ='P'});
 function ondeEstou(){return aVista('jogo')?(SALA?SALA.id:'jogo')+(COOP.on?'g':''):['cidade','aventura','escolha','coop'].find(aVista)||'menu'}
-function anotaVivo(saiu){poeG(CHAVE_VIVO,FECHOU||CONFIRMOU?'':{t:Date.now(),n:Math.round((Date.now()-nasceu)/6e4),o:ondeEstou(),v:document.visibilityState==='visible'?1:0,s:saiu?1:0,e:erroJ})}
+function anotaVivo(saiu){poeG(CHAVE_VIVO,FECHOU||CONFIRMOU?'':{t:Date.now(),n:Math.round((Date.now()-nasceu)/6e4),o:ondeEstou(),v:document.visibilityState==='visible'?1:0,s:saiu?1:0,g:SEGURO?1:0,e:erroJ})}
 let MOTIVO='';
 (()=>{const d=le(CHAVE_VIVO);if(!d||ATUALIZOU||Date.now()-d.t>VOLTA_MIN*6e4)return;const k=!d.v?'S':d.s?'V':'Q';if(k!=='Q'&&(d.o==='menu'||Date.now()-d.t<1500))return;
- MOTIVO=[k,d.o,d.n+'min',d.e].filter(Boolean).join('-');for(const e of document.querySelectorAll('.motivo')){e.textContent='O jogo fechou sozinho. Código: '+MOTIVO;e.hidden=false}})();
+ MOTIVO=[k,d.o,d.n+'min',d.g?'seguro':'',d.e].filter(Boolean).join('-');for(const e of document.querySelectorAll('.motivo')){e.textContent='O jogo fechou sozinho. Código: '+MOTIVO;e.hidden=false}})();
 setInterval(()=>{if(document.visibilityState==='visible')anotaVivo()},3000);document.addEventListener('visibilitychange',()=>anotaVivo());addEventListener('pagehide',()=>anotaVivo(1));addEventListener('pageshow',()=>anotaVivo());
 $('pCont').addEventListener('click',()=>{for(const e of document.querySelectorAll('.motivo'))e.hidden=true});
-Object.assign(window.__F,{passoAtras,anotaVivo,motivo:()=>MOTIVO});
+Object.assign(window.__F,{passoAtras,anotaVivo,motivo:()=>MOTIVO,seguro:()=>SEGURO});
 
 // ---------- interface: ajustes num lugar só, pausa com resumo, sair com destino e Continuar que diz para onde vai ----------
 const JP_COR={k:'#0a0c1a',o:'#ffd24a',O:'#c8862a',w:'#fff6d8',v:'#5aa85a',V:'#357a48',a:'#4a90c8',r:'#d8403a',R:'#8a1c2a',c:'#b8c0dc',C:'#7a84ac',m:'#8a5a30',n:'#e8cc94',N:'#c49a5c'};
