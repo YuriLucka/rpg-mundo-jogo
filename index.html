@@ -8015,11 +8015,11 @@ const poeLz=(i,x,y,ac,k,sobe=0)=>{if(k<=0)return;const m=luzQ(i,ac);luz(G,x,y-18
 const novaP=(id,o)=>novaSala(id,Object.assign({mp:'pedra',pedra:1,out:[1,1],nv:[9,11]},o));
 MAPAS.pedra={n:'Floresta Petrificada',curto:'Pedra',ini:'p0',lado:'baixo',niv:9,req:['bosque','outono'],txt:'Árvores de pedra e bichos parados no meio do passo. Nem todos estão parados.',dica:'Um tronco segura o olhar. Fique atrás dele.',fimTxt:'Uma folha verde se abriu no meio da pedra. A trilha volta a subir.'};
 novaP('p0',{nome:'Onde o outono parou',g:[0,0],sd:121,ondas:[],paz:1,npc:[AW/2+66,AH/2-34],linha:1});
-novaP('p1',{nome:'Trilha dos Parados',g:[0,-1],sd:122,carta:1,tr0:[[150,120],[410,216]],ondas:[[['parado',4]],[['parado',4],['lagarto',1]],[['parado',6],['lagarto',1]]],mem:null,men:[196,92,1.2],pet:[[326,116,0],[92,240,1]]});
-novaP('p2',{nome:'Rio de pedra',g:[1,-1],sd:123,carta:1,rio:1,ondas:[[['lagarto',2],['cupim',3]],[['lagarto',2],['parado',3]],[['golem',1],['cupim',4]]],men:[452,100,0],pet:[[112,232,2],[478,232,3]]});
-novaP('p3',{nome:'Onde ninguém pisca',g:[1,-2],sd:124,carta:1,tr0:[[160,126],[392,120],[196,236],[372,240]],ondas:[[['tocolho',2],['parado',3]],[['tocolho',2],['cupim',4],['lagarto',1]],[['tocolho',3],['parado',4]]],men:[330,78,1.57],bil:[462,230],pet:[[252,110,1],[98,226,0],[232,270,2]]});
+novaP('p1',{nome:'Trilha dos Parados',g:[0,-1],sd:122,carta:1,tr0:[[150,120],[410,216]],ondas:[[['parado',4]],[['parado',4],['lagarto',1]],[['parado',6],['lagarto',1]]],mem:null,men:[222,188,1.2],pet:[[326,116,0],[92,240,1]]});
+novaP('p2',{nome:'Rio de pedra',g:[1,-1],sd:123,carta:1,rio:1,ondas:[[['lagarto',2],['cupim',3]],[['lagarto',2],['parado',3]],[['golem',1],['cupim',4]]],men:[176,216,0],pet:[[128,116,2],[478,232,3]]});
+novaP('p3',{nome:'Onde ninguém pisca',g:[1,-2],sd:124,carta:1,tr0:[[160,126],[392,120],[196,236],[372,240]],ondas:[[['tocolho',2],['parado',3]],[['tocolho',2],['cupim',4],['lagarto',1]],[['tocolho',3],['parado',4]]],men:[230,196,1.57],bil:[312,182],pet:[[322,106,1],[98,226,0],[232,270,2]]});
 novaP('p4',{nome:'Ateliê sem telhado',g:[2,-2],sd:125,carta:1,chefe:'escultora'});
-novaP('p5',{nome:'Raízes de ágata',g:[2,-3],sd:126,carta:1,fonte:1,tr0:[[150,232],[420,112]],ondas:[[['golem',1],['lagarto',2]],[['golem',2],['cupim',3]],[['golem',1],['tocolho',2],['parado',3]]],men:[452,196,1.57],bil:[392,262,1],pet:[[132,112,0,1],[157,112,1,1],[180,112,3,1],[204,112,2,1]],vaga:[230,112]});
+novaP('p5',{nome:'Raízes de ágata',g:[2,-3],sd:126,carta:1,fonte:1,tr0:[[150,232],[420,112]],ondas:[[['golem',1],['lagarto',2]],[['golem',2],['cupim',3]],[['golem',1],['tocolho',2],['parado',3]]],men:[352,186,1.57],bil:[212,254,1],pet:[[132,112,0,1],[157,112,1,1],[180,112,3,1],[204,112,2,1]],vaga:[230,112]});
 novaP('p6',{nome:'Coração da floresta',g:[1,-3],sd:127,chefe:'argueiro',trava:'raizes',fim:1,tr0:[[112,132],[448,132],[150,284],[410,284]]});
 // fora do mapa: só acha quem segue o dedo da menina
 novaP('pc',{nome:'Clareira que ninguém conta',g:[3,-3],sd:128,ondas:[],paz:1,oculta:1});
@@ -8048,7 +8048,7 @@ const semCopa=(s,x,y)=>((S_cima(s))&&Math.abs(x-AW/2)<46&&y<54)||((s.saidas.baix
 function chaoP(s){const sd=s.sd,S=s.saidas,portas=Object.keys(S).map(d=>PORTA[d]);if(s.paz&&!s.oculta)portas.push([AW/2,AH+10]);if(s.fim)portas.push(PORTA.cima);
  const SOL=[],ARV=[],seg=(x,y,[a,b])=>segD(x,y,a,b,AW/2,AH/2),tr=(x,y)=>{let m=99;for(const p of portas)m=Math.min(m,seg(x,y,p)-17);const e=Math.hypot((x-AW/2)/150,(y-AH/2-8)/(s.paz?56:84))+(nzB(x/30,y/30,sd)-.5)*.8;return s.chefe&&s.id!=='p6'?99:Math.min(m,Math.max(-9,(e-.72)*70))};
  const poe=(q,x,y)=>ARV.push({x:Math.round(x),y:Math.round(y)-4,im:q.im||q,ox:Math.round(q.ox),oy:Math.round(q.oy)-4});
- const vazio=(x,y,r)=>[...(s.pet||[]),...(s.vaga?[s.vaga]:[])].every(p=>Math.hypot(p[0]-x,(p[1]-y)*1.4)>r+18)&&portas.every(p=>seg(x,y,p)>r)&&Math.hypot((x-AW/2)/1.7,y-AH/2)>(s.chefe?92:60)&&(s.tr0||[]).every(t=>Math.hypot(t[0]-x,(t[1]-y)*1.4)>r+22)&&(!s.men||Math.hypot(s.men[0]-x,(s.men[1]-y)*1.4)>r+18)&&(!s.bil||Math.hypot(s.bil[0]-x,(s.bil[1]-y)*1.4)>r+46)&&(!s.rio||Math.abs(x-rioM(y))>RIO_L+r)&&(!s.npc||Math.hypot(s.npc[0]-x,s.npc[1]-y)>r+30)&&(S_dirSeg(s)?x<AW-90:1);
+ const vazio=(x,y,r)=>[...(s.pet||[]),...(s.vaga?[s.vaga]:[])].every(p=>Math.hypot(p[0]-x,(p[1]-y)*1.4)>r+18)&&portas.every(p=>seg(x,y,p)>r)&&Math.hypot((x-AW/2)/1.7,y-AH/2)>(s.chefe?92:60)&&(s.tr0||[]).every(t=>Math.hypot(t[0]-x,(t[1]-y)*1.4)>r+22)&&(!s.men||Math.hypot(s.men[0]-x,(s.men[1]-y)*(y>s.men[1]?.8:1.4))>r+22)&&(!s.bil||Math.hypot(s.bil[0]-x,(s.bil[1]-y)*1.4)>r+46)&&(!s.rio||Math.abs(x-rioM(y))>RIO_L+r)&&(!s.npc||Math.hypot(s.npc[0]-x,s.npc[1]-y)>r+30)&&(S_dirSeg(s)?x<AW-90:1);
  let c;
  if(s.id==='pc'||s.id==='pg')c=copia(chaoCor(s.id==='pg'));else c=copia(chaoPe(sd,tr,k=>{if(s.rio)rioChao(k);if(s.id==='p6')raizG(k,AW/2,AH/2+8,17,190,1.2);if(s.id==='p5')raizG(k,AW/2,AH/2,15,150,1.1);if(s.id==='p4')lajeG(k);luzChao(k,sd)}));
  const k=c.getContext('2d');
@@ -8634,7 +8634,7 @@ const meninaP=(x,y,a,so=1,z=0)=>{const m=menina(a);G.globalAlpha=.35;elipse(G,x,
 const aroG=(x,y,k,cor='#ffe9a8')=>{for(let i=0;i<28;i++){const a=i/28*6.283-1.57;if(i/28<k){R(G,x+cos(a)*17-1|0,y+sin(a)*7-1|0,2,2,cor)}else if(i%2)px(G,x+cos(a)*17,y+sin(a)*7,'#8d9a7a')}};
 function cenaSegredo(L){const s=SALA;
  if(s.id==='p0'&&s.npc)L.push({y:s.npc[1],f:npcP});relanceCena(L);genteDes(L);
- if(s.men){const [x,y]=s.men,medo=menMedo(s),pr=s.id==='p5'&&seg_(9),a=medo?9:pr?BR_B:s.men[2],cima=cos(a)>.75;L.push({y,f:()=>{meninaP(x,y,a,0);const u=mod(tempo*.5,1);if(s.limpa&&!pr&&!medo)for(let i=0;i<5;i++){const v=mod(u+i/5,1),d=(cima?8:12)+v*26,w=sin(v*6+i)*2;G.globalAlpha=(1-v)*.9;R(G,x+(cima?6:0)+sin(a)*d+cos(a)*w|0,y-(cima?22:11)-cos(a)*d+sin(a)*w|0,v<.5?2:1,v<.5?2:1,'#ffe9a8')}G.globalAlpha=1}})}
+ if(s.men){const [x,y]=s.men,medo=menMedo(s),pr=s.id==='p5'&&seg_(9),a=medo?9:pr?BR_B:s.men[2],cima=cos(a)>.75;L.push({y,f:()=>{if(s.limpa&&!medo)luz(G,x,y-10,24,'#ffe0b0',.3);meninaP(x,y,a,0);const u=mod(tempo*.5,1);if(s.limpa&&!pr&&!medo)for(let i=0;i<5;i++){const v=mod(u+i/5,1),d=(cima?8:12)+v*26,w=sin(v*6+i)*2;G.globalAlpha=(1-v)*.9;R(G,x+(cima?6:0)+sin(a)*d+cos(a)*w|0,y-(cima?22:11)-cos(a)*d+sin(a)*w|0,v<.5?2:1,v<.5?2:1,'#ffe9a8')}G.globalAlpha=1}})}
  // a falha nas raízes: um fio de cor entra por ali
  if(s.id==='p5')L.push({y:AH/2-40,f:()=>{for(let i=0;i<(LEVE?7:16);i++){const v=mod(tempo*.16+hsh(i,1,1150),1),x=X1+14-v*70,y=AH/2+(hsh(i,2,1150)-.5)*44+sin(tempo+i)*4;G.globalAlpha=sin(v*PI)*(s.limpa?.95:.35);if(i%3)px(G,x,y,i%2?'#d8f0a0':'#ffe9a8');else{px(G,x,y,'#8ad662');px(G,x+1,y,'#5aa844')}}G.globalAlpha=1}});
  if(s.id==='pc')cenaClareira(L);if(s.id==='pg')cenaSete(L)}
@@ -10510,7 +10510,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='54658468';
+const VERSAO_COOP='a5f5a67d';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
