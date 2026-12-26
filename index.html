@@ -8638,7 +8638,7 @@ function entraSegredo(s){SG_T=[0,0,0,0,0,0,0];SG_CX=SG_NAO=SG_G=0;NP_S=NP_T=0;SG
 // Dois corpos: um debaixo da laje, antes do ateliê, e um que virou pedra sentado, perto da menina que aponta o segredo.
 // O papel só se lê: não vai para a mochila. s.bil=[x,y,qual]
 const BIL_T=[['Terceiro dia.','São três estátuas. Cada uma só sabe dar uma ordem.','A da esquerda odeia lâminas. A do meio odeia passos. A da direita aponta, e eu fui para o lado errado.','A mulher da venda copia a gente. Bater nela não adianta. Mas se eu levar a cópia até a rachadura do chão, acho que...'],
- ['Não acredite naquele senhor.','Ele prometeu que ia me ajudar. Falava manso e sorria. Mas eu senti uma coisa maligna vindo dele, um frio que não era do vento.','De noite ele ficou parado do meu lado, e a sombra dele andou sozinha. Olhe para ela, nunca para a mão dele.','A menina está tentando nos dizer alguma coisa.']],
+ ['Tome cuidado com aquele senhor.','Ele parece querer nos ajudar. Fala manso e sorri. Mas eu sinto algo errado nele, um frio que não sei explicar.','De noite ele ficou parado do meu lado, e a sombra dele andou sozinha.','Ele mente. A sombra dele, nunca.','A menina está tentando nos dizer alguma coisa.']],
  BIL_C=[['Alguém chegou antes','A laje caiu em cima. A mão ainda segura um papel.'],['Alguém parou para descansar','Virou pedra sentado. Há uma carta no colo.']];
 // o senhor gentil comenta quando aparece ao longe. Todo conselho dele afasta de algo que ajuda
 const VE_T={p2:'Você está indo muito bem. Eu vou na frente, só me siga.',p3:'Não leia o que os mortos escrevem. Só entristece.',p5:'A menina aponta para o lado errado, coitada. Venha por aqui.'};
@@ -10482,7 +10482,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='ea3424bb';
+const VERSAO_COOP='8af654dc';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
