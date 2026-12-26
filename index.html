@@ -4143,13 +4143,13 @@ function desenha(){if(!SALA)return;CAM.x=Math.round(clamp(HE.x-VW/2,0,AW-VW));CA
  ltChao();
  copiaChao();for(const p of PJ)sombra(G,p.x,p.y,6);
  for(const r of RASTRO){TIER=HE.tier;heroiEm(G,r.cl,r.x,r.y,{dir:r.dir,tier:HE.tier,tinge:COR_CL[r.cl],alpha:.4*(1-r.t/.3),semBrilho:1,semSombra:1})}
- const L=[];for(const e of IN)L.push({y:e.y,f:()=>desenhaInimigo(e)});for(const a of AL)L.push({y:a.y,f:()=>desenhaAliado(a)});if(!OUTN.so())copiaAliados(L);L.push({y:HE.y,f:desenhaHeroiPortal});if(COOP.on&&!(CINE&&CINE.semHeroi)&&!OUTN.so())coopDesenha(L);for(const t of ARMAD)if(t.fecha)L.push({y:t.y+1,f:()=>desenhaArmad(t)});
+ const L=[];AG_FEITO=1;agPlanta(L,0,HE,f=>f());for(const e of IN)L.push({y:e.y,f:()=>desenhaInimigo(e)});for(const a of AL)L.push({y:a.y,f:()=>desenhaAliado(a)});if(!OUTN.so())copiaAliados(L);L.push({y:HE.y,f:desenhaHeroiPortal});if(COOP.on&&!(CINE&&CINE.semHeroi)&&!OUTN.so())coopDesenha(L);for(const t of ARMAD)if(t.fecha)L.push({y:t.y+1,f:()=>desenhaArmad(t)});
  if(SALA.mem&&SALA.mem.on)L.push({y:SALA.mem.y,f:()=>SALA.out?OUTN.agulha(SALA.mem):desenhaMemorial(SALA.mem)});
  if(SALA.fonte)L.push({y:AH/2-6,f:()=>desenhaFonte(SALA)});
  if(SALA.out)OUTN.cena(L);if(SALA.vela)OUTN.velaCena(L);if(SALA.prova)provaCena(L);if(SALA.trava)L.push({y:39,f:desenhaPassagem});if(CINE&&CINE.tras)L.push({y:Math.max(39.5,CINE.P.y-1),f:CINE.tras});
  if(SALA.chao.arv)for(const t of SALA.chao.arv)if(t.x-t.ox<CAM.x+VW&&t.x-t.ox+t.im.width>CAM.x&&t.y-t.oy<CAM.y+VH&&t.y-t.oy+t.im.height>CAM.y)L.push({y:t.y+4,f:()=>G.drawImage(t.im,t.x-t.ox,t.y-t.oy)});
  anelAlcance();
- L.sort((a,b)=>a.y-b.y);for(const d of L){d.f();G.globalAlpha=1;G.globalCompositeOperation='source-over'}
+ L.sort((a,b)=>a.y-b.y);for(const d of L){d.f();G.globalAlpha=1;G.globalCompositeOperation='source-over'}AG_FEITO=0;
  const alvo=Math.max(LUA?.34:0,ESC.length?Math.max(...ESC.map(s=>s.a)):0);escAt+=(alvo-escAt)*.15;
  G.setTransform(1,0,0,1,0,0);if(escAt>.01){G.globalAlpha=escAt;G.fillStyle='#0a0618';G.fillRect(0,0,VW,VH);G.globalAlpha=1}
  if(LUA){const [mx,my]=lugarLua(),sg=SALA.boss&&SALA.boss.seg?1:0;luz(G,mx,my,sg?44:36,sg?'#ff3a3a':'#c8d8ff',sg?.5:.35);G.drawImage(luaMini(sg),mx-13,my-13)}
@@ -11471,7 +11471,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='3bf8b3a9';
+const VERSAO_COOP='03de3ef5';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
@@ -11523,7 +11523,7 @@ function comoAmigo(s,fn){const g=Object.assign({},HE);Object.assign(HE,HE_VAZIO,
 function marcaJog(id,x,y){const c=COR_JOG[id];G.globalAlpha=.8;for(let i=0;i<20;i++){const a=i*.314;px(G,Math.round(x+Math.cos(a)*9),Math.round(y+Math.sin(a)*4),c)}G.globalAlpha=1}
 function coopDesenha(L){if(HE.morto>0)L.push({y:HE.y-2,f:()=>marcaQueda(meuId(),HE.x,HE.y,HE.lev||0)});L.push({y:HE.y-1,f:()=>marcaJog(Rede.eu?Rede.eu.id:1,HE.x,HE.y)});
  for(const id in COOP.am){const a=COOP.am[id],s=a.v=coopVista(a);if(!s||s.sala!==SALA.id||(CLS_NOVAS.includes(s.cl)&&!CLS_OK[s.cl]))continue;L.push({y:s.y-1,f:()=>marcaJog(id,s.x,s.y)});coopDesenhaAliados(L,s);if(s.morto>0)L.push({y:s.y-2,f:()=>marcaQueda(id,s.x,s.y,s.lev||0)});
-  L.push({y:s.y,f:()=>comoAmigo(a.fora?Object.assign({},s,{buf:Object.assign({},s.buf,{oculto:1})}):s,desenhaAmigo)})}}
+  agPlanta(L,id,s,f=>comoAmigo(s,f));L.push({y:s.y,f:()=>comoAmigo(a.fora?Object.assign({},s,{buf:Object.assign({},s.buf,{oculto:1})}):s,desenhaAmigo)})}}
 // nome, vida e habilidade em cima do amigo; fora da tela, a etiqueta gruda na borda com uma seta
 const ALTO_FORMA={avatar:42,bruto:40,ghoul:46,automato:56,colosso:56};
 function coopTela(){const w=cv.offsetWidth,h=cv.offsetHeight,ag=performance.now();for(const id in COOP.am){const a=COOP.am[id],s=a.v,el=a.el;if(!s||s.sala!==SALA.id||OUTN.SN.modo==='falso'){el.hidden=true;continue}
@@ -13021,7 +13021,7 @@ function usaAuge(){if(!temAuge()||noAuge()||AUG.c<100||PAUSA||CINE||TRANS||HE.mo
  [392,523,659,784,1046].forEach((f,i)=>tn('triangle',f,f*1.01,.4,.04,i*.06));tn('sine',98,196,.6,.07);augeHud();return true}
 function classeTick(dt){AUG.f=Math.min(AUG_F,AUG.f+AUG_S*dt);{const E=evoc();if(E&&E.sempre&&!NA_COPIA&&!(HE.morto>0))E.sempre(dt)}if(HE.veuQ>0&&!(HE.buf.veu>0))HE.veuQ=0;if(noAuge()&&!(HE.morto>0)){if(evoc()&&evoc().tick)return evoc().tick(dt);HE.en=Math.min(HE.enMax,HE.en+7*MOD.en*dt);if(Math.random()<dt*16)PT.push({x:HE.x+(Math.random()-.5)*16,y:HE.y+2,z:Math.random()*20,vx:0,vy:0,vz:16,g:0,t:0,d:.7,R:RA})}}
 // por baixo do herói: roda de runas; por cima: estrelas em volta, o véu e o sinal do ciclo. Vale também para os amigos (HE.buf vai pela rede)
-function classeAtras(){if(!(HE.buf.auge>0)||HE.morto>0)return;const x=Math.round(HE.x),y=Math.round(HE.y),fim=HE.buf.auge<2?(Math.floor(tempo*8)%2?.35:1):1;agAtras(x,y,fim);if(EVOC[HE.cl]&&EVOC[HE.cl].atras){const f=AGD.has(HE.cl)?fim*ap(AUGE_T-HE.buf.auge,1.15,1.5):fim;if(f>0)EVOC[HE.cl].atras(x,y,f);return};circulo(G,x,y,20,tempo*1.4,'#c79aff',.75*fim,'#ffe27a');luz(G,x,y-10,34,'#a86aff',.4*fim);G.globalAlpha=1}
+function classeAtras(){if(!(HE.buf.auge>0)||HE.morto>0)return;const x=Math.round(HE.x),y=Math.round(HE.y),fim=agFim();agAtras(x,y,fim);if(EVOC[HE.cl]&&EVOC[HE.cl].atras){const f=agEspera(fim);if(f>0)EVOC[HE.cl].atras(x,y,f);return};circulo(G,x,y,20,tempo*1.4,'#c79aff',.75*fim,'#ffe27a');luz(G,x,y-10,34,'#a86aff',.4*fim);G.globalAlpha=1}
 const estrelaAuge=(x,y,g)=>{const a=g?'#ffe27a':'#e8d8ff';px(G,x,y,'#ffffff');for(const [i,j] of [[1,0],[-1,0],[0,1],[0,-1]])px(G,x+i,y+j,a);if(Math.floor(tempo*6+x)%2)for(const [i,j] of [[2,0],[-2,0],[0,2],[0,-2]])px(G,x+i,y+j,'#a86aff')};
 function classeFrente(){if(HE.morto>0)return;const x=Math.round(HE.x),y=Math.round(HE.y-HE.z);
  if(HE.buf.couro_>0){const p=Math.min(1,HE.buf.couro_*2);for(let i=0;i<16;i++){const a=i*.3927+tempo*.5;if(i%4===3)continue;G.globalAlpha=p*.85;const X=Math.round(x+Math.cos(a)*11),Y=Math.round(y-10+Math.sin(a)*14);R(G,X,Y,2,2,i%2?'#c8905a':'#f0cc98');px(G,X+1,Y+2,'#6a4028')}G.globalAlpha=1}
@@ -13085,7 +13085,7 @@ $('pvBot').addEventListener('click',()=>{if(cedo()||!PROVA)return;const q=PROVA;
 $('pvSai').addEventListener('click',()=>{if(!cedo()&&PROVA)provaSai()});
 // quem venceu um chefe e já pode fazer a prova fica sabendo na hora
 const evoRecado=cl=>EVOC[cl]&&chamaAlba(cl)?['Uma forma nova chama','Fale com Alba, na cidade.']:['A essência volta a você','Vida cheia.'];
-Object.assign(window.__F,{EVOC,EVO_PEDE,AUG,usaAuge,evoluiClasse,escolheDom,podeEvoluir,proximaForma,chamaAlba,comecaProva,domDe,ecoN});Object.defineProperty(window.__F,'PROVA',{get:()=>PROVA});
+Object.assign(window.__F,{agp:(id=0)=>AGP.get(id)||AGP.get(id+""),EVOC,EVO_PEDE,AUG,usaAuge,evoluiClasse,escolheDom,podeEvoluir,proximaForma,chamaAlba,comecaProva,domDe,ecoN});Object.defineProperty(window.__F,'PROVA',{get:()=>PROVA});
 function desenhaAmigo(){classeAtras();desenhaHeroiBase();classeFrente()}
 
 // ---------- Paladino: passiva mais forte, dois dons e o Auge do Arauto da Aurora ----------
@@ -13328,7 +13328,8 @@ EVOC.sentinela={passiva:['Inabalável mais rápido','A onda de Inabalável carre
   if(++AUG.n%3===0)depois(.42,()=>{const A=new Set();treme(7);somExplosao(.7);for(let i=0;i<10;i++)depois(i*.018,()=>sqCristal(HE.x+Math.cos(i*.628)*40,HE.y+Math.sin(i*.628)*40/KY,Math.sin(i*.628)>.2?.42:.62,21,30,A))});return .5},
  tick(dt){if(Math.random()<dt*14)PT.push({x:HE.x+(Math.random()-.5)*34,y:HE.y+(Math.random()-.5)*12,z:0,vx:0,vy:0,vz:30+Math.random()*18,g:0,t:0,d:.7,R:SQ_R})},
  // coroa de cristais que nasce do chão aos pés
- atras(x,y,f){luz(G,x,y-9,36,'#7ae8ff',.26*f);const im=mzCristal();for(const [i,k] of [[-19,.4],[19,.4],[-12,.56],[12,.56]])brota(im,x+i,y+1-(18-Math.abs(i))*.3,f,f,i<0?-1:1,k+.03*Math.sin(tempo*3+i))},
+ atras(x,y,f){luz(G,x,y-9,36,'#7ae8ff',.26*f)},
+ planta(x,y,f){const im=mzCristal();for(const [i,k] of [[-19,.4],[19,.4],[-12,.56],[12,.56]])brota(im,x+i,y+1-(18-Math.abs(i))*.3,f,f,i<0?-1:1,k+.03*Math.sin(tempo*3+i))},
  // três lascas grandes giram em volta dos ombros
  frente(x,y){for(let i=0;i<4;i++){const a=tempo*1.9+i*1.571,X=Math.round(x+Math.cos(a)*20),Y=Math.round(y-15+Math.sin(a)*7+Math.sin(tempo*3+i)*1.5);for(let j=-6;j<=6;j++){const w=Math.round((6-Math.abs(j))*.48);R(G,X-w-1,Y+j,w*2+3,1,OUT)}for(let j=-5;j<=5;j++){const w=Math.round((5-Math.abs(j))*.5);R(G,X-w,Y+j,w+1,1,j<0?'#ffffff':'#a8ecff');if(w)R(G,X+1,Y+j,w,1,j<0?'#7ae8ff':'#3a8ad0')}}},
  marca(){},
@@ -13433,7 +13434,8 @@ EVOC.estoico={passiva:['Fôlego curto','Bastam 3 segundos sem apanhar para a fer
  bate(){mira(100);golpeHeroi(.26,-1.9,1.2);somGolpe();const a=HE.ang,x=HE.x,y=HE.y;if(CLX.estoico)CLX.estoico.smearMaca(a,42);treme(4);for(const e of emArco(x,y,42,a,1.9))dano(e,30,{emp:130,de:[x,y],cor:'#f0d8a8',pesado:1});wkRajada(x+Math.cos(a)*14,y+Math.sin(a)*10,a,104,34);if(++AUG.n%3===0)depois(.16,()=>wkTrovao(HE.x,HE.y));return .5},
  tick(dt){if(Math.random()<dt*9)PT.push({x:HE.x+(Math.random()-.5)*34,y:HE.y+(Math.random()-.5)*12,z:2,vx:0,vy:0,vz:16+Math.random()*14,g:0,t:0,d:1,R:WK_R})},
  // poça de cerveja aos pés, com espuma na beira, e um tonel de cada lado
- atras(x,y,f){G.globalAlpha=.85*f;elipse(G,x,y+1,26,10,'#8a4c10');elipse(G,x,y+1,23,8,'#e0982a');for(let i=0;i<26;i++){const a=i*.2417,q=1+.05*Math.sin(tempo*3+i*2.1);R(G,Math.round(x+Math.cos(a)*25*q)-1,Math.round(y+1+Math.sin(a)*9.4*q),i%3?2:3,2,'#fff6dc')}for(let i=0;i<5;i++){const u=(tempo*.7+i*.2)%1;G.globalAlpha=(1-u)*.9*f;px(G,x-14+i*7+Math.sin(i*3+tempo)*2,y+4-u*8,'#ffffff')}G.globalAlpha=1;luz(G,x,y-14,36,'#ffc850',.22*f);for(const v of [-1,1])brota(wkTonel(),x+v*21,y+1,1,f,v)},
+ atras(x,y,f){G.globalAlpha=.85*f;elipse(G,x,y+1,26,10,'#8a4c10');elipse(G,x,y+1,23,8,'#e0982a');for(let i=0;i<26;i++){const a=i*.2417,q=1+.05*Math.sin(tempo*3+i*2.1);R(G,Math.round(x+Math.cos(a)*25*q)-1,Math.round(y+1+Math.sin(a)*9.4*q),i%3?2:3,2,'#fff6dc')}for(let i=0;i<5;i++){const u=(tempo*.7+i*.2)%1;G.globalAlpha=(1-u)*.9*f;px(G,x-14+i*7+Math.sin(i*3+tempo)*2,y+4-u*8,'#ffffff')}G.globalAlpha=1;luz(G,x,y-14,36,'#ffc850',.22*f)},
+ planta(x,y,f){for(const v of [-1,1])brota(wkTonel(),x+v*21,y+1,1,f,v)},
  // canecas cheias giram na altura da cintura
  frente(x,y){const im=wkCaneca(8,11);for(let i=0;i<4;i++){const a=i*1.5708+tempo*1.5,s=Math.sin(a);if(s<0)continue;carimba(im,x+Math.cos(a)*20,y-8+s*6+Math.sin(tempo*5+i)*1,1)}},
  marca(){},
@@ -13500,11 +13502,12 @@ EVOC.samurai={passiva:['Fio mais rápido','A espada carrega em menos tempo: uma 
    const X=x+Math.cos(a)*r*.62,Y=y+Math.sin(a)*r*.62,sd=n*7%50;let ac=0;ef({dur:1.6,camada:0,up(o,dt){ac+=dt;if(ac>=.5){ac-=.5;for(const e of emRaio(X,Y,30))dano(e,5,{emp:0,cor:'#ffc8d0',semCrit:1,dot:1})}},dr(o,u){for(let i=0;i<16;i++){const b=hsh(i,1,sd)*6.28,d=Math.sqrt(hsh(i,2,sd))*30,q=ap(o.t,0,.3);S.petala(X+Math.cos(b)*d,Y+Math.sin(b)*d*.6-(1-q)*16,i+(q<1?o.t*12:0),1-ap(u,.7,1))}}})});return .32},
  tick(dt){if(Math.random()<dt*14)PT.push({x:HE.x+(Math.random()-.5)*34,y:HE.y+(Math.random()-.5)*12,z:3,vx:(Math.random()-.5)*20,vy:0,vz:16+Math.random()*16,g:0,t:0,d:1,R:SMA.P})},
  // galho em flor desenhado em luz às costas, e o chão coberto
- atras(x,y,f){luz(G,x,y-12,38,'#f0a0b4',.32*f);const im=guarda('smAuge',()=>{const c=mk(76,68),g=c.getContext('2d'),galho=(P0,w0,w1)=>{for(let q=0;q<=60;q++){const u=q/60,[a,b,d]=P0,X=(1-u)*(1-u)*a[0]+2*u*(1-u)*b[0]+u*u*d[0],Y=(1-u)*(1-u)*a[1]+2*u*(1-u)*b[1]+u*u*d[1],w=Math.max(1,Math.round(w0+(w1-w0)*u));R(g,Math.round(X-w/2)-1,Math.round(Y),w+2,2,'#1c0a14');L.push([Math.round(X-w/2),Math.round(Y),w])}},L=[];
+ planta(x,y,f){const im=guarda('smAuge',()=>{const c=mk(76,68),g=c.getContext('2d'),galho=(P0,w0,w1)=>{for(let q=0;q<=60;q++){const u=q/60,[a,b,d]=P0,X=(1-u)*(1-u)*a[0]+2*u*(1-u)*b[0]+u*u*d[0],Y=(1-u)*(1-u)*a[1]+2*u*(1-u)*b[1]+u*u*d[1],w=Math.max(1,Math.round(w0+(w1-w0)*u));R(g,Math.round(X-w/2)-1,Math.round(Y),w+2,2,'#1c0a14');L.push([Math.round(X-w/2),Math.round(Y),w])}},L=[];
    galho([[38,64],[33,50],[37,36]],4,3);galho([[37,42],[28,36],[18,30]],2,1);galho([[36,44],[48,38],[58,29]],2,1);galho([[37,38],[38,28],[40,18]],2,1);for(const [X,Y,w] of L){R(g,X,Y,w,1,'#6a3a44');px(g,X,Y,'#a06a70')}
    // copa em tufos: cada um com luz de cima, sombra embaixo e borda recortada
    const T=[[17,29,9],[59,28,9],[28,20,10],[49,19,10],[38,13,10],[10,34,5],[66,34,5],[24,33,5],[52,32,5]],M=new Int8Array(76*68).fill(-1);T.forEach(([cx,cy,r],n)=>{for(let y=0;y<60;y++)for(let x=0;x<76;x++){const i=x-cx,j=(y-cy)*1.25,d=Math.hypot(i,j),b=r+Math.sin(Math.atan2(j,i)*5+n*2)*1.1+(hsh(x,y,n)-.5)*1.6;if(d<b){const l=(j-i*.35)/r+(hsh(x>>1,y>>1,n+9)-.5)*.75;M[y*76+x]=l<-.55?0:l<0?1:l<.55?2:3}}});
-   const C=['#fff0f2','#f0c0c8','#d88a9c','#a85068'];for(let y=1;y<67;y++)for(let x=1;x<75;x++){const q=M[y*76+x];if(q>=0)px(g,x,y,C[q]);else if([1,-1,76,-76].some(k=>M[y*76+x+k]>=0))px(g,x,y,'#4a1a30')}return c});G.globalAlpha=f;G.drawImage(im,x-38,y-62);G.globalAlpha=1;for(let i=0;i<14;i++){const a=i*.449+tempo*.5,r=17+hsh(i,1,97)*9;SMA.petala(x+Math.cos(a)*r,y+1+Math.sin(a)*r*.42,i+tempo*2,.9*f)}},
+   const C=['#fff0f2','#f0c0c8','#d88a9c','#a85068'];for(let y=1;y<67;y++)for(let x=1;x<75;x++){const q=M[y*76+x];if(q>=0)px(g,x,y,C[q]);else if([1,-1,76,-76].some(k=>M[y*76+x+k]>=0))px(g,x,y,'#4a1a30')}return c});G.globalAlpha=f;G.drawImage(im,x-38,y-62);G.globalAlpha=1},
+ atras(x,y,f){luz(G,x,y-12,38,'#f0a0b4',.32*f);for(let i=0;i<14;i++){const a=i*.449+tempo*.5,r=17+hsh(i,1,97)*9;SMA.petala(x+Math.cos(a)*r,y+1+Math.sin(a)*r*.42,i+tempo*2,.9*f)}},
  frente(x,y){for(let i=0;i<7;i++){const u=(tempo*.5+i/7)%1,a=i*2.4+u*3;SMA.petala(x+Math.cos(a)*(9+u*12),y-28+u*30,tempo*6+i,Math.sin(u*3.14))}},
  marca(){},
  ico:()=>guarda('icoAugeSm',()=>{const c=mk(24,24),k=c.getContext('2d'),P=['#1c0a14','#3a1628','#6a2c44','#a04c68'];for(let y=0;y<24;y++)for(let x=0;x<24;x++){const i=x-11.5,j=y-11.5,d=Math.hypot(i,j),b=BAY[y&3][x&3]/16-.5;let q=P[clamp(Math.round(3.1-d/4.6+b),0,3)];const a=Math.atan2(j,i)+7.854,pe=Math.abs(((a/1.2566)%1)-.5)*2,r=10-pe*pe*3.4;if(d<r+1)q=OUT;if(d<r)q=d<2?'#ffe27a':d<3?'#a85068':pe>.86?'#d88a9c':i+j<-3+b*4?'#fff0f2':i+j<5?'#f0c0c8':'#d88a9c';const u=(i+j)*.7071,v=(i-j)*.7071;if(Math.abs(u+v*v*.012)<2&&Math.abs(v)<13){q=OUT;if(Math.abs(u+v*v*.012)<1)q=v>-5?(u<0?'#ffffff':'#a8c0d0'):v>-7?'#d8b04a':(Math.floor(v)%2?'#c43a40':'#2a1420')}px(k,x,y,q)}return c}).toDataURL()};
@@ -13591,7 +13594,17 @@ const AGS={
 const AGR={mago:.56,barbaro:.56,paladino:.56,monge:.56,druida:.5};
 // estes têm às costas o mesmo desenho em tamanho menor: ele espera o grande sair
 const AGD=new Set(['cronomante','duelista','sentinela','arconte','dragao','vampiro','estoico']);
-function agAtras(x,y,fim){const t=AUGE_T-HE.buf.auge,S=AGS[HE.cl];if(!S)return;if(t<AGF){luz(G,x,y-46,66,(evoc().cor||['#c79aff'])[0],.42*Math.min(1,t*4)*(1-ap(t,1.15,AGF)));S(x,y,sai(Math.min(1,(t+.04)/(AGB-.16))),t,1-ap(t,1.15,AGF),1);G.globalAlpha=1}
+// símbolo que é coisa do chão (portão, árvore, pedra) fica onde o Auge foi usado; o que é luz ou asa segue o herói
+const AGC=new Set(['cacador','necromante','sentinela','samurai','estoico','druida','bardo','engenhoqueiro']),AGP=new Map();let AG_FEITO=0;
+function agGrande(x,y,t){luz(G,x,y-46,66,(evoc().cor||['#c79aff'])[0],.42*Math.min(1,t*4)*(1-ap(t,1.15,AGF)));AGS[HE.cl](x,y,sai(Math.min(1,(t+.04)/(AGB-.16))),t,1-ap(t,1.15,AGF),1);G.globalAlpha=1}
+const agFim=()=>HE.buf.auge<2?(Math.floor(tempo*8)%2?.35:1):1,agEspera=f=>AGD.has(HE.cl)?f*ap(AUGE_T-HE.buf.auge,1.15,1.5):f;
+function agPlantado(x,y,k){const t=AUGE_T-HE.buf.auge,E=EVOC[HE.cl];if(AGC.has(HE.cl)&&t<AGF)agGrande(x,y,t);const f=E&&E.planta?agEspera(agFim())*k:0;if(f>0){E.planta(x,y,f);G.globalAlpha=1}}
+// uma vez por quadro, para cada herói da tela: guarda o lugar e entra na fila de profundidade. Em outra sala o objeto não vai junto
+function agPlanta(L,id,h,como){const a=h.morto>0||!h.buf?0:h.buf.auge||0;let p=AGP.get(id);if(!(a>0)){if(p)AGP.delete(id);return}
+ if(!p||a>p.a+.5&&a>AUGE_T-1)AGP.set(id,p={x:h.x,y:h.y,k:1,s:a>AUGE_T-1?SALA.id:null});p.a=a;if(p.s!==SALA.id)return;if(a>AUGE_T-AGB){p.x=h.x;p.y=h.y}
+ // quem passa por trás continua visível
+ const tapa=HE.y<p.y-3&&HE.y>p.y-66&&Math.abs(HE.x-p.x)<40;p.k+=((tapa?.45:1)-p.k)*.15;L.push({y:p.y-.5,f:()=>como(()=>agPlantado(Math.round(p.x),Math.round(p.y),p.k))})}
+function agAtras(x,y,fim){const t=AUGE_T-HE.buf.auge,S=AGS[HE.cl];if(!S)return;if(!AG_FEITO)agPlantado(x,y,1);if(t<AGF&&!AGC.has(HE.cl))agGrande(x,y,t);
  const e=AGR[HE.cl];if(e&&t>1.2){S(x,y-1,1,t,ap(t,1.2,1.6)*.85*fim,e);G.globalAlpha=1}}
 // escurece o chão enquanto o símbolo sobe, e estoura
 function agAbre(){const x=HE.x,y=HE.y,E=evoc(),C=E.cor||['#c79aff','#ffe27a'],P=E.tinta?E.tinta():E.cor?RF:RA;HE.trava=Math.max(HE.trava,AGB);HE.inv=Math.max(HE.inv,1.5);PARADA=Math.max(PARADA,.1);
