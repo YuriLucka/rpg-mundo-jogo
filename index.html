@@ -297,7 +297,7 @@ html #palcoMenu .bNova,html #palco .bNova{background:#1f8a3e;color:#fff;border-c
 .presa #cineCard .frase{opacity:0}.presa #cineCard.mostra .frase{animation:aparece .5s .7s forwards}
 html.emCine #banner{opacity:0!important}
 #cineFala{position:absolute;left:50%;bottom:15.5%;transform:translateX(-50%);width:max-content;max-width:90%;margin:0;text-align:center;font:italic 700 clamp(15px,2.3vw,24px)/1.3 "Baloo 2",sans-serif;color:#ffdcd8;text-shadow:0 2px 0 #000,0 0 10px #000,0 0 18px #7a0a20;opacity:0;transition:opacity .35s}
-#cineFala.mostra{opacity:1}#cineFala.forte{font:700 clamp(30px,6vw,60px)/1 "Baloo 2",sans-serif;color:#fff;text-shadow:0 4px 0 #2a0410,0 0 24px rgba(255,60,60,.9)}#cine.sai #cineFala{opacity:0}
+#leToque{position:absolute;left:50%;bottom:calc(4% + env(safe-area-inset-bottom));transform:translateX(-50%);font:700 clamp(12px,1.7vw,16px)/1 "Baloo 2",sans-serif;color:#ffe9a8;background:#0e1412;border:2px solid #c8902a;padding:7px 12px;white-space:nowrap;pointer-events:none;z-index:9}#leToque.luta{top:34%;bottom:auto}#leToque[hidden]{display:none}#cineFala.mostra{opacity:1}#cineFala.forte{font:700 clamp(30px,6vw,60px)/1 "Baloo 2",sans-serif;color:#fff;text-shadow:0 4px 0 #2a0410,0 0 24px rgba(255,60,60,.9)}#cine.sai #cineFala{opacity:0}
 .cavaleiro #cineCard .ep{color:#fff;background:#86182a;box-shadow:0 3px 0 #28060e}
 .cavaleiro #cineCard b{color:#ffdcd8;text-shadow:0 4px 0 #28060e,0 0 24px rgba(255,30,30,.9)}.cavaleiro #cineCard.mostra b{animation:rasga .4s steps(7) backwards,treme .3s .35s 2}
 .cavaleiro #cineCard .frase{opacity:0}.cavaleiro #cineCard.mostra .frase{animation:aparece .6s .7s forwards}
@@ -634,6 +634,7 @@ html.pc #palco{position:fixed;inset:0;margin:auto;width:min(100vw,calc(100dvh*va
 <div class="camada" id="cEspera" hidden><h2 id="ceTit"></h2><p id="ceTxt"></p><div id="ceLista"></div></div>
 <div class="camada" id="morte" hidden><h2 id="mTit"></h2><p id="mTxt"></p><dl class="stats" id="mStats"></dl><div class="pBots"><button class="grande" id="mBot"></button><button class="volta" id="mMapa" hidden>Mapa de aventura</button></div></div>
 <div id="cine" hidden><i class="lb t"></i><i class="lb b"></i><div id="cineCard" role="status"><span class="ep"></span><b></b><span class="frase"></span></div><p id="cineFala" role="status"></p><button id="cinePula" hidden>Pular</button></div>
+<div id="leToque" hidden></div>
 <button type="button" class="bSaida" id="bCanto"></button><div class="camada" id="pausa" role="dialog" aria-labelledby="pTit" hidden><h2 id="pTit" class="soLe">Pausa</h2><div class="cx pa"><div class="pFic"><div class="pQ"><span class="jpRos" id="pRosto"></span><div><strong id="pNome"></strong><small id="pNivel"></small><div class="bar"><i id="pXp"></i></div></div></div><div class="pLin"><span>Moedas</span><span><i class="jpMoeda"></i><span id="pMoedas"></span></span></div><div class="pLin"><span>Ressurreições</span><span id="pVidas" class="jpVidas"></span></div><div class="pOnde"><b id="pMp"></b><div id="pFase"><div class="pLin"><span id="pSala"></span><span id="pHorda"></span></div><div class="pLin"><span>Fase inteira</span><span id="pTudo"></span></div></div></div></div><div class="pAc"><p id="pTxt" hidden>A luta continua enquanto este menu está aberto.</p><p class="motivo" hidden></p><button class="grande" id="pCont">Continuar</button><div class="pTr"><button type="button" id="pHab"><img alt="" draggable="false"><span>Habilidades</span></button><button type="button" id="pLivro" data-ic="mochila"><span>Mochila</span></button><button type="button" id="pMapa" data-ic="mapa"><span>Mapa</span></button><button type="button" id="pClasse" data-ic="troca" hidden><span>Trocar classe</span></button><button type="button" class="bAjuste" data-ic="eng"><span>Ajustes</span></button></div><button type="button" class="volta bNova" hidden>Atualizar o jogo</button><button type="button" class="bFecha pSai">Sair</button></div></div><div class="cx hb" id="vHab" role="group" aria-labelledby="vhTit" hidden><h2 id="vhTit">Habilidades</h2><button type="button" id="vhX" aria-label="Voltar">×</button><div id="vhGrade"></div><div id="vhDet"></div><div id="vhBarra" aria-hidden="true"><i></i></div><p id="vhAviso" hidden>A luta continua enquanto você lê.</p></div></div>
 <button class="bt pausaBt" id="bPausa" aria-label="Pausar" title="Pausar"></button><div id="ctl"><div id="zonaAna" aria-hidden="true"></div><div id="anaDica" class="anaDicaV" aria-hidden="true">Toque e arraste</div><div id="ana" class="anaV" hidden aria-hidden="true"><i class="base"></i><i class="seta s1"></i><i class="seta s2"></i><i class="seta s3"></i><i class="seta s4"></i><i class="pino" id="anaPino"></i></div>
 <div id="dirCtl"><div id="arco"></div><button class="bt rola" id="bRola" aria-label="Esquiva"></button><button class="bt atk" id="bAtk" aria-label="Ataque"></button></div></div>
@@ -4089,6 +4090,7 @@ function passoJogo(ag){let dt=Math.max(0,Math.min(.05,(ag-ant)/1000));ant=ag;con
  if(TRANS){TRANS.t+=real;if(TRANS.t>=.25&&!TRANS.ok){TRANS.ok=1;entraSala(TRANS.id,TRANS.lado)}if(TRANS.t>=.5)TRANS=null}
  else if(PST.fase==='suga'){tempo+=dt;TEMPO=tempo;portalTick(dt);for(const e of EF){e.t+=dt;if(e.up)e.up(e,dt)}EF=EF.filter(e=>e.t<e.dur)}
  else if(CINE&&!PAUSA)cineTick(real);
+ else if(!PAUSA&&leLuta()&&leEspera());
  else if(!PAUSA){if(PARADA>0){PARADA-=dt;dt*=.12}tempo+=dt;TEMPO=tempo;if(PARADO>0)PARADO-=real;
   for(let i=AGENDA.length-1;i>=0;i--){const a=AGENDA[i];if(!a)continue;a.t-=dt;if(a.t<=0){AGENDA.splice(i,1);a.fn()}}
   for(const c in CD)for(let i=0;i<CD[c].length;i++)CD[c][i]=Math.max(0,CD[c][i]-real*(c===HE.cl?armaRec():1));
@@ -4168,7 +4170,7 @@ function desenha(){if(!SALA)return;CAM.x=Math.round(clamp(HE.x-VW/2,0,AW-VW));CA
 // ---------- interface ----------
 let cardEls=[],nomeT=null,banT=null;
 function mostraNome(s){const el=$('nomeHab');el.textContent=s;el.style.opacity=1;clearTimeout(nomeT);nomeT=setTimeout(()=>el.style.opacity=0,1100)}
-function banner(a,b){const el=$('banner');el.querySelector('b').textContent=a;el.querySelector('span').textContent=b||'';el.style.opacity=1;clearTimeout(banT);banT=setTimeout(()=>el.style.opacity=0,2600)}
+function banner(a,b){const el=$('banner');el.querySelector('b').textContent=a;el.querySelector('span').textContent=b||'';el.style.opacity=1;clearTimeout(banT);banT=setTimeout(()=>el.style.opacity=0,Math.max(2600,1300+55*(a+(b||'')).length))}
 function montaHab(){const box=$('hab');box.innerHTML='';cardEls=[];HAB[HE.cl].forEach((h,i)=>{const b=document.createElement('button'),trava=i>=HE.nivel;const im=trava?'':iconeHab(HE.cl,i);b.className='h'+(trava?' trava':'')+(im?' ico':'');b.innerHTML=(im?'<img alt="" draggable="false" src="'+im+'">':'')+'<span class="k"></span><b></b><small></small><span class="cd"></span><span class="cdv" hidden></span>';
   b.querySelector('.k').textContent=TECLA[i];b.querySelector('b').textContent=trava?'Bloqueada':h.n;b.querySelector('small').textContent=trava?'Libera no nível '+(i+1):(h.lig?'Liga e desliga':h.c+' de '+ENERGIA[HE.cl][0].toLowerCase())+' · '+(h.cd*MOD.cd).toFixed(h.cd*MOD.cd%1?1:0)+' s';
   const txt=trava?'Habilidade bloqueada: libera quando o herói chegar ao nível '+(i+1)+'.':h.n+': '+h.d+(evosDe(i).length?' Evoluções: '+evosDe(i).map(c=>c.n).join(', ')+'.':'');b.setAttribute('aria-label',txt);const desc=()=>{$('desc').textContent=txt};b.addEventListener('mouseenter',desc);b.addEventListener('focus',desc);
@@ -4294,6 +4296,43 @@ function barraChefes(){const b=SALA&&SALA.boss,g=b&&b.tipo==='presa',l=g?IN.filt
 // quanto falta para vencer, de 0 a 1
 function chefeFeito(s){if(!s.boss)return 0;if(s.boss.tipo!=='presa')return 1-Math.max(0,s.boss.vida)/s.boss.max;return 1-IN.filter(e=>e.tipo==='presa'&&!e.morto).reduce((a,e)=>a+Math.max(0,e.vida)/e.max,0)/2}
 
+// ---------- falas esperam o toque ----------
+// Cena: o relógio para antes da próxima fala (ou do fim) até o jogador tocar. Luta sozinho: o aviso novo congela o jogo na primeira vez.
+// Em grupo a luta não congela: o aviso só fica mais tempo. gd-falas-modo=auto devolve o andamento por tempo.
+const LE_CALA=/falaC\(|cavFala\(|cavCala|cartaoC\(|cineCard/,LE={segue:new Map(),vi:null,luta:null};
+const leAuto=()=>{try{return localStorage.getItem('gd-falas-modo')==='auto'}catch(e){return false}},leAg=()=>performance.now();
+const leChave=c=>c.tipo+'|'+c.fl.txt,leNova=(m,k)=>m.has(k)&&leAg()-m.get(k)<600000;
+function leDica(t){const d=$('leToque');if(d.dataset.t!==t){d.dataset.t=t;d.className=CINE?'':'luta';d.textContent=t;d.hidden=!t}}
+const leTexto=()=>CEL?'Toque para continuar':'Clique ou aperte Enter';
+function leFala(t){if(CINE)CINE.fl={txt:t,t0:leAg(),ok:0,meu:0,auto:leAuto()}}
+function leCala(){if(CINE)CINE.fl=null;leDica('')}
+// mostra a frase inteira de uma vez
+function leInteira(){const el=$('cineFala');if(!el.dataset.t||el.textContent===el.dataset.t)return false;el.textContent=el.dataset.t;el.dataset.t='';return true}
+function leLibera(c){const f=c.fl;if(f.ok)return true;if(!COOP.on)return !!f.meu;const k=leChave(c);
+ // em grupo só o anfitrião avança; o aviso é gasto ao ser usado, para não adiantar a mesma cena em outra luta
+ if(convidado()){if(!leNova(LE.segue,k))return false;LE.segue.delete(k);return true}
+ if(f.meu){Rede.envia({k:'segue',f:k});return true}return false}
+// devolve verdadeiro enquanto a cena espera a leitura
+function leSegura(c,dt){const f=c.fl;if(!f||f.auto||f.ok)return false;if(leLibera(c)){f.ok=1;leDica('');return false}
+ leDica(COOP.on&&convidado()?'O anfitrião avança a conversa':leTexto());
+ const alvo=c.t+dt;let para=alvo>=c.dur-.8;if(!para)for(const ev of c.ev)if(!ev.ok&&ev.t<=alvo&&(ev.fa===undefined?ev.fa=LE_CALA.test(ev.fn===cavCala?'cavCala':ev.fn.toString()):ev.fa)){para=true;break}
+ if(!para)return false;leInteira();tempo+=dt;TEMPO=tempo;for(const p of PT){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.vz-=p.g*dt;if(p.g>0&&p.z<0)p.z=0}PT=PT.filter(p=>p.t<p.d);TREME=Math.max(0,TREME-dt*22);if(FLASH){FLASH.t+=dt;if(FLASH.t>FLASH.d)FLASH=null}return true}
+// quem já leu não precisa esperar o tempo da frase; em grupo o relógio é igual para todos
+const leRitmo=c=>c.fl&&c.fl.meu&&c.fl.ok&&!COOP.on?2:1;
+// aviso de luta: cada frase nova congela uma vez só, sozinho
+const leHash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+function leVista(s){if(!LE.vi){try{LE.vi=new Set(JSON.parse(localStorage.getItem('gd-falas')||'[]'))}catch(e){LE.vi=new Set()}}const h=leHash(s);if(LE.vi.has(h))return true;LE.vi.add(h);try{localStorage.setItem('gd-falas',JSON.stringify([...LE.vi]))}catch(e){}return false}
+function leCongela(s,el){if(COOP.on||leAuto()||HE.morto>0||leVista(s))return;LE.luta={el,t0:leAg()}}
+const leLuta=()=>!!LE.luta&&!CINE;
+function leEspera(){if(COOP.on||HE.morto>0){leSolta();return false}leDica(leTexto());return true}
+function leSolta(){if(!LE.luta)return;LE.luta=null;leDica('')}
+function leToca(ev){if(PAUSA)return;const alvo=ev.target;if(alvo&&alvo.closest&&alvo.closest('#cinePula,#bPausa,#bPausaPc,#pausa'))return;const c=CINE;
+ if(c&&c.fl&&!c.fl.auto&&!c.fl.meu){ev.stopPropagation();if(ev.cancelable)ev.preventDefault();if(leAg()-c.fl.t0<300)return;if(leInteira())return;if(!(COOP.on&&convidado()))c.fl.meu=leAg();return}
+ if(leLuta()){ev.stopPropagation();if(ev.cancelable)ev.preventDefault();if(leAg()-LE.luta.t0>700)leSolta()}}
+addEventListener('pointerdown',leToca,{capture:true,passive:false});
+addEventListener('keydown',ev=>{if(ev.repeat||!['Enter','NumpadEnter','Space','KeyE'].includes(ev.code))return;if(CINE&&CINE.fl||leLuta())leToca(ev)},true);
+Rede.on('msg',(d,de)=>{if(!COOP.on)return;if(d.k==='pula')LE.segue.clear();else if(d.k==='segue'&&de===Rede.dono)LE.segue.set(d.f,leAg())});
+
 // ---------- apresentação cinematográfica dos chefes ----------
 let CINE=null;
 const CINE_TXT={presa:{ep:'Semi-chefes',frase:'Nasceram juntos. Caçam juntos. Nenhum caçador voltou.'},guardia:{ep:'Chefe da fase',frase:'Cada lápide aqui já teve um nome. Falta a sua.'}};
@@ -4347,8 +4386,9 @@ function cineInicia(s){if(s.out)return OUTN.cine(s);$('banner').style.opacity=0;
   em(3.45,()=>{treme(16);flash('#e8f0ff',.75,.45);anel(P.x,P.y,10,170,.9,'#c8d8ff',3);anel(P.x,P.y,6,110,.7,'#ffffff',2);anel(P.x,P.y,4,60,.5,'#8ab0ff',2);faiscas(P.x,P.y,46,['#ffffff','#c8d8ff','#6a8ad8'],120,60,8);muSting('guardia')||somChefe();PARADA=.2;cartao()});
   em(4.1,()=>{if(c.e)c.e.uivando=1.6;somUivo();treme(6)})}
  setTimeout(()=>{if(CINE===c&&!convidado())$('cinePula').hidden=false},900)}
-function cineTick(dt){const c=CINE;c.t+=dt;tempo+=dt;TEMPO=tempo;
+function cineTick(dt){const c=CINE;if(leSegura(c,dt))return;dt*=leRitmo(c);c.t+=dt;tempo+=dt;TEMPO=tempo;
  for(const ev of c.ev)if(!ev.ok&&c.t>=ev.t){ev.ok=1;ev.fn()}
+ if(c.pulou){c.pulou=0;if(c.fl)c.fl.ok=1;leDica('')}
  if(PARADA>0)PARADA-=dt;
  for(const e of EF){e.t+=dt;if(e.up)e.up(e,dt)}EF=EF.filter(e=>e.t<e.dur);
  for(const p of PT){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.vz-=p.g*dt;if(p.g>0&&p.z<0){p.z=0;p.vz*=-.3;p.vx*=.6;p.vy*=.6}}PT=PT.filter(p=>p.t<p.d);
@@ -4360,12 +4400,12 @@ function cineTick(dt){const c=CINE;c.t+=dt;tempo+=dt;TEMPO=tempo;
 function cineZoom(){const c=CINE;if(!c||!c.foco)return;const F=c.foco;let i=0;while(i<F.length-1&&c.t>=F[i+1][0])i++;const a=F[i],b=F[i+1]||a,k=a===b?0:ap(c.t,a[0],b[0]),u=k*k*(3-2*k),z=a[1]+(b[1]-a[1])*u;if(z<1.01)return;
  const [ax,ay]=a[2](),[bx,by]=b[2](),w=VW/z,h=VH/z,x=clamp(ax+(bx-ax)*u-CAM.x-w/2,0,VW-w),y=clamp(ay+(by-ay)*u-CAM.y-h/2,0,VH-h);G.setTransform(1,0,0,1,0,0);G.globalAlpha=1;G.drawImage(G.canvas,x,y,w,h,0,0,VW,VH)}
 function cineCam(){const c=CINE,hx=clamp(HE.x-VW/2,0,AW-VW),hy=camY(),bx=clamp(c.P.x-VW/2,0,AW-VW),by=clamp(c.P.y-VH/2+10-(c.alto||0),c.topo||0,AH-VH);CAM.x=Math.round(hx+(bx-hx)*c.cam);CAM.y=Math.round(hy+(by-hy)*c.cam)}
-function cineFim(){const c=CINE;if(!c)return;for(const ev of c.ev)if(!ev.ok){ev.ok=1;ev.fn()}CINE=null;if(c.e){c.e.pausa=.5;for(const e of IN)if(e.gem===1)e.pausa=1.1;$('chefe').hidden=!!c.e.morto}
+function cineFim(){const c=CINE;if(!c)return;for(const ev of c.ev)if(!ev.ok){ev.ok=1;ev.fn()}CINE=null;leDica('');if(c.e){c.e.pausa=.5;for(const e of IN)if(e.gem===1)e.pausa=1.1;$('chefe').hidden=!!c.e.morto}
  document.documentElement.classList.remove('emCine');$('cine').className='sai';setTimeout(()=>{if(!CINE)$('cine').hidden=true},500)}
-function cinePula(){const c=CINE;if(!c)return;ESC=[];if(c.t<c.rev+.1){c.t=c.rev+.1}else c.t=Math.max(c.t,c.dur-.81)} // toques seguidos não podem fazer a cena voltar
+function cinePula(){const c=CINE;if(!c)return;ESC=[];c.pulou=1;if(c.fl)c.fl.ok=1;if(c.t<c.rev+.1){c.t=c.rev+.1}else c.t=Math.max(c.t,c.dur-.81)} // toques seguidos não podem fazer a cena voltar
 $('cinePula').addEventListener('click',()=>{if(!CINE)return;if(COOP.on)Rede.envia({k:'pula'});cinePula()});
 // sair no meio da apresentação não pode deixá-la rodando na próxima partida
-function cineLimpa(){if(!CINE)return;CINE=null;cavCala();document.documentElement.classList.remove('emCine');$('cine').hidden=true}
+function cineLimpa(){leSolta();if(!CINE)return;CINE=null;cavCala();document.documentElement.classList.remove('emCine');$('cine').hidden=true}
 
 // ---------- segunda fase da Guardiã da Lua Cinzenta: o cavaleiro que se ergue do sangue ----------
 // O lobo cai, mas não morre. Do sangue levanta o antigo dono, que o chama para uma última caçada. Os dois lutam juntos.
@@ -4501,8 +4541,8 @@ function cavTick(e,dt){if(e.seg===1&&e.vida<e.max*.5){e.seg=2;rugido(e,'Sor Aldr
 // ---------- cena: do sangue ao juramento ----------
 function segundaFase(e){e.seg=1;e.f2=e.f3=1;e.espT=6;e.vida=e.max=Math.round(e.max*.6);e.inv=99;e.est='caido';e.t=0;e.kx=e.ky=0;e.st={};e.z=0;e.vel*=1.3;e.uivoT=14;e.x=clamp(e.x,X0+54,X1-54);e.y=clamp(e.y,Y0+34,Y1-26);
  const lado=e.x>AW/2?-1:1;cavCena(e,e.x,e.y,lado);coopCf('segunda',e.x,e.y,lado)}
-function cavFala(t){const el=$('cineFala');el.className='';el.textContent='';el.dataset.t=t;ef({dur:.05*t.length+.1,camada:1,up(e){if(el.dataset.t===t)el.textContent=t.slice(0,Math.ceil(e.t/.05))}});void el.offsetWidth;el.className='mostra'+(t.length<12?' forte':'')}
-const cavCala=()=>{$('cineFala').classList.remove('mostra');$('cineFala').dataset.t=''};
+function cavFala(t){leFala(t);const el=$('cineFala');el.className='';el.textContent='';el.dataset.t=t;ef({dur:.05*t.length+.1,camada:1,up(e){if(el.dataset.t===t)el.textContent=t.slice(0,Math.ceil(e.t/.05))}});void el.offsetWidth;el.className='mostra'+(t.length<12?' forte':'')}
+const cavCala=()=>{leCala();$('cineFala').classList.remove('mostra');$('cineFala').dataset.t=''};
 function pocaSangue(x,y,rx,ry,k,sd){if(k<=0)return;for(let j=-ry;j<=ry;j++)for(let i=-rx;i<=rx;i++){const d=Math.hypot(i/rx,j/ry)+(nzB((x+i)/4,(y+j)/3,sd)-.5)*.5;if(d>k)continue;px(G,x+i,y+j,d>k-.1?'#3a0410':d>k-.28?'#6a0a1c':BAY[(j+64)&3][(i+64)&3]>9?'#8a1024':'#a0142a');if(d<k*.5&&j<0&&((i*7+j*13+sd)%23)===0)px(G,x+i,y+j,'#ff8a8a')}}
 function cavCena(e,X,Y,lado){if(CINE)return;const s=SALA;X=Math.round(X);Y=Math.round(Y);const Kx=X+lado*46,Ky=Y+9,c={tipo:'cavaleiro',s,P:{x:Math.round((X+Kx)/2),y:Y},t:0,ev:[],cam:0,rev:12.4,dur:15,e};CINE=c;
  const lobo=()=>[X,Y-14],cav=()=>[Kx,Ky-22],dois=()=>[(X+Kx)/2,Y-20];c.foco=[[0,1,lobo],[.7,1.8,lobo],[2.6,1.8,lobo],[3.9,1.75,()=>[Kx,Ky-8]],[6.6,1.75,cav],[7.4,1.75,cav],[8.6,1.5,dois],[10.5,1.6,dois],[10.95,2.3,()=>[X+lado*14,Y-14]],[11.7,2.1,lobo],[12.2,1.5,()=>[X,Y-34]],[12.9,1.65,()=>[X,Y-30]],[13.9,1.7,()=>[X,Y-28]],[14.9,1,()=>[X,Y-20]]];
@@ -5353,8 +5393,8 @@ function desenhaPreso(x,y){const k=Math.min(1,HE.teia*4)*(1-HE.teiaN*.22),tr=per
  for(let i=0;i<6;i++)seda(x-8+tr,y-1-i*3,x+8+tr,y-i*3+(i%2?2:-1),1,.95*k);for(let i=0;i<3;i++){const a=3+HE.teiaN;if(i<a-3)continue;R(G,x-5+i*4,y-25,3,2,OUT);R(G,x-5+i*4,y-25,2,1,'#ffffff')}}
 
 // ---------- fala no meio do jogo ----------
-let falaT=null;function falaJogo(s,d=2600){const el=$('falaJogo');el.textContent=s;el.classList.add('mostra');clearTimeout(falaT);falaT=setTimeout(()=>el.classList.remove('mostra'),d)}
-FX_.fala=falaJogo;
+let falaT=null;function falaJogo(s,d=2600,solta){const el=$('falaJogo');if(d>=1800&&!solta)leCongela(s,el);d=Math.max(d,(1500+65*s.length)*(COOP.on?1.35:1));el.textContent=s;el.classList.add('mostra');clearTimeout(falaT);falaT=setTimeout(()=>el.classList.remove('mostra'),d)}
+FX_.fala=(s,d)=>falaJogo(s,d||2600,1);
 
 // ---------- salas ----------
 // out: [clima embaixo, clima em cima] de 0 (mata verde) a 1 (outono); nua: parte das árvores já sem folha; fios: teias; sombra: véu escuro
@@ -5841,7 +5881,7 @@ Object.assign(FX_,{
  aperta(de,x,y,v){if(de===meuId()&&!(HE.morto>0)){HE.inv=0;feriHeroi(v,null);const a=Math.atan2(HE.y-y,HE.x-x);if(!(HE.morto>0))HE.puxao={x0:HE.x,y0:HE.y,x1:x+cos(a)*46,y1:y+sin(a)*30,t:0,d:.35}}treme(6)},
  tombaFx(x,y){treme(13);flash('#ffffff',.4,.2);somExplosao(1.2);for(let i=0;i<3;i++)ondaEm(x,y,12,110,.7+i*.15,'#e8e4f4');faiscas(x,y,30,['#ffffff','#cfc8dc','#8ad0ff'],80,60,6);folhasEm(x+20,y-80,16,50)},
  tec2(x,y){const e=IN.find(o=>o.tipo==='tecela');if(e)tecCena2(e,x,y)},acorda(x,y){const e=IN.find(o=>o.tipo==='tecela');if(e)tecAcorda(e,x,y)}});
-const falaTec=t=>falaJogo(t,3000);
+const falaTec=t=>falaJogo(t,3000,1);
 const noveloPiso=r=>guarda('nov'+r,()=>{const c=mk(48,32),k=c.getContext('2d');noutra(k,()=>teiaChao(24,16,r+4,1));return c});
 
 // ---------- desenho ----------
@@ -6479,7 +6519,7 @@ Object.assign(FX_,{
  snCai(L,v,ensina){if(ensina)falaJogo('O chão vai cair. Saia de onde ele brilha.',2600);somRuna(3);rd(1.2,'lowpass',160,1,.3,60);for(const i of L){const c=[i,tempo+1.05];SN.cai.push(c);snRefaz();ef({dur:2.4,camada:0,tele:1,sn:1,up(e){if(e.t<1.05||c.ok)return;c.ok=1;if(SN.modo==='falso')return snSolta(c);const em_=snEm(HE.x,HE.y)===i&&!HE.salto&&!HE.dash&&!(HE.morto>0);snSolta(c);treme(7);somExplosao(.8);if(em_&&snAqui())snTomba(v)},dr(e){if(SN.modo==='luta')snCaiD(i,e.t-1.05)}})}
   SN.ab=Math.min(.9,SN.ab+.28)},
  snFalso(){const s=SALA;$('falaJogo').classList.remove('mostra');rd(1,'lowpass',200,1,.3,50);ef({dur:2.3,camada:1,ult:1,up(e){if(e.t<.55||e.ok)return;e.ok=1;SN.modo='falso';SN.noite=tempo;SN.volta=[HE.x,HE.y];SN.al=AL;AL=[];PJ=[];ARMAD=[];s.chao=SALAS.a3.chao||(SALAS.a3.chao=chaoSala(SALAS.a3));HE.x=VE_C[0][0]-34;HE.y=VE_C[0][1]+12;HE.ang=0;HE.kx=HE.ky=0;HE.dash=HE.salto=null;$('chefe').hidden=true;SN.W=[];EF=EF.filter(q=>q===e||!q.tele&&!q.sn);somCura();banner('Você acordou','A vela ainda queima.')},dr(e){snPalpebra(e.t<.55?ap(e.t,.05,.5):1-ap(e.t,.8,2.2))}});
-  const diz=(t,q)=>depois(t,()=>{if(SN.modo!=='falso')return;const el=$('npcFala');el.hidden=false;el.classList.remove('conversa');el.classList.add('cima');el.querySelector('b').textContent='A Veladora';el.querySelector('p').textContent=q;$('npcOp').innerHTML='';somPasso();if(t<4)$('banner').style.opacity=0});diz(2.9,'Calma. Respire. Você acordou, e quase ninguém acorda.');diz(6,'Chegue mais perto da luz.');diz(8.8,'Por que você ainda está tremendo?')},
+  const diz=(t,q)=>depois(t,()=>{if(SN.modo!=='falso')return;const el=$('npcFala');el.hidden=false;el.classList.remove('conversa');el.classList.add('cima');el.querySelector('b').textContent='A Veladora';el.querySelector('p').textContent=q;$('npcOp').innerHTML='';somPasso();if(!COOP.on&&!leAuto())LE.luta={el,t0:leAg()};if(t<4)$('banner').style.opacity=0});diz(2.9,'Calma. Respire. Você acordou, e quase ninguém acorda.');diz(6,'Chegue mais perto da luz.');diz(8.8,'Por que você ainda está tremendo?')},
  snRasga(ok,v){const s=SALA;$('npcFala').hidden=true;if(SN.modo!=='falso')return;treme(14);somMetal();somGolpe();flash(ok?'#ffffff':'#7a0c18',.5,.3);muSting('arromba');const cx=VE_P[0],cy=VE_P[1]-20;SN.rasga={t0:tempo,x:cx-CAM.x,y:cy-CAM.y,im:snFoto()};snAcorda();HE.inv=Math.max(HE.inv,ok?1:0);
   ef({dur:.75,camada:1,ult:1,dr(e){snRasgaD(e.t)}});if(!ok){depois(.1,()=>{if(HE.morto>0)return;HE.inv=0;HE.rola=0;feriHeroi(v,null)});depois(1.4,()=>falaJogo('Não era ela. A cera pingava para cima.',3400))}else depois(.6,()=>falaJogo('Ele caiu do sonho. Agora!',2200))},
  // tudo cai: cada pedaço solta no seu tempo, do meio para fora
@@ -11431,7 +11471,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='e2de983d';
+const VERSAO_COOP='3bf8b3a9';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
