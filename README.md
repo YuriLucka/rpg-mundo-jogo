@@ -3,6 +3,6 @@
 RPG de ação em pixel art, jogável no navegador.
 
 - Jogar: https://yurilucka.github.io/rpg-mundo-jogo/
-- Classes e habilidades: https://yurilucka.github.io/rpg-mundo-jogo/classes.html
-- Arconte: https://yurilucka.github.io/rpg-mundo-jogo/arconte.html
-- Vampiro: https://yurilucka.github.io/rpg-mundo-jogo/vampiro.html
+- Classes e habilidades: https://yurilucka.github.io/rpg-mundo-jogo/classes/
+- Arconte: https://yurilucka.github.io/rpg-mundo-jogo/classes/arconte/
+- Vampiro: https://yurilucka.github.io/rpg-mundo-jogo/classes/vampiro/
