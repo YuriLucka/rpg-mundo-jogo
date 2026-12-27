@@ -1346,7 +1346,7 @@ function desenhaPortal(g,x,y,t,o={}){const ru=o.runas||0,ab=o.aberto||0,X0=Math.
 
 // ---------- Fase 1: constantes da sala e estado que o motor usa ----------
 // versão de cada arquivo carregado à parte, escrita por build.py: a página nova nunca usa um arquivo antigo guardado no aparelho
-const ARQ_VER={"alquimista": "a5d7269e", "arconte": "6b1804f2", "bardo": "4695c474", "cronomante": "f40af5f1", "dragao": "8e362406", "duelista": "e1bc58dd", "engenhoqueiro": "168a40d4", "estoico": "3d621f49", "monge": "3a9317db", "samurai": "60b141da", "sentinela": "54399227", "vampiro": "9a384d11", "cidade": "32324423", "abertura": "1dc12023", "augevivo": "923cb797", "auge_alquimista": "41c74178", "auge_arconte": "11d58a5e", "auge_barbaro": "ffd5a1d0", "auge_bardo": "0218b2cd", "auge_cacador": "2d919785", "auge_cronomante": "97082c87", "auge_dragao": "08b47ca1", "auge_druida": "5e109edb", "auge_duelista": "989ae693", "auge_engenhoqueiro": "e35feaf0", "auge_estoico": "7f6eeb88", "auge_ladino": "5927a3c7", "auge_mago": "829757fd", "auge_monge": "396605c2", "auge_necromante": "1e4b90ca", "auge_paladino": "96535aff", "auge_samurai": "3703aa3f", "auge_sentinela": "3d7894c2", "auge_vampiro": "675f7191", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e", "mundo": "6efd39d6"};
+const ARQ_VER={"alquimista": "a5d7269e", "arconte": "6b1804f2", "bardo": "4695c474", "cronomante": "f40af5f1", "dragao": "8e362406", "duelista": "e1bc58dd", "engenhoqueiro": "168a40d4", "estoico": "3d621f49", "monge": "3a9317db", "samurai": "60b141da", "sentinela": "54399227", "vampiro": "9a384d11", "cidade": "32324423", "abertura": "1dc12023", "augevivo": "311a4c96", "auge_alquimista": "b8620879", "auge_arconte": "008249b8", "auge_barbaro": "e16bd5e6", "auge_bardo": "5bf08f51", "auge_cacador": "44da7411", "auge_cronomante": "2880433d", "auge_dragao": "bef1e41b", "auge_druida": "3a735d30", "auge_duelista": "9fce17ed", "auge_engenhoqueiro": "d7384983", "auge_estoico": "2d426d07", "auge_ladino": "91f84c9f", "auge_mago": "f7c22cd0", "auge_monge": "66f2d4ed", "auge_necromante": "5308efe4", "auge_paladino": "25b21014", "auge_samurai": "811abd82", "auge_sentinela": "3842143a", "auge_vampiro": "9cbb6739", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e", "mundo": "6efd39d6"};
 let VW=320;const VH=180,AW=560,AH=340,X0=24,X1=AW-24,Y0=40,Y1=AH-18,KY=1.7;
 const cv=document.getElementById('tela');let G=cv.getContext('2d');G.imageSmoothingEnabled=false;
 const uma=(S,e)=>S.has(e)?false:(S.add(e),true);
@@ -4242,7 +4242,7 @@ function anelAlcance(){if(!HE||HE.morto>0||PST.fase==='cena')return;const r=alcA
  const k=gi+(dentro?'d':'f');if(!ANEL[k]){const g=(ANEL[k]=mk(w*2,h*2)).getContext('2d'),m=Math.round(6.283*Math.sqrt((r*r+ry*ry)/2));g.fillStyle=dentro?'#ffe27a':'#ffffff';for(let i=0;i<m;i++){if((i+gi)%6>1)continue;const a=i/m*6.283;g.fillRect(Math.round(w+Math.cos(a)*r),Math.round(h+Math.sin(a)*ry),1,1)}}
  const X=Math.round(x)-w,Y=Math.round(y)-h;G.globalAlpha=.05;G.drawImage(ANEL.f,X,Y);G.globalAlpha=dentro?.34:.2;G.drawImage(ANEL[k],X,Y);G.globalAlpha=1}
 function desvia(o,r){if(!(ACE.sai>0))return desviaJa(o,r);const x=o.x,y=o.y;desviaJa(o,r);const d=Math.hypot(o.x-x,o.y-y);if(d>1.6){o.x=x+(o.x-x)/d*1.6;o.y=y+(o.y-y)/d*1.6}}
-function desviaJa(o,r){const S=SALA&&SALA.chao&&SALA.chao.sol;if(!S||(ACE.cheio&&!acObjetos())||(o===HE&&HE.salto))return;for(const s of SALA.mem&&SALA.mem.on?[...S,SALA.mem.sol]:S){const ax=s.rx+r,ay=s.ry+r*.6,dx=(o.x-s.x)/ax,dy=(o.y-s.y)/ay,d=Math.hypot(dx,dy);if(d>=1)continue;if(d<.001){o.y=s.y+ay;continue}o.x=s.x+dx/d*ax+(Math.abs(dx)<.03?(dx<0?-.6:.6):0);o.y=s.y+dy/d*ay}}
+function desviaJa(o,r){const S=SALA&&SALA.chao&&SALA.chao.sol;if(!S||(o===HE&&HE.salto))return;for(const s of ACE.cheio?acSol(o):SALA.mem&&SALA.mem.on?[...S,SALA.mem.sol]:S){const ax=s.rx+r,ay=s.ry+r*.6,dx=(o.x-s.x)/ax,dy=(o.y-s.y)/ay,d=Math.hypot(dx,dy);if(d>=1)continue;if(d<.001){o.y=s.y+ay;continue}o.x=s.x+dx/d*ax+(Math.abs(dx)<.03?(dx<0?-.6:.6):0);o.y=s.y+dy/d*ay}}
 // contra chefes altos a câmera cede um pouco para o lado deles, sem tirar o herói da vista
 let OLHA=0;
 const camY=()=>SALA.sonho&&!OUTN.so()?Math.round(clamp(Math.max(HE.y-VH/2-6+OLHA*1.15,HE.y-VH+(SALA.boss&&SALA.boss.seg===2?CEL?34:22:CEL?46:26)),SALA.boss&&SALA.boss.seg===2?-64:-44,AH-VH)):Math.round(clamp(Math.max(clamp(HE.y-VH/2-6,0,AH-VH)+OLHA,HE.y-VH+(CEL?46:26)),0,AH-VH));
@@ -4253,11 +4253,11 @@ function desenha(){if(!SALA)return;CAM.x=Math.round(clamp(HE.x-VW/2,0,AW-VW));CA
  G.setTransform(1,0,0,1,0,0);G.globalAlpha=1;G.globalCompositeOperation='source-over';G.imageSmoothingEnabled=false;G.fillStyle='#163d22';G.fillRect(0,0,VW,VH);
  G.setTransform(1,0,0,1,-CAM.x+tx,-CAM.y+ty);if(!ACE.cheio){if(SALA.sonho)OUTN.vazio();G.drawImage(SALA.chao,0,0)}
  for(const d in SALA.saidas)if(!ACE.cheio&&!(SALA.trava&&d==='cima'))espinheiro(d,1-SALA.portaK);
- acCena();for(const t of ARMAD)if(!t.fecha)desenhaArmad(t);
+ acCena();acSelos();for(const t of ARMAD)if(!t.fecha)desenhaArmad(t);
  ltChao();
  copiaChao();for(const p of PJ)sombra(G,p.x,p.y,6);
  for(const r of RASTRO){TIER=HE.tier;heroiEm(G,r.cl,r.x,r.y,{dir:r.dir,tier:HE.tier,tinge:COR_CL[r.cl],alpha:.4*(1-r.t/.3),semBrilho:1,semSombra:1})}
- const L=[];AG_FEITO=1;agPlanta(L,0,HE,f=>f());for(const e of IN)L.push({y:e.y,f:()=>desenhaInimigo(e)});for(const a of AL)L.push({y:a.y,f:()=>desenhaAliado(a)});if(!OUTN.so())copiaAliados(L);L.push({y:HE.y,f:desenhaHeroiPortal});if(COOP.on&&!(CINE&&CINE.semHeroi)&&!OUTN.so())coopDesenha(L);for(const t of ARMAD)if(t.fecha)L.push({y:t.y+1,f:()=>desenhaArmad(t)});
+ const L=[];AG_FEITO=1;agPlanta(L,0,HE,f=>f());for(const e of IN)L.push({y:e.y,f:()=>desenhaInimigo(e)});for(const a of AL)L.push({y:a.y,f:()=>desenhaAliado(a)});if(ACE.L.size)acErgue(L);if(!OUTN.so())copiaAliados(L);L.push({y:HE.y,f:desenhaHeroiPortal});if(COOP.on&&!(CINE&&CINE.semHeroi)&&!OUTN.so())coopDesenha(L);for(const t of ARMAD)if(t.fecha)L.push({y:t.y+1,f:()=>desenhaArmad(t)});
  if(SALA.mem&&SALA.mem.on)L.push({y:SALA.mem.y,f:()=>SALA.out?OUTN.agulha(SALA.mem):desenhaMemorial(SALA.mem)});
  if(SALA.fonte)L.push({y:AH/2-6,f:()=>desenhaFonte(SALA)});
  if(SALA.out)OUTN.cena(L);if(SALA.vela)OUTN.velaCena(L);if(SALA.prova)provaCena(L);if(SALA.trava&&!ACE.cheio)L.push({y:39,f:desenhaPassagem});if(CINE&&CINE.tras)L.push({y:Math.max(39.5,CINE.P.y-1),f:CINE.tras});
@@ -11617,7 +11617,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='1b2d1e5f';
+const VERSAO_COOP='0823cd0d';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
@@ -13620,7 +13620,7 @@ EVOC.vampiro={passiva:['Sede Antiga','Todo golpe rouba mais vida do que antes.']
  sempre(){if(!(HE.tier>0)||HE.dom!=='capa'||HE.morto>0||HKT>tempo&&HKT-tempo<26||!(HE.vida<HE.max*.35)||!(HE.vida>0))return;HKT=tempo+25;HE.inv=Math.max(HE.inv,1.5);cura(HE.max*.15);somVento();mostraNome('Capa da Noite');const V=CLX.vampiro;ef({dur:1.5,camada:1,dr(f){const k=sai(ap(f.t,0,.18))*(1-ap(f.t,1.3,1.5)),x=HE.x,y=HE.y;for(const v of [-1,1]){G.save();G.translate(Math.round(x+v*2),Math.round(y-12));G.scale(v*(.32+.12*Math.sin(f.t*9))*k,Math.max(.05,k*.8));G.drawImage(V.asa,0,-26);G.restore()}for(let i=0;i<5;i++){const a=i*1.257+f.t*5;V.morc(x+Math.cos(a)*20,y-12+Math.sin(a)*10,i,k)}}})},
  tick(dt){if(Math.random()<dt*10)PT.push({x:HE.x+(Math.random()-.5)*36,y:HE.y+(Math.random()-.5)*12,z:2,vx:0,vy:0,vz:14+Math.random()*16,g:0,t:0,d:1,R:HK_R})},
  // lua vermelha atrás da cabeça e asas abertas
- atras(x,y,f){const V=CLX.vampiro;if(!V)return;const im=V.lua,b=Math.sin(tempo*4)*.1;G.globalAlpha=.95*f;if(!ACE.L.size){luz(G,x,y-26,42,'#ff4a5a',.45*f);G.drawImage(im,Math.round(x-20),Math.round(y-49),41,41);}G.globalAlpha=f;for(const v of [-1,1]){G.save();G.translate(Math.round(x+v*3),Math.round(y-13));G.rotate(v*b);G.scale(v*.72,.72);G.drawImage(V.asa,0,-26);G.restore()}G.globalAlpha=.6*f;elipse(G,x,y+1,22,7,'#5e0a1c');elipse(G,x,y+1,17,5,'#a8142e');G.globalAlpha=1},
+ atras(x,y,f){const V=CLX.vampiro;if(!V)return;const b=Math.sin(tempo*4)*.1;G.globalAlpha=f;for(const v of [-1,1]){G.save();G.translate(Math.round(x+v*3),Math.round(y-13));G.rotate(v*b);G.scale(v*.72,.72);G.drawImage(V.asa,0,-26);G.restore()}G.globalAlpha=.6*f;elipse(G,x,y+1,22,7,'#5e0a1c');elipse(G,x,y+1,17,5,'#a8142e');G.globalAlpha=1},
  frente(x,y){const V=CLX.vampiro;if(V)for(let i=0;i<3;i++){const a=tempo*2.4+i*2.094;if(Math.sin(a)>0)V.morc(x+Math.cos(a)*24,y-10+Math.sin(a)*7,i,1)}},
  marca(){},
  ico:()=>guarda('icoAugeHk',()=>{const c=mk(24,24),k=c.getContext('2d');for(let y=0;y<24;y++)for(let x=0;x<24;x++){const i=x-11.5,j=y-11.5,b=BAY[y&3][x&3]/16-.5,d=Math.hypot(i+.5,j+2);let q=['#0c0410','#1e0a1e','#38102a'][clamp(Math.round(1.2-j/12+b),0,2)];if(d<8.6)q=d>7.6?'#ff9a96':['#ffd0b8','#ff7a68','#e0304a','#8a0a22'][clamp(Math.round(1.2+(i+j)/6+b*1.3+(Math.hypot(i+2,j+4)<2.2||Math.hypot(i-3,j)<1.8?1:0)),0,3)];if(j>4.6&&Math.abs(i)<1.8-Math.abs(j-7.4)*.3&&j<10)q=j<6?'#ffb0b8':i<0?'#ff4a5a':'#a8142e';
@@ -13672,8 +13672,8 @@ EVOC.samurai={passiva:['Fio mais rápido','A espada carrega em menos tempo: uma 
  ico:()=>guarda('icoAugeSm',()=>{const c=mk(24,24),k=c.getContext('2d'),P=['#1c0a14','#3a1628','#6a2c44','#a04c68'];for(let y=0;y<24;y++)for(let x=0;x<24;x++){const i=x-11.5,j=y-11.5,d=Math.hypot(i,j),b=BAY[y&3][x&3]/16-.5;let q=P[clamp(Math.round(3.1-d/4.6+b),0,3)];const a=Math.atan2(j,i)+7.854,pe=Math.abs(((a/1.2566)%1)-.5)*2,r=10-pe*pe*3.4;if(d<r+1)q=OUT;if(d<r)q=d<2?'#ffe27a':d<3?'#a85068':pe>.86?'#d88a9c':i+j<-3+b*4?'#fff0f2':i+j<5?'#f0c0c8':'#d88a9c';const u=(i+j)*.7071,v=(i-j)*.7071;if(Math.abs(u+v*v*.012)<2&&Math.abs(v)<13){q=OUT;if(Math.abs(u+v*v*.012)<1)q=v>-5?(u<0?'#ffffff':'#a8c0d0'):v>-7?'#d8b04a':(Math.floor(v)%2?'#c43a40':'#2a1420')}px(k,x,y,q)}return c}).toDataURL()};
 
 // ---------- abertura do Auge: cada classe ergue um símbolo gigante só dela; mesmo tempo e mesmo tamanho para todas ----------
-// AGB = instante do estouro; AGF = fim da abertura. O tempo sai do próprio Auge (HE.buf.auge), então os amigos também veem
-const AGB=.62,AGF=1.55,AGE=48;
+// AGB = instante do estouro. O tempo sai do próprio Auge (HE.buf.auge), então os amigos também veem
+const AGB=.12,AGE=48;
 const agTom=(v,x,y,P)=>P[clamp(Math.floor(v*P.length+(trama(x,y)-.5)*.9),0,P.length-1)];
 const agRot=(i,j,a)=>[i*Math.cos(a)+j*Math.sin(a),-i*Math.sin(a)+j*Math.cos(a)];
 const AGI={
@@ -13732,66 +13732,59 @@ const AGS={
  mago(x,y,u,t,a,e){carimba(agImg('mago'),x,y-46*e,a,(.35+.65*u)*e);for(let i=0;i<5;i++){const b=t*3.2+i*1.2566,X=x+Math.cos(b)*50*u*e,Y=y-46*e+Math.sin(b)*18*u*e;G.globalAlpha=a;estrelaAuge(Math.round(X),Math.round(Y),i%2)}},
  barbaro(x,y,u,t,a,e){const d=(1-u)*70,im=agImg('barbaro');for(const v of [-1,1]){G.save();G.globalAlpha=a;G.translate(Math.round(x-v*(9*e-d)),Math.round(y-46*e-d));G.scale(v*e,e);G.drawImage(im,-38,-43);G.restore()}if(t>.4&&e===1)for(let i=0;i<9;i++)chama(G,x-36+i*9,y+3,tempo+i,6+3*Math.sin(tempo*8+i),i*5,RF,a)},
  paladino(x,y,u,t,a,e){const im=agImg('paladino');G.globalAlpha=a;if(e===1)for(let i=0;i<10;i++){const b=i*.6283+t*.3,c=Math.cos(b),s=Math.sin(b);for(let r=46;r<46+18*u;r+=2){G.globalAlpha=a*(1-(r-46)/20);R(G,Math.round(x+c*r),Math.round(y-46+s*r),2,2,'#ffe27a')}}carimba(im,x,y-46*e,a,(.3+.7*u)*e)},
- cacador(x,y,u,t,a){const im=agImg('cacador');[[-44,-7,.8],[42,-8,.8],[-25,-11,1],[24,-12,1],[-1,-15,1.12]].forEach(([i,j,k],n)=>{brota(im,x+i,y+j+8,sai(ap(u,n*.08,.62+n*.08)),a,n%2?1:-1,k>1?1:k)});if(t>.38)for(const [i,j] of [[-35,-13],[-12,-20],[13,-19],[34,-12],[0,-32]])if((tempo*3+i)%5>.35)for(const s of [-2,2]){G.globalAlpha=a;R(G,Math.round(x+i+s)-1,Math.round(y+j),2,1,'#e0ffc8')}},
- necromante(x,y,u,t,a){const f=agImg('necroFolha'),ar=agImg('necroArco'),s=Math.round((1-u)*70),q=ap(t,.42,.72),Y=y+4+s;G.save();G.beginPath();G.rect(x-60,y-110,120,115);G.clip();if(q>0){G.globalAlpha=a*q;elipse(G,x,Y-46,26,28,'#0e3a2a');R(G,x-26,Y-46,52,42,'#0e3a2a');elipse(G,x,Y-40,17,24,'#2a9a5e');elipse(G,x,Y-34,9,17,'#c8ffd8');for(let i=0;i<9;i++){const k=(tempo*1.2+i*.31)%1;G.globalAlpha=a*q*(1-k);R(G,Math.round(x-22+i*5.5),Math.round(Y-8-k*52),2,5,'#7aff9a')}}
-  for(const v of [-1,1]){G.save();G.globalAlpha=a;G.translate(Math.round(x+v*27),Y-4);G.scale(-v*Math.max(.16,1-q*.84),1);G.drawImage(f,-1,-76);G.restore()}G.globalAlpha=a;G.drawImage(ar,Math.round(x-39),Y-91);carimba(agImg('caveira'),x,Y-86,a);G.restore()},
- ladino(x,y,u,t,a){const im=agImg('ladino');for(let i=0;i<8;i++){const b=-2.75+i*.337,r=30+26*sai(ap(t,.3+i*.02,.58));ldPunhal(x+Math.cos(b)*r,y-48+Math.sin(b)*r*.86,b,a*ap(t,.3,.45))}brota(im,x,y+4,u,a);const q=ap(t,.34,.5);if(q>0)for(const v of [-1,1])for(let i=0;i<7;i++){const h=Math.max(1,Math.round((i<5?1+i*.55:3-(i-5)*1)*q));G.globalAlpha=a;R(G,Math.round(x+v*(2+i))-(v<0?1:0),Math.round(y-57-i*.45-h/2),1,h,i>2&&i<6?'#ffffff':'#c79aff')}},
  druida(x,y,u,t,a,e){const im=agImg('druida'),n=7;for(const k of [0,1,2])for(let i=k===2?3:k;i<n;i++){if(k<2&&(i%2!==k||i===3)||k===2&&i>3)continue;const b=(i-3)*.42*u;G.save();G.globalAlpha=a;G.translate(Math.round(x),Math.round(y-10*e));G.rotate(b);G.scale(e*(.6+.4*u)*(i===3?1.2:1.12),e*(.35+.65*u)*(i===3?1.5:1.36));G.drawImage(im,-15,-52);G.restore()}},
- monge(x,y,u,t,a,e){const f=agImg('monge');carimba(f[Math.min(7,Math.floor(u*8))],x,y-46*e,a,e)},
- bardo(x,y,u,t,a){const im=agImg('bardo'),Y=Math.round(y+2+(1-u)*24);carimba(im,x,Y-44,a*Math.min(1,u*2));if(t>.3)for(let i=0;i<7;i++){const X=Math.round(x-15+i*5),q=ap(t,.3+i*.035,.4+i*.035);let z=0;G.globalAlpha=a;for(let j=0;j<55*q;j++){z=Math.round(Math.sin(j/55*3.14)*Math.sin(Math.floor(tempo*20)*2.3+i*4)*1.6);R(G,X+z,Y-72+j,1,1,Math.abs(j-(tempo*90+i*17)%55)<4?'#ffffff':i%2?'#c08aff':'#ffe04a')}}},
- engenhoqueiro(x,y,u,t,a){for(const [i,j,r,n,s] of [[-33,-28,20,10,-1],[33,-30,20,10,-1],[0,-52,32,16,1]]){const q=((Math.floor(t*(t<AGB?14:22))*s)%4+4)%4;carimba(agRoda(r,n,q),x+i*u,y+j-(1-u)*50,a*Math.min(1,u*2))}if(t>.45)for(const s of [-1,1])for(let k=0;k<3;k++){const w=(tempo*1.4+k*.33)%1;massaPx(x+s*(40+w*12),y-52-w*26,6+w*6,['#ffffff','#d8dce4','#a8b0c0','#7a8296'],a*(1-w)*.6,k*9,1,tempo)}},
- alquimista(x,y,u,t,a){const im=agImg('alquimista');carimba(im,x,y-46,a*(t<AGB?.5+.5*u:1),.3+.7*u);const b=1+.12*Math.sin(t*14);luz(G,x,y-46,26,'#ff4a4a',.7*a*u);carimba(agImg('pedra'),x,y-46,a*ap(t,.2,.4),t>AGB?b:1)},
- sentinela(x,y,u,t,a){brota(agImg('sentinela'),x,y+5,u,a);if(t>.5)for(let i=0;i<6;i++){const q=(t*2.2+i*.37)%1;G.globalAlpha=a*Math.sin(q*3.14);const X=Math.round(x-34+i*13),Y=Math.round(y-24-((i*37)%46));R(G,X-3,Y,7,1,'#ffffff');R(G,X,Y-3,1,7,'#ffffff')}},
- dragao(x,y,u,t,a){const im=lhAsa(1),k=.68,b=u<1?.25+.75*u:1+Math.sin(t*9)*.05;for(const v of [-1,1]){G.save();G.globalAlpha=a;G.translate(Math.round(x+v*3),Math.round(y-20));G.scale(v*k*b,k*(.6+.4*u));G.drawImage(im,-8,-92);G.restore()}},
- cronomante(x,y,u,t,a){const im=tqDial(40),Y=Math.round(y-46),k=.3+.7*u;carimba(im,x,Y,a,k);if(u>.6){G.globalAlpha=a;const p=sai(Math.min(1,t/AGB));gtMao(Math.round(x),Y,-1.5708-(1-p)*22,32,'#ffffff');gtMao(Math.round(x),Y,-1.5708-(1-p)*5,21,'#e8b84a')}},
- duelista(x,y,u,t,a){const A=dzArte();if(!A)return;for(let i=0;i<11;i++){const b=-1.5708+(i-5)*.3,r=20+24*sai(ap(t,.2+Math.abs(i-5)*.02,.58));A.florete(Math.round(x+Math.cos(b)*r),Math.round(y-42+Math.sin(b)*r),b,1.15,a*ap(t,.15,.35))}carimba(A.rosaImg(6*Math.max(1,Math.round(u*5.4))),x,y-42,a)},
- estoico(x,y,u,t,a){const im=wkCaneca(64,84);if(t>.4)for(let i=0;i<5;i++){const q=ap(t,.4+i*.05,1),X=Math.round(x-34+[4,17,29,43,55][i]);G.globalAlpha=a;R(G,X,Math.round(y-66),i%2?4:6,Math.round((26+i*7%30)*q),'#ffe8b8');R(G,X,Math.round(y-66),2,Math.round((22+i*7%30)*q),'#ffffff')}brota(im,x+10,y+5,u,a);if(t>.35)for(let i=0;i<20;i++){const q=(t*1.4+hsh(i,1,90))%1,s=i%2?1:-1;G.globalAlpha=a*(1-q);R(G,Math.round(x-6+s*(8+hsh(i,2,90)*24+q*30)),Math.round(y-80-Math.sin(q*3.14)*16+q*46),3,3,i%3?'#ffffff':'#ffc850')}},
- arconte(x,y,u,t,a){const Y=y-44;for(let i=0;i<16;i++){const b=i*.3927+t*.25,c=Math.cos(b),s=Math.sin(b);for(let r=26;r<26+(i%2?14:24)*u;r+=2){G.globalAlpha=a*(1-(r-26)/28);R(G,Math.round(x+c*r),Math.round(Y+s*r),2,2,r%4?'#ffe27a':'#fff6c8')}}G.globalAlpha=a;arAsas(G,x,y-24,arAsaImg('ou',AR_OU),.3+.62*u,a,-.35+.4*u)},
- vampiro(x,y,u,t,a){const V=CLX.vampiro;if(!V)return;luz(G,x,y-46,60,'#ff4a5a',.5*a);const s=Math.round(84*(.4+.6*u)/2)*2;G.globalAlpha=a;G.drawImage(V.lua,Math.round(x-s/2),Math.round(y-46-s/2),s,s);for(let i=0;i<12;i++){const b=i*.5236+t*4,r=(18+(i%3)*12)*u+6;V.morc(x+Math.cos(b)*r,y-46+Math.sin(b)*r*.72,i,a)}},
- samurai(x,y,u,t,a){brota(agImg('samurai'),x,y+3,u,a);if(t>.3)for(let i=0;i<18;i++){const q=(t*.9+hsh(i,1,64))%1;SMA.petala(x-54+q*108,y-74+hsh(i,2,64)*66+Math.sin(q*9+i)*4,tempo*6+i,a*Math.sin(q*3.14))}}};
+ monge(x,y,u,t,a,e){const f=agImg('monge');carimba(f[Math.min(7,Math.floor(u*8))],x,y-46*e,a,e)}};
 // quem guarda o símbolo menor às costas até o Auge acabar
 const AGR={mago:.56,barbaro:.56,paladino:.56,monge:.56,druida:.5};
 // estes têm às costas o mesmo desenho em tamanho menor: ele espera o grande sair
 const AGD=new Set(['cronomante','duelista','sentinela','arconte','dragao','vampiro','estoico']);
-// símbolo que é coisa do chão (portão, árvore, pedra) fica onde o Auge foi usado; o que é luz ou asa segue o herói
-const AGC=new Set(['cacador','necromante','sentinela','samurai','estoico','druida','bardo','engenhoqueiro']),AGP=new Map();let AG_FEITO=0;
-function agGrande(x,y,t){luz(G,x,y-46,66,(evoc().cor||['#c79aff'])[0],.42*Math.min(1,t*4)*(1-ap(t,1.15,AGF)));AGS[HE.cl](x,y,sai(Math.min(1,(t+.04)/(AGB-.16))),t,1-ap(t,1.15,AGF),1);G.globalAlpha=1}
-const agFim=()=>HE.buf.auge<2?(Math.floor(tempo*8)%2?.35:1):1,agEspera=f=>AGD.has(HE.cl)?f*ap(AUGE_T-HE.buf.auge,1.15,1.5):f;
-function agPlantado(x,y,k){const t=AUGE_T-HE.buf.auge,E=EVOC[HE.cl];if(AGC.has(HE.cl)&&t<AGF)agGrande(x,y,t);const f=E&&E.planta?agEspera(agFim())*k:0;if(f>0){E.planta(x,y,f);G.globalAlpha=1}}
+// o que é coisa do chão (barril, árvore, pedra) fica onde o Auge foi usado; o que é luz ou asa segue o herói
+const AGP=new Map();let AG_FEITO=0;
+const agFim=()=>HE.buf.auge<2?(Math.floor(tempo*8)%2?.35:1):1,agEspera=f=>AGD.has(HE.cl)?f*ap(AUGE_T-HE.buf.auge,1,1.4):f;
+function agPlantado(x,y,k){const E=EVOC[HE.cl];const f=E&&E.planta?agEspera(agFim())*k:0;if(f>0){E.planta(x,y,f);G.globalAlpha=1}}
 // uma vez por quadro, para cada herói da tela: guarda o lugar e entra na fila de profundidade. Em outra sala o objeto não vai junto
 function agPlanta(L,id,h,como){const a=h.morto>0||!h.buf?0:h.buf.auge||0;let p=AGP.get(id);if(!(a>0)){if(p)AGP.delete(id);return}
  if(!p||a>p.a+.5&&a>AUGE_T-1)AGP.set(id,p={x:h.x,y:h.y,k:1,s:a>AUGE_T-1?SALA.id:null});p.a=a;if(p.s!==SALA.id)return;if(a>AUGE_T-AGB){p.x=h.x;p.y=h.y}
  // quem passa por trás continua visível
  const tapa=HE.y<p.y-3&&HE.y>p.y-66&&Math.abs(HE.x-p.x)<40;p.k+=((tapa?.45:1)-p.k)*.15;L.push({y:p.y-.5,f:()=>como(()=>agPlantado(Math.round(p.x),Math.round(p.y),p.k))})}
-function agAtras(x,y,fim){const t=AUGE_T-HE.buf.auge,S=AGS[HE.cl];if(!S)return;if(!AG_FEITO)agPlantado(x,y,1);if(t<AGF&&!AGC.has(HE.cl))agGrande(x,y,t);
- const e=AGR[HE.cl];if(e&&t>1.2){S(x,y-1,1,t,ap(t,1.2,1.6)*.85*fim,e);G.globalAlpha=1}}
-// escurece o chão enquanto o símbolo sobe, e estoura
+function agAtras(x,y,fim){const t=AUGE_T-HE.buf.auge,S=AGS[HE.cl];if(!AG_FEITO)agPlantado(x,y,1);if(!S)return;
+ const e=AGR[HE.cl];if(e&&t>.9){S(x,y-1,1,t,ap(t,.9,1.4)*.85*fim,e);G.globalAlpha=1}}
+// o Auge começa direto: um tranco curto, e o cenário se espalha a partir do herói feito tinta (acCena)
 function agAbre(){const x=HE.x,y=HE.y,E=evoc(),C=E.cor||['#c79aff','#ffe27a'],P=E.tinta?E.tinta():E.cor?RF:RA;HE.trava=Math.max(HE.trava,AGB);HE.inv=Math.max(HE.inv,1.5);PARADA=Math.max(PARADA,.1);
- ef({dur:AGF,camada:0,dr(e){G.globalAlpha=.62*ap(e.t,0,.18)*(1-ap(e.t,.95,AGF));R(G,X0-60,Y0-90,AW+120,AH+160,'#07060f');G.globalAlpha=1}});tn('sine',70,150,AGB,.09);
- depois(AGB,()=>{if(HE.morto>0)return;const X=HE.x,Y=HE.y;treme(9);somExplosao(.7);flash(C[0],.38,.3);for(const [r,w,c,d] of [[96,7,C[0],.6],[74,4,'#ffffff',.5],[118,3,C[1]||C[0],.8]])ef({dur:d,camada:0,dr(e,u){ondaPx(X,Y,8+sai(u)*r,w,c,u,X+r)}});racha(X,Y,12,26,1.8,C[0]);poeiraEm(X,Y,16,40);faiscas(X,Y-10,34,P,110,60,10);
+ tn('sine',70,170,.5,.09);
+ depois(AGB,()=>{if(HE.morto>0)return;const X=HE.x,Y=HE.y;treme(9);somExplosao(.7);flash(C[0],.2,.2);const q=ACE.im[HE.cl];if(!(q&&q.ok)||acArena())for(const [r,w,c,d] of [[96,7,C[0],.6],[74,4,'#ffffff',.5],[118,3,C[1]||C[0],.8]])ef({dur:d,camada:0,dr(e,u){ondaPx(X,Y,8+sai(u)*r,w,c,u,X+r)}});poeiraEm(X,Y,16,40);faiscas(X,Y-10,18,P,110,60,10);
   for(const e of emRaio(X,Y,96))dano(e,48,{emp:e.chefe?40:220,de:[X,Y],cor:C[0],semCrit:1,pesado:1,st:{atord:e.chefe?.3:.8}})})}
 
 // ---------- cenário do Auge: enquanto ele dura, o mapa vira o lugar da classe ----------
 // As imagens (jogo-classes/auge_<classe>) e o que se mexe por cima (jogo-classes/augevivo) chegam sob demanda.
 // O chão fica preso ao mapa; o fundo acompanha a tela, mas recua quando há alguém perto dele. Sem os arquivos, vale o Auge de antes.
-const ACE={im:{},vivo:null,L:new Map(),cam:0,cheio:0,ordem:0,buf:null},AC_Y=44;
+const ACE={im:{},vivo:null,L:new Map(),cam:0,cheio:0,ordem:0,buf:null},AC_Y=40;
 function acPede(k){const v=ARQ_VER[k];if(!v||acPede[k])return;acPede[k]=1;const s=document.createElement('script');s.src='jogo-classes/'+k+'.'+v+'.js';s.async=true;s.onload=()=>s.remove();s.onerror=()=>{s.remove();acPede[k]=0};document.head.append(s)}
 const acRoda=src=>eval(src);
 const acPrepara=cl=>{acPede('auge_'+cl);acPede('augevivo')};
 function acChegou(k){const d=window.__CLS[k];delete window.__CLS[k];if(k==='augevivo'){try{ACE.vivo=acRoda(d)}catch(e){console.error(k,e)}return}
- const q={b:d.b,fio:d.fio,ok:0,sala:d.b>80},is=['f','c','a','n'].filter(i=>d[i]);let n=is.length;for(const i of is){const im=new Image();im.onload=()=>{const c=mk(im.width,im.height);c.getContext('2d').drawImage(im,0,0);q[i]=c;if(i==='f'){const p=mk(im.width,d.b);p.getContext('2d',{alpha:false}).drawImage(im,0,0);q.fo=p}else if(i==='a'||i==='c'&&!d.a){const p=mk(im.width,im.height);p.getContext('2d',{alpha:false}).drawImage(im,0,0);q[i]=p}if(!--n)q.ok=1};im.src=d[i]}ACE.im[k.slice(5)]=q}
+ const q={b:d.b,fio:d.fio,ok:0,sala:d.b>80,ol:(d.ol||[]).map(([x,y,sx,w,h,ox,oy,rx,ry,a,b,c,d])=>({x,y,sx,w,h,ox,oy,rx,ry,cj:c===undefined?null:{x:x+a,y:y+b,rx:c,ry:d}})),get gr(){return this.g_||(this.g_=this.ol.map(o=>o.cj||o).filter(o=>o.rx))}},is=['f','c','a','n','o','s','sb'].filter(i=>d[i]);let n=is.length;for(const i of is){const im=new Image();im.onload=()=>{const c=mk(im.width,im.height);c.getContext('2d').drawImage(im,0,0);q[i]=c;if(i==='f'){const p=mk(im.width,d.b);p.getContext('2d',{alpha:false}).drawImage(im,0,0);q.fo=p}else if(i==='a'||i==='c'&&!d.a){const p=mk(im.width,im.height);p.getContext('2d',{alpha:false}).drawImage(im,0,0);q[i]=p}if(!--n)q.ok=1};im.src=d[i]}ACE.im[k.slice(5)]=q}
 {const p=window.__clsPronto;window.__clsPronto=k=>k.startsWith('auge')?acChegou(k):p(k)}
-const acPode=()=>!CINE&&!TRANS&&SALA&&!(SALA.sonho&&OUTN.so());
+// arena de chefe é só dele: o Auge liga, mas o lugar não muda; no chão fica apenas o símbolo da classe (acSelos)
+const acArena=()=>!!(SALA.chefe||SALA.sonho||SALA.gen||SALA.prova);
+const acPode=()=>!CINE&&!TRANS&&SALA&&!acArena();
+// mancha de tinta: para cada ponto em volta do herói, a distância em que ela chega ali. Braços, borda irregular e pingos que caem adiante.
+// Conta-se uma vez só, algumas linhas por quadro, antes de o Auge ser usado
+const TIW=1080,TIH=440,TI={m:null,y:0,c:null,b:null,d:null,e:null};
+// Conta um ponto em cada quatro e completa os outros pela média, para não pesar no celular
+function acTinta(n){const M=TI.m||(TI.m=new Uint16Array(TIW*TIH));for(const f=Math.min(TIH,TI.y+n);TI.y<f;TI.y+=2){const j=TI.y,o=j*TIW,dy=(j-TIH/2)*1.15,v=Math.floor(j/26);for(let i=0;i<TIW;i+=2){const dx=i-TIW/2,d=Math.hypot(dx,dy)||1,X=dx/d,Y=dy/d,q=nzB(X*4.2+20,Y*4.2+20,1301);let t=d*(1.26-.3*nzB(X*2.1+9,Y*2.1+9,1302)-.34*q*q)+(nzB(i/15,j/12,1303)-.5)*24+(nzB(i/6,j/5,1304)-.5)*5;
+  const u=Math.floor(i/30);if(hsh(u,v,1305)>.5){const r=1.5+hsh(u,v,1306)*4.5,a=i-(u+.25+hsh(u,v,1307)*.5)*30,b=(j-(v+.25+hsh(u,v,1308)*.5)*26)*1.3;if(a*a+b*b<r*r)t-=16+r*4}M[o+i]=t<0?0:t;if(i)M[o+i-1]=M[o+i-2]+M[o+i]>>1}M[o+TIW-1]=M[o+TIW-2];
+  if(j)for(let i=0;i<TIW;i++)M[o-TIW+i]=M[o-2*TIW+i]+M[o+i]>>1;if(j===TIH-2)M.copyWithin(o+TIW,o,o+TIW)}}
+const acAlcance=(p,X,Y)=>(p.on?1-(1-p.ab)**2:suave(p.ab))*(Math.hypot(Math.max(X,VW-X),Math.max(Y,VH-Y)*1.15)*1.27+16);
 // quem está com o Auge ligado, na ordem em que ligou
-function acTick(dt){if(!SALA)return;const vistos=new Set(),olha=(id,h)=>{if(!h||!h.buf)return;const a=h.morto>0?0:h.buf.auge||0,q=ACE.im[h.cl];if(h.tier>=2||a>0)acPrepara(h.cl);let p=ACE.L.get(id);if(a>.65&&a<AUGE_T-AGB&&q&&q.ok&&ACE.vivo&&acPode()){if(!p||p.cl!==h.cl)ACE.L.set(id,p={cl:h.cl,ab:0,t:0,x:h.x,y:h.y,n:++ACE.ordem,base:null,ox:null});p.on=1;vistos.add(id);p.x=h.x;p.y=h.y}};
+function acTick(dt){if(!SALA)return;if(HE.tier>=2&&TI.y<TIH)acTinta(4);const vistos=new Set(),olha=(id,h)=>{if(!h||!h.buf)return;const a=h.morto>0?0:h.buf.auge||0,q=ACE.im[h.cl];if(h.tier>=2||a>0)acPrepara(h.cl);let p=ACE.L.get(id);if(a>.65&&a<AUGE_T-AGB&&q&&q.ok&&ACE.vivo&&acPode()){if(!p||p.cl!==h.cl)ACE.L.set(id,p={cl:h.cl,ab:0,t:0,x:h.x,y:h.y,n:++ACE.ordem,base:null,ox:null});p.on=1;vistos.add(id);p.x=h.x;p.y=h.y}};
  if(!ENSAIO){olha(0,HE);if(HE.tier>=2&&AC&&MAG[HE.cl])sfPede(MAG[HE.cl].ins);if(COOP.on)for(const id in COOP.am){const s=COOP.am[id].v;olha('a'+id,s&&s.sala===SALA.id?s:null)}}
- let cheio=0;for(const [id,p] of ACE.L){p.t+=dt;if(!vistos.has(id))p.on=0;p.ab=clamp(p.ab+(p.on?dt/.7:-dt/.6),0,1);if(p.ab<=0&&!p.on||p.sala&&p.sala!==SALA.id)ACE.L.delete(id);else{p.sala=SALA.id;if(p.ab>=1)cheio=1}}
- ACE.sai=ACE.cheio&&!cheio?.8:Math.max(0,(ACE.sai||0)-dt);ACE.cheio=cheio;ACE.cam+=((cheio&&!CINE?1:0)-ACE.cam)*Math.min(1,dt*3.5);if(ACE.cam<.004)ACE.cam=0}
-// a câmera desce um pouco o herói na tela para o fundo aparecer; as arenas com câmera própria ficam como estão
-function acCam(){if(!(ACE.cam>0)||CINE||SALA.pedra||SALA.brejo||SALA.sonho||SALA.prova)return;CAM.y=Math.round(Math.max(CAM.y-24*ACE.cam,HE.y-VH+(CEL?46:26)))}
-// o pé da parede: acompanha a tela, sem nunca passar de quem está mais ao fundo
-function acBase(p){let l=HE.y;for(const e of IN)if(!e.morto&&!e.oculto&&naTela(e))l=Math.min(l,e.y);for(const a of AL)l=Math.min(l,a.y);if(COOP.on)for(const id in COOP.am){const q=COOP.am[id].v;if(q&&q.sala===SALA.id)l=Math.min(l,q.y)}
- const al=Math.max(AC_Y,Math.min(CAM.y+(VH*.36|0),l-7));if(p.base===null)p.base=al;const dt=Math.min(.1,Math.max(0,tempo-(p.bt??tempo)));p.bt=tempo;p.base+=(al-p.base)*Math.min(1,dt*(al<p.base?9:3));return Math.round(p.base)}
+ let cheio=0;for(const [id,p] of ACE.L){p.t+=dt;if(!vistos.has(id))p.on=0;p.ab=clamp(p.ab+(p.on?dt/1.05:-dt/.7),0,1);if(p.ab<=0&&!p.on||p.sala&&p.sala!==SALA.id)ACE.L.delete(id);else{p.sala=SALA.id;if(p.ab>=1)cheio=1}}
+ ACE.sai=ACE.cheio!==cheio?1.4:Math.max(0,(ACE.sai||0)-dt);ACE.cheio=cheio;ACE.cam+=((cheio&&!CINE?1:0)-ACE.cam)*Math.min(1,dt*3.5);if(ACE.cam<.004)ACE.cam=0}
+// a câmera desce um pouco o herói na tela, e mais ainda perto do alto do mapa, para o fundo aparecer inteiro; as arenas com câmera própria ficam como estão
+function acCam(){if(!(ACE.cam>0)||CINE||SALA.pedra||SALA.brejo||SALA.sonho||SALA.prova)return;let b=88;for(const p of ACE.L.values())if(ACE.im[p.cl])b=Math.min(b,ACE.im[p.cl].b);const y=Math.min(AH-VH,Math.max(AC_Y-b,HE.y-VH+(CEL?46:26),Math.min(CAM.y-24,HE.y-VH*.62)));CAM.y=Math.round(CAM.y+(y-CAM.y)*ACE.cam)}
+// o pé da parede fica preso no alto do mapa: tudo em que dá para andar é chão do Auge, e o fundo só aparece para quem sobe
+const acBase=()=>AC_Y;
 // só o pedaço que está na tela, a partir da linha y0 da imagem
 function acFatia(im,ox,y,y0){const x0=Math.max(0,CAM.x-8-ox),x1=Math.min(im.width,CAM.x+VW+8-ox),t=Math.max(y0,CAM.y-8-y,0),h=Math.min(im.height,CAM.y+VH+8-y)-t;if(h<=0)return;if(x1>x0)G.drawImage(im,x0,t,x1-x0,h,ox+x0,y+t,x1-x0,h);
  // centro deslocado (grupo): o que falta de um lado vem espelhado
@@ -13799,6 +13792,8 @@ function acFatia(im,ox,y,y0){const x0=Math.max(0,CAM.x-8-ox),x1=Math.min(im.widt
 function acPinta(p,ox){const q=ACE.im[p.cl],b=acBase(p);G.globalAlpha=1;
  if(q.a){if(b>AC_Y){G.fillStyle='#05060e';G.fillRect(CAM.x-8,AC_Y,VW+16,8)}acFatia(q.a,ox,b,0)}
  if(q.c)acFatia(q.c,ox,AC_Y,b-AC_Y);
+ // sombra das peças em pé e clarão das chamas: só quando elas estão lá
+ if(q.sb&&acSo()===p)acFatia(q.sb,ox,AC_Y,b-AC_Y);
  // piso encerado: devolve a parede de cabeça para baixo
  if(p.cl==='duelista'&&!LEVE){G.save();G.globalAlpha=.2;G.translate(ox,b*2);G.scale(1,-1);G.drawImage(q.f,0,0,560,q.b,0,b-q.b,560,q.b);G.restore()}
  if(q.sala){G.fillStyle='#05040a';G.globalAlpha=.34;G.fillRect(CAM.x-8,b,VW+16,2);G.globalAlpha=.16;G.fillRect(CAM.x-8,b+2,VW+16,3);G.globalAlpha=1}
@@ -13816,16 +13811,28 @@ function acCena(){if(!ACE.L.size)return;const L=[...ACE.L.values()].filter(p=>AC
  ch.forEach((p,i)=>poe(p,ch.length,i));let k=ch.length;for(const p of ab)if(p.on){k++;poe(p,k,k-1)}
  if(ch.length){for(const p of ch){g.save();corta(p);acPinta(p,Math.round(p.ox));g.restore()}
   if(ch.length>1){g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;if(ch.length===2)acRisca([VW/2+14,0],[VW/2-14,VH],ACE.im[ch[1].cl].fio);else{const c=[VW/2,VH*.56|0];acRisca([0,VH*.3],c,ACE.im[ch[2].cl].fio);acRisca([VW,VH*.3],c,ACE.im[ch[2].cl].fio);acRisca(c,[VW/2,VH],ACE.im[ch[1].cl].fio)}g.restore()}}
- // abrindo ou fechando: um rasgo que cresce a partir do herói, com a borda acesa
- for(const p of ab){const u=p.on?sai(p.ab):suave(p.ab);if(u<=.01)continue;if(!ACE.buf||ACE.buf.width!==VW)ACE.buf=mk(VW,VH);const k=ACE.buf.getContext('2d');k.imageSmoothingEnabled=false;k.setTransform(m);G=k;try{acPinta(p,Math.round(p.ox||0))}finally{G=g}
-  const X=p.x-CAM.x|0,Y=p.y-12-CAM.y|0,far=Math.hypot(Math.max(X,VW-X),Math.max(Y,VH-Y))+12,R0=u*far,f=Math.floor(p.t*14),am=Math.min(7,R0*.12),lar=(y,s)=>{const w=R0*R0-(y-Y)**2;return w>0?Math.max(0,Math.sqrt(w)+(nzB(y/6,s*9+f*.35,590)-.5)*2*am):-1},fio=ACE.im[p.cl].fio,A=[],B=[];for(let y=0;y<=VH;y++){A.push(lar(y,0));B.push(lar(y,1))}
-  g.save();corta(p);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;for(let y=0;y<VH;y++){if(A[y]<0)continue;const x0=Math.max(0,X-A[y]|0),x1=Math.min(VW,X+B[y]|0);if(x1>x0)g.drawImage(ACE.buf,x0,y,x1-x0,1,x0,y,x1-x0,1)}
-  for(const [E,s] of [[A,0],[B,1]])for(let y=0;y<VH;y++){const a=E[y];if(a<0)continue;const q=Math.min(Math.max(0,E[y-1]??0),Math.max(0,E[y+1]??0),a-2),l=a-q+1,x=s?X+q:X-a;if(x>VW||x+l+2<0)continue;R(g,(s?x:x-2)|0,y,l+2|0,1,fio);R(g,(s?X+a-1:X-a)|0,y,2,1,'#ffffff')}g.restore()}}
+ // abrindo ou fechando: a tinta se espalha a partir do herói, com a beirada molhada
+ for(const p of ab){const X=p.x-CAM.x|0,Y=p.y-6-CAM.y|0,R0=acAlcance(p,X,Y);if(p.ab<=.01)continue;acTinta(TIH);if(!ACE.buf||ACE.buf.width!==VW)ACE.buf=mk(VW,VH);const k=ACE.buf.getContext('2d');k.imageSmoothingEnabled=false;k.setTransform(m);G=k;try{acPinta(p,Math.round(p.ox||0))}finally{G=g}
+  if(!TI.c||TI.c.width!==VW){TI.c=mk(VW,VH);TI.b=mk(VW,VH);TI.d=TI.c.getContext('2d').createImageData(VW,VH);TI.e=TI.b.getContext('2d').createImageData(VW,VH)}
+  const f=parseInt(ACE.im[p.cl].fio.slice(1),16),cor=(255<<24|(f&255)<<16|f&0xff00|f>>16)>>>0,M=new Uint32Array(TI.d.data.buffer),E=new Uint32Array(TI.e.data.buffer),L0=clamp(TIW/2-X,0,TIW-VW),C0=clamp(TIH/2-Y,0,TIH-VH);
+  for(let y=0,i=0;y<VH;y++){let o=(y+C0)*TIW+L0;for(let x=0;x<VW;x++,i++,o++){const d=R0-TI.m[o];if(d<=0){M[i]=E[i]=0;continue}M[i]=0xff000000;E[i]=d<1.4?0xffffffff:d<4?cor:d<8?0xa0100810:d<14&&(x+y&1)?0x70100810:0}}
+  TI.c.getContext('2d').putImageData(TI.d,0,0);TI.b.getContext('2d').putImageData(TI.e,0,0);k.setTransform(1,0,0,1,0,0);k.globalAlpha=1;k.globalCompositeOperation='destination-in';k.drawImage(TI.c,0,0);k.globalCompositeOperation='source-over';k.drawImage(TI.b,0,0);
+  g.save();corta(p);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.drawImage(ACE.buf,0,0);g.restore()}}
 // pedra ou árvore do mapa coberta pelo cenário que está abrindo ou fechando
-function acTapa(x,y){for(const p of ACE.L.values()){if(p.ab>=1)return true;const X=p.x-CAM.x,Y=p.y-12-CAM.y,u=p.on?sai(p.ab):suave(p.ab);if(Math.hypot(x-p.x,y-p.y+12)<u*(Math.hypot(Math.max(X,VW-X),Math.max(Y,VH-Y))+12)+6)return true}return false}
-// salas em que os objetos continuam à vista por cima do cenário (camas, estátuas, barco): neles ainda se esbarra
-const acObjetos=()=>!!(SALA.sonho||SALA.gen||SALA.pedra&&SALA.chefe||SALA.prova);
-Object.assign(window.__F,{ACE,acPede,acPrepara});
+function acTapa(x,y){for(const p of ACE.L.values()){if(p.ab>=1)return true;const i=Math.round(x-p.x)+TIW/2,j=Math.round(y-p.y+6)+TIH/2;if(i<0||j<0||i>=TIW||j>=TIH||!TI.m)continue;if(TI.m[j*TIW+i]<acAlcance(p,p.x-CAM.x,p.y-6-CAM.y)+4)return true}return false}
+// objetos em pé do cenário. Com um Auge só na sala, barram a passagem; com dois ou três, cada tela divide o lugar de um jeito, e eles não aparecem
+const acSo=()=>{let q=null;for(const p of ACE.L.values()){if(q)return null;q=p}return q&&ACE.im[q.cl]?q:null};
+const acSol=o=>{const p=acSo();return p&&p.ab>=1?ACE.im[p.cl][o===HE?'ol':'gr']:[]};
+function acErgue(L){const p=acSo(),q=p&&ACE.im[p.cl];if(!q||!q.o||!TI.m)return;const al=p.ab>=1?1e9:acAlcance(p,p.x-CAM.x,p.y-6-CAM.y);for(const o of q.ol){if(o.x-o.ox>CAM.x+VW||o.x-o.ox+o.w<CAM.x||o.y-o.oy>CAM.y+VH||o.y-o.oy+o.h<CAM.y)continue;
+ const i=clamp(Math.round(o.x-p.x)+TIW/2,0,TIW-1),j=clamp(Math.round(o.y-p.y+6)+TIH/2,0,TIH-1),u=clamp((al-TI.m[j*TIW+i]-6)/46,0,1);if(u<=0)continue;
+ // sobe do chão quando a tinta passa; quem está atrás continua visível
+ const tapa=HE.y<o.y-2&&HE.y>o.y-o.oy-4&&Math.abs(HE.x-o.x)<o.w/2;o.k=(o.k??1)+((tapa?.5:1)-(o.k??1))*.15;const s=Math.round((1-sai(u))*o.oy);L.push({y:o.y,f:()=>{G.globalAlpha=o.k;if(s<o.oy)G.drawImage(q.o,o.sx,0,o.w,o.h-s,o.x-o.ox,o.y-o.oy+s,o.w,o.h-s);G.globalAlpha=1}})}}
+// na arena de chefe: o símbolo se espalha no chão, onde o Auge foi usado, e some com ele
+const SEL=new Map();
+function acSelos(){if(!acArena()){SEL.clear();return}const vai=(id,h)=>{const a=h&&h.buf&&!(h.morto>0)?h.buf.auge||0:0,q=h&&ACE.im[h.cl];if(!(a>0)){SEL.delete(id);return}let s=SEL.get(id);if(!s||a>s.a+.5)SEL.set(id,s={x:Math.round(h.x),y:Math.round(h.y),sl:SALA.id});s.a=a;if(!q||!q.s||s.sl!==SALA.id)return;const t=AUGE_T-a,u=sai(clamp(t/.7,0,1)),im=q.s,w=im.width,h2=im.height;G.globalAlpha=.8*clamp(a/.8,0,1);
+ if(u>=1)G.drawImage(im,s.x-(w>>1),s.y-(h2>>1));else for(let y=0;y<h2;y++){const v=(y-h2/2)/(h2/2),l=u*u-v*v;if(l<=0)continue;const e=Math.min(w/2,Math.sqrt(l)*w/2+(nzB(y/5,7,1310)-.5)*14*(1-u))|0;if(e>0)G.drawImage(im,(w>>1)-e,y,e*2,1,s.x-e,s.y-(h2>>1)+y,e*2,1)}G.globalAlpha=1};
+ vai(0,HE);if(COOP.on)for(const id in COOP.am){const s=COOP.am[id].v;vai('a'+id,s&&s.sala===SALA.id?s:null)}}
+Object.assign(window.__F,{ACE,acPede,acPrepara,acSol,acArena,SEL});
 
 // ---------- detalhes de cenário das provas de classe: peças desenhadas uma vez no chão guardado, sem custo por quadro ----------
 // Tudo fica mais escuro ou menor que os avisos de golpe, e perto das bordas, para não confundir quem joga.
