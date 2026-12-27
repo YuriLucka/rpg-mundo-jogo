@@ -578,7 +578,7 @@ html.pc #palco{position:fixed;inset:0;margin:auto;width:min(100vw,calc(100dvh*va
 <div class="avMapa"><canvas id="telaAv" width="320" height="160" aria-hidden="true"></canvas><div id="avLugares"></div></div>
 <header class="aTopo"><button class="volta" id="avVolta">Voltar</button><h1>Mapa de aventura</h1><button class="volta" id="avLivro">Livro e recursos</button><button type="button" class="volta" id="avAbre" aria-controls="avLado" aria-expanded="false">Mapas</button></header>
 <div class="avPe"><button type="button" class="volta" id="avChave" hidden><img alt="" draggable="false"><span>Usar chave</span><b></b></button><div class="avBase"><div class="avQuem"><div id="avHeroi"></div><button class="volta" id="avTroca">Trocar classe</button><button class="volta" id="avVer">Habilidades</button></div>
-<div class="avInfo"><b id="avNome"></b><p id="avTxt" role="status"></p></div><div class="avIda"><button class="volta" id="avDeNovo" hidden>Jogar de novo</button><button class="grande" id="avIr">Partir</button></div></div></div>
+<div class="avInfo"><b id="avNome"></b><p id="avTxt" role="status"></p></div><div class="avIda"><button class="grande" id="avIr">Partir</button></div></div></div>
 <aside id="avLado" aria-label="Mapas por dificuldade" hidden><h2>Mapas por dificuldade</h2><div id="avNomes"></div></aside>
 </section>
 <div id="evolui" hidden role="dialog" aria-labelledby="evNome"><canvas id="evTela" aria-hidden="true"></canvas><div id="evTit"><span id="evForma"></span><b id="evNome"></b></div><div id="evCaixa"><small>O que mudou</small><div id="evLista"></div><button type="button" class="grande" id="evOk">Continuar</button></div></div><section id="cidade" aria-label="Alvorada, a cidade" hidden>
@@ -4212,7 +4212,7 @@ function ressuscita(){RESS--;HE.morto=0;HE.vida=Math.round(HE.max/2);HE.inv=2.2;
  for(const e of vivos()){const dx=e.x-HE.x,dy=e.y-HE.y,d=Math.hypot(dx,dy)||1;if(d<110){e.kx+=dx/d*(e.chefe?60:220);e.ky+=dy/d*(e.chefe?60:220);if(!e.chefe)e.st.atord=1}}}
 $('mBot').addEventListener('click',()=>{if(cedo())return;guardaJornada();if(RESS>0&&HE.morto)ressuscita();else novoJogo(HE.cl,SALA.mp)});
 $('fBot').addEventListener('click',()=>cedo()?0:COOP.on?coopVoltaSala(MAPAS[SALA.mp].n+' concluído! Querem jogar de novo?'):abreAventura(HE.cl));
-function voltaInicio(){PROVA=null;guardaPartida();guardaJornada();PAUSA=true;mostraMenu()}
+function voltaInicio(fica){PROVA=null;if(fica)guardaPartida();guardaJornada();if(!fica&&!COOP.on)largaPartida();PAUSA=true;mostraMenu()}
 function stats(dl){const t=Math.round(tempo),mm=Math.floor(t/60),ss=String(t%60).padStart(2,'0');const L=[['Classe',CL[HE.cl].nome],['Nível',HE.nivel],['Tempo',mm+':'+ss],['Abates',abates],['Ressurreições usadas',3-RESS],['Aprimoramentos',PEGOU.size],['Moedas',moedasDe()],['Chegou até',SALA?SALA.nome:'-']];dl.innerHTML='';for(const [a,b] of L){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=a;dd.textContent=b;dl.append(dt,dd)}}
 // quem este mapa abriu, dito na tela de fim
 const abriuTxt=mp=>{const l=Object.keys(MAPAS).filter(m=>reqDe(m).includes(mp)&&!venceu(HE.cl,m)).map(m=>MAPAS[m].n);return l.length?' Caminho aberto no mapa: '+l.join(' e ')+'.':''};
@@ -11702,7 +11702,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='51d8af6b';
+const VERSAO_COOP='3c762b3e';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
@@ -12068,6 +12068,9 @@ const SALA_MEM={outono:'o6',brejo:'b6',pedra:'p6'},salaMem=()=>SALAS[SALA_MEM[SA
 function fotoPartida(){const salas={};for(const id in SALAS){const s=SALAS[id];salas[id]=[s.visto,s.limpa,s.fonteUsada,s.fio||0]}const m=salaMem().mem;
  return {quando:Date.now(),cl:HE.cl,sala:SALA.sonho?'a3':SALA.gen?'b5':SALA.fora?'pc':SALA.id,salas,xp:HE.xp,tier:HE.tier,vida:Math.round(SALA.sonho||SALA.fora?HE.max*.7:HE.vida),morto:HE.morto>0&&!SALA.sonho&&!SALA.fora?1:0,ress:FORA??RESS,cartas:Object.assign({},pegas),deve:$('cartas').hidden?DEVE:FALTAM,abates,mortes,tempo,sorte:SORTE,lua:LUA,pst:Object.assign({},PST),mem:m?[m.x,m.y]:0,pd:OUTN.PDR.estado(),ge:OUTN.GEN.estado()}}
 function apagaPartida(){try{const u=le(CHAVE_PARTIDA),mp=SALA.sonho?'bosque':SALA.mp;localStorage.removeItem(chaveDe(HE.cl,mp));if(u&&u.cl===HE.cl&&SALAS[u.sala]&&mapaDe(u.sala)===mp)localStorage.removeItem(CHAVE_PARTIDA)}catch(e){}}
+// quem sai do mapa por vontade própria larga a partida: o mapa recomeça da entrada. Só quem teve o jogo fechado continua de onde parou.
+// antes de apagar, o nível e as cartas de cada foto vão para a jornada: nada do herói se perde
+function largaPartida(){if(ENSAIO)return;const ult=JOR.ult;try{for(const k of Object.keys(localStorage)){if(k!==CHAVE_PARTIDA&&!k.startsWith(CHAVE_PARTIDA+'-'))continue;const g=partidaBoa(le(k)),p=g&&progresso(g.cl);if(g&&(g.xp||0)>((p||{}).xp||0))somaProgresso(g.cl,{xp:g.xp,tier:g.tier,cartas:g.cartas});localStorage.removeItem(k)}if(ult&&JOR.ult!==ult){JOR.ult=ult;gravaJornada()}}catch(e){}}
 const partidaBoa=g=>g&&HAB[g.cl]&&SALAS[g.sala]?g:null;
 function partidaDe(cl,mp){const g=partidaBoa(le(chaveDe(cl,mp)));if(g)return g;const u=partidaBoa(le(CHAVE_PARTIDA));return u&&u.cl===cl&&mapaDe(u.sala)===mp?u:null}
 // a mais recente; experimentar uma classe nova por um instante não passa na frente de quem já tem progresso
@@ -12260,11 +12263,12 @@ const avEstado=k=>{const m=MUNDO.L[k].mp;return k==='vila'?'':!m?'em breve':venc
 // à mostra: a vila, o que está aberto e os vizinhos por terra do que já foi vencido
 function avVisiveis(cl){const V=new Map([['vila',1]]),feito=k=>k==='vila'||!!MUNDO.L[k].mp&&venceu(cl,MUNDO.L[k].mp);for(const k in MUNDO.L){const q=MUNDO.L[k];if(q.mp?aberto(cl,q.mp):(q.de||[]).some(feito))V.set(k,feito(k)?1:0)}return V}
 function avEscolhe(k){const m=MUNDO.L[k].mp;if(k==='vila'){if(AV.coop)return avFoca(k);liga();telaCheia();return abreCidade(AV.cl)}AV.k=k;CHV_CERTO='';if(m)AV.mp=m;montaAventura();avFoca(k)}
-const partidaEm=(cl,mp)=>AV.coop?null:partidaDe(cl,mp);
+// aberto pela pausa (AV.luta), dá para voltar à luta; partir para qualquer lugar larga a partida
+const lutaEm=(cl,mp)=>!!AV.luta&&!!SALA&&HE.cl===cl&&SALA.mp===mp;
 function some3(...ids){for(const id of ids)$(id).hidden=true}
 // sem partida parada, o destaque vai para o mapa mais fácil que ainda falta vencer
 const avProximo=cl=>{const l=mapasDe(cl);return l.find(m=>!venceu(cl,m))||l[l.length-1]};
-function abreAventura(cl,coop=0){anotaFora();if(!HAB[cl])cl='barbaro';AV.cl=cl;AV.coop=coop;CHV_CERTO='';some3('menu','escolha','jogo','coop','fim','morte','pausa','cidade');$('aventura').hidden=false;pedeMundo();avAbreLado(innerWidth>=1100);const g=!coop&&partidaGuardada(cl),l=mapasDe(cl);AV.mp=g&&l.includes(SALAS[g.sala].mp)?SALAS[g.sala].mp:avProximo(cl);AV.k=LUG[AV.mp];AV_POS.k='';avZ=0;montaAventura();requestAnimationFrame(loopAventura);setTimeout(()=>$('avIr').focus(),30)}
+function abreAventura(cl,coop=0){anotaFora();if(!HAB[cl])cl='barbaro';AV.cl=cl;AV.coop=coop;AV.luta=0;CHV_CERTO='';some3('menu','escolha','jogo','coop','fim','morte','pausa','cidade');$('aventura').hidden=false;pedeMundo();avAbreLado(innerWidth>=1100);const g=!coop&&partidaGuardada(cl),l=mapasDe(cl);AV.mp=g&&l.includes(SALAS[g.sala].mp)?SALAS[g.sala].mp:avProximo(cl);AV.k=LUG[AV.mp];AV_POS.k='';avZ=0;montaAventura();requestAnimationFrame(loopAventura);setTimeout(()=>$('avIr').focus(),30)}
 function montaAventura(){const cl=AV.cl,p=progresso(cl),box=$('avLugares');box.innerHTML='';AV.vis=avVisiveis(cl);if(!AV.vis.has(AV.k)||MUNDO.L[AV.k].mp&&MUNDO.L[AV.k].mp!==AV.mp)AV.k=LUG[AV.mp];
  const h=$('avHeroi');h.innerHTML='';const t=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=EVO[cl][(p||{}).tier||0];s.textContent='Nível '+nivelDe(cl)+(p?'':' · começando agora');t.append(b,s);h.append(rosto(cl,48),t);
  const poe=(k,classe,nome,txt,faz)=>{const b=document.createElement('button'),n=document.createElement('b'),q=document.createElement('small');b.type='button';b.dataset.k=k;b.className=classe+(k===AV.k?' sel':'');if(k!=='vila')b.setAttribute('aria-pressed',String(k===AV.k));n.textContent=nome;q.textContent=txt;b.append(n,q);b.addEventListener('click',faz);box.append(b);return b};
@@ -12275,16 +12279,15 @@ function montaAventura(){const cl=AV.cl,p=progresso(cl),box=$('avLugares');box.i
  // a base guarda o espaço do destino com mais texto: assim nada muda de lugar ao escolher outro
  const base=document.querySelector('.avBase');base.style.minHeight='';let alto=0;for(const k of AV.vis.keys())if(k!=='vila'){poeLugar(k);alto=Math.max(alto,base.getBoundingClientRect().height)}base.style.minHeight=Math.ceil(alto)+'px';poeLugar(AV.k);
  const nova=!avZ;avZ=nova?avPadrao():clamp(avZ,avMin(),avMax());avPinos();avLeva(AV.k);if(nova)avFoca(AV.k,1);else avPoe()}
-function poeLugar(k){const q=MUNDO.L[k],b=$('avIr');b.disabled=!q.mp;if(q.mp)return poeDestino(q.mp,aberto(AV.cl,q.mp));$('avNome').textContent=q.n;$('avTxt').textContent=q.txt;b.textContent='Em breve';$('avDeNovo').hidden=true;$('avTroca').hidden=!!AV.coop;$('avChave').hidden=true}
+function poeLugar(k){const q=MUNDO.L[k],b=$('avIr');b.disabled=!q.mp;if(q.mp)return poeDestino(q.mp,aberto(AV.cl,q.mp));$('avNome').textContent=q.n;$('avTxt').textContent=q.txt;b.textContent='Em breve';$('avTroca').hidden=!!AV.coop;$('avChave').hidden=true}
 const trancado=id=>'Caminho fechado. Vença antes, com esta classe: '+reqDe(id).map(m=>MAPAS[m].n).join(' ou ')+'.';
-function poeDestino(id,ab){const cl=AV.cl,m=MAPAS[id],g=ab&&partidaEm(cl,id);$('avNome').textContent=m.n;$('avTxt').textContent=g?'Você parou em: '+SALAS[g.sala].nome+'.':ab?m.txt:trancado(id);$('avIr').textContent=g?'Continuar':AV.coop?'Começar':'Partir';$('avDeNovo').hidden=!g||!venceu(cl,id);$('avTroca').hidden=!!AV.coop;poeChave(cl,id,ab)}
+function poeDestino(id,ab){const cl=AV.cl,m=MAPAS[id],g=ab&&lutaEm(cl,id);$('avNome').textContent=m.n;$('avTxt').textContent=g?'Você está neste mapa. Começar de novo volta à entrada, com seu nível e seus itens.':ab?m.txt:trancado(id);$('avIr').textContent=g?'Começar de novo':AV.coop?'Começar':'Partir';$('avTroca').hidden=!!AV.coop;poeChave(cl,id,ab)}
 addEventListener('resize',()=>{if(!$('aventura').hidden){montaAventura();avFoca(AV.k,1)}});
 function comecaCom(cl){if(!temJornada())return preparaJogo(cl);abreAventura(cl)}
-$('avIr').addEventListener('click',()=>{liga();telaCheia();if(AV.coop){$('aventura').hidden=true;return coopComeca(AV.mp)}const g=partidaEm(AV.cl,AV.mp),{cl,mp}=AV;preparaJogo(cl,()=>g?continuaPartida(g):novoJogo(cl,mp),undefined,mp)});
-$('avDeNovo').addEventListener('click',()=>{liga();telaCheia();const {cl,mp}=AV;preparaJogo(cl,()=>novoJogo(cl,mp),undefined,mp)});
-$('avVolta').addEventListener('click',()=>{$('aventura').hidden=true;AV.coop?coopLobby():mostraMenu()});
+$('avIr').addEventListener('click',()=>{liga();telaCheia();if(AV.coop){$('aventura').hidden=true;return coopComeca(AV.mp)}const {cl,mp}=AV;preparaJogo(cl,()=>{largaPartida();novoJogo(cl,mp)},undefined,mp)});
+$('avVolta').addEventListener('click',()=>{$('aventura').hidden=true;if(AV.luta){AV.luta=0;$('jogo').hidden=false;PAUSA=false;return pausaCel()}AV.coop?coopLobby():mostraMenu()});
 $('avTroca').addEventListener('click',()=>abreTroca(AV.cl,cl=>{AV.cl=cl;const l=mapasDe(cl),g=!AV.coop&&partidaGuardada(cl);if(g)AV.mp=mapaDe(g.sala);if(!l.includes(AV.mp))AV.mp=avProximo(cl);AV.k=LUG[AV.mp];montaAventura();avFoca(AV.k)},'Escolher'));
-$('avVer').addEventListener('click',()=>{escolhida=AV.cl;$('aventura').hidden=true;$('escolha').hidden=false;$('ficha').hidden=false;$('fichaVazia').hidden=true;montaEscolha()});
+$('avVer').addEventListener('click',()=>{if(AV.luta){AV.luta=0;largaPartida()}escolhida=AV.cl;$('aventura').hidden=true;$('escolha').hidden=false;$('ficha').hidden=false;$('fichaVazia').hidden=true;montaEscolha()});
 
 // ---------- troca de classe: carrossel que abre no mapa e na pausa ----------
 const TR={cl:'',fn:null,txt:''};
@@ -12309,7 +12312,7 @@ function trocaCoop(cl){const pode=()=>SALA&&SALA.limpa&&!vivos().length&&!CINE&&
  const t=setInterval(()=>{if(!COOP.on)return clearInterval(t);if(CLS_NOVAS.includes(cl)&&!CLS_OK[cl]){if(++n>80){clearInterval(t);mostraNome('Não deu para trocar. Tente de novo.')}return}clearInterval(t);if(!pode())return mostraNome('Espere a área ficar limpa para trocar');
   guardaJornada();const {x,y,ang}=HE;zeraHeroi(cl);vesteProgresso(progresso(cl));Object.assign(HE,{x,y,ang,inv:1.5});montaHab();euCoop().cl=cl;euCoop().nv=HE.nivel;coopConta();coopGuardaPerfil();guardaJornada();flash('#fff6c8',.35,.3);somRessurge();anel(HE.x,HE.y,4,46,.5,COR_CL[cl],3,1);banner(EVO[cl][HE.tier],'Nível '+HE.nivel)},200)}
 $('pClasse').addEventListener('click',()=>abreTroca(HE.cl,trocaClasse));
-$('pMapa').addEventListener('click',()=>{guardaPartida();guardaJornada();PAUSA=true;abreAventura(HE.cl)});
+$('pMapa').addEventListener('click',()=>{guardaPartida();guardaJornada();PAUSA=true;const mp=SALA.mp;abreAventura(HE.cl);AV.luta=1;if(LUG[mp]){AV.mp=mp;AV.k=LUG[mp]}montaAventura()});
 $('mMapa').addEventListener('click',()=>{if(cedo())return;PAUSA=true;abreAventura(HE.cl)});
 
 // ---------- moedas e recursos: o que cada inimigo deixa, a bolsa guardada e o que aparece na tela ----------
@@ -12812,7 +12815,7 @@ let CD_SRC=null,CD_OBRA=null,cdVez=0;const CD_INS=['violao','flauta','harpa','co
 const cdNoite=()=>{const h=new Date().getHours();return h<6||h>=18};
 function cdPede(){if(CD_SRC||cdPede.vai)return;cdPede.vai=1;const s=document.createElement('script');s.src='jogo-classes/cidade.'+ARQ_VER.cidade+'.js';s.async=true;s.onload=()=>s.remove();s.onerror=()=>{s.remove();cdPede.vai=0};document.head.append(s)}
 function cdMonta(src){return eval("'use strict';"+src+';CIDADE_')}
-function abreCidade(cl){liga();gravaBolsa();JOR=leJornada();anotaFora();if(!HAB[cl])cl='barbaro';some3('menu','escolha','jogo','coop','fim','morte','pausa','aventura');$('cidade').hidden=false;AV.cl=cl;AV.coop=0;seguraVoltar();sfPede(CD_INS);cdPede();
+function abreCidade(cl){liga();gravaBolsa();JOR=leJornada();anotaFora();largaPartida();if(!HAB[cl])cl='barbaro';some3('menu','escolha','jogo','coop','fim','morte','pausa','aventura');$('cidade').hidden=false;AV.cl=cl;AV.coop=0;seguraVoltar();sfPede(CD_INS);cdPede();
  const vez=++cdVez,cg=$('cdCarrega'),t0=performance.now();let pr=0;cg.hidden=false;$('cdBarra').style.transform='scaleX(0)';$('cdTxt').textContent='Abrindo os portões';let T=null,i=0;
  (function passo(){if(vez!==cdVez||$('cidade').hidden)return;const falhou=m=>{cg.hidden=true;abreAventura(cl);$('avTxt').textContent=m};
   if(!CD_OBRA&&CD_SRC)try{CD_OBRA=cdMonta(CD_SRC)}catch(e){console.error('cidade',e);return falhou('Não deu para abrir a cidade. Tente de novo.')}
@@ -12968,16 +12971,16 @@ for(const b of document.querySelectorAll('.pSai'))b.insertAdjacentHTML('afterbeg
 for(const b of document.querySelectorAll('.bSaida')){b.innerHTML=PORTA_IC;b.setAttribute('aria-label','Sair ou fechar o jogo');b.title='Sair ou fechar o jogo'}
 let sairFoco=null;
 function pedeSair(){if(!$('sair').hidden||FECHOU)return;const g=COOP.sala||COOP.on,luta=!$('jogo').hidden;sairFoco=document.activeElement;
- $('sTxt').textContent=g?'Você sai da sala dos amigos'+(luta&&COOP.on?' e não volta a esta partida':'')+'. Seu progresso fica salvo.':luta&&$('fim').hidden&&!(HE.morto>0&&RESS<=0)?'Sua partida fica guardada. Para voltar a ela, toque em Continuar no início.':'Seu progresso fica salvo.';
+ $('sTxt').textContent=g?'Você sai da sala dos amigos'+(luta&&COOP.on?' e não volta a esta partida':'')+'. Seu progresso fica salvo.':luta&&$('fim').hidden&&!(HE.morto>0&&RESS<=0)?'Se você for para a vila ou para o início, este mapa recomeça da entrada. Seu nível e seus itens ficam salvos. Fechar o jogo guarda a partida.':'Seu progresso fica salvo.';
  $('sTit').textContent=!luta?'Sair do jogo?':g?'Sair da sala?':'Sair da partida?';$('sVila').hidden=!luta||!!g||!temJornada();$('sMenu').textContent=g?'Sair da sala':'Ir para o início';$('sMenu').hidden=!$('menu').hidden;$('sair').hidden=false;if(typeof anaSolta==='function')anaSolta();setTimeout(()=>$('sNao').focus(),30)}
 function sairFica(){$('sair').hidden=true;if(sairFoco&&sairFoco.isConnected)sairFoco.focus({preventScroll:true})}
-function vaiMenu(){$('sair').hidden=$('pausa').hidden=true;fechaPremio();if(!$('jogo').hidden)voltaInicio();else mostraMenu()}
-function fechaJogo(){vaiMenu();gravaBolsa();FECHOU=1;$('adeus').hidden=false;$('aTxt').textContent=instalado()&&CEL?'Agora é só ir para a tela inicial do celular.':CEL?'Agora é só fechar esta aba do navegador.':'Agora é só fechar esta aba.';
+function vaiMenu(fica){$('sair').hidden=$('pausa').hidden=true;fechaPremio();if(!$('jogo').hidden)voltaInicio(fica);else mostraMenu()}
+function fechaJogo(){vaiMenu(1);gravaBolsa();FECHOU=1;$('adeus').hidden=false;$('aTxt').textContent=instalado()&&CEL?'Agora é só ir para a tela inicial do celular.':CEL?'Agora é só fechar esta aba do navegador.':'Agora é só fechar esta aba.';
  try{AC&&AC.suspend().catch(()=>{})}catch(e){}try{trava&&trava.release().catch(()=>{})}catch(e){}
  const fim=()=>{if(sairDoApp())return;try{window.close()}catch(e){}setTimeout(()=>{if(FECHOU)$('aVolta').focus()},60)};if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().then(fim,fim);else fim()}
 function voltaDoAdeus(){FECHOU=0;$('adeus').hidden=true;try{AC&&AC.resume().catch(()=>{})}catch(e){}telaCheia().then(confereCheia)}
 for(const b of document.querySelectorAll('.bSaida,.bFecha'))b.addEventListener('click',e=>{e.stopPropagation();pedeSair()});
-$('sNao').addEventListener('click',sairFica);$('sMenu').addEventListener('click',vaiMenu);$('sSim').addEventListener('click',fechaJogo);$('aVolta').addEventListener('click',voltaDoAdeus);
+$('sNao').addEventListener('click',sairFica);$('sMenu').addEventListener('click',()=>vaiMenu());$('sSim').addEventListener('click',fechaJogo);$('aVolta').addEventListener('click',voltaDoAdeus);
 // com a pergunta aberta, o teclado só fala com ela
 addEventListener('keydown',e=>{const c=!$('sair').hidden?$('sair'):!$('adeus').hidden?$('adeus'):!$('ajustes').hidden?$('ajustes'):null;if(!c)return;e.stopImmediatePropagation();if(e.code==='Escape'&&c.id!=='adeus'){e.preventDefault();if(!e.repeat)(c.id==='sair'?sairFica:fechaAjustes)()}
  else if(e.code==='Tab'||/^Arrow(Left|Right)$/.test(e.code)){e.preventDefault();const l=[...c.querySelectorAll('button')].filter(b=>b.offsetWidth),i=l.indexOf(document.activeElement),v=e.shiftKey||e.code==='ArrowLeft'?-1:1;l[(i+v+l.length)%l.length].focus()}},true);
@@ -13059,8 +13062,8 @@ function pintaPausa(){const s=SALA,a=NIV[HE.nivel-1],b=NIV[HE.nivel];$('pRosto')
  const l=salasDe(s.mp);$('pTudo').textContent=l.reduce((n,x)=>n+hordasFeitas(x),0)+' de '+l.reduce((n,x)=>n+(x.ondas?x.ondas.length:0),0)+' hordas'}
 function jpRosto(tam){const c=mk(tam,tam),k=c.getContext('2d');k.imageSmoothingEnabled=false;k.drawImage(heroi(HE.cl,'baixo',0,0,HE.tier),5,1,12,12,0,0,tam,tam);return c}
 
-// sair da luta para a vila: a fase fica guardada
-function vaiVila(){$('sair').hidden=$('pausa').hidden=true;fechaPremio();const cl=HE.cl;PROVA=null;guardaPartida();guardaJornada();PAUSA=true;abreCidade(cl)}
+// sair da luta para a vila: o herói fica salvo e o mapa recomeça da entrada
+function vaiVila(){$('sair').hidden=$('pausa').hidden=true;fechaPremio();const cl=HE.cl;PROVA=null;guardaJornada();PAUSA=true;abreCidade(cl)}
 $('sVila').addEventListener('click',vaiVila);
 // na vila, o retrato troca de herói
 $('cd-eu').insertAdjacentHTML('afterend','<i class="jpTroca">'+JP_IC.troca+'</i>');$('cd-eu').setAttribute('aria-label','Trocar de herói');
@@ -13144,8 +13147,8 @@ function poeChave(cl,mp,ab){const b=$('avChave'),n=chavesDe(mp),v=ab&&podeChave(
 // a chave só é gasta quando a partida começa de verdade: se o carregamento falhar, ela continua na bolsa
 $('avChave').addEventListener('click',()=>{liga();const {cl,mp}=AV;if(!podeChave(cl,mp))return montaAventura();
  // partida parada no caminho: usar a chave começa outra, então pede um segundo toque
- const g=partidaEm(cl,mp);if(g&&CHV_CERTO!==cl+mp){CHV_CERTO=cl+mp;poeChave(cl,mp,1);$('avTxt').textContent='A partida parada em '+SALAS[g.sala].nome+' dá lugar a outra.';return}
- CHV_CERTO='';telaCheia();if(AV.coop){$('aventura').hidden=true;return coopComeca(mp,1)}preparaJogo(cl,()=>novoJogo(cl,mp,undefined,gastaChave(cl,mp)),undefined,mp)});
+ const g=lutaEm(cl,mp);if(g&&CHV_CERTO!==cl+mp){CHV_CERTO=cl+mp;poeChave(cl,mp,1);$('avTxt').textContent='Você sai de onde está e vai direto ao chefe.';return}
+ CHV_CERTO='';telaCheia();if(AV.coop){$('aventura').hidden=true;return coopComeca(mp,1)}preparaJogo(cl,()=>{largaPartida();novoJogo(cl,mp,undefined,gastaChave(cl,mp))},undefined,mp)});
 Object.assign(window.__F,{chavesDe,compraChave,gastaChave,podeChave,mapasChave,faltaChave,arenaDe,CHAVE_MAX});
 
 // ---------- pedidos: o mural da praça tem sempre três. Contam sozinhos na aventura; a recompensa se recebe no mural ----------
