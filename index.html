@@ -556,6 +556,8 @@ html.pc #palco{position:fixed;inset:0;margin:auto;width:min(100vw,calc(100dvh*va
 @media (max-height:340px){#pausa .cx{min-height:0}.pAc{padding:12px 16px 6px;gap:6px}#pausa .pAc .grande{min-height:46px}.pTr{min-height:72px}.pTr svg,.pTr img{width:36px;height:36px}.pFic{padding:8px 12px;gap:4px}.pQ .jpRos{width:50px;height:50px}.cx.jan{padding:10px 20px 14px}#ajTit{min-height:42px;margin-bottom:4px}.pLin{line-height:1.2}.sOp{grid-template-columns:1fr 1fr}.sOp button{min-height:44px}.ajOp{gap:7px}}
 @media (max-width:620px){#cd-topo{gap:5px}html #cidade #cd-topo button:not(#cd-sair){width:50px;height:50px;font-size:11px}#cd-cinto{display:none!important}}
 @media (prefers-reduced-motion:reduce){#topoInfo #tMoeda.pula{animation-timing-function:step-end}}
+/* ver as classes: quadro por cima do jogo, que escurece e clareia */
+#vitrine{position:fixed;inset:0;z-index:58;background:#0d1122;display:grid;place-items:center;animation:vitVem .16s linear both}@keyframes vitVem{from{opacity:0}}#vitrine[hidden]{display:none}#vitrine iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;background:#0d1122}#vitrine.pronta iframe{opacity:1}#vitrine.pronta .vitEsp{display:none}.vitEsp{display:flex;flex-direction:column;align-items:center;gap:16px;font:700 20px/1.2 "Baloo 2",sans-serif;color:var(--gold)}@media(prefers-reduced-motion:reduce){#vitrine{animation:none}}
 </style>
 </head>
 <body>
@@ -565,7 +567,7 @@ html.pc #palco{position:fixed;inset:0;margin:auto;width:min(100vw,calc(100dvh*va
 <canvas id="telaMenu" width="320" height="180" role="img" aria-label="A cidade de Alvorada numa manhã clara, no meio do verde, com um herói diante das casas"></canvas>
 <div class="menuTxt">
 <h1>Guardiões <span>Despertos</span></h1>
-<div class="menuBots"><button class="grande" id="bCont" hidden>Continuar</button><button class="grande" id="bNovo">Jogar</button><button class="grande" id="bCoop" hidden>Jogar com amigos</button><a class="grande" id="bClasses" href="classes/" onclick="if(!navigator.onLine){const a=document.getElementById('menuAviso');a.textContent='Conecte à internet para ver as classes.';a.hidden=false;return false}">Ver as classes</a></div>
+<div class="menuBots"><button class="grande" id="bCont" hidden>Continuar</button><button class="grande" id="bNovo">Jogar</button><button class="grande" id="bCoop" hidden>Jogar com amigos</button><a class="grande" id="bClasses" href="classes/">Ver as classes</a></div>
 <button type="button" class="bAjuste jpCanto" id="bAjMenu" data-ic="eng" aria-label="Ajustes" title="Ajustes"></button><button type="button" class="bSaida" id="bSaiMenu"></button><div class="menuTopo"><p id="menuAviso" role="status" hidden></p><p class="motivo" hidden></p><button type="button" class="volta bNova" hidden>Nova versão disponível: atualizar</button></div>
 </div>
 </div>
@@ -663,6 +665,7 @@ html.pc #palco{position:fixed;inset:0;margin:auto;width:min(100vw,calc(100dvh*va
 <div data-v="leva" class="lvv" hidden><p>Leve seu progresso para outro aparelho ou para o aplicativo.</p><textarea id="lvCod" rows="2" aria-label="Código do progresso" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Cole aqui o código do outro aparelho"></textarea><div class="ajG"><button type="button" id="lvCopia">Copiar meu código</button><button type="button" id="lvUsa">Usar este código</button></div><p id="lvMsg" role="status"></p></div>
 <div data-v="como" hidden><ul class="soPc"><li>Setas ou WASD andam.</li><li>J ou clique ataca. K esquiva.</li><li>1 a 0 usam as habilidades. Passe o mouse para ler cada uma.</li><li>Q, E e R usam as poções. Esc pausa.</li></ul><ul class="soCel"><li>Arraste o dedo no lado esquerdo para andar.</li><li>O botão maior ataca. Segure para continuar atacando.</li><li>O botão do corredor esquiva e gasta fôlego.</li><li>Os botões em volta são as habilidades. As poções ficam no alto.</li></ul><a href="classes/">Classes e habilidades</a></div>
 <div data-v="cred" hidden><p>Trilha original. Instrumentos: FluidR3 GM (Frank Wen), licença <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>.</p></div></div></div>
+<div id="vitrine" role="dialog" aria-label="Classes" hidden><div class="vitEsp"><span>Abrindo as classes...</span><button type="button" class="volta" id="vitSai">Voltar</button></div></div>
 <div id="sair" role="alertdialog" aria-labelledby="sTit" aria-describedby="sTxt" hidden><div class="cx jan"><h2 id="sTit">Sair do jogo?</h2><p id="sTxt"></p><div class="sOp"><button type="button" class="volta" id="sVila">Ir para a vila</button><button type="button" class="volta" id="sMenu">Ir para o início</button><button type="button" class="volta" id="sSim">Fechar o jogo</button><button type="button" class="grande" id="sNao">Ficar no jogo</button></div></div></div>
 <div id="adeus" role="dialog" aria-labelledby="aTit" aria-describedby="aTxt" hidden><h2 id="aTit">Tudo salvo. Até a próxima!</h2><p id="aTxt"></p><button type="button" class="volta" id="aVolta">Voltar ao jogo</button></div>
 <div id="obriga" role="alertdialog" aria-labelledby="oTit" aria-describedby="oTxt" hidden><h2 id="oTit">Atualização obrigatória</h2><p id="oTxt">O jogo se atualizou sozinho desta vez. A versão antiga podia fechar no meio da partida ou não abrir pelo ícone, e para corrigir isso em todos os aparelhos foi preciso limpar tudo. Por isso, o progresso recomeça do zero.</p><p>As próximas atualizações voltam a esperar você tocar no botão.</p><p id="oIcone" hidden>Se o ícone do jogo no celular estiver diferente, remova o ícone e instale de novo.</p><div class="pBots"><button type="button" class="grande" id="oSim">Entendi</button></div></div><div id="novaVersao" role="alertdialog" aria-labelledby="nTit" aria-describedby="nTxt" hidden><h2 id="nTit">Atualizar o jogo?</h2><p id="nTxt"></p><div class="pBots"><button type="button" class="volta" id="nDepois">Depois</button><button type="button" class="grande" id="nSim">Atualizar agora</button></div></div>
@@ -11702,7 +11705,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='3c762b3e';
+const VERSAO_COOP='e60150e1';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
@@ -12986,6 +12989,21 @@ addEventListener('keydown',e=>{const c=!$('sair').hidden?$('sair'):!$('adeus').h
  else if(e.code==='Tab'||/^Arrow(Left|Right)$/.test(e.code)){e.preventDefault();const l=[...c.querySelectorAll('button')].filter(b=>b.offsetWidth),i=l.indexOf(document.activeElement),v=e.shiftKey||e.code==='ArrowLeft'?-1:1;l[(i+v+l.length)%l.length].focus()}},true);
 Object.assign(window.__F,{pedeSair,fechou:()=>FECHOU});
 
+// ---------- ver as classes sem sair do jogo: as páginas de classes/ abrem num quadro por cima, com a mesma cara do resto ----------
+// O quadro só existe enquanto está aberto. No aplicativo o endereço é o do site (app/monta.mjs troca).
+let VIT=null,VIT_MENU=0;
+function vitAbre(src){if(VIT)return;if(!navigator.onLine){avisoMenu('Conecte à internet para ver as classes.');return}
+ const f=document.createElement('iframe');f.title='Classes';f.allow='fullscreen';f.src=src;$('vitrine').classList.remove('pronta');$('vitrine').append(f);$('vitrine').hidden=false;VIT=f;VIT_MENU=!$('menu').hidden;f.addEventListener('load',()=>vitPronta(f));f.focus()}
+function vitPronta(f){if(VIT!==f)return;$('vitrine').classList.add('pronta');if(VIT_MENU)$('menu').hidden=true}
+function vitFecha(){if(!VIT)return;const f=VIT;VIT=null;if(document.activeElement===f)f.blur();f.remove();$('vitrine').hidden=true;if(VIT_MENU){$('menu').hidden=false;$('bClasses').focus()}}
+// voltar do celular: da classe para a lista, da lista para o jogo
+function vitVolta(){if(VIT&&$('vitrine').classList.contains('pronta'))VIT.contentWindow.postMessage({gd:'volta'},'*');else vitFecha()}
+addEventListener('message',e=>{if(!VIT||e.source!==VIT.contentWindow||!e.data)return;if(e.data.gd==='fecha')vitFecha();else if(e.data.gd==='pronta')vitPronta(VIT)});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="classes/"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();vitAbre(a.getAttribute('href'))});
+addEventListener('keydown',e=>{if(VIT){e.stopImmediatePropagation();if(e.key==='Escape'){e.preventDefault();vitVolta()}}},true);
+$('vitSai').addEventListener('click',vitFecha);
+Object.assign(window.__F,{vitAbre,vitFecha});
+
 // ---------- botão ou gesto de voltar do celular: nunca fecha o jogo de surpresa ----------
 // O gesto nasce na beira da tela, onde fica o polegar do analógico e onde se arrasta o mapa. O navegador ignora a proteção criada sem
 // toque do jogador, então ela é refeita a cada toque, em todas as telas. Cada tela volta um passo; no menu, o jogo pergunta antes de sair.
@@ -12995,6 +13013,7 @@ const aVista=id=>!!$(id)&&!$(id).hidden;
 function passoAtras(){
  if(FECHOU)return;
  if(aVista('obriga'))return;
+ if(aVista('vitrine'))return vitVolta();
  if(aVista('sair'))return sairFica();
  if(aVista('ajustes'))return fechaAjustes();
  for(const [cx,bt] of [['novaVersao','nDepois'],['instala','iFecha'],['troca','trNao']])if(aVista(cx)){$(bt).click();return}
