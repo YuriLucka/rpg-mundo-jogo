@@ -1183,16 +1183,16 @@ XCL.ocultista={
    if(tier<2){r(3,13,2,1,tier?d:l);r(9,13,2,1,tier?d:l)}
    if(tier){r(3,6,8,1,g);r(2,7,4,1,c);r(8,7,4,1,c);if(costas)r(5,7,4,1,c);p(3,8,c);p(10,8,c);p(2,6,c);p(11,6,c);p(4,7,g);p(9,7,g)}else if(!costas){p(3,12,c);p(10,12,c)}}},
  // cabelo: em mechas com a faixa na testa, depois solto, e por fim todo para trás com a marca do sol e da lua
- cab({p,r,o,lado,costas,dir,tier,olho}){const cl=o.cab[1]==='d',h=o.cab,b=cl?'#ffffff':'#4c4468',s=cl?'#a49cc0':'#0c0a12',fx=cl?'#ffffff':'#f0ece4',fs=cl?'#ffffff':'#bdb4b4',k=cl?'#ffffff':'#f6d0ae',k2=cl?'#ffffff':'#dca888',D=dir==='dir',f=x=>D?x:13-x,q=(x,y,w,c)=>r(D?x:14-x-w,y,w,1,c);
+ cab({p,r,o,lado,costas,dir,tier,olho}){const cl=o.cab[1]==='d',h=o.cab,b=cl?'#ffffff':'#4c4468',s=cl?'#a49cc0':'#0c0a12',fx=cl?'#ffffff':'#f0ece4',fs=cl?'#ffffff':'#cfc6c2',k=cl?'#ffffff':'#f6d0ae',k2=cl?'#ffffff':'#dca888',D=dir==='dir',f=x=>D?x:13-x,q=(x,y,w,c)=>r(D?x:14-x-w,y,w,1,c);
   if(costas){r(4,-1,6,1,h);r(3,0,8,1,h);if(tier===2){r(3,1,8,5,h);for(const x of [4,6,8])r(x,0,1,4,b);r(5,1,1,4,s);r(7,1,1,4,s);r(9,1,1,4,s);r(4,6,6,1,h)}
-   else{r(2,1,10,5,h);r(4,6,6,1,h);p(3,6,h);p(10,6,h);r(5,0,2,1,b);p(4,1,b);p(8,1,b);p(9,2,b);p(4,4,s);p(6,5,s);p(9,4,s);p(7,3,s);if(!tier){r(2,2,10,1,fs);r(4,2,6,1,fx);p(7,3,fx);p(7,4,fs);p(8,3,fs);p(3,2,h);p(9,2,h)}}return}
+   else{r(2,1,10,5,h);r(4,6,6,1,h);p(3,6,h);p(10,6,h);r(5,0,2,1,b);p(4,1,b);p(8,1,b);p(9,2,b);p(4,4,s);p(6,5,s);p(9,4,s);p(7,3,s);}return}
   if(lado){q(4,-1,5,h);q(3,0,7,h);
    if(tier===2){q(2,1,7,h);q(2,2,5,h);q(2,3,4,h);q(2,4,4,h);q(3,5,2,h);q(9,1,1,k);q(7,2,3,k);q(6,3,4,k);q(6,4,4,k);q(5,5,5,k);q(4,0,5,b);q(3,2,3,b);q(3,1,4,s);p(f(5),4,k2);p(f(9),2,'#7a48c0')}
-   else{q(2,1,8,h);q(1,2,9,h);q(2,3,8,h);q(1,4,5,h);q(2,5,4,h);p(f(2),6,h);p(f(4),6,h);q(6,4,4,k);q(6,5,4,k);p(f(6),5,k2);if(!tier){q(6,2,4,fx);q(6,3,4,fs);p(f(7),2,h);p(f(7),3,h);p(f(6),4,h)}else{q(8,3,2,k);p(f(9),3,h);p(f(7),4,h)}q(5,0,3,b);q(3,1,2,b);p(f(4),3,s);p(f(3),4,s);p(f(5),2,s)}
+   else{q(2,1,8,h);q(1,2,9,h);q(2,3,8,h);q(1,4,5,h);q(2,5,4,h);p(f(2),6,h);p(f(4),6,h);q(6,4,4,k);q(6,5,4,k);p(f(6),5,k2);if(!tier){q(7,2,3,fx);q(7,3,3,fs);p(f(6),4,h)}else{q(8,3,2,k);p(f(9),3,h);p(f(7),4,h)}q(5,0,3,b);q(3,1,2,b);p(f(4),3,s);p(f(3),4,s);p(f(5),2,s)}
    q(6,6,4,k);p(f(8),5,olho);p(f(7),4,cl?k:tier===2?'#4a3040':h);if(tier===2)p(f(8),4,cl?k:'#4a3040');return}
   r(4,-1,6,1,h);r(3,0,8,1,h);r(4,2,6,6,k);r(6,7,2,1,k2);
   if(tier===2){r(3,1,8,1,h);r(3,2,1,3,h);r(10,2,1,3,h);p(4,2,h);p(9,2,h);for(const x of [4,6,8])p(x,0,b);p(5,1,b);p(8,1,b);p(6,1,s);p(7,1,s);p(3,5,k);p(10,5,k);p(6,2,'#d89a28');p(7,2,'#7a48c0');p(6,3,'#d89a28');p(7,3,'#7a48c0');p(5,4,cl?k:'#4a3040');p(8,4,cl?k:'#4a3040')}
-  else{r(2,1,10,1,h);r(2,2,2,4,h);r(10,2,2,4,h);p(3,6,h);p(10,6,h);if(!tier){r(4,2,6,1,fx);r(4,3,6,1,fs);p(4,2,h);p(4,3,h);p(4,4,h);p(7,2,h);p(9,2,h);p(9,3,h);p(8,2,fx)}else{r(4,2,6,1,h);p(6,2,k);p(4,3,h);p(5,3,h);p(8,3,h);p(9,3,h);p(4,4,h);p(9,4,h);p(7,3,k)}p(5,0,b);p(6,0,b);p(4,1,b);p(9,1,b);p(3,3,b);p(6,1,s);p(8,1,s)}
+  else{r(2,1,10,1,h);r(2,2,2,4,h);r(10,2,2,4,h);p(3,6,h);p(10,6,h);if(!tier){r(4,2,6,1,fx);r(4,3,6,1,fs);p(4,2,h);p(4,3,h);p(4,4,h);p(9,2,h);p(9,3,h);p(9,4,h)}else{r(4,2,6,1,h);p(6,2,k);p(4,3,h);p(5,3,h);p(8,3,h);p(9,3,h);p(4,4,h);p(9,4,h);p(7,3,k)}p(5,0,b);p(6,0,b);p(4,1,b);p(9,1,b);p(3,3,b);p(6,1,s);p(8,1,s)}
   p(5,5,olho);p(8,5,olho)},
  vento(){},
  // 2ª: gola cheia, brincos de sol e lua. 3ª: gola alta em pontas, ombros dourados e o casaco abrindo sobre o forro de céu
@@ -11702,7 +11702,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='db7fef0c';
+const VERSAO_COOP='51d8af6b';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
