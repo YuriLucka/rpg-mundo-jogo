@@ -1364,7 +1364,7 @@ function desenhaPortal(g,x,y,t,o={}){const ru=o.runas||0,ab=o.aberto||0,X0=Math.
 
 // ---------- Fase 1: constantes da sala e estado que o motor usa ----------
 // versão de cada arquivo carregado à parte, escrita por build.py: a página nova nunca usa um arquivo antigo guardado no aparelho
-const ARQ_VER={"alquimista": "a5d7269e", "arconte": "6b1804f2", "bardo": "4695c474", "cronomante": "f40af5f1", "dragao": "8e362406", "duelista": "e1bc58dd", "engenhoqueiro": "168a40d4", "estoico": "3d621f49", "monge": "3a9317db", "ocultista": "82753e9a", "samurai": "60b141da", "sentinela": "54399227", "vampiro": "9a384d11", "cidade": "38a8f0b2", "abertura": "1dc12023", "augevivo": "60cfcc2b", "auge_alquimista": "b8620879", "auge_arconte": "008249b8", "auge_barbaro": "e16bd5e6", "auge_bardo": "5bf08f51", "auge_cacador": "44da7411", "auge_cronomante": "2880433d", "auge_dragao": "bef1e41b", "auge_druida": "3a735d30", "auge_duelista": "9fce17ed", "auge_engenhoqueiro": "d7384983", "auge_estoico": "2d426d07", "auge_ladino": "91f84c9f", "auge_mago": "f7c22cd0", "auge_monge": "66f2d4ed", "auge_necromante": "5308efe4", "auge_ocultista": "2201a03b", "auge_paladino": "25b21014", "auge_samurai": "811abd82", "auge_sentinela": "3842143a", "auge_vampiro": "9cbb6739", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e", "mundo": "f630c688"};
+const ARQ_VER={"alquimista": "a5d7269e", "arconte": "6b1804f2", "bardo": "4695c474", "cronomante": "f40af5f1", "dragao": "8e362406", "duelista": "e1bc58dd", "engenhoqueiro": "168a40d4", "estoico": "3d621f49", "monge": "3a9317db", "ocultista": "b6d93ad1", "samurai": "60b141da", "sentinela": "54399227", "vampiro": "9a384d11", "cidade": "38a8f0b2", "abertura": "1dc12023", "augevivo": "60cfcc2b", "auge_alquimista": "b8620879", "auge_arconte": "008249b8", "auge_barbaro": "e16bd5e6", "auge_bardo": "5bf08f51", "auge_cacador": "44da7411", "auge_cronomante": "2880433d", "auge_dragao": "bef1e41b", "auge_druida": "3a735d30", "auge_duelista": "9fce17ed", "auge_engenhoqueiro": "d7384983", "auge_estoico": "2d426d07", "auge_ladino": "91f84c9f", "auge_mago": "f7c22cd0", "auge_monge": "66f2d4ed", "auge_necromante": "5308efe4", "auge_ocultista": "2201a03b", "auge_paladino": "25b21014", "auge_samurai": "811abd82", "auge_sentinela": "3842143a", "auge_vampiro": "9cbb6739", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e", "mundo": "f630c688"};
 let VW=320;const VH=180,AW=560,AH=340,X0=24,X1=AW-24,Y0=40,Y1=AH-18,KY=1.7;
 const cv=document.getElementById('tela');let G=cv.getContext('2d');G.imageSmoothingEnabled=false;
 const uma=(S,e)=>S.has(e)?false:(S.add(e),true);
@@ -1600,7 +1600,7 @@ const NV=[1,4,7,10,13,16,19,22,25,30];
 
 // ---------- efeitos básicos ----------
 function ef(o){o.t=0;o.dur=o.dur||1;o.camada=o.camada??1;if(MIRA&&o.up&&o.dur<=1.6){const m=MIRA,up=o.up;o.up=(e,dt)=>comMira(m,()=>{remira(m);up(e,dt)})}if(MEU&&!NA_COPIA){o.meu=1;if(o.up){const up=o.up;o.up=(e,dt)=>ltMeu(()=>up(e,dt))}}EF.push(o);return o}
-function depois(s,fn){const m=MIRA;if(MEU&&!NA_COPIA){const f=fn;fn=()=>ltMeu(f)}AGENDA.push({t:s,fn:m?()=>comMira(m,()=>{remira(m);fn()}):fn})}
+function depois(s,fn){const m=MIRA;if(MEU&&!NA_COPIA){const f=fn;fn=()=>ltMeu(f)}AGENDA.push({t:s,meu:MEU,fn:m?()=>comMira(m,()=>{remira(m);fn()}):fn})}
 function anel(x,y,r0,r1,dur,c,esp=2,cam=0){const sd=(x*3+y*5+r1)%6.28;ef({dur,camada:cam,dr(e,u){ondaPx(x,y,r0+(r1-r0)*sai(u),esp,c,u,sd)}})}
 function runa(x,y,r,dur,c,c2,cam=0){ef({dur,camada:cam,dr(e,u){circulo(G,x,y,r,tempo,c,Math.min(1,u*8,(1-u)*5),c2)}})}
 function estouro(x,y,Rr,tam=10,dur=.35){ef({dur,camada:1,dr(e,u){impacto(G,x,y,u,Rr,tam)}})}
@@ -2336,13 +2336,11 @@ const OCA=(()=>{const {sin,cos,PI}=Math,md=(a,b)=>((a%b)+b)%b;
   for(let j=-Math.ceil(ha);j<=ha;j++)for(let i=-Math.ceil(ha);i<=ha;i++){const d=Math.hypot(i,j);if(d<r+w||d>ha)continue;const u=(d-r-w)/(ha-r-w);if(BAY[j&3][i&3]/16>.72*(1-u)*(1-u*.4))continue;p(i,j,u<.35?NG[3]:NG[4])}
   anel(false);const e=Math.ceil(r+w);for(let j=-e;j<=e;j++)for(let i=-e;i<=e;i++){const d=Math.hypot(i,j);if(d>r+w)continue;if(d<r){p(i,j,d>r*.82&&((i^j)&1)?NG[4]:NG[5]);continue}const a=Math.atan2(j,i),b=.55+.45*sin(a*2+t*6.283);p(i,j,b>.8?OU[0]:b>.45?OU[1]:b>.15?OU[2]:OU[3])}
   anel(true);return c});
- const RN=[3,5,8,13,18,30];function negro(x,y,r,al=1){if(r<1||al<=0)return;const b=perto(RN,r-.6);carimba(negroImg(b,Math.floor(md(tempo*11,8))),x,y,al,Math.abs(b-r)<1.1?1:r/b)}
+ const RN=[3,5,8,13,18];function negro(x,y,r,al=1){if(r<1||al<=0)return;const b=perto(RN,r-.6);carimba(negroImg(b,Math.floor(md(tempo*11,8))),x,y,al,Math.abs(b-r)<1.1?1:r/b)}
  const solImg=(r,f)=>guarda('ocS'+r+'_'+f,()=>{const M=Math.ceil(r*1.9)+2,c=mk(M*2+1,M*2+1),g=c.getContext('2d');for(let i=0;i<10;i++){const a=i/10*6.283+f*.157,L=r*(i%2?.45:.8);for(let k=0;k<L;k++){const w=k<L*.5&&r>3?2:1;R(g,Math.round(M+cos(a)*(r+1+k)),Math.round(M+sin(a)*(r+1+k)),w,w,k<L*.5?'#ffb43a':'#d8602a')}}for(let j=-r-1;j<=r+1;j++)for(let i=-r-1;i<=r+1;i++){const d=Math.hypot(i,j)/r;if(d>1.12)continue;px(g,M+i,M+j,d>.95?'#7a2a1a':d>.72?'#f0802e':d+(i+j)*.03/r<.4?'#fff6cc':'#ffc84a')}return c});
  const LUA4=['..aaa..','.aaaab.','aacaaab','aaaaccb','aaaaccb','.acabb.','..bbb..'],luaImg=r=>guarda('ocL'+r,()=>{if(r===4){const c=mk(9,9),g=c.getContext('2d');for(let j=0;j<9;j++)for(let i=0;i<9;i++)if(Math.hypot(i-4,j-4)<4.6)px(g,i,j,'#3a4c94');LUA4.forEach((l,j)=>[...l].forEach((k,i)=>k!=='.'&&px(g,i+1,j+1,{a:'#f8fbff',b:'#b4c8ee',c:'#93aade'}[k])));return c}const M=r+2,c=mk(M*2+1,M*2+1),g=c.getContext('2d');for(let j=-r-1;j<=r+1;j++)for(let i=-r-1;i<=r+1;i++){const d=Math.hypot(i,j)/r,u=i/r,v=j/r,q=[[-.35,-.3,.27],[.36,.12,.3],[-.2,.48,.2],[.3,-.55,.16]].some(([a,b,w])=>Math.hypot(u-a,v-b)<w),s=(u+v)*.5+d*.35;if(d>1.12)continue;px(g,M+i,M+j,d>.97?'#3a4c94':q&&r>2?(s>.5?'#8ea8dc':'#b4c8ee'):s>.72?'#a4bce8':s>.42?'#d0e0fa':'#f8fbff')}return c});
  const RS_=[3,5,8],RL_=[4,5,8];function sol(x,y,r,al=1){if(r<1||al<=0)return;const b=perto(RS_,r-.5);luz(G,x,y,r*2.4,'#ffb040',.4*al);carimba(solImg(b,Math.floor(tempo*6)&3),x,y,al,Math.abs(b-r)<.9?1:r/b)}
  function lua(x,y,r,al=1){if(r<1||al<=0)return;const b=perto(RL_,r-.5);luz(G,x,y,r*2.4,'#7aa8ff',.4*al);carimba(luaImg(b),x,y,al,Math.abs(b-r)<.9?1:r/b)}
- const brancoImg=(r,f)=>guarda('ocB'+r+'_'+f,()=>{const M=Math.ceil(r*2.1)+3,c=mk(M*2+1,M*2+1),g=c.getContext('2d');for(let i=0;i<14;i++){const a=i/14*6.283+.2,L=r*(.45+.55*Math.abs(sin(f*1.57+i*2.3)));for(let k=0;k<L;k++)px(g,M+cos(a)*(r+2+k),M+sin(a)*(r+2+k),k<L*.4?OU[1]:OU[2])}for(let j=-r-1;j<=r+1;j++)for(let i=-r-1;i<=r+1;i++){const d=Math.hypot(i,j)/r;if(d<=1.08)px(g,M+i,M+j,d>.96?OU[3]:d>.8?OU[2]:d>.58?OU[1]:OU[0])}return c});
- const RB=[3,5,8,11];function branco(x,y,r,al=1){if(r<1||al<=0)return;const b=perto(RB,r-.5);luz(G,x,y,r*3,'#ffe6a0',.45*al);carimba(brancoImg(b,Math.floor(tempo*14)&3),x,y,al,Math.abs(b-r)<.9?1:r/b)}
  // explosão que nasce clara, cresce e se rasga por dentro: dez quadros prontos
  const boomImg=(r,f,P)=>guarda('ocX'+r+'_'+f+P.id,()=>{const u=(f+.6)/10,k=r*(1-Math.pow(1-Math.min(1,u*2.4),3)),q=u*1.35;return imgDe(r*2+1,r*2+1,(X,Y)=>{const i=X-r,j=Y-r,d=Math.hypot(i,j*1.12)/k;if(d>1)return null;const n=nzB(i/5+17,j/5-u*5+20,82)*.6+nzB(i/2.2+30,j/2.2-u*8+40,83)*.3,v=1.25-d*.75+n*.7-q*1.25;return v<.42?null:P[v>1.3?0:v>1.08?1:v>.88?2:v>.7?3:v>.55?4:5]})});
  const RX=[13,20,28,42,56];function boom(x,y,r,dur=.5,P=FOGO){const b=perto(RX,r);solto(()=>ef({dur,camada:1,dr(e,u){const f=Math.min(9,Math.floor(u*10));carimba(boomImg(b,f,P),x,y);if(u<.5)luz(G,x,y,b*1.3,P[2],.4*(1-u*2));if(u<.6)for(let i=0;i<10;i++){const a=i*.628+hsh(i,b,84),d=b*(.85+u*(.6+hsh(i,2,84)));G.globalAlpha=1-u/.6;R(G,x+cos(a)*d|0,y+sin(a)*d*.85|0,2,2,P[i%3+1])}G.globalAlpha=1}}))}
@@ -2359,17 +2357,9 @@ const OCA=(()=>{const {sin,cos,PI}=Math,md=(a,b)=>((a%b)+b)%b;
  function contas(x,y,n){const L=n>5?[5,n-5]:[n];L.forEach((m,l)=>{for(let i=0;i<m;i++)conta(x+(i-(m-1)/2)*5,y-l*5+Math.round(sin(tempo*4+i)*.8))})}
  const pedraImg=(r,s,q)=>guarda('ocP'+r+s+q,()=>{const a0=q*PI/4;return imgDe(r*2+3,r*2+3,(X,Y)=>{const x=X-r-1,y=Y-r-1,i=x*cos(a0)+y*sin(a0),j=-x*sin(a0)+y*cos(a0),a=Math.atan2(j,i),L=r*(.8+.28*nzB(cos(a)*1.6+s*5+9,sin(a)*1.6+9,111)),d=Math.hypot(i,j*1.15);if(d>L+.6)return null;const l=-(x+y)/r*.5+(nzB(i/2.4+s+9,j/2.4+9,112)-.5)*.9;return l>.42?'#b8a488':l>.08?'#8a7460':l>-.3?'#5e4c44':'#3c3034'},'#1c1418')});
  const pedra=(x,y,r,rot,s=1,al=1)=>carimba(pedraImg(r,s,Math.floor(md(rot*4/PI,8))),x,y,al);
- // chão que afundou em degraus
- const covaImg=(r,n)=>guarda('ocV'+r+'_'+n,()=>{const ry=Math.round(r/KY),H=n*4;return imgDe(r*2+3,ry*2+H+3,(X,Y)=>{const x=X-r-1;let q=null;for(let k=0;k<=n;k++){const a=r-k*6,b=ry-k*3.6,cy=ry+1+(k?k*2.4:0),j=(Y-cy)/b,i=x/a,d=i*i+j*j;if(d<=1){const n1=nzB(X/4+k*9,Y/3,1741);q=k===0?(d>.93?'#5a4a56':'#0c0812'):d>.9&&j<0?'#0c0812':['#74605a','#66534e','#584646','#4a3a3e','#3c2e36'][Math.min(4,k-1+(n1>.62?1:0))]}}return q})});
- const cova=(x,y,r,n,al)=>{if(n>0&&al>0)carimba(covaImg(r,n),x,y+n*2,al)};
- // peso que desce em colunas escuras com ponta dourada
- function chuva(x,y,r,al,n=30){if(al<=0)return;if(LEVE)n=n*.6|0;for(let i=0;i<n;i++){const a=hsh(i,1,10)*6.283,d=Math.sqrt(hsh(i,2,10)),X=x+cos(a)*d*r|0,Y=y+sin(a)*d*r/KY,u=md(tempo*(1.3+hsh(i,3,10))+hsh(i,4,10),1),h=14+hsh(i,5,10)*18|0,Y1=Y-(1-u*u)*95|0;G.globalAlpha=al*Math.min(.7,(Y-Y1)/20+.1)*Math.min(1,u*5);R(G,X,Y1-h,i%4?1:2,h,i%5?NG[3]:OU[3]);px(G,X,Y1,i%5?NG[1]:OU[1])}G.globalAlpha=1}
- // o céu que vira chão: faixa escura no alto da tela, com a borda de ouro
- const tetoImg=()=>guarda('ocTeto',()=>imgDe(560,44,(x,y)=>{const e=22+nzB(x/22+9,1,1751)*13,b=BAY[y&3][x&3]/16;if(y>e+8*(1-b))return null;if(y>e)return y<e+1.4&&nzB(x/9,2,1752)>.4?OU[nzB(x/5,3,1753)>.55?1:2]:NG[4];const v=nzB(x/26,y/8,1754)+(b-.5)*.3;return hsh(x,y,1755)>.992?'#a890d0':v>.7?'#221644':v>.42?NG[4]:'#0a0716'}));
- function teto(al){if(al<=0)return;G.globalAlpha=al;G.drawImage(tetoImg(),0,1,560,44,Math.round(CAM.x-20+sin(tempo)*6),Math.round(CAM.y-(1-al)*20),560,44);G.globalAlpha=1}
  // livro na mão e a outra mão no gesto do golpe. De costas, o livro fica atrás do corpo
  function mao(tras){const h=HE;if(h.cl!=='ocultista'||h.morto>0||h.rola>0||h.buf.oculto>0||h.forma)return;const x=Math.round(h.x),y=Math.round(h.y),z=Math.round(h.z+(h.buf.auge>0?3+sin(tempo*5)*1.6:0)),s=cos(h.ang)<-.05?-1:1,cost=dir8(h.ang).startsWith('cima');if(cost!==tras)return;const q=armaVista('ocultista')||['',0],u=h.golpe?h.golpe.t/h.golpe.dur:9;
-  livroMao(G,x+s*8,y-5-z,q[0],q[1]>=5?1:0);G.globalAlpha=1;if(!tras){px(G,x+s*4,y-4-z,'#f0c8a0');px(G,x+s*5,y-3-z,'#f0c8a0')}
+  if(!OCA.solto)livroMao(G,x+s*8,y-5-z,q[0],q[1]>=5?1:0);G.globalAlpha=1;if(!tras){px(G,x+s*4,y-4-z,'#f0c8a0');px(G,x+s*5,y-3-z,'#f0c8a0')}
   if(u<1.6||h.ergue>0){const a=h.ergue>0?-1.45:h.ang,b=h.ergue>0&&s<0?-PI+1.45:a,c=cos(b),n=sin(b),X=x+s,Y=y-9-z;for(let i=0;i<7;i++)R(G,Math.round(X+c*i)-1,Math.round(Y+n*i)-1,3,3,'#0c0816');for(let i=0;i<6;i++)R(G,Math.round(X+c*i),Math.round(Y+n*i)-1,1+(i<3),2,i<5?'#5a4c7c':'#f2ece0');R(G,Math.round(X+c*7),Math.round(Y+n*7)-1,2,2,'#f0c8a0')}}
  // ---------- Peso: quantas contas o inimigo carrega ----------
  const peso=e=>e.oc&&e.oc.t>tempo?e.oc.n:0,cabe=()=>[5,7,10][HE.tier]||5;
@@ -2377,9 +2367,9 @@ const OCA=(()=>{const {sin,cos,PI}=Math,md=(a,b)=>((a%b)+b)%b;
  // ergue, gira ou achata o desenho do inimigo comum; vale só por um instante, então nunca fica preso no ar
  function ergue(e,z,rot=0,sx=1,sy=1,solto_){if(e.chefe||e.espelho)return;e.gv={z,rot,sx,sy,ate:tempo+.12};if(!solto_)e.st.preso=Math.max(e.st.preso||0,.12)}
  // monta as imagens aos poucos quando a classe entra, para nenhuma travar a luta na primeira vez
- let pronto=0;function prepara(){if(pronto)return;pronto=1;const F=[];for(const r of RN)for(let f=0;f<8;f++)F.push(()=>negroImg(r,f));for(const [r,P] of [[20,VAZIO],[28,VAZIO],[42,VAZIO],[56,VAZIO],[56,FOGO],[42,LUAR],[20,LUZ],[13,FOGO],[13,LUAR],[20,FOGO],[20,LUAR]])for(let f=0;f<10;f++)F.push(()=>boomImg(r,f,P));for(const r of [52,68])for(let n=1;n<5;n++)F.push(()=>covaImg(r,n));F.push(tetoImg);for(const r of RB)for(let f=0;f<4;f++)F.push(()=>brancoImg(r,f));for(const r of RL_)F.push(()=>luaImg(r));for(const r of RS_){for(let f=0;f<4;f++)F.push(()=>solImg(r,f))}
+ const fila=[];let pronto=0;function prepara(){if(pronto)return;pronto=1;const F=[];for(const r of RN)for(let f=0;f<8;f++)F.push(()=>negroImg(r,f));for(const [r,P] of [[28,VAZIO],[56,FOGO],[42,LUAR],[20,LUZ],[13,FOGO],[13,LUAR],[56,LUAR],[20,FOGO],[20,LUAR]])for(let f=0;f<10;f++)F.push(()=>boomImg(r,f,P));for(const r of RL_)F.push(()=>luaImg(r));for(const r of RS_){for(let f=0;f<4;f++)F.push(()=>solImg(r,f))}F.push(...fila);
   const vai=()=>{const f=F.shift();if(!f)return;f();setTimeout(vai,25)};setTimeout(vai,300)}
- return {prepara,OU,NG,FOGO,LUAR,VAZIO,LUZ,negro,sol,lua,branco,boom,espira,aro,trinca,conta,contas,pedra,cova,chuva,teto,mao,peso,cabe,poe,ergue}})();
+ return {prepara,OU,NG,FOGO,LUAR,VAZIO,LUZ,fila,negro,sol,lua,boom,espira,aro,trinca,conta,contas,pedra,mao,peso,cabe,poe,ergue}})();
 
 const iconeHab=(()=>{// ---------- peças das miniaturas: armas, bichos, objetos e efeitos, todos com o mesmo contorno e a mesma luz ----------
 const K_='#0c0a18',ACO=['#ffffff','#c8d4e4','#8494ac','#4a566e'],OURO=['#fffbd0','#ffd84a','#d8961e','#8a5410'],OSSO=['#fffbe8','#e4dcc0','#b0a488','#6e6450'],MAD=['#c8905a','#96603a','#5e3a24'],SANG=['#ffc0b8','#ff4a4a','#b81830','#5e0c20'],
@@ -3583,57 +3573,67 @@ const elipO=(I,x,y,rx,ry,c,v=0)=>{for(let i=0;i<80;i++){if(v&&i%v>v*.6)continue;
 // inimigo miúdo, em sombra; g gira meia volta
 const vulO=(I,x,y,g=0,c='#b8a8d8')=>{const L=['.aa.','aaaa','.aa.','aaaa','aaaa','.aa.','a..a'];I.cam(KOC,()=>I.m(x,y,g?L.slice().reverse():L,{a:c}))};
 const maoO=(I,x,y)=>I.cam(KOC,()=>I.m(x,y,['...a....','.a.a.a..','.a.a.a.a','.aaaaa.a','.aabaaaa','..aaaaa.','..bbbb..','..cccc..','.cccccc.'],{a:'#f4c8a0',b:'#c88a68',c:'#3a3058'}));
+// pedra arrancada do chão, com terra em cima
+const blocoO=(I,x,y,r)=>{I.cam(KOC,()=>{I.bola(x,y,r,r*.92,OCP);I.r(Math.round(x-r*.6),Math.round(y-r*.9),Math.round(r*1.2),2,'#a87c52')})};
+const abertoO=(I,x,y,w=8,h=10)=>I.cam(KOC,()=>{I.r(x-w,y,w,h,'#d8ccb0');I.r(x+1,y,w,h,'#ece2c8');I.r(x,y+1,1,h,'#5a4636');I.r(x-w,y+h,w*2+1,1,'#f4c65c');for(let j=2;j<h-1;j+=2){I.l(x-w+2,y+j,x-2,y+j,'#a08c70')}});
+// fio torcido, roxo e dourado
+const fioO=(I,x0,y0,x1,y1)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));for(let i=0;i<=n;i++){const u=i/n,o=Math.sin(u*9)*1.1,X=Math.round(x0+(x1-x0)*u),Y=Math.round(y0+(y1-y0)*u+o);I.p(X,Y+1,KOC);I.p(X,Y,i%4===0?'#ffffff':i%2?'#c89aff':'#f4c65c')}};
+// rede do espaço: afunda perto de (px, py)
+const redeO=(I,a=7,qx=12,qy=12)=>{const d=(x,y)=>a/(1+((x-qx)**2+((y-qy)*1.4)**2)/16);for(let k=0;k<6;k++){for(let i=0;i<24;i++){const x=i,y=3+k*3.6;I.p(x,Math.round(y+d(x,y)*.7),d(x,y)>3?OCO_[1]:LC_O[k%2]);const X=1+k*4.4+(12-i)*.12;I.p(Math.round(X),Math.min(23,Math.round(i+d(X,i)*.7)),d(X,i)>3?OCO_[1]:LC_O[(k+1)%2])}}},LC_O=['#8ea4cc','#5a6e9c'];
+const estrelaO=(I,x,y,r,v=0)=>I.cam(v?'#3a0c14':'#5a2a14',()=>I.bola(x,y,r,r,v?['#ffe0b0','#f4843c','#c83c28','#7a1c28']:['#fffbe4','#ffe08a','#f4a83c','#d8602a']));
+const luzO=(I,x,y,r=3)=>{I.bola(x,y,r+1.4,r+1.4,['#f4a83c']);I.bola(x,y,r,r,['#ffffff','#fffbe4','#ffe08a'])};
+const heroO=(I,x,y)=>I.cam(KOC,()=>I.m(x,y,['.kk.','kkkk','kffk','wwww','cccc','cwwc','cccc','.cc.'],{k:'#2a2232',f:'#f4c8a0',w:'#f2ece0',c:'#4a3c74'}));
 ICONES_HAB.ocultista=[
- I=>{I.fundo(FOV,14,8);for(let i=0;i<5;i++)I.p(5+i*2,20-i*2,OCV[2]);furoO(I,14,8,5.4);maoO(I,1,14)},
  I=>{I.fundo(FOV);elipO(I,12,12,10.6,8,'#5c4490');furoO(I,12,12,4.4,0);for(const [x,y,g] of [[1,3,0],[19,5,1],[3,16,1],[17,15,0]])vulO(I,x,y,g);I.arco(12,12,8,6,-.5,.7,OCO_[2]);I.arco(12,12,8,6,2.6,3.9,OCO_[2])},
- I=>{I.fundo(FOD);I.boom(12,12,11.5,12,['#ffffff','#fff0c0','#f4c65c','#b07a2c']);I.bola(12,12,4.4,4.4,['#ffffff','#ffffff','#fff0c0']);for(const [x,y,a,b] of [[2,2,-1,-1],[21,2,1,-1],[2,21,-1,1],[21,21,1,1]]){I.p(x,y,'#fff');I.p(x-a,y,'#fff0c0');I.p(x,y-b,'#fff0c0')}},
- I=>{I.fundo(FOT,12,4);for(const [r,c] of [[11,'#5e4636'],[8.4,'#3c2a26'],[5.8,'#1e1418']])I.bola(12,17,r,r*.52,[c]);elipO(I,12,17,11,5.8,OCO_[2]);I.l(12,19,6,22,KOC);I.l(12,19,19,21,KOC);for(const x of [6,17])I.l(x,0,x,6,OCV[2]);I.cam(KOC,()=>{I.r(9,1,6,8,OCO_[2]);I.r(9,1,2,8,OCO_[1]);I.poly([[6,9],[18,9],[12,15]],OCO_[2]);I.l(6,9,12,15,OCO_[1])})},
- I=>{I.fundo(FOV);for(const [r,c] of [[11,'#5c4490'],[8.4,'#8a6cc8'],[5.8,'#c0a4f0']])elipO(I,12,14,r,r*.72,c);I.cam(KOC,()=>I.m(10,7,['.kk.','kkkk','kffk','wwww','cccc','cwwc','cccc','.cc.'],{k:'#2a2232',f:'#f4c8a0',w:'#f2ece0',c:'#4a3c74'}));for(const [x,y,a,b] of [[1,3,1,1],[22,3,-1,1],[1,21,1,-1],[22,21,-1,-1]]){I.l(x,y,x+a*3,y+b*3,OCO_[1]);I.p(x+a*3,y+b*2,OCO_[2]);I.p(x+a*2,y+b*3,OCO_[2])}},
- I=>{I.fundo(FOT,18,9);furoO(I,18,8,4.6);for(const [x0,y0,x1,y1] of [[0,4,10,6],[0,21,12,14],[6,23,16,16]])I.l(x0,y0,x1,y1,OCO_[2]);pedraO(I,4,11,3.2);pedraO(I,9,19,2.4);I.cam(KOC,()=>I.m(8,8,['..aa...','.aaaa.a','aaaaaa.','.aaaa.a','.a..a..'],{a:'#c8b8e4'}))},
- I=>{I.fundo(FOV,12,2);I.r(0,0,24,4,'#08060f');for(let x=0;x<24;x++)I.p(x,4+(x%5<2?1:0),OCO_[x%3?2:1]);vulO(I,3,7,1);vulO(I,10,9,1);vulO(I,17,6,1);for(const [x,y] of [[5,22],[12,22],[19,22]])seta(I,x,y,0,-1,OCV[1])},
  I=>{I.fundo(FOR);I.boom(12,12,6.5,9,['#ffffff','#fff0c0','#f4c65c','#e8762e']);solO(I,6,8,4.4);luaO(I,18,16,4.8);I.l(9,10,14,13,'#ffffff')},
- I=>{I.fundo(FON,8,16);for(const [x,y] of [[20,3],[21,10],[15,2]])contaO(I,x,y);for(const [a,b,c,d] of [[18,4,10,12],[19,10,11,14],[14,4,8,12]])I.l(a,b,c,d,OCO_[2]);I.cam(KOC,()=>I.m(2,11,['.aa..aa..','abbaabbb.','abbbbbbbc','abbbbbbbc','.bbbbbbc.','..bbbbc..','...bbc...','....c....'],{a:'#ffffff',b:'#f4c65c',c:'#a8701c'}))},
- I=>{I.fundo(['#6a5410','#3c2c18','#1c1430','#0a0818'],12,12);I.boom(12,12,12,14,['#ffffff','#fff0c0','#f4c65c','#7a5020']);I.bola(12,12,8,8,['#ffffff']);I.bola(12,12,7,7,['#06040c']);I.brilho(18,7,'#ffffff','#fff0c0');for(let i=0;i<22;i++)I.p(1+i,Math.round(15.5-i*.32),i%6<4?OCO_[1]:OCO_[2])}];
-ICO_ATK.ocultista=I=>{I.fundo(FOV,16,8);elipO(I,16,8,7.4,7.4,'#5c4490');elipO(I,16,8,5.6,5.6,OCO_[2],7);I.bola(16,8,3.4,3.4,['#ffffff','#fff0c0','#f4c65c']);I.bola(16,8,2.4,2.4,['#06040c']);maoO(I,2,13)};
+ I=>{I.fundo(FOV);vulO(I,10,8);for(const [x,y,a,b] of [[1,3,1,1],[22,3,-1,1],[1,21,1,-1],[22,21,-1,-1]]){I.l(x,y,x+a*5,y+b*4,OCO_[1]);I.l(x+a*5,y+b*4,x+a*5,y+b*1,OCO_[2]);I.l(x+a*5,y+b*4,x+a*2,y+b*4,OCO_[2])}elipO(I,12,20,6,2,'#5c4490',5)},
+ I=>{I.fundo(FOV);for(const [r,c] of [[11,'#5c4490'],[8.4,'#8a6cc8'],[5.8,'#c0a4f0']])elipO(I,12,14,r,r*.72,c);I.cam(KOC,()=>I.m(10,7,['.kk.','kkkk','kffk','wwww','cccc','cwwc','cccc','.cc.'],{k:'#2a2232',f:'#f4c8a0',w:'#f2ece0',c:'#4a3c74'}));for(const [x,y,a,b] of [[1,3,1,1],[22,3,-1,1],[1,21,1,-1],[22,21,-1,-1]]){I.l(x,y,x+a*3,y+b*3,OCO_[1]);I.p(x+a*3,y+b*2,OCO_[2]);I.p(x+a*2,y+b*3,OCO_[2])}},
+ I=>{I.fundo(FOV);elipO(I,12,13,9.6,6.4,'#5c4490');heroO(I,10,8);for(let i=0;i<6;i++){const a=i*1.047+.4;blocoO(I,Math.round(12+Math.cos(a)*9),Math.round(12.5+Math.sin(a)*7),2.4)}},
+ I=>{I.fundo(FOV);furoO(I,6,8,3);furoO(I,18,6,2.6);furoO(I,14,17,3.4);for(const [x,y] of [[2,16],[8,20],[21,13],[11,3]])I.p(x,y,OCV[1])},
+ I=>{I.fundo(['#1c2140','#141730','#0d0f22','#080a16']);redeO(I,8,12,11);contaO(I,12,14)},
+ I=>{I.fundo(['#0c1420','#142434','#1c3444']);for(const [k,q] of [[4.6,'#2c6c74'],[3.5999999999999996,'#6cc49a'],[2.3999999999999995,'#c4f0c0'],[1.1999999999999997,'#ffffff']])if(k>0)I.r(9,Math.round(9-k),15,Math.round(k*2),q);abertoO(I,4,13,4,7);I.brilho(6,9,'#ffffff','#c4f0c0');for(const [x,y] of [[2,3],[13,2],[19,17],[14,19]])I.p(x,y,'#c4f0c0')},
+ I=>{I.fundo(FOV);for(const [x,y,r] of [[5,5,3.4],[12,3,3],[19,6,3.6],[8,9,2.6],[15,9,2.8]])I.bola(x,y,r+1,r+1,['#7a5cc0']);for(const [x,y,r] of [[5,5,3.4],[12,3,3],[19,6,3.6],[8,9,2.6],[15,9,2.8]])I.bola(x,y,r,r,['#08060f']);for(const [x,y] of [[5,4],[13,3],[19,7],[9,9],[15,8]])I.p(x,y,'#ffffff');abertoO(I,12,13,9,8)},
+ I=>{I.fundo(['#3a1c24','#241428','#14102a','#080816']);I.boom(12,11,11.5,14,['#ffffff','#fff0c0','#f4a83c','#7a3024']);estrelaO(I,12,11,6,1);I.brilho(9,8,'#ffffff','#ffe08a')}];
+ICO_ATK.ocultista=I=>{I.fundo(FOV,16,8);elipO(I,15,8,8,7,'#5c4490',7);solO(I,12,8,2.6,6);luaO(I,19,8,3);maoO(I,1,14)};
 Object.assign(ICONES_HAB.carta,{
- // Sol Negro
- oc0a:I=>{I.fundo(FOV);furoO(I,12,12,5);vulO(I,1,3,0);vulO(I,19,14,0);seta(I,2,15,.8,-.3);seta(I,22,8,-.8,.3)},
- oc0b:I=>{I.fundo(FOV);vulO(I,2,14,0,'#5c4c80');vulO(I,18,14,0);I.arco(12,15,8,10,-2.9,-.3,OCO_[2]);furoO(I,12,6,3.4)},
- oc0c:I=>{I.fundo(FOV);furoO(I,12,6,3.6);furoO(I,6,17,3);furoO(I,18,17,3)},
  // Órbita
- oc1a:I=>{I.fundo(FOV);for(const [r,c] of [[10.5,OCV[3]],[8.5,OCV[2]],[6.5,OCO_[2]]]){I.arco(12,12,r,r,-.4,2.2,c);I.arco(12,12,r,r,2.8,5.4,c)}furoO(I,12,12,3.4,0)},
- oc1b:I=>{I.fundo(FOT);elipO(I,12,12,9,7,OCO_[3],6);furoO(I,12,12,3.6,0);for(const [x,y,r] of [[4,7,2.6],[19,8,3],[6,19,3],[18,19,2.2]])pedraO(I,x,y,r)},
- oc1c:I=>{I.fundo(FOV);furoO(I,8,14,4,0);I.l(11,11,19,4,OCO_[1]);vulO(I,18,1,1);maoO(I,14,13)},
- // Sol Branco
- oc2a:I=>{I.fundo(FOD,4,12);I.bola(3,12,4,6,['#ffffff','#fff0c0','#f4c65c']);vulO(I,16,9);for(const [x,y] of [[13,4],[17,4],[21,4]])contaO(I,x,y,0);for(const y of [9,13,16])I.l(8,y,14,y,OCO_[1])},
- oc2b:I=>{I.fundo(FOD);I.cam(KOC,()=>{I.r(16,3,6,19,'#6e4a34');I.r(16,3,2,19,'#a0704c')});vulO(I,9,10);I.boom(14,12,4,6,['#ffffff','#fff0c0']);for(const x of [6,10,14])I.brilho(x,4,'#ffffff','#f4c65c')},
- oc2c:I=>{I.fundo(FOD);for(const [r,c] of [[11,OCO_[3]],[10,OCO_[2]],[6.6,OCO_[1]],[5.8,'#ffffff']])elipO(I,12,12,r,r,c);I.bola(12,12,3,3,['#ffffff'])},
- // Peso do Mundo
- oc3a:I=>{I.fundo(FOT);I.bola(12,13,11,8,['#3c2a26']);elipO(I,12,13,11,8,OCO_[2]);I.bola(12,13,5,3.6,['#1a1014']);for(const [x,y,a,b] of [[7,13,-1,0],[17,13,1,0]])seta(I,x,y,a*.8,b)},
- oc3b:I=>{I.fundo(FOT);I.bola(12,18,9,4.4,['#1e1418']);vulO(I,10,11);I.cam(KOC,()=>{I.haste(3,3,11,11,2,2,['#ffffff','#c8d4e4']);});I.l(2,11,11,2,'#ff5a4a');I.l(3,12,12,3,'#c8303a')},
- oc3c:I=>{I.fundo(FOT);for(let i=0;i<4;i++){I.r(1+i*2,3+i*5,22-i*4,5,['#8a6c50','#6a5040','#4a3630','#241820'][i]);I.r(1+i*2,3+i*5,22-i*4,1,['#c8a47c','#9a7a5c','#6e5446','#f4c65c'][i])}I.raio([[12,16],[9,19],[13,21],[11,23]],['#ffffff','#fff0c0','#f4c65c'])},
- // Lonjura
- oc4a:I=>{I.fundo(FOV);elipO(I,12,12,10.6,9,'#8a6cc8');elipO(I,12,12,8.8,7.4,'#5c4490');I.cam(KOC,()=>I.m(7,7,['.aa..aa..','abbaabbb.','abbbbbbbc','abbbbbbbc','.bbbbbbc.','..bbbbc..','...bbc...','....c....'],{a:'#ffc8c0',b:'#ff4a4a',c:'#9a1e30'}))},
- oc4b:I=>{I.fundo(FOV,8,14);elipO(I,8,14,8,7,'#8a6cc8');I.l(10,12,21,4,OCO_[2]);furoO(I,18,6,3.4);maoO(I,3,11)},
- oc4c:I=>{I.fundo(FOV);vulO(I,10,12);contaO(I,8,6);contaO(I,16,6);I.arco(12,14,9,8,.4,2.7,'#8a6cc8')},
- // Queda Livre
- oc5a:I=>{I.fundo(FOT);pedraO(I,6,12,4.4);vulO(I,13,11);for(let i=0;i<3;i++)I.brilho(12+i*4,5+(i%2)*2,'#fff6a0','#f4c65c')},
- oc5b:I=>{I.fundo(FOT,19,12);furoO(I,20,12,3.4,0);for(const y of [9,12,15])I.l(0,y,6,y,OCO_[1]);I.cam(KOC,()=>I.m(7,9,['..aa...','.aaaa.a','aaaaaa.','.aaaa.a','.a..a..'],{a:'#c8b8e4'}));contaO(I,8,4,0);contaO(I,12,4,0)},
- oc5c:I=>{I.fundo(FOT,12,3);furoO(I,12,4,3.4);for(const [x,y,r] of [[4,12,2.4],[19,13,2.8],[11,15,2.6],[5,20,2.2],[17,21,2]]){pedraO(I,x,y,r);I.l(x,y-r-1,x,y-r-3,OCO_[2])}},
- // Céu Invertido
- oc6a:I=>{I.fundo(FOV,12,2);I.r(0,0,24,3,'#08060f');for(let x=0;x<24;x++)I.p(x,3,OCO_[2]);vulO(I,4,5,1);I.relogio(16,15,6,-90,60)},
- oc6b:I=>{I.fundo(FOT,12,19);I.bola(12,19,10,4,['#1a1014']);for(const [x,y] of [[3,12],[20,12],[7,9],[17,9]])I.l(12,19,x,y,OCO_[2]);I.boom(12,18,6,9,['#ffffff','#fff0c0','#f4c65c']);seta(I,12,2,0,1)},
- oc6c:I=>{I.fundo(FOV);vulO(I,10,8,1);seta(I,4,4,0,1);seta(I,4,14,0,1);seta(I,19,4,0,1);seta(I,19,14,0,1);for(let i=0;i<5;i++)contaO(I,4+i*4,21,0)},
+ oc0a:I=>{I.fundo(FOV);for(const [r,c] of [[10.5,OCV[3]],[8.5,OCV[2]],[6.5,OCO_[2]]]){I.arco(12,12,r,r,-.4,2.2,c);I.arco(12,12,r,r,2.8,5.4,c)}furoO(I,12,12,3.4,0)},
+ oc0b:I=>{I.fundo(FOT);elipO(I,12,12,9,7,OCO_[3],6);furoO(I,12,12,3.6,0);for(const [x,y,r] of [[4,7,2.6],[19,8,3],[6,19,3],[18,19,2.2]])pedraO(I,x,y,r)},
+ oc0c:I=>{I.fundo(FOV);furoO(I,8,14,4,0);I.l(11,11,19,4,OCO_[1]);vulO(I,18,1,1);maoO(I,14,13)},
  // Sol e Lua
- oc7a:I=>{I.fundo(FOR);I.boom(12,12,11.5,11,['#ffffff','#fff0c0','#ffb43a','#e8762e','#8a3050']);seta(I,1,12,.8,0,'#ffffff');seta(I,22,12,-.8,0,'#ffffff')},
- oc7b:I=>{I.fundo(FOR,12,20);I.bola(12,20,10,3.4,['#e8762e','#8a3050']);for(const [x,h] of [[5,9],[10,14],[15,11],[19,8]])I.chama(x,20,6,h)},
- oc7c:I=>{I.fundo(FOR);solO(I,6,6,3);luaO(I,18,6,3.6);vulO(I,4,14);vulO(I,16,14);I.l(9,18,14,18,'#ffffff')},
- // Devolver o Peso
- oc8a:I=>{I.fundo(FON);I.cam(KOC,()=>I.m(7,9,['..aa...','.aaaa..','.aaaa..','..aaaa.','.aaaaa.','.aa.aa.','.aaa.aa','...a..a'],{a:'#b8a8d8'}));for(let i=0;i<5;i++)contaO(I,4+i*4,4+(i%2),0);I.l(6,20,18,20,OCO_[2])},
- oc8b:I=>{I.fundo(FON);I.escudo(12,12,15,17,['#fff0c0','#f4c65c','#b07a2c','#7a5020'],KOC,()=>I.m(8,8,['.a..a..','aaaaaa.','aaaaaa.','.aaaa..','..aa...'],{a:'#ffffff'}))},
- oc8c:I=>{I.fundo(FON);elipO(I,12,13,9.6,6,OCO_[2]);I.cam(KOC,()=>I.m(10,7,['.kk.','kkkk','kffk','wwww','cccc','cwwc','cccc','.cc.'],{k:'#2a2232',f:'#f4c8a0',w:'#f2ece0',c:'#4a3c74'}));for(let i=0;i<5;i++){const a=i*1.257+.3;contaO(I,Math.round(12+Math.cos(a)*9.6),Math.round(13+Math.sin(a)*6))}},
- // Eclipse
- oc9a:I=>{I.fundo(['#6a5410','#3c2c18','#1c1430','#0a0818'],16,8);for(const [r,c] of [[10,OCO_[2]],[9,OCO_[1]]])I.arco(12,12,r,r,.1,2.3,c);I.cam(KOC,()=>I.poly([[1,18],[8,18],[4,12]],OCO_[1]));I.boom(16,8,8,11,['#ffffff','#fff0c0','#f4c65c','#7a5020']);I.bola(16,8,5.4,5.4,['#ffffff']);I.bola(16,8,4.6,4.6,['#06040c'])}});
+ oc1a:I=>{I.fundo(FOR);I.boom(12,12,11.5,11,['#ffffff','#fff0c0','#ffb43a','#e8762e','#8a3050']);seta(I,1,12,.8,0,'#ffffff');seta(I,22,12,-.8,0,'#ffffff')},
+ oc1b:I=>{I.fundo(FOR,12,20);I.bola(12,20,10,3.4,['#e8762e','#8a3050']);for(const [x,h] of [[5,9],[10,14],[15,11],[19,8]])I.chama(x,20,6,h)},
+ oc1c:I=>{I.fundo(FOR);solO(I,6,6,3);luaO(I,18,6,3.6);vulO(I,4,14);vulO(I,16,14);I.l(9,18,14,18,'#ffffff')},
+ // Aperto
+ oc2a:I=>{I.fundo(FOV);elipO(I,12,20,8,2.4,'#5c4490',5);vulO(I,2,6);vulO(I,18,6);seta(I,7,10,.7,0);seta(I,16,10,-.7,0);I.brilho(12,10,'#ffffff','#f4c65c')},
+ oc2b:I=>{I.fundo(FOD);I.boom(12,12,9,10,['#ffffff','#fff0c0','#f4c65c','#b07a2c']);vulO(I,10,9,0,'#5c4c80');for(const [a,b] of [[1,2],[21,3],[2,20],[21,20]])I.l(12+(a-12)*.6,12+(b-12)*.6,a,b,'#ffffff')},
+ oc2c:I=>{I.fundo(FOT,12,19);I.bola(12,20,10,3.4,['#1a1014']);vulO(I,10,10,1);for(const x of [8,12,16])I.l(x,1,x,7,OCO_[2]);for(const [x,y] of [[2,15],[21,15],[5,12],[19,12]])I.l(12,20,x,y,OCO_[2])},
+ // Lonjura
+ oc3a:I=>{I.fundo(FOV);elipO(I,12,12,10.6,9,'#8a6cc8');elipO(I,12,12,8.8,7.4,'#5c4490');I.cam(KOC,()=>I.m(7,7,['.aa..aa..','abbaabbb.','abbbbbbbc','abbbbbbbc','.bbbbbbc.','..bbbbc..','...bbc...','....c....'],{a:'#ffc8c0',b:'#ff4a4a',c:'#9a1e30'}))},
+ oc3b:I=>{I.fundo(FOV,8,14);elipO(I,8,14,8,7,'#8a6cc8');I.l(10,12,21,4,OCO_[2]);solO(I,18,6,3);maoO(I,3,11)},
+ oc3c:I=>{I.fundo(FOV);vulO(I,10,12);contaO(I,8,6);contaO(I,16,6);I.arco(12,14,9,8,.4,2.7,'#8a6cc8')},
+ // Anel
+ oc4a:I=>{I.fundo(FOV);vulO(I,2,8);pedraO(I,13,9,3);I.boom(10,12,4,8,['#ffffff','#fff0c0','#f4c65c']);for(const [x,y] of [[17,5],[19,14],[15,18]])pedraO(I,x,y,1.8);seta(I,14,20,-1.4,0)},
+ oc4b:I=>{I.fundo(FOV);I.arco(12,12,9,8,-.9,3.6,'#8a6cc8');blocoO(I,12,12,4.6);seta(I,6,20,0,-1);I.brilho(18,6,'#ffffff','#f4c65c')},
+ oc4c:I=>{I.fundo(FOV);elipO(I,12,12,10.4,9,'#8a6cc8',5);elipO(I,12,12,5.8,5,OCO_[2],5);for(let i=0;i<4;i++){const a=i*1.571+.4;pedraO(I,12+Math.cos(a)*10,12+Math.sin(a)*8.6,2);pedraO(I,12+Math.cos(a+.8)*5.6,12+Math.sin(a+.8)*4.8,1.6)}},
+ // Fome Negra
+ oc5a:I=>{I.fundo(FOV);vulO(I,2,14,0,'#5c4c80');vulO(I,18,14,0);I.arco(12,15,8,10,-2.9,-.3,OCO_[2]);furoO(I,12,6,3.4)},
+ oc5b:I=>{I.fundo(FOV);furoO(I,4,18,1.6,0);furoO(I,9,14,2.6,0);furoO(I,16,8,4.4)},
+ oc5c:I=>{I.fundo(FOV);for(const [x,y] of [[3,4],[21,4],[12,21]]){furoO(I,x,y,1.8,0);I.l(x,y,12+(x-12)*.45,12+(y-12)*.45,OCO_[2])}furoO(I,12,11,4.8)},
+ // Malha
+ oc6a:I=>{I.fundo(['#1c2140','#141730','#0d0f22','#080a16']);redeO(I,0);I.cam(KOC,()=>I.m(8,7,['.aaa...','.aaa...','.aaaa..','.aaaaa.','.bbbbbb'],{a:'#8a6848',b:'#4e3826'}));for(const x of [8,11,14])I.p(x,13,'#ff5a4a');I.l(4,13,20,13,'#ffffff')},
+ oc6b:I=>{I.fundo(['#1c2140','#141730','#0d0f22','#080a16']);redeO(I,13,12,10);vulO(I,10,12);seta(I,1,6,.9,.5);seta(I,22,6,-.9,.5)},
+ oc6c:I=>{I.fundo(['#1c2140','#141730','#0d0f22','#080a16']);redeO(I,0);for(const o of [0,6]){I.l(2+o,21,15+o,2,'#ffffff');I.l(3+o,21,16+o,2,'#c4d6f0')}},
+ // Erupção Gama
+ oc7a:I=>{I.fundo(['#0c1420','#142434','#1c3444']);abertoO(I,7,14,8,7);for(const [x,y0,y1] of [[7,5,11],[11,1,11],[15,5,11]]){I.r(x,y0,2,y1-y0,'#6cc49a');I.l(x,y0+1,x,y1,'#ffffff')}I.bola(12,13,2.8,2.8,['#c4f0c0']);I.bola(12,13,1.6,1.6,['#ffffff'])},
+ oc7b:I=>{I.fundo(['#0c1420','#142434','#1c3444']);vulO(I,9,9,0,'#2c6c74');for(const [x,y,k] of [[7,6,0],[11,3,1],[15,6,0],[5,12,1],[18,12,1],[9,1,1],[14,0,0]]){I.r(x,y,2,3,k?'#6cc49a':'#c4f0c0');I.p(x,y,'#ffffff')}},
+ oc7c:I=>{I.fundo(['#1a0a14','#2c1020','#40182a']);for(let i=0;i<20;i++){const h=1.6+i*.52;for(const [k,q] of [[1,'#a01c30'],[.78,'#f0503c'],[.52,'#ffb48c'],[.3,'#ffffff']])I.r(4+i,Math.round(12-h*k),1,Math.max(1,Math.round(h*k*2)),q)}I.bola(4,12,2.6,2.6,['#ffffff']);for(const [x,y] of [[8,3],[13,1],[9,20],[15,22]])I.p(x,y,'#ffb48c')},
+ // Matéria Escura
+ oc8a:I=>{I.fundo(FOV);vulO(I,3,9,0,'#08060f');vulO(I,17,9);for(let i=0;i<9;i++)I.bola(8+i,12+Math.sin(i)*1.4,1.6,1.6,[i%3?'#08060f':'#7a5cc0']);seta(I,8,20,1.4,0)},
+ oc8b:I=>{I.fundo(FOV);I.cam('#7a5cc0',()=>I.m(8,7,['.aa..aa..','aaaaaaaa.','aaaaaaaaa','aaaaaaaaa','.aaaaaaa.','..aaaaa..','...aaa...','....a....'],{a:'#08060f'}));for(const [x,y] of [[10,9],[14,11],[12,13]])I.p(x,y,'#ffffff');I.l(4,20,20,4,'#c8303a')},
+ oc8c:I=>{I.fundo(FOV);abertoO(I,5,9,4,7);for(let i=0;i<14;i++){const h=2+i*.28;I.r(10+i,Math.round(12.5-h-1),1,Math.round(h*2+2),'#a890d0');I.r(10+i,Math.round(12.5-h),1,Math.round(h*2),'#08060f')}for(const [x,y] of [[13,12],[17,10],[20,14],[22,11]])I.p(x,y,'#ffffff')},
+ // Última Estrela
+ oc9a:I=>{I.fundo(['#3a1c24','#241428','#14102a','#080816']);for(const [r,c] of [[10.4,'#7a3024'],[8,'#d88a40'],[5.4,'#5a78c8']])elipO(I,12,12,r,r,c,7);I.brilho(12,12,'#ffffff','#cfe2ff');for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]])I.l(12+a,12+b,12+a*5,12+b*5,'#cfe2ff');I.bola(12,12,1.6,1.6,['#ffffff'])}});
 
 iconeHab.item=(()=>{// ---------- ícones da cidade: recursos, poções e armas, com o mesmo pincel das habilidades do jogo ----------
 const LU=['#ffffff','#dfe8ff','#9fb0e0','#56659c'],PEL=['#e4e0ea','#a8a4b4','#6a667a','#3a3648'],SED=['#ffffff','#f0e4e0','#c8b0b8','#806878'],COU=['#b8d08a','#7a9a5a','#4a6a44','#2a4030'],FAN=['#e4c698','#b88a58','#7a5030','#432a1c'],VEU=['#a8c0c8','#6a8494','#3e5466','#222e40'],CERA=['#fffbe8','#f0e0b0','#c8a868','#86663a'];
@@ -4278,8 +4278,8 @@ function passoJogo(ag){let dt=Math.max(0,Math.min(.05,(ag-ant)/1000));ant=ag;con
  if(TRANS){TRANS.t+=real;if(TRANS.t>=.25&&!TRANS.ok){TRANS.ok=1;entraSala(TRANS.id,TRANS.lado)}if(TRANS.t>=.5)TRANS=null}
  else if(PST.fase==='suga'){tempo+=dt;TEMPO=tempo;portalTick(dt);for(const e of EF){e.t+=dt;if(e.up)e.up(e,dt)}EF=EF.filter(e=>e.t<e.dur)}
  else if(CINE&&!PAUSA)cineTick(real);
- else if(!PAUSA){if(PARADA>0){PARADA-=dt;dt*=.12}tempo+=dt;TEMPO=tempo;if(PARADO>0)PARADO-=real;
-  for(let i=AGENDA.length-1;i>=0;i--){const a=AGENDA[i];if(!a)continue;a.t-=dt;if(a.t<=0){AGENDA.splice(i,1);a.fn()}}
+ else if(!PAUSA){if(PARADA>0){PARADA-=dt;dt*=.12}tempo+=dt;TEMPO=tempo;if(PARADO>0)PARADO-=real;const dm=dt*mundoLento(); // com a Lonjura aberta, golpe e projétil de inimigo quase param; os do herói não
+  for(let i=AGENDA.length-1;i>=0;i--){const a=AGENDA[i];if(!a)continue;a.t-=a.meu?dt:dm;if(a.t<=0){AGENDA.splice(i,1);a.fn()}}
   for(const c in CD)for(let i=0;i<CD[c].length;i++)CD[c][i]=Math.max(0,CD[c][i]-real*(c===HE.cl?armaRec():1));
   ltTick(dt);pocTick(real);armaTick(real);classeTick(dt);atualizaHeroi(dt);passivaTick(dt);if(SALA&&SALA.out)OUTN.tick(dt);if(SALA&&SALA.vela)OUTN.velaTick(dt);if(SALA)colisoes();checaPortas();
   if(COOP.on)coopTick(real);
@@ -4287,7 +4287,7 @@ function passoJogo(ag){let dt=Math.max(0,Math.min(.05,(ag-ant)/1000));ant=ag;con
   else if(PARADO<=0){const di=COOP.on?real:dt;for(const e of IN)atualizaInimigo(e,di);separa();atualizaArmad(dt)}
   for(const a of AL)atualizaAliado(a,PARADO>0?0:dt);AL=AL.filter(a=>!a.fim);
   for(const p of PJ)atualizaProj(p,dt);PJ=PJ.filter(p=>!p.acabou);
-  for(const e of EF){e.t+=dt;if(e.up)e.up(e,dt)}EF=EF.filter(e=>e.t<e.dur);copiaPasso(dt);
+  for(const e of EF){const d=e.meu?dt:dm;e.t+=d;if(e.up)e.up(e,d)}EF=EF.filter(e=>e.t<e.dur);copiaPasso(dt);
   for(const p of PT){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.vz-=p.g*dt;if(p.g>0&&p.z<0){p.z=0;p.vz*=-.3;p.vx*=.6;p.vy*=.6}}PT=PT.filter(p=>p.t<p.d);const lim=LEVE?220:900;if(PT.length>lim)PT.splice(0,PT.length-lim);
   for(const n of NUM)n.t+=real;NUM=NUM.filter(n=>n.t<1);for(const r of RASTRO)r.t+=real;RASTRO=RASTRO.filter(r=>r.t<.3);for(const s of ESC)s.t-=real;ESC=ESC.filter(s=>s.t>0);
   IN=IN.filter(e=>!(e.morto&&e.tm>.7));salaTick(real);portalTick(real);
@@ -4435,7 +4435,7 @@ $('bNovo').addEventListener('click',()=>{liga();if(temJornada())return abreAvent
 $('bVolta').addEventListener('click',()=>COOP.sala?coopLobby():temJornada()?abreAventura(ultimaClasse()):mostraMenu());
 
 setTimeout(mostraMenu,0);requestAnimationFrame(loop);
-window.__F={get OUTN(){return OUTN},zeraHeroi,vesteProgresso:p=>vesteProgresso(p),sobeTier:t=>sobeTier(t),NIV,semTela(cl){SEM_DESENHO=1;PREPARADAS[cl]=1;for(const id in SALAS)SALAS[id].chao=SALAS[id].chao||SALAS.a6.chao},get tempo(){return tempo},CARTAS,pegas,sorteiaOferta,cartasDaSala,HAB,limpaCD:()=>{HE.peso=0;for(const c in CD)CD[c].fill(0)},fazCarta,CL,heroi,PAS,AL:()=>AL,feriHeroi,HE,SALAS,MOD,PST,ARMAD:()=>ARMAD,novoJogo:(cl,mp,p=null)=>novoJogo(cl,mp,p),usa,ataque,abreCartas,pegaCarta,ganhaXp,MAPAS,JOR:()=>JOR,nivelDe:cl=>nivelDe(cl),guardaJornada,guardaMapa:(cl,mp)=>somaProgresso(cl,{xp:0,tier:1,venc:{[mp]:1}}),venceMapa,trocaClasse,abreAventura,semJornada:()=>{SEM_JOR=1},get nova(){return NOVA},IN:()=>IN,sala:()=>SALA,vai,entraSala,ress:()=>RESS,poeRess:v=>{RESS=v},caiu,ressuscita,limpa,dano,vivos,COOP,Rede,get LT(){return LT},cura,ferida:()=>clx('ferida')?clx('ferida')():0,parado:()=>PARADO,novoInimigo,get cine(){return CINE},passo:ms=>passoJogo(ant+ms),get OUTN(){return OUTN},abrePassagem,posturaDe:e=>posturaDe(e),atualizaInimigo,vivosT,mata,EF:()=>EF,get lobao(){return LOBAO},get chefeFx(){return CH_FX}};
+window.__F={get OUTN(){return OUTN},zeraHeroi,vesteProgresso:p=>vesteProgresso(p),sobeTier:t=>sobeTier(t),NIV,semTela(cl){SEM_DESENHO=1;PREPARADAS[cl]=1;for(const id in SALAS)SALAS[id].chao=SALAS[id].chao||SALAS.a6.chao},get tempo(){return tempo},CARTAS,pegas,sorteiaOferta,cartasDaSala,HAB,limpaCD:()=>{HE.peso=0;for(const c in CD)CD[c].fill(0)},fazCarta,CL,heroi,PAS,AL:()=>AL,feriHeroi:(v,s)=>feriHeroi(v,s),HE,SALAS,MOD,PST,ARMAD:()=>ARMAD,novoJogo:(cl,mp,p=null)=>novoJogo(cl,mp,p),usa,ataque,abreCartas,pegaCarta,ganhaXp,MAPAS,JOR:()=>JOR,nivelDe:cl=>nivelDe(cl),guardaJornada,guardaMapa:(cl,mp)=>somaProgresso(cl,{xp:0,tier:1,venc:{[mp]:1}}),venceMapa,trocaClasse,abreAventura,semJornada:()=>{SEM_JOR=1},get nova(){return NOVA},IN:()=>IN,sala:()=>SALA,vai,entraSala,ress:()=>RESS,poeRess:v=>{RESS=v},caiu,ressuscita,limpa,dano,vivos,COOP,Rede,get LT(){return LT},cura,ferida:()=>clx('ferida')?clx('ferida')():0,parado:()=>PARADO,novoInimigo,get cine(){return CINE},passo:ms=>passoJogo(ant+ms),get OUTN(){return OUTN},abrePassagem,posturaDe:e=>posturaDe(e),atualizaInimigo,vivosT,mata,EF:()=>EF,get lobao(){return LOBAO},get chefeFx(){return CH_FX}};
 
 // desenho dos lobos grandes: preenchido em _lobo_arte.js, que usa o escultor
 let LOBAO=null;
@@ -5139,7 +5139,7 @@ const COPIA_HAB={barbaro:[[3,'linha',12,190],[5,'alvo',42,150],[2,'linha',14,150
  mago:[[0,'alvo',34,190],[1,'linha',10,190],[3,'alvo',50,150]],necromante:[[0,'linha',12,210],[7,'volta',62,46],[4,'alvo',46,150]],ladino:[[1,'linha',14,170],[8,'volta',64,46],[0,'linha',14,64]],druida:[[0,'linha',14,170],[5,'linha',28,170],[8,'alvo',62,150]],
  monge:[[1,'linha',16,150],[4,'volta',44,38],[6,'linha',24,180]],bardo:[[0,'linha',16,180],[2,'volta',66,56],[6,'alvo',24,170]],engenhoqueiro:[[2,'alvo',40,150],[5,'linha',26,64],[0,'linha',18,40]],alquimista:[[0,'alvo',26,160],[1,'alvo',34,160],[3,'alvo',42,160]],
  sentinela:[[3,'linha',16,130],[6,'alvo',76,120],[0,'linha',20,40]],dragao:[[4,'linha',16,150],[6,'alvo',60,150],[5,'linha',28,72]],cronomante:[[0,'linha',10,170],[6,'volta',76,46],[8,'alvo',54,150]],duelista:[[4,'linha',14,150],[6,'linha',22,190],[8,'alvo',76,150]],
- estoico:[[2,'linha',16,170],[4,'linha',30,90],[8,'alvo',34,150]],arconte:[[1,'linha',12,200],[2,'linha',16,150],[7,'alvo',36,80]],vampiro:[[1,'linha',18,140],[4,'linha',12,200],[7,'alvo',44,150]],samurai:[[0,'volta',56,42],[4,'linha',30,170],[7,'alvo',50,150]],ocultista:[[0,'alvo',34,170],[2,'volta',78,50],[3,'alvo',52,150]]};
+ estoico:[[2,'linha',16,170],[4,'linha',30,90],[8,'alvo',34,150]],arconte:[[1,'linha',12,200],[2,'linha',16,150],[7,'alvo',36,80]],vampiro:[[1,'linha',18,140],[4,'linha',12,200],[7,'alvo',44,150]],samurai:[[0,'volta',56,42],[4,'linha',30,170],[7,'alvo',50,150]],ocultista:[[1,'alvo',56,170],[2,'alvo',60,170],[6,'alvo',70,150]]};
 const MUNDOS=new Map();let COPIA_S=null;
 const copiaZera=()=>{MUNDOS.clear();COPIA_S=SALA};
 function copiaMundo(m){if(COPIA_S!==SALA)copiaZera();let W=MUNDOS.get(m);if(W&&W.k===m.k)return W;const [cl,tier]=copiaDe(m.k);
@@ -10444,16 +10444,16 @@ const HAB_NOVAS={
   {n:'Dança da Cerejeira',d:'Cinco passos em volta do bando desenham uma flor. As pétalas sobem, param e caem cortando todos dentro dela.',cd:11,c:35},
   {n:'Dança do Bambu',d:'Um bambuzal nasce em volta do bando e fecha a saída. Com um corte, ele cai em cima de quem ficou preso.',cd:12,c:38},
   {n:'Dança da Montanha',d:'Salta e finca a espada no chão. A terra sobe em volta, empurra quem está perto e segue ferindo por 2 segundos.',cd:14,c:45},
-  {n:'Excalibur',d:'Habilidade final: ergue a espada, que vira uma lâmina de luz até o alto da tela. Ela desce de uma vez, parte o campo, e a fenda explode.',cd:35,c:85}], ocultista:[{n:'Sol Negro',d:'Um sol negro nasce na palma, voa, gruda no inimigo e o arrasta na sua direção. No fim ele estoura.',cd:5,c:18},
-  {n:'Órbita',d:'Um sol negro no alto tira o bando do chão. Eles giram como luas, batem uns nos outros e são arremessados para fora.',cd:9,c:26},
-  {n:'Sol Branco',d:'Aperta a luz entre as mãos e joga tudo para longe. Quem bate em árvore, na beirada ou em outro inimigo se fere de novo.',cd:7,c:20},
-  {n:'Peso do Mundo',d:'O chão afunda em três degraus. A cada um, o bando se dobra mais e anda menos.',cd:11,c:30},
-  {n:'Lonjura',d:'Por 4 segundos o chão em volta estica: quem corre não chega, e chefe chega bem devagar. Usar outra habilidade ou sair do círculo desfaz. No fim, a distância volta e joga todos longe.',cd:14,c:30},
-  {n:'Queda Livre',d:'Um buraco negro abre no fundo e o campo vira ladeira. Pedras saem do chão e acertam os inimigos, que caem de lado e são esmagados juntos.',cd:12,c:34},
-  {n:'Céu Invertido',d:'O bando em volta cai para cima, fica preso no alto e despenca. Chefe não sobe, mas sente o peso o tempo todo.',cd:13,c:32},
-  {n:'Sol e Lua',d:'Um inimigo recebe o sol, outro recebe a lua. Os dois se arrastam, levam quem estiver no meio e explodem ao se tocar. Com um inimigo só, a lua fica no chão ao lado dele.',cd:14,c:38},
-  {n:'Devolver o Peso',d:'Arranca de volta as contas de Peso de todos na tela. Elas ferem ao sair e curam você ao chegar.',cd:10,c:15},
-  {n:'Eclipse',d:'Habilidade final: o sol negro e o sol branco viram um só. O eclipse atravessa o campo, arrasta quem estiver perto e deixa um rasgo no chão.',cd:38,c:80}],
+  {n:'Excalibur',d:'Habilidade final: ergue a espada, que vira uma lâmina de luz até o alto da tela. Ela desce de uma vez, parte o campo, e a fenda explode.',cd:35,c:85}], ocultista:[{n:'Órbita',d:'Um sol negro no alto tira o bando do chão. Eles giram como luas, batem uns nos outros, enchem de Peso e são arremessados para fora.',cd:9,c:26},
+  {n:'Sol e Lua',d:'Um inimigo recebe o sol, outro recebe a lua. Os dois se arrastam, levam quem estiver no meio e explodem ao se tocar, com a força do Peso dos dois. Com um inimigo só, a lua fica no chão ao lado dele.',cd:14,c:38},
+  {n:'Aperto',d:'Tira o chão dos inimigos: eles flutuam parados, sem poder fazer nada, e logo depois são espremidos por todos os lados. Gasta o Peso de cada um para apertar mais forte. Chefe não flutua, mas anda devagar e sente o aperto.',cd:8,c:24},
+  {n:'Lonjura',d:'Por 4 segundos a distância estica, os inimigos andam pela metade, e os projéteis deles quase param no ar. Quem entra no círculo fica mais lento ainda e ganha Peso. Usar outra habilidade ou sair do círculo desfaz. No fim, joga todos longe.',cd:14,c:30},
+  {n:'Anel',d:'Seis pedras giram em volta dele por 9 segundos. Cada uma segura um golpe e quebra; golpe pesado quebra duas. Usar de novo atira as que sobraram.',cd:14,c:28},
+  {n:'Fome Negra',d:'Joga três buracos negros pequenos, que grudam nos inimigos. Eles mordem sem parar, enchem de Peso e puxam quem estiver por perto. No fim, estouram. Com um inimigo só, os três grudam nele.',cd:11,c:28},
+  {n:'Malha',d:'Cortes finos cruzam o lugar um atrás do outro e formam a rede do espaço, que afunda onde há Peso. No fim ela estica e corta todos de uma vez.',cd:12,c:34},
+  {n:'Erupção Gama',d:'O livro acende por dentro, junta a luz de uma estrela morta e dispara um jato que atravessa o mapa. Fere tudo no caminho, empurra e gasta o Peso de quem acertar.',cd:16,c:38},
+  {n:'Matéria Escura',d:'O livro abre e solta fios de matéria escura, que cobrem até cinco inimigos por 5 segundos. Coberto, ele anda devagar e sofre mais com todo golpe. No fim a matéria rasga, gasta o Peso e devolve parte do que ele sofreu.',cd:14,c:32},
+  {n:'Última Estrela',d:'Habilidade final: ergue uma estrela que bebe a luz do mapa, incha e se fecha num ponto. Cada golpe dado nessa hora a deixa mais forte. Ela explode no mapa inteiro e gasta as contas de todos.',cd:38,c:80}],
 };
 
 // ---------- as 19 classes: dados no arquivo principal, combate das novas sob demanda ----------
@@ -10468,7 +10468,7 @@ Object.assign(DESC,{monge:'Punhos rápidos e combos. O chi enche a cada acerto e
  estoico:'Tanque de vida altíssima e sem armadura: adia o dano, apaga a dor no whisky ou devolve em pancadas, e recupera um pouco de vida quando faz isso.',arconte:'Marca os culpados com luz e faz cair colunas do céu. Só cura quando pune.',
  vampiro:'Cada golpe rouba sangue. Vira nuvem de morcegos e, no auge, um Ghoul brutal.',
  samurai:'Luta com a espada guardada: quanto mais espera, mais forte sai o corte. Suas danças chamam a lua, a maré e as cerejeiras.',
- ocultista:'Luta de longe e manda na gravidade: puxa, ergue e esmaga o bando. O livro na mão é só o que segura tudo isso.'});
+ ocultista:'Luta de longe e mexe nas leis do mundo: gravidade, espaço, luz e matéria. O livro na mão guarda o que ninguém deveria abrir.'});
 Object.assign(EVO,{monge:['Monge','Punho de Ferro','Mestre do Vento'],bardo:['Bardo','Menestrel','Maestro das Tempestades'],engenhoqueiro:['Engenhoqueiro','Mecânico-Chefe','Mestre das Máquinas'],
  alquimista:['Alquimista','Transmutador','Sábio da Pedra Filosofal'],sentinela:['Sentinela','Guardião Rúnico','Colosso de Cristal'],dragao:['Lanceiro','Cavaleiro Dragão','Senhor dos Dragões'],
  cronomante:['Cronomante','Guardião das Horas','Senhor do Tempo'],samurai:['Ronin','Samurai','Xogum'],ocultista:['Ocultista','Arauto do Abismo','Senhor do Eclipse'],duelista:['Duelista','Mestre Esgrimista','Lâmina Celeste'],estoico:['Andarilho','Casca-Grossa','Estoico'],
@@ -10487,7 +10487,7 @@ Object.assign(PASSIVAS,{monge:['Combo Sem Fim','Cada golpe seguido sem levar dan
  arconte:['Sentença','Cada golpe marca Culpa. Na 5ª marca, uma coluna de luz cai sobre o inimigo e cura você. Depois dela, ele fica 3 segundos sem receber Culpa.'],
  vampiro:['Sede de Sangue','Todo golpe rouba vida. Com a vida cheia, o sangue enche a Sede; cheia, a próxima habilidade sai de graça e mais forte.'],
  samurai:['Fio Guardado','Cada segundo com a espada na bainha guarda uma carga, até três. O próximo corte gasta todas: 40% mais dano por carga.'],
- ocultista:['Peso','Cada golpe ou habilidade põe uma conta negra em cima do inimigo, até cinco. Quanto mais contas, mais devagar ele anda e mais longe ele voa. Devolver o Peso arranca todas.']});
+ ocultista:['Marca Dupla','O primeiro golpe comum marca o inimigo com o sol, e o segundo com a lua. As duas marcas se atraem e explodem. Cada golpe ou habilidade também põe Peso, a conta negra em cima do inimigo, até cinco: ele fica mais lento e voa mais longe. Algumas habilidades gastam o Peso para bater mais forte.']});
 Object.assign(LEAD,{monge:'flauta',bardo:'violao',engenhoqueiro:'glock',alquimista:'clarinete',sentinela:'trompa',dragao:'metais',cronomante:'celesta',duelista:'trompete',estoico:'violao',arconte:'cordas',vampiro:'oboe',samurai:'flauta',ocultista:'celesta'});
 
 // ganchos que as classes novas preenchem: ataque, feri, aposFeri, mult, crit, acerto, abate, tick, desenho, desenhaForma, reset, usou, regen
@@ -11565,7 +11565,7 @@ cartasEvo('vampiro','va',{0:'garra3',1:'revoada'},[
  [['Lua de Sangue','A lua desce e explode sobre o campo.']]]);
 // Samurai
 cartasEvo('samurai','sm',{},[[["Meia-volta", "O terceiro corte empurra e deixa o bando tonto por um instante."], ["Rastro de Lua", "A lua vermelha deixa um arco no chão, que fere quem pisar."], ["Duas Luas", "O terceiro corte abre uma segunda lua, para trás."]], [["Barreira Fechada", "Dentro do círculo, os golpes que chegam até ele ferem só a metade."], ["Respirar Fundo", "Cada resposta certa recupera um pouco de vida."], ["Última Resposta", "Ao terminar, todos os inimigos que ele cortou levam mais um golpe."]], [["Mais um Dia", "Cada inimigo derrubado aumenta o tempo do juramento."], ["Pés Leves", "Enquanto o juramento dura, esquivar volta mais rápido."], ["Palavra Final", "No último segundo, um corte final sai sozinho, em cruz."]], [["Sem o Peso", "Sem a armadura, ele corre mais."], ["Volta Cortante", "As placas cortam também na volta."], ["Casca Viva", "A armadura revida: cada golpe que leva, ela devolve."]], [["Boca do Mar", "A onda engole quem alcança: ninguém lá dentro consegue bater, e todos saem tontos."], ["Ressaca", "Depois de quebrar, a água volta e puxa os inimigos para perto dele."], ["Três Marés", "Saem mais duas ondas menores, uma para cada lado."]], [["Pisar na Sombra", "Quem está em cima da sombra anda devagar."], ["Sombra Esquecida", "Esquivar durante o poente deixa outra sombra no lugar, que repete um corte."], ["A Noite Inteira", "A sombra gigante fica de pé e corta três vezes."]], [["Passo Intocável", "Durante a dança, nenhum golpe o acerta."], ["Tapete de Pétalas", "As pétalas caídas ficam no chão e ferem por três segundos."], ["Segunda Florada", "A flor abre uma segunda vez, maior."]], [["Broto Afiado", "Os bambus nascem ferindo."], ["Tocos", "Os tocos cortados ficam no chão e atrasam quem passa."], ["Bambuzal Teimoso", "O bambuzal nasce de novo no mesmo lugar e cai outra vez."]], [["No Alto da Serra", "Enquanto está em cima da espada, ele leva menos dano."], ["Encosta Abaixo", "A coroa puxa os inimigos de volta no fim."], ["Quatro Ventos", "A espada racha o chão em quatro direções."]], [["Eco da Lenda", "Depois do corte, a fenda explode uma segunda vez, de ponta a ponta."]]]);
-cartasEvo('ocultista','oc',{},[[["Boca Faminta", "O sol negro puxa também quem estiver por perto e fere todos."], ["Fome que Salta", "Se o inimigo cair antes do fim, o sol negro pula para outro."], ["Três Bocas", "No fim ele se parte em três sóis menores, que caçam quem estiver perto."]], [["Volta Rápida", "O bando gira mais rápido e se bate mais vezes."], ["Chão em Órbita", "Pedras do chão também giram, ferem em volta e são arremessadas no fim."], ["Soltar na Hora", "Dura mais. Tocar de novo solta o bando, e quanto mais tempo girou, mais forte é a queda."]], [["Lançado Longe", "Todos voam mais longe, e quem tem Peso voa ainda mais."], ["Parede Dura", "Quem bate em alguma coisa fica tonto."], ["Segundo Sol", "Um segundo empurrão, maior, sai logo depois."]], [["Terra Larga", "O chão que afunda fica maior."], ["Braço Pesado", "Quem está no centro não consegue atacar."], ["Quarto Degrau", "O chão desce mais uma vez e se quebra, com o golpe mais forte de todos."]], [["Longe da Dor", "Recupera um pouco de vida enquanto a distância dura."], ["Mão Livre", "Dá para usar outras habilidades sem desfazer."], ["Passo Pesado", "No fim, cada inimigo sai com mais duas contas de Peso."]], [["Pedra na Testa", "Quem leva a pedrada fica tonto."], ["Ladeira Abaixo", "Quem tem Peso cai mais rápido e se fere mais na esmagada."], ["Chuva de Volta", "Depois da esmagada, as pedras voltam e chovem em cima dos inimigos por perto."]], [["Mais Tempo no Alto", "O bando fica preso no alto por mais tempo."], ["Cratera", "A queda abre um buraco que fere em volta e segue ferindo quem ficar nele."], ["Cair Duas Vezes", "Quem tem cinco contas de Peso ou mais sobe e cai de novo."]], [["Puxão Forte", "O par puxa também quem estiver em volta."], ["Chão em Brasa", "O chão da explosão queima por 4 segundos."], ["Novo Par", "Logo depois, um segundo par nasce, com metade da força."]], [["De Joelhos", "Quem tinha cinco contas ou mais cai de joelhos."], ["Sobra Protege", "A cura que sobra vira um escudo."], ["Uma Volta a Mais", "As contas giram em volta de você e ferem quem chega perto, antes de curar."]], [["Mão que Chama", "No fim do campo, o eclipse volta para a sua mão e fere de novo."]]]);
+cartasEvo('ocultista','oc',{},[[["Volta Rápida", "O bando gira mais rápido e se bate mais vezes."], ["Chão em Órbita", "Pedras do chão também giram, ferem em volta e são arremessadas no fim."], ["Soltar na Hora", "Dura mais. Tocar de novo solta o bando, e quanto mais tempo girou, mais forte é a queda."]], [["Puxão Forte", "O par puxa também quem estiver em volta."], ["Chão em Brasa", "O chão da explosão queima por 4 segundos."], ["Novo Par", "Logo depois, um segundo par nasce, com metade da força."]], [["Deriva", "Enquanto flutuam, os inimigos vão se juntando no meio."], ["Casca Rachada", "Quem é espremido estoura e fere quem está em volta."], ["Até o Chão", "Depois do aperto, cada um sobe e é atirado contra o chão."]], [["Longe da Dor", "Recupera um pouco de vida enquanto a distância dura."], ["Mão Livre", "Dá para usar outras habilidades sem desfazer."], ["Passo Pesado", "No fim, cada inimigo sai com mais duas contas de Peso."]], [["Troco", "A pedra que quebra fere e empurra quem bateu."], ["Pedra Nova", "A cada quatro golpes comuns, uma pedra volta para o anel."], ["Dois Anéis", "Um segundo anel gira por fora, ao contrário, e fere quem encosta."]], [["Passa Adiante", "Se o inimigo cair, o buraco negro pula para outro."], ["Boca Maior", "Cada mordida faz o buraco crescer. Ele morde mais forte e puxa de mais longe."], ["Um Só", "No fim, os três se juntam num buraco grande, que puxa todos e explode."]], [["Fios Tensos", "A rede fica no chão por mais 3 segundos, e quem anda em cima dela se corta."], ["Poço", "O inimigo com mais Peso afunda a malha e puxa os outros. No corte final, quem está no fundo sofre 40% a mais."], ["Segundo Rasgo", "A rede fica maior. Depois do corte, ela se refaz maior ainda e corta tudo outra vez."]], [["Luz Rápida", "O livro acende na metade do tempo, e o jato dura mais."], ["Queimadura de Luz", "Quem é atingido queima por 3 segundos e fere quem está perto."], ["Luz Sem Freio", "O jato perde o controle: fica vermelho, abre em leque e toma quase tudo à frente, com mais dano."]], [["Alastrar", "Quem encosta em um inimigo coberto também é coberto."], ["Sem Luz", "Inimigo coberto fere você 30% menos."], ["De Volta ao Livro", "No fim, a matéria volta para o livro, corta o caminho e sai numa rajada só."]], [["Coração da Estrela", "O ponto de luz que sobra explode de novo pouco depois."]]]);
 
 // ---------- celular (no computador o jogo usa teclado e mouse): em paisagem; analógico flutuante, botões à direita, tela sempre acesa ----------
 const CEL=matchMedia('(pointer:coarse)').matches||/[?&]cel\b/.test(location.search);
@@ -11706,7 +11706,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='31c351ea';
+const VERSAO_COOP='6521458f';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
@@ -13793,14 +13793,24 @@ EVOC.samurai={passiva:['Fio mais rápido','A espada carrega em menos tempo: uma 
  marca(){},
  ico:()=>guarda('icoAugeSm',()=>{const c=mk(24,24),k=c.getContext('2d'),P=['#1c0a14','#3a1628','#6a2c44','#a04c68'];for(let y=0;y<24;y++)for(let x=0;x<24;x++){const i=x-11.5,j=y-11.5,d=Math.hypot(i,j),b=BAY[y&3][x&3]/16-.5;let q=P[clamp(Math.round(3.1-d/4.6+b),0,3)];const a=Math.atan2(j,i)+7.854,pe=Math.abs(((a/1.2566)%1)-.5)*2,r=10-pe*pe*3.4;if(d<r+1)q=OUT;if(d<r)q=d<2?'#ffe27a':d<3?'#a85068':pe>.86?'#d88a9c':i+j<-3+b*4?'#fff0f2':i+j<5?'#f0c0c8':'#d88a9c';const u=(i+j)*.7071,v=(i-j)*.7071;if(Math.abs(u+v*v*.012)<2&&Math.abs(v)<13){q=OUT;if(Math.abs(u+v*v*.012)<1)q=v>-5?(u<0?'#ffffff':'#a8c0d0'):v>-7?'#d8b04a':(Math.floor(v)%2?'#c43a40':'#2a1420')}px(k,x,y,q)}return c}).toDataURL()};
 
+// Lonjura: os inimigos andam pela metade, e o que eles lançam anda a menos de um quarto. Fora de cena e fora das mecânicas de chefe, que têm relógio próprio
+const mundoLento=()=>{const c=HE.cl==='ocultista'&&!CINE&&CLX.ocultista;return c&&c.estado.lon&&!IN.some(e=>!e.morto&&e.chefe&&e.inv>0)?.22:1};
 // ---------- Ocultista: o livro na mão, o efeito do Peso nos inimigos, os dois dons e o Auge do Céu sem Chão ----------
 {const ca=classeAtras,cf=classeFrente;classeAtras=function(){ca();OCA.mao(true)};classeFrente=function(){OCA.mao(false);cf()};
+ // quem está sem luz (Matéria Escura) bate mais fraco em qualquer herói
+ const fh=feriHeroi;feriHeroi=function(v,src){return fh(src&&src.st&&src.st.somb>0&&v>0?Math.max(1,v*.7):v,src)};
  // quem carrega contas anda mais devagar
- const at=atualizaInimigo;atualizaInimigo=function(e,dt){const n=e.oc?OCA.peso(e):0;if(!n)return at(e,dt);const v=e.vel,w=e.vel=v*Math.max(.35,1-n*(e.chefe?.027:.08));try{return at(e,dt)}finally{if(e.vel===w)e.vel=v}};
+ const at=atualizaInimigo;atualizaInimigo=function(e,dt){if(e.st&&e.st.lonj>0)dt*=.5;const n=e.oc?OCA.peso(e):0;if(!n)return at(e,dt);const v=e.vel,w=e.vel=v*Math.max(.35,1-n*(e.chefe?.027:.08));try{return at(e,dt)}finally{if(e.vel===w)e.vel=v}};
  // inimigo no ar: a sombra fica no chão, e o corpo gira sem levar a barra de vida junto
  let noAr=0;const so=sombra,si=sobreInimigo,di=desenhaInimigo;
  sombra=function(...a){if(!noAr)so(...a)};sobreInimigo=function(e,x,y,top){if(noAr)noAr=[x,y,top];else{si(e,x,y,top);const n=e.oc&&!e.morto?OCA.peso(e):0;if(n)OCA.contas(x,(e.chefe?chAlto(e):top)-9,n)}};
- desenhaInimigo=function(e){const g=e.gv;if(!g||g.ate<tempo||e.morto||e.oculto)return di(e);const x=Math.round(e.x),y=Math.round(e.y),h=(e.alt?e.alt*.45:9*(e.esc||1));so(G,x,y,14*(e.esc||1),g.z);noAr=1;G.save();G.translate(x,y-Math.round(g.z));if(g.rot){G.translate(0,-h);G.rotate(g.rot);G.translate(0,h)}G.scale(g.sx,g.sy);G.translate(-x,-y);let t=0;try{di(e);t=noAr}finally{noAr=0;G.restore();G.globalAlpha=1}if(t.length)sobreInimigo(e,t[0],t[1]-Math.round(g.z),t[2]-Math.round(g.z))}}
+ // Matéria Escura: o corpo vira um recorte do céu, com borda roxa e estrelas paradas dentro. Repinta dez vezes por segundo, não a cada quadro
+ const MT=new WeakMap(),cobertos=e=>{let m=MT.get(e);if(!m){m={a:mk(72,72),b:mk(72,72),t:-9};MT.set(e,m)}const x=Math.round(e.x),y=Math.round(e.y);if(tempo-m.t>.1||tempo<m.t){m.t=tempo;const g=m.a.getContext('2d'),h=m.b.getContext('2d'),v=G,an=noAr,f=e.flash;g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,72,72);g.setTransform(1,0,0,1,36-x,54-y);G=g;noAr=1;e.flash=0;try{di(e);m.s=noAr}finally{G=v;noAr=an;e.flash=f}g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;for(const [k,c] of [[h,'#7a5cc0'],[g,'#08060f']]){if(k===h){k.globalCompositeOperation='source-over';k.clearRect(0,0,72,72);k.drawImage(m.a,0,0)}k.globalCompositeOperation='source-in';k.fillStyle=c;k.fillRect(0,0,72,72);k.globalCompositeOperation='source-over'}g.globalCompositeOperation='source-atop';for(let i=0;i<46;i++)R(g,hsh(i,1,681)*72|0,hsh(i,2,681)*72|0,1,1,i%5?i%3?'#a890d0':'#5c4490':'#ffffff');for(let i=0;i<4;i++){const X=hsh(i,3,681)*60+6|0,Y=hsh(i,4,681)*40+18|0;R(g,X-1,Y,3,1,'#fff0c0');R(g,X,Y-1,1,3,'#fff0c0')}}
+  if(!noAr)so(G,x,y,14*(e.esc||1),0);for(const [a,b] of [[-1,0],[1,0],[0,-1],[0,1]])G.drawImage(m.b,x-36+a,y-54+b);G.drawImage(m.a,x-36,y-54);if(m.s&&m.s.length){if(noAr)noAr=[x,y,m.s[2]+0];else sobreInimigo(e,x,y,m.s[2])}},
+  // chefe é grande demais para o recorte: a matéria gira grudada no corpo dele
+  gruda=e=>{const h=chAlto?Math.max(24,e.y-chAlto(e)):40;for(let i=0;i<9;i++){const a=i*.7+tempo*(i%2?.9:-.7),r=e.raio*(.7+hsh(i,1,682)*.7),X=e.x+Math.cos(a)*r,Y=e.y-h*(.15+hsh(i,2,682)*.6)+Math.sin(a)*r*.3,w=3+hsh(i,3,682)*4;elipse(G,X,Y,w+1,w+1,'#7a5cc0');elipse(G,X,Y,w,w,'#08060f');px(G,X|0,Y|0,i%3?'#a890d0':'#ffffff')}};
+ const d0=e=>{if(!e.st||!(e.st.mesc>0)||e.morto||e.oculto)return di(e);if(e.chefe||e.espelho){di(e);gruda(e)}else cobertos(e)};
+ desenhaInimigo=function(e){const g=e.gv;if(!g||g.ate<tempo||e.morto||e.oculto)return d0(e);const x=Math.round(e.x),y=Math.round(e.y),h=(e.alt?e.alt*.45:9*(e.esc||1));so(G,x,y,14*(e.esc||1),g.z);noAr=1;G.save();G.translate(x,y-Math.round(g.z));if(g.rot){G.translate(0,-h);G.rotate(g.rot);G.translate(0,h)}G.scale(g.sx,g.sy);G.translate(-x,-y);let t=0;try{d0(e);t=noAr}finally{noAr=0;G.restore();G.globalAlpha=1}if(t.length)sobreInimigo(e,t[0],t[1]-Math.round(g.z),t[2]-Math.round(g.z))}}
 EVOC.ocultista={passiva:['Mais Peso','Cabem sete contas em cada inimigo. Na terceira forma cabem dez.'],
  dom:{mao:['Mão Pesada','O golpe comum põe duas contas de Peso em vez de uma.'],
   leve:['Campo Leve','Inimigo com três contas de Peso ou mais fere você 20% menos.']},
