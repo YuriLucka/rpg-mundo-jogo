@@ -1504,7 +1504,7 @@ function desenhaPortal(g,x,y,t,o={}){const ru=o.runas||0,ab=o.aberto||0,X0=Math.
 
 // ---------- Fase 1: constantes da sala e estado que o motor usa ----------
 // versão de cada arquivo carregado à parte, escrita por build.py: a página nova nunca usa um arquivo antigo guardado no aparelho
-const ARQ_VER={"alquimista": "a5d7269e", "arconte": "6b1804f2", "bardo": "4695c474", "cronomante": "f40af5f1", "dragao": "8e362406", "duelista": "e1bc58dd", "engenhoqueiro": "f0d15a1b", "estoico": "3d621f49", "monge": "3a9317db", "ocultista": "93d4b3a6", "samurai": "60b141da", "sentinela": "39a55214", "vampiro": "9a384d11", "cidade": "fd035a61", "abertura": "3c11499f", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e", "mundo": "f630c688"};
+const ARQ_VER={"alquimista": "a5d7269e", "arconte": "6b1804f2", "bardo": "4695c474", "cronomante": "f40af5f1", "dragao": "8e362406", "duelista": "e1bc58dd", "engenhoqueiro": "f0d15a1b", "estoico": "3d621f49", "monge": "3a9317db", "ocultista": "93d4b3a6", "samurai": "60b141da", "sentinela": "86655ce3", "vampiro": "9a384d11", "cidade": "fd035a61", "abertura": "3c11499f", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e", "mundo": "f630c688"};
 let VW=320;const VH=180,AW=560,AH=340,X0=24,X1=AW-24,Y0=40,Y1=AH-18,KY=1.7;
 const cv=document.getElementById('tela');let G=cv.getContext('2d');G.imageSmoothingEnabled=false;
 const uma=(S,e)=>S.has(e)?false:(S.add(e),true);
@@ -12193,7 +12193,7 @@ cartasEvo('sentinela','se',{0:'trovao',1:'runaViva'},[
  [['Pele de Pedra','Placas giram em volta de você: 45% menos dano por 5 segundos.'],['Desafio de Ferro','Quem ouviu o grito bate mais fraco por 5 segundos.'],['Trovão no Escudo','Mais três batidas no escudo, e cada uma solta uma onda.']],
  [['Fila Dupla','Uma segunda fila sobe ao lado.'],['Pedra Presa','As pedras prendem quem foi atingido por 2 segundos.'],['Serra Viva','As pedras ficam de pé e depois explodem em lascas.']],
  [['Espelho Duplo','Devolve dois golpes.'],['Lasca Errante','A lasca devolvida salta para mais dois inimigos.'],['Fúria Refletida','Depois de devolver, o escudo dispara lascas por 3 segundos.']],
- [['Pedra Viva','Quem encosta na muralha é ferido por pontas de pedra.'],['Muralha Curva','Fica maior e fecha em volta de você.'],['Avalanche','No fim, a muralha desaba para fora e as pedras rolam sobre os inimigos.']],
+ [['Pedra Viva','Quem encosta na muralha é ferido por pontas de pedra.'],['Muralha Curva','Fica maior e se fecha em volta de você. Só as suas costas ficam abertas.'],['Avalanche','No fim, a muralha desaba para fora e as pedras rolam sobre os inimigos.']],
  [['Tremor Longo','O tremor vai mais longe.'],['Chão Aberto','As fendas ficam abertas: ferem e deixam lento.'],['Torre Enterrada','A quina de uma torre rompe o centro e joga todos longe.']],
  [['Correntes Quentes','O ferro em brasa fere quem está preso a cada segundo.'],['Elo Rúnico','Os presos ficam ligados: 35% do dano em um passa para os outros.'],['Prisão Quebrada','No fim, as correntes arrebentam e ferem em volta.']],
  [['Sulco Fundo','O rastro da mó cede. Quem pisa nele anda devagar.'],['Moenda','No fim da ida, a mó tomba sobre o inimigo mais perto e gira em cima dele.'],['Eixo Rúnico','Cada martelada na mó aumenta o dano em 30%, até três. Com as três, a volta solta lascas dos dois lados.']],
@@ -12385,7 +12385,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='c858872a';
+const VERSAO_COOP='38355acb';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
@@ -14425,7 +14425,7 @@ EVOC.sentinela={passiva:['Inabalável mais rápido','A onda de Inabalável carre
   abalo:['Abalo Maior','A onda de Inabalável fica maior e causa 40% mais dano.']},
  el:[],alc:60,cor:['#938d7e','#c2baa4','#ece4d0'],tinta:()=>SN_BATE,
  auge:['Auge da Vigília','Lutar enche o Auge. Cheio, por 10 segundos cada martelada ergue uma fileira de pedras de fortaleza à sua frente. A cada três golpes, um anel de ameias se levanta em volta de você.'],
- bate(){mira(110);golpeHeroi(.3,-1.7,1.2);const a=HE.ang,x=HE.x,y=HE.y,q=snQ(a),S=new Set();somGolpe();if(CLX.sentinela&&CLX.sentinela.rebate)depois(.1,()=>CLX.sentinela.rebate(a));for(let i=1;i<=5;i++)depois(.1+i*.045,()=>snAuge(x+Math.cos(a)*i*20,y+Math.sin(a)*i*16,q,i%3,20,24,S,.55,a));
+ bate(){mira(110);golpeHeroi(.3,-1.7,1.2);const a=HE.ang,x=HE.x,y=HE.y,q=snQ(a),S=new Set();somGolpe();if(CLX.sentinela&&CLX.sentinela.rebate)depois(.1,()=>{if(HE.morto>0)return;CLX.sentinela.rebate(a);CLX.sentinela.solta()});for(let i=1;i<=5;i++)depois(.1+i*.045,()=>snAuge(x+Math.cos(a)*i*20,y+Math.sin(a)*i*16,q,i%3,20,24,S,.55,a));
   if(++AUG.n%3===0)depois(.42,()=>{const A=new Set();treme(7);somExplosao(.7);reOnda(HE.x,HE.y,58,.14);for(let i=0;i<10;i++){const b=i*.628;depois(i*.018,()=>snAuge(HE.x+Math.cos(b)*42,HE.y+Math.sin(b)*42/KY,Math.round(b/6.2832*16)%16,i%3,21,30,A,.5,b))}});return .5},
  tick(dt){},
  marca(){},
