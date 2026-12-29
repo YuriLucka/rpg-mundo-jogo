@@ -1530,7 +1530,7 @@ function desenhaPortal(g,x,y,t,o={}){const ru=o.runas||0,ab=o.aberto||0,X0=Math.
 
 // ---------- Fase 1: constantes da sala e estado que o motor usa ----------
 // versão de cada arquivo carregado à parte, escrita por build.py: a página nova nunca usa um arquivo antigo guardado no aparelho
-const ARQ_VER={"alquimista": "a5d7269e", "arconte": "6b1804f2", "bardo": "4695c474", "cronomante": "f40af5f1", "dragao": "8e362406", "duelista": "e1bc58dd", "engenhoqueiro": "f0d15a1b", "estoico": "3d621f49", "monge": "3a9317db", "ocultista": "93d4b3a6", "samurai": "60b141da", "sentinela": "86655ce3", "vampiro": "9a384d11", "cidade": "fd035a61", "abertura": "3c11499f", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e", "mundo": "f630c688"};
+const ARQ_VER={"alquimista": "a5d7269e", "arconte": "6b1804f2", "bardo": "4695c474", "cronomante": "f40af5f1", "dragao": "8e362406", "duelista": "e1bc58dd", "engenhoqueiro": "f0d15a1b", "estoico": "3d621f49", "monge": "3a9317db", "ocultista": "93d4b3a6", "samurai": "60b141da", "sentinela": "1b119dbc", "vampiro": "9a384d11", "cidade": "fd035a61", "abertura": "3c11499f", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e", "mundo": "f630c688"};
 let VW=320;const VH=180,AW=560,AH=340,X0=24,X1=AW-24,Y0=40,Y1=AH-18,KY=1.7;
 const cv=document.getElementById('tela');let G=cv.getContext('2d');G.imageSmoothingEnabled=false;
 const uma=(S,e)=>S.has(e)?false:(S.add(e),true);
@@ -1810,7 +1810,7 @@ function pontoAlvo(d=80,alc=150){const e=mira(alc);return e?[e.x,e.y]:frente(d)}
 
 // ---------- dano ----------
 function danoVelho(e,v,o={}){if(!e||e.morto)return;let m=1;
- /* os bônus somam, não multiplicam: juntos, passavam de 6 vezes o dano */if(!o.semBonus)m+=(HE.buf.forca>0?.5:0)+(HE.buf.furia>0?(1-HE.vida/HE.max)*1.5:0)+(HE.buf.coracao>0?.6:0)
+ /* os bônus somam, não multiplicam: juntos, passavam de 6 vezes o dano */if(!o.semBonus)m+=(HE.buf.forca>0?.5:0)+(HE.buf.furia>0?(1-HE.vida/HE.max)*1.2:0)+(HE.buf.coracao>0?.6:0)
  if(o.vsAlfa&&e.tipo==='alfa')m*=1.6;const crit=!o.semCrit&&(o.crit||Math.random()<.1);if(crit)m*=2;
  if(e.st.marca&&!o.marca)e.st.marca.n++;
  const val=Math.max(1,Math.round(v*m));
@@ -1896,12 +1896,12 @@ function falcao(o={}){const F={x:HE.x,y:HE.y-50,fase:0,n:0,alvo:null,t:0,x0:0,y0
 const RBR=['#ffffff','#fff2c8','#e8d0a0','#b89a70'];
 const HAB={
 barbaro:[
-{n:'Golpe Giratório',d:'',cd:3,c:15,f(){}}, // desenho e golpe de todas em _evo_barbaro.js e _barbaro2.js
+{n:'Gancho de Caça',d:'',cd:3,c:15,f(){}}, // desenho e golpe de todas em _evo_barbaro.js e _barbaro2.js
 {n:'Grito de Guerra',d:'',cd:12,c:20,f(){}},
 {n:'Investida',d:'',cd:5,c:15,f(){}},
 {n:'Machado Arremessado',d:'',cd:5,c:20,f(){}},
 {n:'Fúria Sangrenta',d:'',cd:14,c:25,f(){}},
-{n:'Salto Esmagador',d:'',cd:7,c:30,f(){}},
+{n:'Bate-Estaca',d:'',cd:7,c:30,f(){}},
 {n:'Vira-Chão',d:'',cd:12,c:40,f(){}},
 {n:'Redemoinho de Aço',d:'',cd:12,c:40,f(){}},
 {n:'Golpe do Titã',d:'',cd:10,c:45,f(){}},
@@ -2152,9 +2152,9 @@ function desenhaHeroi(){const cl=HE.cl,tv=formaV();TIER=tv;const x=Math.round(HE
  if(HE.forma&&clx('desenhaForma')&&clx('desenhaForma')(x,y,z,esq)){}
  else{const esc=(HE.buf.coracao>0?1+.2*Math.min(1,HE.buf.coracao*4):1)*(HE.esc||1),temArma=!!ARMAS[cl],incl=esq?Math.PI-HE.ang:HE.ang; // inclinação do golpe na direção do alvo
   if(HE.buf.pldCrava>0)pldAjoelha(1);heroiEm(G,cl,x,y,{dir,f,z,esc,alpha,flash:HE.flash>0,aura,auraA:.55,tier:tv});if(HE.buf.pldCrava>0)pldAjoelha(0);if(cl==='barbaro'&&!HE.flash)bbCorpo(x,y-z,esc,dir);
-  if(temArma&&!HE.semArma&&!(HE.buf.pldCrava>0)){const haste=HASTE.has(cl);let ang=haste?-1.35:.45;if(HE.giro>0||HE.buf.redemo>0)ang=tempo*25;else if(HE.ergue>0)ang=-1.6;else if(HE.golpe){const u=Math.min(1,HE.golpe.t/HE.golpe.dur);ang=HE.golpe.a0+(HE.golpe.a1-HE.golpe.a0)*sai(u);if(HE.golpe.a1>-1)ang+=incl}
+  if(temArma&&!HE.semArma&&!(HE.buf.pldCrava>0)){const haste=HASTE.has(cl);let ang=haste?-1.35:.45;if(HE.giro>0||HE.buf.redemo>0)ang=tempo*25;else if(HE.ergue>0)ang=-1.6;else if(HE.golpe&&!(HE.mao&&cl==='barbaro'&&HE.buf.furia>0)){const u=Math.min(1,HE.golpe.t/HE.golpe.dur);ang=HE.golpe.a0+(HE.golpe.a1-HE.golpe.a0)*sai(u);if(HE.golpe.a1>-1)ang+=incl}
    if(HE.arma&&HE.golpe)peleGolpe(x,y-7*esc-z,esq,HE.golpe.a1>-1?HE.golpe.a0+incl:HE.golpe.a0,ang,esc);
-   arma(G,cl,x,y,ang,{esq,z,esc,mx:esc,my:(HE.golpe||HE.ergue>0||HE.giro>0?8:7)*esc,alpha,tinge:HE.buf.veneno>0&&cl==='ladino'?'#4fae4a':undefined});if(cl==='paladino')pldFio(x,y,ang,esq,z,esc,(HE.golpe||HE.ergue>0?8:7)*esc)}
+   arma(G,cl,x,y,ang,{esq,z,esc,mx:esc,my:(HE.golpe||HE.ergue>0||HE.giro>0?8:7)*esc,alpha,tinge:HE.buf.veneno>0&&cl==='ladino'?'#4fae4a':undefined});if(cl==='barbaro'&&HE.buf.furia>0)bbSegundo(x,y,z,esq,esc,alpha,esq?Math.PI-HE.ang:HE.ang);if(cl==='paladino')pldFio(x,y,ang,esq,z,esc,(HE.golpe||HE.ergue>0?8:7)*esc)}
   if(cl==='cacador'){G.save();if(esq){G.translate(x*2,0);G.scale(-1,1)}if(HE.puxa>0){G.translate(x,y-8-z);G.rotate(incl);G.translate(-x,-(y-8-z))}G.globalAlpha=alpha;{const q=armaVista('cacador'),ar={z,flecha:HE.puxa>0};q&&q[0]?arcoForja(G,x,y,HE.puxa>0?1:0,ar,q):arcoMao(G,x,y,HE.puxa>0?1:0,ar)}G.restore()}}
  if(HE.rola>0)G.restore();
  if(HE.arma&&!HE.forma&&alpha>.6)armaAura(x,y,z);
@@ -2688,13 +2688,16 @@ const icoCache={};
 function iconeHab(cl,i){if(i.id)i=ICONES_HAB[cl][i.cl+':'+i.id]?i.cl+':'+i.id:i.id;const k=cl+i;if(icoCache[k]!==undefined)return icoCache[k];const f=ICONES_HAB[cl]&&ICONES_HAB[cl][i];if(!f)return icoCache[k]='';const I=icoPincel();f(I);const c=document.createElement('canvas');c.width=c.height=ICO_T;const x=c.getContext('2d');I.g.forEach((cor,n)=>{if(cor){x.fillStyle=cor;x.fillRect(n%ICO_T,Math.floor(n/ICO_T),1,1)}});return icoCache[k]=c.toDataURL()}
 
 // ---------- miniaturas das classes originais ----------
+// gancho na ponta da corrente, e corpo cravado de cabeça para baixo
+const icoGancho=(I,x0,y0,x,y,e=1)=>{I.corrente(x0,y0,x-1,y-2,FERRO_);I.cam(K_,()=>{I.r(x-1,y-2,3,3,FERRO_[1]);I.arco(x,y+3*e,4.4*e,4.4*e,-1.4,2.7,FERRO_[1]);I.arco(x,y+3*e,3.5*e,3.5*e,-1.2,2.6,FERRO_[0]);I.arco(x,y+3*e,5*e,5*e,-.6,2.4,FERRO_[2]);I.l(Math.round(x-4*e),Math.round(y+4*e),Math.round(x-2*e),Math.round(y+2*e),FERRO_[0])})};
+const icoCravado=(I,x,y,e=1,c=['#7a86a8','#4e5878','#333a56'])=>{I.cam(K_,()=>{I.bola(x,y-6*e,4*e,6*e,c);for(const s of [-1,1]){I.haste(x+s*2*e,y-10*e,x+s*4.6*e,y-15*e,2.8*e,2.4*e,c);I.haste(x+s*4.6*e,y-15*e,x+s*3*e,y-19*e,2.4*e,2*e,c);I.haste(x+s*3*e,y-6*e,x+s*7.4*e,y-3*e,2.4*e,2*e,c)}});for(let i=-4;i<5;i++)I.p(x+i*1.4*e,y-Math.abs(i)%2,TERRA_[i&1?0:1])};
 Object.assign(ICONES_HAB,{barbaro:[
- I=>{I.fundo(FUBB);I.arco(12,13,10.5,9,.3,2.9,'#1c120c');I.corte(12,12,11,-200,100,4.8,FERRO_);I.machado(5,20,16,6,6,FERRO_);for(const [x,y] of [[2,18],[20,19],[21,5]])I.p(x,y,PO_[0])},
+ I=>{I.fundo(FUBB);I.arco(12,14,10.5,8.5,.2,3,PO_[1]);I.arco(12,14,9,7,.4,2.7,PO_[2]);icoGancho(I,1,2,15,13)},
  I=>{I.fundo(FUBB,7,14);for(const r of [9,12,15])for(let a=-.8;a<.85;a+=.13){const x=8+Math.cos(a)*r,y=12+Math.sin(a)*r;I.p(x,y,PO_[r<10?0:r<13?1:2]);if(r<13)I.p(x+1,y,PO_[1])}I.cam(K_,()=>{I.bola(6,11,5.5,6.5,[PELE[0],PELE[1],PELE[2]]);I.r(1,4,9,3,'#a84a1c');I.r(1,6,3,8,'#8a3614');I.r(4,15,7,4,'#a84a1c');I.r(7,8,2,2,K_);I.p(8,8,'#ffffff');I.l(6,6,9,7,'#6a2a10');I.r(8,11,4,4,'#3a0a10');I.r(9,11,3,1,'#fff6dc')});for(const [x,y] of [[16,6],[20,12],[17,18]])I.rochas([[x,y,2]],TERRA_)},
  I=>{I.fundo(FUBB,12,8);I.bola(12,15,8,6,PO_);I.bola(5,19,4.4,3.4,PO_);I.bola(19,19,4.4,3.4,PO_);I.cam(K_,()=>{for(const s of [-1,1]){I.haste(12+s*4,13,12+s*9,8,4.4,3.4,MAD);I.haste(12+s*9,8,12+s*7,1,3.4,.8,MAD)}});I.rochas([[6,12,5],[13,12,5],[9,9,6],[10,15,4]],TERRA_);for(const x of [5,12,19]){I.l(x,21,x,23,'#120a07');I.p(x+1,23,'#94704a')}},
  I=>{I.fundo(FUBB);I.arco(12,12,9.5,9.5,.4,2.6,FERRO_[0]);I.arco(12,12,9.5,9.5,3.5,5.7,FERRO_[0]);I.arco(12,12,8,8,.8,2.4,FERRO_[2]);I.arco(12,12,8,8,3.9,5.5,FERRO_[2]);I.machado(8,17,16,8,5,FERRO_);I.p(3,8,'#ffffff');I.p(20,16,'#ffffff')},
- I=>{I.fundo(['#5e1a10','#40120c','#260c0a','#120708'],12,14);I.cam(K_,()=>{I.haste(12,24,12,15,8,8,PELE);I.m(6,5,PUNHO,{k:K_,a:PELE[0],b:PELE[1],c:PELE[2],d:'#c8794a'})});for(const V of [[[10,22],[11,18],[9,15]],[[14,23],[13,19],[15,16]],[[9,12],[11,10]],[[14,12],[15,9]]])for(let i=0;i<V.length-1;i++)I.l(...V[i],...V[i+1],i?BRASA_[1]:BRASA_[2]);for(const [x,y] of [[4,8],[20,7],[18,3],[7,2],[3,14],[21,14]]){I.bola(x,y,1.6,1.4,['#b8a898','#7a6c62','#4b443f'])}},
- I=>{I.fundo(FUBB,12,20);I.boom(12,20,11,9,PO_.concat('#4a3220'));I.r(3,20,18,3,'#120a07');I.r(5,19,14,1,'#3c281a');I.machado(12,1,12,17,6,FERRO_);I.l(5,3,5,9,PO_[1]);I.l(19,3,19,9,PO_[1]);I.rochas([[1,16,4],[19,15,4],[5,12,2],[18,10,2]],TERRA_)},
+ I=>{I.fundo(['#5e1a10','#40120c','#260c0a','#120708'],12,10);const Q=['#ffe2ae','#ee9440','#b8451c','#5e1a10'];I.machado(3,22,17,6,6,Q);I.machado(21,22,7,6,6,Q);for(const [x,y] of [[2,4],[21,3],[12,2],[1,14],[22,15],[12,22]]){I.p(x,y,'#ffe2ae');I.p(x,y+1,BRASA_[1])}},
+ I=>{I.fundo(FUBB,12,20);I.boom(12,21,11.5,9,PO_.concat('#4a3220'));for(const x of [3,20])I.l(x,1,x,9,PO_[1]);icoCravado(I,12,20,1);I.rochas([[1,17,4],[19,16,4],[4,13,2],[19,11,2]],TERRA_)},
  I=>{I.fundo(FUBB,14,8);chao_(I,17,TERRA_);I.cam('#120a07',()=>I.poly([[1,18],[13,18],[11,22],[0,22]],'#120a07'));I.cam(K_,()=>{I.poly([[12,19],[6,5],[15,1],[21,15]],I.grad(['#a98556','#87663f','#6a4a30','#4a3322'],6,3,20,18));I.poly([[21,15],[15,1],[18,1],[23,13]],'#4a3222')});for(const L of [[[9,6],[13,9],[12,14]],[[13,9],[17,8]]])for(let i=0;i<L.length-1;i++)I.l(...L[i],...L[i+1],'#3c281a');I.machado(1,8,8,18,4,FERRO_);I.rochas([[19,18,4],[14,20,3]],TERRA_)},
  I=>{I.fundo(FUBB);for(let k=0;k<3;k++){I.corte(12,12,11.6,k*120,k*120+100,3.8,FERRO_);I.corte(12,12,7.4,k*120+50,k*120+150,2.4,PO_)}for(let k=0;k<3;k++){const a=k*2.094+1.6;I.machado(12+Math.cos(a)*2,12+Math.sin(a)*2,12+Math.cos(a)*9,12+Math.sin(a)*9,2.6,FERRO_)}},
  I=>{I.fundo(['#6a7075','#454a50','#2a2d33','#15171b'],12,3);icoRacha(I,[[[12,19],[6,21],[1,20]],[[12,19],[17,22],[23,20]]]);I.cam(K_,()=>{I.haste(-1,1,9,6,4,4,MAD);I.poly([[9,2],[15,2],[16,9],[21,18],[17,20],[13,19],[10,21],[4,18],[8,9]],I.grad(FERRO_,6,4,19,20))});I.l(9,6,15,6,'#3a3f45');for(const [x,y] of [[9,11],[10,12],[14,9],[15,14],[16,15],[8,16]])I.r(x,y,2,1,'#7a4a2c');I.l(6,18,10,20,'#ffffff');I.l(13,18,18,18,'#ffffff');I.rochas([[1,16,3],[20,15,3]],TERRA_)},
@@ -2931,7 +2934,7 @@ ICONES_HAB.carta={
  sede:I=>{I.fundo(FU.sangue,12,14);I.corte(8,10,14,-70,40,2.6,['#ffffff','#ffc0b8','#ff4a4a']);I.gota(10,14,5.4);I.gota(19,18,2.2);I.r(9,12,2,5,'#ffffff');I.r(8,14,4,1,'#ffffff');I.p(5,5,SANG[1])},
  foco:I=>{I.fundo(FU.roxo,12,9);I.boom(12,9,11,12,['#c79aff','#6434c0','#3a1c80','#1c1044']);I.cam(K_,()=>{I.r(9,16,7,7,'#f4ecd8');I.r(14,16,2,7,'#b8a888');I.r(9,16,2,3,'#ffffff')});I.l(12,14,12,16,K_);I.chama(12,14,8,12,['#ffffff','#d8f4ff','#8ad4ff','#5a7af0','#6434c0'])},
  olho:I=>{I.fundo(FU.verm,12,12);I.arco(12,12,9.4,9.4,0,6.3,'#ff7a6a');I.olho(12,12,8.4,5,['#fff06a','#ffb13a','#c8501a']);for(const [a,b,c,d] of [[12,0,12,4],[12,20,12,23],[0,12,2,12],[22,12,23,12]])I.l(a,b,c,d,'#ffffff')},
- giro2:I=>{I.fundo(FUBB);for(const k of [0,180]){I.corte(12,12,11.6,k,k+150,3.4,FERRO_);I.corte(12,12,7.6,k+80,k+220,2.4,PO_)}I.machado(8,18,14,8,5,FERRO_)},
+ giro2:I=>{I.fundo(FUBB);for(const k of [0,180])I.corte(12,12,11.4,k,k+140,2.4,PO_);icoGancho(I,12,3,12,11,.9)},
  machado2:I=>{I.fundo(FUBB,12,9);I.arco(12,12,10.5,10.5,3.4,6,PO_[0]);I.machado(4,21,17,7,5,FERRO_);I.machado(20,21,7,7,5,FERRO_)},
  furia:I=>{I.fundo(FU.sangue,12,16);I.chama(6,22,8,13);I.chama(18,22,8,13);I.chama(12,23,12,20);I.gota(12,16,4.6,['#ffffff','#ff5a5a','#b81830','#5e0c20'])},
  anjo:I=>{I.fundo(['#8ac0f0','#5a90d0','#34609e','#1c3868'],12,10);I.asa(9,15,-1,1,LUZ_,'#5a3a18');I.asa(15,15,1,1,LUZ_,'#5a3a18');I.cam(K_,()=>{I.poly([[12,11],[16,21],[8,21]],I.grad(['#ffffff','#fff6c0','#e8c86a'],8,11,16,21));I.bola(12,9,3,3,PELE)});I.arco(12,4,4,1.4,0,6.3,'#ffd84a');I.arco(12,3.6,4,1.4,3.3,6.1,'#ffffff')},
@@ -3064,8 +3067,8 @@ const mira_=(I,x,y,r,c='#fff06a')=>I.cam(K_,()=>{I.arco(x,y,r,r,0,6.3,c);for(con
 const vulto_=(I,x,y,c=VULTO_)=>I.bicho('vulto',x,y,c,0);
 Object.assign(ICONES_HAB.carta,{
  // ---------- Bárbaro ----------
- 'barbaro:ba0b':I=>{I.fundo(FUV);for(const k of [0,120,240]){I.corte(12,12,11.8,k,k+100,2.6,VENTO_);I.corte(12,12,8,k+50,k+130,1.8,['#c8d8f0','#7a94c0'])}I.machado(8,17,14,9,4,FERRO_)},
- 'barbaro:ba0c':I=>{I.fundo(FUBB);for(let k=0;k<4;k++)for(let i=0;i<18;i++){const a=k*1.571+i*.16,r=11.8-i*.5;I.p(12+Math.cos(a)*r,12+Math.sin(a)*r,i<5?'#5a4630':i<12?PO_[1]:PO_[0]);I.p(12+Math.cos(a+.12)*r,12+Math.sin(a+.12)*r,PO_[2])}I.bola(12,12,3.6,3,['#0c0a10','#1c120c','#3c281a']);for(const a of [.4,2.5,4.6])vulto_(I,9+Math.cos(a)*8,9+Math.sin(a)*8)},
+ 'barbaro:ba0b':I=>{I.fundo(FUBB);icoGancho(I,12,2,6,12,.85);icoGancho(I,12,2,18,12,.85)},
+ 'barbaro:ba0c':I=>{I.fundo(FUBB,12,12);I.boom(12,12,8,8,PO_);for(let i=0;i<8;i++){const a=i*.785+.2,x=12+Math.cos(a)*9,y=12+Math.sin(a)*9;I.l(12+Math.cos(a)*4,12+Math.sin(a)*4,x,y,PO_[1]);I.cam(K_,()=>{if(i&1)I.r(x-2,y-1,4,2,FERRO_[1]);else{I.r(x-1,y-2,3,4,FERRO_[1]);I.p(x,y-1,K_)}I.p(x-1,y-1,FERRO_[0])})}},
  'barbaro:ba1a':I=>{I.fundo(FUB);I.escudo(12,12,17,19,TERRA_,K_,()=>{for(const [x,y] of [[8,7],[13,6],[16,9],[9,12],[14,13],[11,17]]){I.l(x,y,x+1,y-3,'#ffe27a');I.p(x+1,y,'#6e4c34')}});I.arco(12,12,11,11,3.5,5.9,PO_[0])},
  'barbaro:ba1b':I=>{I.fundo(FUBB,5,12);for(const [r,c] of [[6,PO_[0]],[9.5,PO_[1]],[13,PO_[2]]])for(const o of [0,1])I.arco(2+o,12,r,r,-1,1,c);I.escudo(16,13,12,15,FERRO_);for(const L of [[[16,5],[14,9],[18,12],[15,15],[16,20]],[[14,9],[11,10]],[[18,12],[21,11]]])for(let i=0;i<L.length-1;i++)I.l(...L[i],...L[i+1],'#0c0a10')},
  'barbaro:ba1c':I=>{I.fundo(FUV,12,5);I.cam(K_,()=>{I.poly([[0,23],[7,8],[12,16],[17,5],[23,23]],I.grad(['#c8d0e0','#8a94ac','#5a6480','#3a425c'],4,6,20,23));I.poly([[7,8],[9,12],[5,12]],'#ffffff');I.poly([[17,5],[19,10],[15,10]],'#ffffff')});for(const r of [4,7.4,10.6])I.arco(12,20,r,r*.8,3.5,5.9,r<5?'#ffffff':PO_[r<8?0:1])},
@@ -3077,9 +3080,9 @@ Object.assign(ICONES_HAB.carta,{
  'barbaro:ba4a':I=>{I.fundo(FU.sangue);I.machado(5,22,15,6,6);I.m(0,1,['.aa.aa.','abbabbc','abbbbbc','.bbbbc.','..bbc..','...c...'],{a:'#ffe0dc',b:'#8ae05a',c:'#3c9a3a'});gota2_(I,[[19,18,2.4]])},
  'barbaro:ba4b':I=>{I.fundo(FU.sangue,6,20);I.corte(3,22,21,-88,-2,5,FERRO_);I.corte(3,22,14,-80,-10,3.4,['#d8742e','#a03a1c','#5e1a10']);I.machado(1,23,11,14,4)},
  'barbaro:ba4c':I=>{I.fundo(['#5e1a10','#40120c','#260c0a','#120708']);I.boom(12,12,12,11,[BRASA_[1],BRASA_[2],BRASA_[3],'#2a0c08']);I.cam(K_,()=>{I.bola(12,12,7,7,PELE);I.r(7,13,10,6,'#b8501e');I.r(9,13,6,4,'#2a0608');I.r(9,13,6,1,'#fff6dc');I.r(6,5,12,3,'#b8501e')});I.l(7,8,10,10,K_);I.l(17,8,14,10,K_);I.p(9,11,BRASA_[1]);I.p(15,11,BRASA_[1]);for(const [x,y] of [[8,20],[12,21],[16,20]])I.bola(x,y,1.8,1.4,['#b8a898','#7a6c62'])},
- 'barbaro:ba5a':I=>{I.fundo(FUBB,12,10);chao_(I,12,TERRA_);I.cam('#120a07',()=>I.bola(12,16,8.6,4.4,['#120a07','#241710','#3c281a'],0,.4));racha_(I,12,15,['#a03a1c','#120a07','#2a1a10']);I.rochas([[1,11,4],[18,11,4],[4,18,4],[16,18,3],[9,9,3]],TERRA_)},
- 'barbaro:ba5b':I=>{I.fundo(FUBB,12,18);chao_(I,19,TERRA_);I.arco(6,19,5,14,3.14,6.28,PO_[0]);I.arco(16,19,5,9,3.14,6.28,PO_[1]);for(const x of [1,11,21])I.boom(x,19,3,6,PO_);I.machado(3,11,9,4,3.4,FERRO_);seta_(I,20,13,21,17,'#ffffff')},
- 'barbaro:ba5c':I=>{I.fundo(FUBB,12,22);for(const [x,y,s] of [[3,3,5],[14,1,6],[9,10,5],[18,12,4],[2,15,4]]){I.l(x+s/2,Math.max(0,y-5),x+s/2,y,PO_[1]);I.rochas([[x,y,s]],TERRA_)}I.boom(13,21,8,6,PO_)},
+ 'barbaro:ba5a':I=>{I.fundo(FUBB,12,10);chao_(I,13,TERRA_);racha_(I,12,17,['#a03a1c','#120a07','#2a1a10']);icoCravado(I,12,17,.85);I.rochas([[2,17,4],[18,18,4]],TERRA_)},
+ 'barbaro:ba5b':I=>{I.fundo(FUBB,12,18);chao_(I,19,TERRA_);icoCravado(I,6,20,.6);I.arco(12,13,6,10,3.3,6.1,PO_[0]);icoCravado(I,18,21,.6,['#c8905a','#96603a','#5e3a24']);seta_(I,16,6,19,9,'#ffffff')},
+ 'barbaro:ba5c':I=>{I.fundo(FUBB,12,20);I.boom(12,21,11,9,PO_);icoCravado(I,5,18,.62);icoCravado(I,19,18,.62);icoCravado(I,12,22,.72,['#c8905a','#96603a','#5e3a24'])},
  'barbaro:ba6a':I=>{I.fundo(FUBB,8,8);chao_(I,19,TERRA_);for(const [x,h,k] of [[0,13,2],[8,12,5],[15,9,8]])I.cam(K_,()=>{I.poly([[x+1,20],[x+k,20-h],[x+k+4,20-h+1],[x+6,20]],I.grad(['#a98556','#87663f','#6a4a30','#4a3322'],x,20-h,x+8,20))});seta_(I,3,3,20,5,'#ffe27a')},
  'barbaro:ba6b':I=>{I.fundo(FUBB,12,6);chao_(I,9,TERRA_);I.cam('#120a07',()=>I.poly([[2,14],[8,11],[17,11],[22,15],[18,20],[7,21]],'#120b08'));I.poly([[3,14],[8,12],[17,12],[21,15],[17,14],[8,14]],'#5c4029');vulto_(I,8,9);for(const [x,y] of [[1,18],[20,19],[19,9]])I.rochas([[x,y,3]],TERRA_)},
  'barbaro:ba6c':I=>{I.fundo(FUBB,12,12);I.boom(12,13,7,6,PO_);for(const [x,y,dx,dy] of [[2,3,3,3],[17,2,-3,3],[2,17,3,-3],[17,17,-3,-3]]){for(let k=1;k<4;k++)I.r(x+2+dx*k*.8,y+2+dy*k*.8,2,1,PO_[k-1]);I.rochas([[x,y,5]],TERRA_)}},
@@ -4078,7 +4081,7 @@ const DURO=new Set(['preso','atord','congel','sono','prisao','medo','confuso']);
 
 function dano(e,v,o={}){if(!e||e.morto)return;if(PELE_ATQ)ECO_V=Math.max(ECO_V,v);if(e.espelho)return copiaFere(e,v,o);if(e.q===3&&e.tipo==='reflexo')return OUTN.epToca(e,o);
  if(e.inv>0){if(!o.dot&&Math.random()<.4)NUM.push({x:e.x,y:e.y-20*(e.esc||1),t:0,s:'0',c:'#9aa3b2'});return}
- if(e.prende===1&&e.tipo==='semrosto')v=OUTN.epDevolve(e,v,o);let m=MOD.dano*forcaPoc()*forcaArma()*forcaDom(e,o);if(!o.semBonus){/* somam, não multiplicam: juntos passavam de 6 vezes o dano */m*=1+(HE.buf.forca>0?.5:0)+(HE.buf.furia>0?(1-HE.vida/HE.max)*1.5:0)+(HE.buf.coracao>0?.6:0)}
+ if(e.prende===1&&e.tipo==='semrosto')v=OUTN.epDevolve(e,v,o);let m=MOD.dano*forcaPoc()*forcaArma()*forcaDom(e,o);if(!o.semBonus){/* somam, não multiplicam: juntos passavam de 6 vezes o dano */m*=1+(HE.buf.forca>0?.5:0)+(HE.buf.furia>0?(1-HE.vida/HE.max)*1.2:0)+(HE.buf.coracao>0?.6:0)}
  if(o.vsAlfa&&(e.tipo==='alfa'||e.chefe))m*=1.6;m*=multPassiva(e,o)*ltMomento(e);if(furioso(e))m*=FU_DEF;if(e.st.fragil>0)m*=1.25;if(e.frente>0&&!o.dot&&hrFrente(e)){m*=e.frente;if(!(e.bloT>tempo)){e.bloT=tempo+.3;somBloqueio();faiscas(e.x+(e.lado||1)*e.raio,e.y-18,5,HRO,60,40,6)}}const costas=!o.dot&&pelasCostas(e);const crit=!o.semCrit&&(o.crit||costas||Math.random()<MOD.crit+armaCrit()||!!(clx('crit')&&clx('crit')(e,o)));if(crit)m*=2;
  if(e.st.marca&&!o.marca)e.st.marca.n++;
  const val=Math.max(1,Math.round(v*m));augeGanha(v);classeBate(e,o);if(convidado())coopBate(e,val,crit,costas);else{e.vida-=val;OUTN.snTrava(e)}e.flash=ltPisca(e);e.dor=e.chefe?0:.22;if(e.st.sono&&!o.dot&&!(o.st&&o.st.sono))delete e.st.sono;/* só golpe acorda: veneno, abelha e mato que fere aos poucos não */
@@ -4430,7 +4433,7 @@ const CARTAS=[
  G_('sede','Sede de sangue','Cada abate cura 3 de vida.',()=>MOD.cura+=3,{max:2}),
  G_('foco','Mente acesa','A energia volta 40% mais rápido.',()=>MOD.en*=1.4,{max:2}),
  G_('olho','Olho afiado','+10% de chance de crítico.',()=>MOD.crit+=.1,{max:2}),
- G_('giro2','Giro Duplo','Golpe Giratório gira o dobro de vezes.',()=>MOD.f.giro2=1,{cl:'barbaro',req:0}),
+ G_('giro2','Duas Voltas','Gancho de Caça dá duas voltas antes de soltar.',()=>MOD.f.giro2=1,{cl:'barbaro',req:0}),
  G_('machado2','Par de Machados','Machado Arremessado lança dois machados.',()=>MOD.f.machado2=1,{cl:'barbaro',req:3}),
  G_('furia','Sangue quente','A fúria sobe o dobro a cada golpe.',()=>MOD.f.furia=1,{cl:'barbaro'}),
  G_('anjo','Anjo da guarda','Um anjo acompanha você e cura de tempos em tempos.',()=>aliado({tipo:'anjo',x:HE.x,y:HE.y,vida:999,ttl:1e9,cd:2}),{cl:'paladino'}),
@@ -11347,7 +11350,7 @@ const bbLonge=(e,x,y)=>Math.atan2(e.y-y,e.x-x);
 
 // ---------- peças da classe ----------
 // arco de ferro: a barriga fica sempre do lado de fora, com fio claro, corpo grosso e cauda que se desfaz. a0 é a cauda, a1 a ponta
-function bbArco(cx,cy,r0,r1,a0,a1,al=1,ky=.6,quente=0){const T=6.28318,ext=Math.min(Math.abs(a1-a0),T-.3);if(ext<.06||al<=0)return;const ini=a1>a0?a1-ext:a1,W=r1-r0,q0=al**.6,C=quente?['#e6cfa4',BB_F[1],BB_F[2],BB_B[1]]:BB_F;
+function bbArco(cx,cy,r0,r1,a0,a1,al=1,ky=.6,quente=0){const T=6.28318,ext=Math.min(Math.abs(a1-a0),T-.3);if(ext<.06||al<=0)return;const ini=a1>a0?a1-ext:a1,W=r1-r0,q0=al**.6,C=quente>1?['#ffe2ae','#ee9440','#b8451c','#5e1a10']:quente?['#e6cfa4',BB_F[1],BB_F[2],BB_B[1]]:BB_F;
  for(let y=Math.floor(cy-r1*ky-1);y<=cy+r1*ky+1;y++)for(let x=Math.floor(cx-r1-1);x<=cx+r1+1;x++){const i=x+.5-cx,j=(y+.5-cy)/ky,r=Math.hypot(i,j);if(r<r0||r>r1+1.2)continue;let a=(Math.atan2(j,i)-ini)%T;if(a<0)a+=T;if(a>ext)continue;const s=a1>a0?a/ext:1-a/ext,g=s>.9?(1-s)/.1:Math.pow(s/.9,.75);if(s*1.5*q0+.06<=trama(x&3,y&3))continue;
   if(r>r1){if(s>.3&&g>.25){G.fillStyle=BB_F[4];G.fillRect(x,y,1,1)}continue}const w=Math.max(1,W*g),q=(r1-r)/w;if(q>1)continue;const risco=hsh(Math.floor(r*1.1),5,41)*.24-.12,v=q+risco*(q>.2?1:0);G.fillStyle=C[v<.15?0:v<.4?1:v<.74?2:3];G.fillRect(x,y,1,1)}}
 // sulco redondo que o ferro abre no chão; f diz até onde já passou
@@ -11382,19 +11385,21 @@ function bbQuebraBloco(b){if(!b.on)return;b.on=0;const {x,y,S}=b;somExplosao(.45
  if(S)for(const e of emRaio(x,y,24))if(uma(S,e)){dano(e,10,{emp:60,de:[x,y],cor:'#e0d2b8'});reage(e,'amassa',{a:bbLonge(e,x,y)})}}
 // lança um bloco parado. Com a, procura um alvo naquele rumo; sem a, vai no mais perto que ainda não tem bloco a caminho
 function bbLanca(b,a,x0,y0,fora=[]){let e=null;const l=mgPerto(b.x,b.y,170);if(a==null){e=l.find(q=>!fora.includes(q))||l[0];if(e)fora.push(e);a=e?bbLonge(e,b.x,b.y):Math.atan2(b.y-y0,b.x-x0)}else{e=l.find(q=>{const d=bbLonge(q,b.x,b.y)-a;return Math.abs(Math.atan2(Math.sin(d),Math.cos(d)))<.8});if(e)a=bbLonge(e,b.x,b.y)}
- b.st='voa';b.a=a;b.d=0;b.S=new Set();somMetal();somExplosao(.35);treme(3);const {x,y}=b;solto(()=>{poeiraEm(x,y,5,14);riscosD(x,y-6,a,3,18,[BB_R[0],BB_P[0],BB_T[1]],.2)})}
+ b.st='voa';b.brasa=HE.buf.furia>0&&bbQuente()?1:0;b.a=a;b.d=0;b.S=new Set();somMetal();somExplosao(.35);treme(3);const {x,y}=b;solto(()=>{poeiraEm(x,y,5,14);riscosD(x,y-6,a,3,18,[BB_R[0],BB_P[0],BB_T[1]],.2)})}
 // a machadada pega algum bloco parado? devolve quantos lançou
 function bbNaPedra(x,y,r,a,ab=6.3){let n=0;const fora=[];for(const b of bbBlocos())if(b.st==='chao'){const d=Math.hypot(b.x-x,b.y-y);if(d>r+8)continue;if(a!=null&&d>14){const q=bbLonge(b,x,y)-a;if(Math.abs(Math.atan2(Math.sin(q),Math.cos(q)))>ab/2+.25)continue}bbLanca(b,a,x,y,fora);n++}return n}
 // arranca um bloco do chão em (x0,y0), que cai em (x,y) e fica ali por 9 segundos. No máximo quatro de cada vez
 function bbArranca(x,y,x0=x,y0=y){const L=bbBlocos(),q=L.filter(b=>b.st!=='voa'&&!b.sai);q.slice(0,Math.max(0,q.length-3)).forEach(b=>b.sai=1);x=clamp(x,X0+6,X1-6);y=clamp(y,Y0+6,Y1-2);const b={x:x0,y:y0,z:0,on:1,st:'sobe',vt:tempo,v:(Math.round(x)+Math.round(y))&1,g:0,t:0};HE.blocos=[...L,b];solto(()=>{torroes(x0,y0,4,.7);
  ef({dur:12,camada:1,up(o,dt){if(!b.on||o.t<b.t0){o.t=o.dur;return}b.t0=o.t;b.vt=tempo;
    if(b.st==='sobe'){const u=Math.min(1,o.t/.42);b.x=x0+(x-x0)*u;b.y=y0+(y-y0)*u;b.z=Math.sin(u*3.14)*24;b.g+=dt*9;if(u>=1){b.st='chao';b.z=0;b.t=o.t;treme(2);poeiraEm(x,y,5,14);somExplosao(.25)}}
-   else if(b.st==='chao'){if(b.sai||o.t>9.4)bbQuebraBloco(b)}
+   else if(b.st==='laco'){b.z=9;b.g+=dt*7}
+   else if(b.st==='chao'){b.z=0;if(b.sai||o.t>9.4)bbQuebraBloco(b)}
    else{const v=330*dt,c=Math.cos(b.a),s=Math.sin(b.a);b.x+=c*v;b.y+=s*v;b.d+=v;b.g+=dt*20;b.z=3+Math.abs(Math.sin(b.d/26))*5;if(Math.floor(b.d/16)!==Math.floor((b.d-v)/16))poeiraEm(b.x-c*6,b.y,2,8);let fim=b.d>170||b.x<X0||b.x>X1||b.y<Y0||b.y>Y1;
-    for(const e of emRaio(b.x,b.y,11))if(uma(b.S,e)){dano(e,20,{emp:90,de:[b.x-c*12,b.y-s*12],cor:'#f0e0c0',pesado:1});reage(e,e.chefe?'amassa':'lanca',{a:b.a});PARADA=Math.max(PARADA,.03);if(e.chefe||e.tipo==='boneco')fim=1}
+    for(const e of emRaio(b.x,b.y,11))if(uma(b.S,e)){dano(e,20,{emp:90,de:[b.x-c*12,b.y-s*12],cor:b.brasa?'#f0a860':'#f0e0c0',pesado:1,st:b.brasa?{queima:3}:undefined});reage(e,e.chefe?'amassa':'lanca',{a:b.a});PARADA=Math.max(PARADA,.03);if(e.chefe||e.tipo==='boneco')fim=1}
     for(const q of bbBlocos())if(q!==b&&q.st==='chao'&&Math.hypot(q.x-b.x,q.y-b.y)<17){bbLanca(q,b.a,b.x,b.y);fim=1}
     if(fim)bbQuebraBloco(b)}},
   fica:()=>b.y,cena(o){if(!b.on)return;const f=((Math.round(b.g*1.27)%8)+8)%8,im=bbBlocoImg(b.v,f),fim=b.st==='chao'&&o.t>8.4&&Math.sin(o.t*30)>0?1:0;G.globalAlpha=.4;elipse(G,b.x+2+b.z*.12,b.y+1,10-b.z*.1,4-b.z*.04,'#0c0a10');G.globalAlpha=1;G.drawImage(im,Math.round(b.x-im.width/2)+fim,Math.round(b.y-b.z+3-im.height));
+   if(b.brasa&&b.st==='voa'){const X=Math.round(b.x),Y=Math.round(b.y-b.z-7);for(let i=0;i<16;i++){const a=i*2.4+b.g,r=Math.sqrt(i)*1.9,h=Math.sin(tempo*9+i*1.7);px(G,X+Math.cos(a)*r,Y+Math.sin(a)*r*.9,h>.4?'#ffd08a':h>-.3?BB_B[0]:BB_B[1])}for(let i=0;i<7;i++){const q=(tempo*3+i/7)%1;G.globalAlpha=1-q;R(G,Math.round(b.x-Math.cos(b.a)*(6+q*20)+Math.sin(i*5)*4),Math.round(Y-Math.sin(b.a)*(6+q*20)+Math.cos(i*5)*4-q*4),q<.5?2:1,q<.5?2:1,q<.35?'#ffc070':q<.7?BB_B[0]:BB_FUM[2])}G.globalAlpha=1}
    if(b.st==='chao')for(let i=0;i<5;i++)R(G,Math.round(b.x-8+i*4),Math.round(b.y+(i%2)),2,2,BB_T[i%2+1]);
    if(b.st==='voa')for(let i=1;i<4;i++){G.globalAlpha=.5-i*.12;const c=Math.cos(b.a),s=Math.sin(b.a);for(const w of [-5,0,5])R(G,Math.round(b.x-c*(6+i*7)-s*w),Math.round(b.y-b.z-7-s*(6+i*7)+c*w),i<2?3:2,1,BB_P[i-1])}G.globalAlpha=1}})});return b}
 // os blocos também vêm quando ele puxa
@@ -11413,20 +11418,14 @@ function auraFuria(x,y){for(let i=0;i<(LEVE?5:10);i++){const a=i*.628+.2,q=(temp
 function bbCorpo(x,y,esc,dir){if(HE.morto>0)return;const c=HE.buf.coracao>0,f=HE.buf.furia>0;if(!c&&!f)return;const b=c?Math.exp(-Math.max(0,1.2-(HE.choque??1.2))*2.2):0;bbVeias(x,y,esc,c?.42+b*.7:.72+Math.sin(tempo*9)*.16,dir);if(f)bbSopro(x,y,esc,HE.ang)}
 
 // ---------- golpe comum: o ferro pesa, corta e arranca lasca ----------
-function bbGolpe(){const c=HE.buf.coracao>0,l=furiaLonga(),f=HE.buf.furia>0,r=c||l?42:27,ab=c?2.3:l?2.6:1.9,v=c?20:14;mira(c?50:l?58:44);const a=HE.ang,x=HE.x,y=HE.y;golpeHeroi(.2);
- ef({dur:.24,camada:1,dr(e,u){bbArco(x,y-7,r*.42,r,a-ab/2-.15,a-ab/2+(ab+.1)*sai(Math.min(1,u*2.6)),1-ap(u,.42,1),.62,f||c)}});
- for(const e of emArco(x,y,r,a,ab)){dano(e,v,{emp:c?120:60});reage(e,'corta',{a});bbLasca(e.x,e.y,a,c||f?7:4)}
+function bbGolpe(){const c=HE.buf.coracao>0,l=furiaLonga(),f=HE.buf.furia>0,r=c||l?42:27,ab=c?2.3:l?2.6:1.9,v=c?20:14;mira(c?50:l?58:44);const a=HE.ang,x=HE.x,y=HE.y,m=f&&!HE.forma?HE.mao=HE.mao?0:1:0,q=f&&bbQuente();golpeHeroi(f?.15:.2);
+ ef({dur:.24,camada:1,dr(e,u){const s=m?-1:1;bbArco(x,y-7,r*.42,r,a-s*(ab/2+.15),a-s*(ab/2-(ab+.1)*sai(Math.min(1,u*2.6))),1-ap(u,.42,1),.62,q?2:f||c?1:0)}});
+ const L=emArco(x,y,r,a,ab);for(const e of L){dano(e,v,q?{emp:c?120:f?35:60,st:{queima:2}}:{emp:c?120:f?35:60});reage(e,'corta',{a:a+(m?-.6:0)});if(q)bbFagulha(e.x,e.y-8,a,LEVE?2:5);else bbLasca(e.x,e.y,a,c||f?7:4)}if(f&&L.length)bbEsquenta();
  bbNaPedra(x,y,r+10,a,ab);
  if(c||l)depois(.07,()=>sulcos(x+Math.cos(a)*r*.72,y+Math.sin(a)*r*.72/1.3,a+1.571,9,1))}
 
-// ---------- 1. Golpe Giratório ----------
-const bbHab=(i,d,f)=>Object.assign(HAB.barbaro[i],{d,f});
-bbHab(0,'Gira com o machado e corta duas vezes quem estiver colado nele. Blocos de pedra por perto voam nos inimigos.',function(){const n=evoNiv(0),dois=n>0||MOD.f.giro2,D=dois?.9:.5;HE.giro=D;HE.trava=dois?.6:.35;somGolpe();const a0=HE.ang-1.2;solto(()=>{
- ef({dur:D,camada:1,dr(e,u){const a=a0+u*(dois?25.1:13.2);bbArco(HE.x,HE.y-7,13,32,a-2.5,a,1-ap(u,.8,1),.58);bbArco(HE.x,HE.y-9,8,17,a-1.3-3.14,a-3.14,.7*(1-ap(u,.8,1)),.58)}});
- (dois?[.08,.3,.52,.74]:[.08,.3]).forEach((t,i,L)=>mgTarde(t,()=>{const x=HE.x,y=HE.y;somGolpe();bbPo(x,y,46,.42,26);if(!(i&1))bbSulco(x,y,28,2.2,HE.ang);bbNaPedra(x,y,50,null);for(const e of emRaio(x,y,32)){dano(e,16,{emp:80});const a=bbLonge(e,x,y);reage(e,'corta',{a:a+.9});bbLasca(e.x,e.y,a+.9,4)}}));
- if(n>1)for(const t of [.1,.32,.54,.76])mgTarde(t,()=>{const x=HE.x,y=HE.y;somVento();bbNaPedra(x,y,60,null);ef({dur:.36,camada:1,dr(e,u){const r=20+sai(u)*44;for(let k=0;k<3;k++){const a=k*2.094+u*3.2+t*5;bbArco(x,y-6,r-6*(1-u*.5),r,a,a+1.35,1-ap(u,.35,1),.6)}for(let i=0;i<(LEVE?8:20);i++){const a=i*.314+u*2.4,q=r-3-hsh(i,1,45)*9;G.globalAlpha=1-u;px(G,x+Math.cos(a)*q,y-2+Math.sin(a)*q*.6,BB_P[i%3])}G.globalAlpha=1}});for(const e of emRaio(x,y,64)){dano(e,11,{emp:20,cor:'#e0dcc8'});reCorte(e,bbLonge(e,x,y)+.9,[BB_F[0],BB_F[1],BB_F[3]],7)}});
- if(n>2){let q=0;ef({dur:.8,camada:0,up(e,dt){puxaPara(HE.x,HE.y,104,230,15,dt);bbPuxaBlocos(HE.x,HE.y,104,24,230,dt);if(e.t>=q){q+=.12;for(const o of emRaio(HE.x,HE.y,104))if(!o.chefe&&Math.hypot(o.x-HE.x,o.y-HE.y)>24)reage(o,'puxa',{a:bbLonge(HE,o.x,o.y)})}},dr(e,u){const f=Math.min(1,e.t*8,(1-u)*5),N=LEVE?3:6;for(let i=0;i<N;i++)for(let k=0;k<20;k++){const q=((k/20-e.t*1.6)%1+1)%1,a=i*6.283/N+q*2.6+e.t*3,r=16+q*84;G.globalAlpha=f*(1-q)*.9;R(G,Math.round(HE.x+Math.cos(a)*r),Math.round(HE.y+Math.sin(a)*r/KY),q<.5?2:1,1,BB_P[(k+i)%3])}G.globalAlpha=1}})}})});
 
+const bbHab=(i,d,f)=>Object.assign(HAB.barbaro[i],{d,f});
 // ---------- 3. Investida ----------
 // crista de terra: poeira que rola, pedra que salta na frente e dois chifres de raiz que mal aparecem
 function bbCrista(X,Y,a,al,s=0){const c=Math.cos(a),n=Math.sin(a),f=Math.floor(tempo*14);const T=[];for(let i=0;i<(LEVE?5:9);i++){const d=i*5.5,w=(hsh(i+f,s,46)-.5)*(5+i*1.6);T.push([X-c*d-n*w,Y-n*d*.8+c*w*.6,Math.max(3,Math.round(9-i*.65)),i])}
@@ -11447,12 +11446,7 @@ bbHab(2,'Dispara em linha reta e arremessa o primeiro inimigo do caminho, que de
 bbHab(3,'Arremessa o machado girando, que corta na ida e na volta e lança os blocos de pedra que tocar.',function(){const n=evoNiv(3);mira(170);golpeHeroi(.18);HE.semArma=1;somGolpe();(n||MOD.f.machado2?[-.3,.3]:[0]).forEach((da,i)=>{const pj=proj({x:HE.x,y:HE.y,a:HE.ang+da,vel:230,alc:130,raio:10,abre:.4,pierce:1,ret:1,dano:24,vis:'machado',acerta(p,e){const a=Math.atan2(p.vy,p.vx);dano(e,24,{emp:50,de:[p.x-p.vx*.05,p.y-p.vy*.05]});reage(e,'corta',{a});bbLasca(e.x,e.y,a,5);if(n>1)sangra(e,4)},
  fim(){HE.semArma=0;if(n>2)orbita('machado'+i,{dur:3.2,n:1,r:30,raio:11,v:13,vel:6,fase:i*3.142,cada:.4,emp:50,R:[BB_F[0],BB_F[1],BB_T[1]],des(X,Y,a,t,al){const g=t*22;elipse(G,X,Y+8,7,2.6,'rgba(12,10,16,.34)');bbArco(X,Y,4,13,g-2.2,g,al*.8,.7);G.globalAlpha=al;machadoGira(X,Y,g);G.globalAlpha=1},toque(e){reage(e,'corta',{a:bbLonge(e,HE.x,HE.y)+1.2});sangra(e,2)}})}});solto(()=>ef({dur:2.4,camada:1,up(o){if(!PJ.includes(pj)){o.t=o.dur;return}bbNaPedra(pj.x,pj.y,15,Math.atan2(pj.vy,pj.vx))}}))})});
 
-// ---------- 5. Fúria Sangrenta: a cura por golpe e os arcos longos estão em dano e bbGolpe ----------
-bbHab(4,'Por 7 segundos ataca com o dobro da velocidade. Quanto menos vida, mais forte cada golpe.',function(){const n=evoNiv(4);HE.buf.furia=7;somGrito();treme(3);const X=HE.x,Y=HE.y;solto(()=>{quebra(X,Y,18,1.8);torroes(X,Y,6,.8);reOnda(X,Y-8,30,.16,.3);poeiraEm(X,Y,10,24);
- if(n>2){const vez=RODAS.furia=(RODAS.furia||0)+1;mgTarde(6.9,()=>{if(RODAS.furia!==vez||HE.morto>0)return;const x=HE.x,y=HE.y,a0=HE.ang;HE.giro=.35;somGrito();somExplosao(1);treme(10);
-  ef({dur:.55,camada:1,dr(e,u){const f=1-ap(u,.45,1),r=36+sai(u)*40;for(let k=0;k<2;k++){const a=a0+k*3.14+sai(u)*6;bbArco(x,y-7,r*.6,r,a-2.7,a,f,.6,1)}}});quebra(x,y,44,3);for(let i=0;i<7;i++)bbRasgo(x+Math.cos(i*.9)*9,y+Math.sin(i*.9)*6,i*.9+.2,50+i%3*9,{w:2.6,vel:300,d:2.6});bbSulco(x,y,66,2.6);torroes(x,y,16,1.5);bbNaPedra(x,y,76,null);reOnda(x,y,76,.16,.36);
-  for(const e of emRaio(x,y,76)){dano(e,70,{emp:0,cor:'#f0d8a8',pesado:1,st:{atord:.8}});mgFora(e,x,y,220);reage(e,e.chefe?'amassa':'lanca',{a:bbLonge(e,x,y),fim:'corta'})}})}})});
-// 2, 6 e 7 (Grito de Guerra, Salto Esmagador e Vira-Chão) estão em _barbaro2.js
+// Grito de Guerra e Vira-Chão estão em _barbaro2.js; Gancho de Caça, Fúria Sangrenta e Bate-Estaca, em _barbaro3.js
 
 // ---------- 8. Redemoinho de Aço ----------
 const bbFunil=f=>funilPx(46,44,f,['#e0d2b0','#b8a075','#8a7048','#5c4630','rgba(60,44,30,.55)'],3);
@@ -11531,18 +11525,18 @@ function machadosDoChao(){solto(()=>{const S=new Set(),x=HE.x,y=HE.y,l=mgPerto(x
 
 // ---------- cartas (textos de docs/evolucoes-dados.mjs) ----------
 cartasEvo('barbaro','ba',{0:'giro2',3:'machado2'},[
- [['Giro Duplo','Gira duas vezes seguidas.'],['Vento de Aço','O giro solta um anel de vento que corta mais longe.'],['Olho do Furacão','Puxa os inimigos para perto antes de cada giro.']],
+ [['Duas Voltas','Dá duas voltas com o laçado antes de soltar. Em chefe, puxa duas vezes.'],['Gancho Duplo','Lança dois ganchos e roda com dois de uma vez. Em chefe, arranca dois blocos de pedra.'],['Elos Soltos','No fim, a corrente arrebenta e os elos voam para todos os lados.']],
  [['Pele Arrepiada','Você leva menos dano durante os 8 segundos inteiros.'],['Berro Trincado','Quem ouve leva 25% a mais de dano por 4 s.'],['Eco da Montanha','O grito volta mais duas vezes, ferindo e puxando de novo.']],
  [['Arrastão','Leva junto todos que estiverem no caminho.'],['Fim de Linha','A corrida acaba num impacto que atordoa em volta.'],['Estouro da Boiada','A terra estoura e corre ao seu lado, derrubando quem ficou fora.']],
  [['Par de Machados','Lança dois machados.'],['Corte Fundo','Quem é cortado fica sangrando por 4 s.'],['Machado Teimoso','Na volta, os machados giram um tempo em torno de você.']],
- [['Sede do Machado','Cada golpe cura um pouco.'],['Braço Longo','Os golpes viram arcos e pegam quem está mais longe.'],['Último Rugido','A sequência termina num golpe enorme em toda a volta.']],
- [['Chão Quebrado','A cratera fica aberta e deixa lento quem pisa.'],['Quique','Salta mais uma vez, mesmo que ninguém morra na primeira queda.'],['Chuva de Rochas','As pedras arrancadas do chão caem em volta.']],
+ [['Sede do Machado','Cada golpe cura um pouco.'],['Braço Longo','Os golpes viram arcos e pegam quem está mais longe.'],['Último Rugido','A Fúria termina num golpe enorme em toda a volta. Se o ferro estiver em brasa, ele também queima.']],
+ [['Estaca Funda','Quem é cravado fica preso por 3 s e leva 25% a mais de dano.'],['Mais Um','Agarra outro logo em seguida, mesmo que ninguém morra na primeira queda.'],['Braçada','Agarra até três de uma vez. Em chefe, a queda arranca três blocos de pedra.']],
  [['Dominó','Ao cair, a placa levanta outra logo adiante, que também tomba.'],['Cova Aberta','O buraco fica aberto por 4 s. Quem cai nele se fere e fica preso. Chefes só se ferem.'],['Pedrada','A última placa racha em quatro blocos, que voam sozinhos nos inimigos.']],
  [['Fôlego de Ferro','Dura mais e anda mais rápido.'],['Lâminas Soltas','Machados voam para fora enquanto você gira.'],['Filho do Vento','No fim, solta um redemoinho que caça sozinho.']],
  [['Fenda','O golpe abre uma fenda que corre para a frente e queima quem pega.'],['Peso do Mundo','Quem aguenta fica tonto e leva 25% a mais de dano.'],['Dois Titãs','Uma segunda lâmina desce cruzada e parte a fenda da primeira.']],
  [['Coroa de Fúria','A cada batida, machados antigos saltam das fendas e cravam.']]]);
 
-// ---------- Bárbaro: Grito de Guerra puxa, Salto Esmagador emenda e Vira-Chão tomba uma placa do chão ----------
+// ---------- Bárbaro: Grito de Guerra puxa e Vira-Chão tomba uma placa do chão ----------
 // Cada habilidade já trata as próprias melhorias por dentro (evoNiv), sem passar por evolui().
 {
 const BB=HAB.barbaro,diz=(i,o)=>Object.assign(BB[i],o);
@@ -11607,9 +11601,6 @@ diz(6,{n:'Vira-Chão',d:'Crava o machado e vira um pedaço do chão. Quem está 
   const cova=n>1?4:0;mgTarde(.17,()=>viraPlaca(D,{sobe:16,cai:50,cova,ult:!n,fim:n?null:ult}));
   if(n){const D2={...D,x:D.x+c*PC_L,y:D.y+s*PC_L/KY};mgTarde(.17+.5,()=>viraPlaca(D2,{sobe:12,cai:36,cova,ult:1,fim:ult}))}
  })}});
-// pedra cuspida: sobe em arco com fumaça e esmaga onde cai
-function cospe(x0,y0,x,y,r,v,frio=0){const D=.55,L=[],AL=frio?60:46;solto(()=>ef({dur:D+.35,camada:1,dr(e){const u=Math.min(1,e.t/D),X=x0+(x-x0)*u,Y=y0+(y-y0)*u-Math.sin(u*3.14)*AL;if(u<1){L.push([X,Y,e.t]);G.globalAlpha=.42*(.3+.7*u);elipse(G,x,y,r*.5*(.3+.7*u),r*.22*(.3+.7*u),'#0c0a10')}G.globalAlpha=1;for(const [a,b,t] of L){const q=(e.t-t)/.34;if(q>=1)continue;const im=tufoImg(q<.4?2:3,frio?BB_P[1]:q<.18?BB_B[1]:BB_FUM[1],q<.5?1:q<.75?2:3,1);G.globalAlpha=.7*(1-q);G.drawImage(im,Math.round(a-im.width/2),Math.round(b-q*6-im.height/2))}G.globalAlpha=1;if(u<1)pedraPx(X,Y,0,!frio,u*12)}}));
- mgTarde(D,()=>{treme(3);somExplosao(.45);quebra(x,y,18,.7);torroes(x,y,3,.8);poeiraEm(x,y,6,18);for(const e of emRaio(x,y,r)){dano(e,v,frio?{emp:30,de:[x0,y0]}:{emp:70,de:[x0,y0],cor:'#f0c890'});reage(e,'amassa',{a:bbLonge(e,x0,y0)})}})}
 // ---------- 2. Grito de Guerra ----------
 // o ar vai e volta: a onda abre, para e fecha puxando. Poeira, folhas e inimigos correm para o herói
 function chamaTodos(r,v,o={}){const x=HE.x,y=HE.y;treme(o.fraco?4:6);somGrito();rd(.55,'bandpass',300,.8,o.fraco?.12:.2,900);
@@ -11631,23 +11622,100 @@ diz(1,{d:'Arranca um bloco de pedra do chão e, no berro, arrasta inimigos e blo
  solto(()=>{ef({dur:n?8:3,camada:1,up(o){if(!(HE.buf.couro>0)||HE.morto>0)o.t=o.dur},dr(o,u){const f=Math.min(1,o.t*4,(1-u)*o.dur*2);for(let i=0;i<5;i++){const a=i*1.257+o.t*1.1,X=Math.round(HE.x+Math.cos(a)*13),Y=Math.round(HE.y-HE.z-8+Math.sin(a)*10),b=Math.sin(o.t*3+i*1.7)>0;G.globalAlpha=f*.85;R(G,X,Y,2,3,i%2?BB_F[2]:BB_T[2]);px(G,X,Y,b?BB_F[0]:BB_T[0])}G.globalAlpha=1}});
   if(n>1)for(const e of emRaio(x,y,125))fragiliza(e,4,'#d8a070');
   if(n>2)for(const t of [1.6,3.2])mgTarde(t,()=>{if(!(HE.morto>0))chamaTodos(135,18,{fraco:1})})})}});
-// ---------- 6. Salto Esmagador ----------
-// quem joga como convidado só recebe a morte do anfitrião depois: vida no fim já conta como queda
-const EMENDA=4,PERDE=.8,cairam=e=>e.morto||convidado()&&e.vida<=1,proxSalto=(x,y)=>mgPerto(x,y,170).filter(e=>!cairam(e));
-function pulo(tx,ty,k,v,dur,alto,livre){const n=evoNiv(5);ef({dur,camada:0,dr(){if(!HE.salto)return;const h=Math.min(1,HE.z/46);bbSombra(HE.x+2+h*3,HE.y+1+h*2,10-h*3,8-h*2,0,.5-h*.16)}});salto(tx,ty,dur,alto,()=>{const x=HE.x,y=HE.y,fo=Math.min(1,k/EMENDA),raio=44-Math.min(8,k*2);
-  treme(6+k);somExplosao(.7+k*.06);if(!n)quebra(x,y,42,k?1.2:2);anel(x,y,4,50,.4,'#e8d8b0',3,0);if(k)anel(x,y,4,36,.34,BB_P[k%3],3,0);poeiraEm(x,y,16,34);torroes(x,y,10+k*2,1.2);solto(()=>reOnda(x,y,46,.14,.3));
-  bbNaPedra(x,y,40,null);if(!k){const b=HE.ang+.7;bbArranca(x+Math.cos(b)*32,y+Math.sin(b)*24,x,y)}const l=emRaio(x,y,raio);for(const e of l){dano(e,v,{emp:livre?30:110,de:[x,y],st:{atord:livre?.8:1},pesado:1});reage(e,'amassa',{a:bbLonge(e,x,y)})}const caiu=l.some(cairam);
-  if(k)NUM.push({x,y:y-34,t:0,s:'X'+(k+1),c:['#f0dca8','#e8c080','#e0a058','#d8742e'][k-1],crit:1});
-  solto(()=>{if(n)zona({x,y,r:38,dur:k?2.4:4,tick:.5,cada(e){if(e.crateT>tempo)return;e.crateT=tempo+.45;dano(e,6,{emp:0,cor:'#e8c890',semCrit:1,dot:1,st:{lento:.8}})},dr(e){const D=k?2.4:4;cratera(x,y,38,Math.min(1,e.t*8,(D-e.t)*2),Math.sin(e.t*5)>0?'#a03a1c':'#5e1a10')}});
-   if(n>2&&!k)for(let i=0;i<8;i++){const a=i*.785+.3,r=34+(i%3)*14;mgTarde(.05+i*.09,()=>{const l=mgPerto(x,y,95),e=i%2?null:l[(i>>1)%(l.length||1)];cospe(x,y,clamp(e?e.x:x+Math.cos(a)*r,X0,X1),clamp(e?e.y:y+Math.sin(a)*r/KY,Y0,Y1),14,14,1)})}
-   // matou: emenda no próximo com 80% da força. Quique dá um salto a mais mesmo sem matar
-   const quique=n>1&&!k&&!caiu;if((caiu||quique)&&k<EMENDA){const P=proxSalto(x,y),e=P.find(q=>Math.hypot(q.x-x,q.y-y)>34)||P[0];if(e){HE.inv=Math.max(HE.inv,.3);HE.trava=Math.max(HE.trava,.1);mgTarde(.09,()=>{if(HE.morto>0||HE.salto||HE.dash)return;const q=cairam(e)?proxSalto(HE.x,HE.y)[0]:e;if(q)pulo(q.x,q.y,k+1,v*PERDE,.36,34,quique)})}}})});
- // rastro do salto emendado: poeira que fica no arco
- if(k)solto(()=>{const T=[];ef({dur:dur+.3,camada:1,up(o){if(HE.salto)T.push([HE.x,HE.y-HE.z-9,o.t])},dr(o){for(const [a,b,t] of T){const u=(o.t-t-.07)/.26;if(u>=1||u<0)continue;G.globalAlpha=(1-u)*.5;const w=4*(1-u*.7);elipse(G,a,b,w,w*1.3,BB_P[u<.3?0:u<.6?1:2])}G.globalAlpha=1}})})}
-diz(5,{d:'Salta e cai com o machado, deixando tonto quem está em volta e arrancando um bloco de pedra. Se alguém morrer na queda, salta no próximo com 80% da força, até 4 vezes.',f(){const [tx,ty]=pontoAlvo(90,150);pulo(tx,ty,0,42,.55,46,false)}});
 // peças pesadas montadas enquanto se anda, para o primeiro uso não engasgar
 preAquece('barbaro',[...[0,1].flatMap(v=>[0,1,2,3,4,5,6,7].map(f=>()=>bbBlocoImg(v,f))),...[4,1,7,2,6,3,5].map(q=>()=>bbLamina(q)),...[...Array(16).keys()].flatMap(q=>[()=>covaImg(q),()=>pcMasc(q),...[1,2,3,4,5,6,7,8,9,10].map(f=>()=>placaImg(q,f))]),...[0,1,2,3,4,5,6,7].map(f=>()=>bbFunil(f)),...[...Array(16).keys()].map(f=>()=>bbVelhoImg(f)),...[34,42,44,46,18,40].flatMap(r=>[0,1,2,3].map(s=>()=>quebraImg(r,s))),()=>cratera(-99,-99,38,0),...[21,24,31].map(r=>()=>crateraImg(r)),...BB_P.concat(BB_FUM).flatMap(c=>[0,1,2].map(v=>()=>{for(const r of [3,4,5,6,7,8,9])for(const q of [0,1,2,3])tufoImg(r,c,q,v)}))]);
 }
+
+// ---------- Bárbaro: Gancho de Caça, Fúria Sangrenta e Bate-Estaca ----------
+// Três jeitos de lutar que não dependem de rachar o chão: laçar e rodar, bater com dois machados em brasa, agarrar e cravar.
+// só bicho comum, e que anda, pode ser laçado ou agarrado; chefe, cópia e boneco de treino têm resposta própria
+const bbPegavel=e=>!e.morto&&!e.chefe&&!e.espelho&&!e.eu&&!e.oculto&&e.tipo!=='boneco'&&!(e.bbFin>tempo)&&!(TIPOS[e.tipo]&&TIPOS[e.tipo].vel===0);
+// ferro em brasa: buf.brasa sobe a cada golpe da Fúria e esfria sozinho. Acima de BB_QUENTE, o golpe queima
+const BB_QUENTE=2.4,bbQuente=()=>HE.buf.brasa>BB_QUENTE,bbEsquenta=()=>{const ja=bbQuente();HE.buf.brasa=Math.min(3.4,(HE.buf.brasa||0)+.75);if(!ja&&bbQuente()){rd(.5,'highpass',2400,1,.09,900);const x=HE.x,y=HE.y;solto(()=>bbFagulha(x,y-9,HE.ang,LEVE?6:14))}};
+function bbFagulha(x,y,a,n=6){for(let i=0;i<n;i++){const b=a+(Math.random()-.5)*2.2,v=30+Math.random()*90;PT.push({x,y:y+8,z:8+Math.random()*5,vx:Math.cos(b)*v,vy:Math.sin(b)*v*.7,vz:20+Math.random()*60,g:190,t:0,d:.3+Math.random()*.3,R:['#f6d79a',BB_B[0],BB_B[1]]})}}
+{const frio=ARMAS.barbaro,Q={};
+ // a cor do ferro caminha da lâmina para o cabo: escuro, vermelho, laranja e, no fio, amarelo-claro
+ const tom=(c,k)=>{const l=(parseInt(c.slice(1,3),16)*.3+parseInt(c.slice(3,5),16)*.55+parseInt(c.slice(5,7),16)*.15)/255;return Q[c+k]||(Q[c+k]=k>2?(l>.66?'#ffe2ae':l>.46?'#ee9440':l>.34?'#c4501f':'#8a2c14'):k>1?(l>.66?'#eea050':l>.46?'#b8451c':'#6e2312'):(l>.66?'#c8764a':l>.46?'#7c4030':c))};
+ ARMAS.barbaro=(u,v)=>{const c=frio(u,v),q=HE.cl==='barbaro'&&HE.buf&&HE.buf.brasa||0;if(!c||c===OUT||q<.4||c[0]!=='#'||c.length!==7||u<5||Math.abs(v)<1&&u<8)return c;return tom(c,q>BB_QUENTE?3:q>1.3?2:1)}}
+// o segundo machado, na outra mão: bate quando o primeiro descansa
+function bbSegundo(x,y,z,esq,esc,alpha,incl){const bate=HE.golpe&&HE.mao,u=bate?Math.min(1,HE.golpe.t/HE.golpe.dur):0;let ang=.45,lado=!esq;if(HE.giro>0)ang=tempo*25+3.14;else if(bate){lado=esq;ang=2.1-3.6*sai(u)+incl}
+ arma(G,'barbaro',x,y,ang,{esq:lado,z,esc,mx:(bate?-2:1)*esc,my:(bate||HE.giro>0?8:7)*esc,alpha})
+ // fumaça fina que sobe do ferro quente
+ if(HE.buf.brasa>1.3)for(let i=0;i<(LEVE?2:5);i++){const q=(tempo*1.4+i*.2)%1;G.globalAlpha=(1-q)*.6;R(G,Math.round(x+(i%2?9:-9)*esc+Math.sin(q*6+i)*2),Math.round(y-12*esc-z-q*15),q<.3?1:2,1,q<.25?BB_B[0]:BB_FUM[i%2])}G.globalAlpha=1}
+
+// ---------- 1. Gancho de Caça ----------
+// corrente de elos alternados, um deitado e um em pé; barriga: quanto ela cede no meio
+function bbCorrente(x0,y0,x1,y1,barriga=0,al=1){const L=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.round(L/3.2)),P=[];for(let i=0;i<=n;i++){const u=i/n;P.push([Math.round(x0+(x1-x0)*u),Math.round(y0+(y1-y0)*u+Math.sin(u*3.14)*barriga)])}
+ G.globalAlpha=al;for(const [x,y] of P)R(G,x-2,y-1,5,4,BB_F[4]);P.forEach(([x,y],i)=>{if(i&1){R(G,x-1,y,3,2,BB_F[2]);R(G,x-1,y,2,1,BB_F[0])}else{R(G,x-1,y-1,3,3,BB_F[1]);px(G,x,y,BB_F[3]);px(G,x-1,y-1,BB_F[0])}});G.globalAlpha=1}
+const bbGanchoF=bordaF((u,v)=>{const d=Math.hypot(u-5,v),a=Math.atan2(v,u-5);if(u<1.4&&u>-2&&Math.abs(v)<1.3)return v<0?BB_F[0]:BB_F[2];if(d>2.6&&d<4.9&&!(a>-2.7&&a<-1.1))return v<-1?BB_F[0]:d>4?BB_F[1]:BB_F[2];if(Math.abs(u-6.6-(v+4.4)*.5)<1.1&&v>-6.6&&v<-3.4)return '#e8e6d8';return null},BB_F[4]);
+const bbGanchoIm=f=>guarda('bbGa'+f,()=>{const c=mk(26,26);forma(c.getContext('2d'),13,13,f*Math.PI/8,-4,12,-8,7,bbGanchoF,1);return c});
+const bbPoeGancho=(x,y,a,al=1)=>carimba(bbGanchoIm(((Math.round(a/(Math.PI/8))%16)+16)%16),x,y,al);
+// roda um corpo (ou um bloco) em volta dele e solta em cima de alguém. q: {e} ou {b}
+function bbRoda(q,n,dono){const X=q.e||q.b,a0=Math.atan2((X.y-HE.y)*KY,X.x-HE.x),r0=Math.max(16,Math.hypot(X.x-HE.x,(X.y-HE.y)*KY)),vale=()=>q.e?!X.morto:X.on;
+ // o rumo da soltura é escolhido na saída: quem estiver mais perto e não estiver na corrente
+ const alvo=mgPerto(HE.x,HE.y,190).find(e=>!dono.some(d=>d.e===e)),af=alvo?Math.atan2((alvo.y-HE.y)*KY,alvo.x-HE.x):HE.ang;let dif=((af-a0)%6.283+6.283)%6.283;if(dif>3.6)dif-=6.283;const giro=6.283*(n?2:1)+dif,D=giro/6.283*.4;let S=new Set(),volta=0,po=0,a=a0,fim=0;
+ const poe=t=>{const u=Math.min(1,t/D),k=u*u*(3-2*u)*.55+u*.45;a=a0+giro*k;const r=r0+(37-r0)*sai(Math.min(1,u*3.5));X.x=clamp(HE.x+Math.cos(a)*r,X0,X1);X.y=clamp(HE.y+Math.sin(a)*r/KY,Y0,Y1);return u};
+ ef({dur:D+.4,camada:1,up(o,dt){if(fim)return;if(!vale()||HE.morto>0){fim=1;if(q.b&&X.on)X.st='chao';return}const u=poe(o.t);if(q.dono){HE.olhaT=0;HE.ang=Math.atan2(X.y-HE.y,X.x-HE.x)}if(q.e){X.kx=X.ky=0;X.st.atord=Math.max(X.st.atord||0,.25);reage(X,'puxa',{a:a+1.57});if(X.rea)X.rea.z=1}else X.st_='';
+   const v=Math.floor(giro*u/6.283);if(v!==volta){volta=v;S=new Set();somGolpe()}
+   if((po+=dt)>.045){po=0;poeiraEm(X.x,X.y,1,8)}
+   bbNaPedra(X.x,X.y,12,a+1.57);const ca=Math.cos(a),sa=Math.sin(a);/* a corrente esticada também varre quem está entre ele e o corpo */
+   for(const e of emRaio(HE.x,HE.y,52)){const p=e.x-HE.x,s=(e.y-HE.y)*KY,f=p*ca+s*sa,l=Math.abs(s*ca-p*sa);if(e===X||f<0||f>50+e.raio||l>9+e.raio*.6||dono.some(d=>d.e===e)||!uma(S,e))continue;const ult=giro-giro*u<6;dano(e,22,{emp:ult?120:25,de:[HE.x,HE.y],cor:'#f0dcb0',pesado:1});reage(e,e.chefe?'amassa':ult?'lanca':'corta',{a:bbLonge(e,HE.x,HE.y)});PARADA=Math.max(PARADA,.025);somExplosao(.3);bbLasca(X.x,X.y,a+1.57,4)}
+   if(u>=1){fim=1;const b=alvo&&!alvo.morto?bbLonge(alvo,X.x,X.y):Math.atan2(Math.sin(a)/KY,Math.cos(a));somArremesso();treme(4);if(q.b)bbLanca(X,b,HE.x,HE.y);else{dano(X,24,{emp:0,cor:'#f4e2ba',st:{atord:.8}});if(!X.morto){X.kx+=Math.cos(b)*330;X.ky+=Math.sin(b)*330;reage(X,'lanca',{a:b});bbBoliche([X],b)}}
+    if(n>2)bbElos(HE.x,HE.y,a)}},
+  // na parte de trás da volta, a corrente passa atrás dele
+  fica:()=>HE.y+(X.y<HE.y?-1:1),cena(o){const m=[HE.x+Math.cos(a)*5,HE.y-9-HE.z];if(!fim){const Z=q.b?X.z||0:0;bbArco(HE.x,HE.y-6,33,37,a-1.1,a-.1,.55,.77);bbCorrente(m[0],m[1],X.x,X.y-8-Z,2)}else{/* a corrente solta volta para a mão */const u=ap(o.t,D,D+.3);if(u<1&&n<3){const L=37*(1-u);bbCorrente(m[0],m[1],HE.x+Math.cos(a)*L,HE.y-9+Math.sin(a)*L/KY,6*u,1-u*.5);bbPoeGancho(HE.x+Math.cos(a)*(L+4),HE.y-9+Math.sin(a)*(L+4)/KY,a,1-u*.5)}}}})}
+// Elos Soltos: a corrente arrebenta e os elos voam em leque
+function bbElos(x,y,a0){somMetal();const S=new Set(),N=12;solto(()=>ef({dur:.42,camada:1,up(o){const d=14+sai(o.t/.42)*82;for(let i=0;i<N;i++){const a=a0+i*6.283/N;for(const e of emRaio(x+Math.cos(a)*d,y+Math.sin(a)*d/KY,8))if(uma(S,e)){dano(e,24,{emp:50,de:[x,y],cor:'#d8dcd6'});reage(e,'corta',{a});bbLasca(e.x,e.y,a,3)}}},
+ dr(o,u){const d=14+sai(u)*82;for(let i=0;i<N;i++){const a=a0+i*6.283/N,X=Math.round(x+Math.cos(a)*d),Y=Math.round(y-7+Math.sin(a)*d/KY),f=Math.floor(o.t*30+i)&1;for(let k=1;k<4;k++){G.globalAlpha=(1-u)*(.5-k*.12);R(G,Math.round(X-Math.cos(a)*k*4),Math.round(Y-Math.sin(a)*k*3),2,1,BB_F[0])}G.globalAlpha=1-ap(u,.75,1);R(G,X-2,Y-2,f?6:4,f?4:6,BB_F[4]);R(G,X-1,Y-1,f?4:2,f?2:4,BB_F[1]);px(G,X-1,Y-1,BB_F[0])}G.globalAlpha=1}}))}
+bbHab(0,'Lança um gancho com corrente, laça o inimigo mais perto e roda com ele, batendo nos outros. No fim, solta o corpo em cima de alguém. Sem inimigo comum por perto, laça um bloco de pedra; em chefe, arranca um pedaço do chão debaixo dele.',function(){const n=evoNiv(0),e0=mira(125),x=HE.x,y=HE.y,L=mgPerto(x,y,125),com=L.filter(bbPegavel).slice(0,n>1?2:1),Q=com.map(e=>({e}));
+ if(!Q.length)for(const b of bbBlocos().filter(b=>b.st==='chao'&&Math.hypot(b.x-x,b.y-y)<105).sort((p,q)=>Math.hypot(p.x-x,p.y-y)-Math.hypot(q.x-x,q.y-y)).slice(0,n>1?2:1))Q.push({b});
+ if(Q[0])Q[0].dono=1;const duro=!Q.length&&(e0||L[0]),F=Q.map(q=>q.e||q.b);if(duro)F.push(duro);HE.trava=.2;golpeHeroi(.14,-1.2,.3);somArremesso();somMetal();
+ const a=HE.ang,fx=x+Math.cos(a)*105,fy=y+Math.sin(a)*105,P=F.length?F:[{x:fx,y:fy,nada:1}],T=Math.max(.07,Math.min(.15,Math.max(...P.map(q=>Math.hypot(q.x-x,q.y-y)))/850));
+ solto(()=>{const V=P.length>1||!P[0].nada?0:.2;for(const q of P)ef({dur:T+V,camada:1,dr(o){const k=o.t<T?sai(o.t/T):1-(o.t-T)/V,X=HE.x+(q.x-HE.x)*k,Y=HE.y-9+(q.y-8-HE.y+9)*k;bbCorrente(HE.x,HE.y-9,X,Y,4*(1-k));bbPoeGancho(X,Y,Math.atan2(q.y-HE.y,q.x-HE.x))}})});
+ mgTarde(T,()=>{if(HE.morto>0)return;const D=Q.filter(q=>q.e?!q.e.morto:q.b.on&&q.b.st==='chao');for(const q of D){if(q.e){dano(q.e,12,{emp:0,cor:'#d8dcd6'});reage(q.e,'corta',{a})}else q.b.st='laco'}
+  const R_=D.filter(q=>q.b||!q.e.morto);if(R_.length){HE.trava=n?1.05:.62;if(!R_.some(q=>q.dono))R_[0].dono=1;for(const q of R_)bbRoda(q,n,R_);return}
+  // chefe: a corrente estica, dá um tranco e a pedra debaixo dele vem junto
+  if(!duro||duro.morto)return;HE.trava=.34;const e=duro,b=bbLonge(e,HE.x,HE.y);dano(e,12,{emp:0,cor:'#d8dcd6'});reage(e,'corta',{a:b});ef({dur:.3,camada:1,dr(o,u){if(e.morto)return;const s=Math.sin(o.t*70)*1.4*(1-u);bbCorrente(HE.x+Math.cos(b)*5,HE.y-9,e.x-Math.cos(b)*(e.raio||8)*.6,e.y-9+s,0,1-ap(u,.8,1));bbPoeGancho(e.x-Math.cos(b)*(e.raio||8)*.6,e.y-9+s,b,1-ap(u,.8,1))}});
+  for(let i=0;i<(n?2:1);i++)mgTarde(.14+i*.14,()=>{if(HE.morto>0)return;treme(5);somMetal();if(!e.morto){dano(e,20,{emp:0,cor:'#f0dcb0',pesado:1});reage(e,'amassa',{a:b+3.14});bbLasca(e.x,e.y,b+3.14,8)}if(!i||n>1)bbArranca(HE.x+Math.cos(b+(i?.6:0))*26,HE.y+Math.sin(b+(i?.6:0))*19,e.x,e.y);if(n>2&&i)bbElos(HE.x,HE.y,b)})})});
+
+// ---------- 5. Fúria Sangrenta: dois machados em brasa. O golpe está em bbGolpe, e a cura por golpe em dano ----------
+bbHab(4,'Por 7 segundos ataca com um machado em cada mão, no dobro da velocidade. O ferro esquenta a cada golpe até ficar em brasa: aí ele queima, e as pedras que lançar também. Se parar de bater, esfria. Quanto menos vida, mais forte o golpe.',function(){const n=evoNiv(4);HE.buf.furia=7;HE.buf.brasa=Math.max(HE.buf.brasa||0,.5);HE.mao=0;somGrito();treme(3);const X=HE.x,Y=HE.y;
+ // um machado bate no outro: o choque dos ferros acende a primeira fagulha
+ solto(()=>{somMetal();bbFagulha(X,Y-14,-1.57,LEVE?8:20);reOnda(X,Y-8,30,.16,.3);poeiraEm(X,Y,8,20);ef({dur:.3,camada:1,dr(o,u){const k=u<.35?u/.35:1,A=[-1.2-.5*k,-1.94+.5*k];if(u<.35)A.forEach((g,i)=>machadoGira(HE.x+(i?-1:1)*(9-7*k),HE.y-19,g));else{G.globalAlpha=1-ap(u,.35,1);for(let i=0;i<8;i++){const a=i*.785,r=3+ap(u,.35,1)*13;R(G,Math.round(HE.x+Math.cos(a)*r),Math.round(HE.y-24+Math.sin(a)*r*.8),2,1,i&1?'#ffe2ae':BB_B[0])}G.globalAlpha=1}}});
+ if(n>2){const vez=RODAS.furia=(RODAS.furia||0)+1;mgTarde(6.9,()=>{if(RODAS.furia!==vez||HE.morto>0)return;const x=HE.x,y=HE.y,a0=HE.ang,q=bbQuente();HE.giro=.35;somGrito();somExplosao(1);treme(10);
+  ef({dur:.55,camada:1,dr(e,u){const f=1-ap(u,.45,1),r=36+sai(u)*40;for(let k=0;k<2;k++){const a=a0+k*3.14+sai(u)*6;bbArco(x,y-7,r*.6,r,a-2.7,a,f,.6,q?2:1)}}});if(q)for(let i=0;i<8;i++)bbFagulha(x+Math.cos(i*.785)*30,y+Math.sin(i*.785)*20-8,i*.785,LEVE?2:5);quebra(x,y,34,2);bbSulco(x,y,66,2.6);torroes(x,y,12,1.3);bbNaPedra(x,y,76,null);reOnda(x,y,76,.16,.36);
+  for(const e of emRaio(x,y,76)){dano(e,70,{emp:0,cor:'#f0d8a8',pesado:1,st:q?{atord:.8,queima:3}:{atord:.8}});mgFora(e,x,y,220);reage(e,e.chefe?'amassa':'lanca',{a:bbLonge(e,x,y),fim:q?'queima':'corta'})}})}})});
+
+// ---------- 6. Bate-Estaca ----------
+// quem joga como convidado só recebe a morte do anfitrião depois: vida no fim já conta como queda
+const BE_EMENDA=4,BE_PERDE=.8,beCaiu=e=>e.morto||convidado()&&e.vida<=1;
+// retrato do corpo girado. fundo: quanto dele já entrou na terra. Bicho comprido desce de focinho; o de pé, de cabeça para baixo
+const beMede=F=>{const w=F.c[2]-F.c[0],h=F.c[3]-F.c[1],c=w>h*1.1;return {c,alto:c?w:h,largo:c?h:w,crava:c?F.lado*1.57:3.14,leva:c?F.lado*3.14:F.lado*1.57}};
+function beCorpo(e,F,x,y,ang,fundo=0){const [x0,y0,x1,y1]=F.c,w=x1-x0,h=y1-y0,A=beMede(F).alto,im=e.flash>0?F.b:F.a;G.save();if(fundo>0){G.beginPath();G.rect(x-60,y-90,120,91);G.clip()}G.translate(Math.round(x),Math.round(y+fundo-(fundo?A/2:0)));G.rotate(ang);G.drawImage(im,x0,y0,w,h,-Math.round(w/2),-Math.round(h/2),w,h);G.restore()}
+{const antes=desenhaInimigo;desenhaInimigo=function(e){if(RE_CRU||!(e.bbCar>tempo||e.bbFin>tempo)||e.morto)return antes(e);if(e.bbCar>tempo)return;/* no colo: quem desenha é o salto */
+ // cravado: pernas para cima, esperneando, com a terra revirada em volta
+ const F=e.beF,x=Math.round(e.x),y=Math.round(e.y),M=beMede(F),h=M.alto,t=e.bbFin-tempo;elipse(G,x+2,y+1,11,4,'rgba(14,12,16,.42)');elipse(G,x,y,8,3,BB_T[3]);beCorpo(e,F,x,y+1,M.crava+Math.sin(tempo*17+x)*.1*Math.min(1,t*2),h*.34);
+ for(let i=0;i<9;i++){const a=i*.35+.17,X=Math.round(x+Math.cos(a)*(8+i%2)),Y=Math.round(y+Math.sin(a)*3.4);R(G,X-1,Y-1,3,3,BB_T[2]);R(G,X-1,Y-1,2,1,BB_T[i%2])}const T=e.st;e.st=Object.assign({},T,{sono:0});try{sobreInimigo(e,x,y,y-h*.66-4)}finally{e.st=T}}}
+// queda no chefe, no boneco de treino ou no vazio: o machado vem de cima
+function beCai(tx,ty,k,v){const n=evoNiv(5);HE.ergue=.5;salto(tx,ty,.5,46,()=>{const x=HE.x,y=HE.y;HE.ergue=0;golpeHeroi(.14,-2.4,1);bePancada(x,y,k,n);const l=emRaio(x,y,42);for(const e of l){dano(e,v,{emp:110,de:[x,y],st:{atord:1},pesado:1});if(n)fragiliza(e,3,'#d8a070');reage(e,'amassa',{a:bbLonge(e,x,y)})}if(k)beNum(x,y,k);
+ if((l.some(beCaiu)||n>1&&!k&&l.length)&&k<BE_EMENDA)bePula(k,v*(k||!l.some(beCaiu)?BE_PERDE:1),l)})}
+const beNum=(x,y,k)=>NUM.push({x,y:y-34,t:0,s:'X'+(k+1),c:['#f0dca8','#e8c080','#e0a058','#d8742e'][k-1],crit:1});
+function bePancada(x,y,k,n){treme(7+k);somExplosao(.8+k*.06);PARADA=Math.max(PARADA,.05);const chefe=mgPerto(x,y,44).some(e=>e.chefe);solto(()=>{quebra(x,y,24,k?1:1.8);torroes(x,y,12,1.4);poeiraEm(x,y,14,32);reOnda(x,y,46,.14,.3);for(let i=0;i<(LEVE?5:10);i++){const a=i*.628;poeiraEm(x+Math.cos(a)*20,y+Math.sin(a)*13,1,12)}});bbNaPedra(x,y,40,null);
+ if(!k)for(let i=0;i<(n>2&&chefe?3:1);i++){const b=HE.ang+.7+i*2.1;bbArranca(x+Math.cos(b)*32,y+Math.sin(b)*24,x,y)}}
+// escolhe quem vem depois: um que dê para agarrar, ou o chefe
+function bePula(k,v,fora){HE.inv=Math.max(HE.inv,.3);HE.trava=Math.max(HE.trava,.1);mgTarde(.09,()=>{if(HE.morto>0||HE.salto||HE.dash)return;const L=mgPerto(HE.x,HE.y,170).filter(e=>!beCaiu(e)),e=L.find(q=>!fora.includes(q)&&bbPegavel(q))||L.find(q=>q.chefe||q.tipo==='boneco');if(!e)return;if(bbPegavel(e))beAgarra(e,k+1,v);else beCai(e.x,e.y,k+1,v*.7)})}
+function beAgarra(e,k,v){const n=evoNiv(5),a=bbLonge(e,HE.x,HE.y),d=Math.hypot(e.x-HE.x,e.y-HE.y);somGolpe();salto(e.x-Math.cos(a)*Math.min(8,d),e.y-Math.sin(a)*Math.min(6,d),clamp(d/420,.08,.26),d>40?14:4,()=>{
+ const C=[e,...(n>2?mgPerto(e.x,e.y,52,[e]).filter(bbPegavel).slice(0,2):[])].filter(q=>!beCaiu(q));if(!C.length)return;somGrito();const x=HE.x,y=HE.y,p=mgPerto(x,y,125,C)[0],q=p?[p.x,p.y]:[x+Math.cos(HE.ang)*44,y+Math.sin(HE.ang)*32];poeiraEm(x,y,8,20);treme(3);
+ for(const c of C){c.beF=reFoto(c);c.beF.lado=c.lado<0?-1:1;c.bbCar=tempo+.1;c.bbFin=0;c.rea=null}const vi=q[0]<x?-1:1,T=.56;let pousou=0;
+ salto(q[0],q[1],T,64,()=>{pousou=1;const X=HE.x,Y=HE.y;HE.golpe=null;bePancada(X,Y,k,n);C.forEach((c,i)=>{const o=vi*[17,-17,34][i];c.bbCar=0;c.x=clamp(X+o,X0,X1);c.y=clamp(Y+1+(i&1)*2,Y0,Y1);c.kx=c.ky=0;const D=n?3:1.6;dano(c,v,{emp:0,pesado:1,cor:'#f4e2ba',st:{atord:D}});if(beCaiu(c)){reage(c,'amassa',{a:0});return}c.bbFin=tempo+D;if(n)fragiliza(c,D,'#d8a070')});
+  const l=emRaio(X,Y,46).filter(c=>!C.includes(c));for(const c of l){dano(c,v*.45,{emp:140,de:[X,Y],st:{atord:.8},pesado:1});reage(c,c.chefe?'amassa':'lanca',{a:bbLonge(c,X,Y)})}if(k)beNum(X,Y,k);HE.trava=Math.max(HE.trava,.12);
+  const caiu=[...C,...l].some(beCaiu);if((caiu||n>1&&!k)&&k<BE_EMENDA)bePula(k,v*BE_PERDE,C)});
+ // no ar: os corpos sobem deitados sobre a cabeça dele e, na descida, viram de ponta-cabeça
+ solto(()=>ef({dur:T+.1,camada:1,up(){if(pousou)return;C.forEach(c=>{if(c.morto)return;c.bbCar=tempo+.1;c.x=HE.x;c.y=HE.y;c.kx=c.ky=0;c.st.atord=Math.max(c.st.atord||0,.3)})},dr(o){if(pousou||HE.morto>0)return;const u=Math.min(1,o.t/T),vira=suave(ap(u,.42,.78));C.forEach((c,i)=>{if(c.morto)return;const F=c.beF,M=beMede(F),alt=17+M.largo*.5+(M.alto-M.largo)*.3*vira+i*M.largo*.6,g=M.leva+(M.crava-M.leva)*vira;beCorpo(c,F,HE.x+vi*(2+13*ap(u,.6,1)),HE.y-HE.z-alt*(1-.4*ap(u,.7,1)),g+Math.sin(o.t*34+i)*.07)});
+  if(u>.55)for(let i=0;i<6;i++){G.globalAlpha=.5;R(G,Math.round(HE.x+(i-2.5)*6),Math.round(HE.y-HE.z-38-(i%3)*7),1,9+i%2*6,'#f0e6cc')}G.globalAlpha=1}}))})}
+bbHab(5,'Agarra o inimigo mais perto, salta com ele e o crava de cabeça no chão, derrubando quem está em volta e arrancando um bloco de pedra. Se alguém morrer na queda, agarra o próximo com 80% da força, até 4 vezes. Chefes não são agarrados: ele cai em cima com o machado.',function(){const e0=mira(150),e=mgPerto(HE.x,HE.y,150).find(bbPegavel);
+ solto(()=>{ef({dur:.9,camada:0,dr(){if(!HE.salto)return;const h=Math.min(1,HE.z/46);bbSombra(HE.x+2+h*3,HE.y+1+h*2,11-h*3,8-h*2,0,.5-h*.16)}});if(e){beAgarra(e,0,62);return}const [tx,ty]=e0?[e0.x,e0.y]:frente(80);beCai(tx,ty,0,46)})});
+preAquece('barbaro',[...Array(16).keys()].map(f=>()=>bbGanchoIm(f)).concat([()=>quebraImg(24,0),()=>quebraImg(24,1)]));
 
 // ---------- Paladino: pedra, aço e luz dourada ----------
 const PLD_S=['#1c1a20','#302e35','#45424a','#5e5a62','#78747a','#928d8b','#aca69c','#c6beb0','#dcd4c0'],PLD_A=['#141a20','#20262e','#364049','#4c5864','#6b7884','#8a98a4','#adb8bf','#d0d8da','#f2f6f4'],
@@ -11701,7 +11769,11 @@ const PLD_FIO=['#ffffff','#ffe9a0','#e0a840','#7a8490'];
 function pldArAco(p,x,y,a){const c=Math.cos(a),s=Math.sin(a);for(let k=3;k>=0;k--){G.globalAlpha=k?.17*(4-k):1;const X=x-c*k*6,Y=y-s*k*6;for(let i=-13;i<=13;i++){const b=a+i*.085,w=k?1.4:4.4*Math.pow(1-Math.abs(i)/14,.8);for(let j=0;j<=w;j+=.8){const u=j/(w+.1);px(G,X+Math.cos(b)*(13-j)-c*9,Y+Math.sin(b)*(13-j)*.8-s*9,u<.24?'#ffffff':u<.5?PLD_OU[1]:u<.8?PLD_OU[2]:PLD_A[4])}}}G.globalAlpha=1;
  if(!(p.su>tempo)){p.su=tempo+.03;const X=x,Y=y+(p.z||8);ef({dur:1.8,camada:0,dr(o,u){G.globalAlpha=Math.min(1,(1-u)*2.4);for(let i=-4;i<=4;i++){const w=1.4*(1-Math.abs(i)/6);R(G,Math.round(X+c*i),Math.round(Y+s*i-1),1+w|0,1,RE_TERRA[4]);R(G,Math.round(X+c*i),Math.round(Y+s*i),2,Math.max(1,w|0),RE_TERRA[0])}G.globalAlpha=1}});if(Math.random()<.5)poeiraEm(X,Y,1,10)}}
 function pldCorta(r,ab,v,o={}){const a=HE.ang,L=emArco(HE.x,HE.y,r,a,ab);corte(r,ab,v,Object.assign({R:PLD_FIO,cor:PLD_N.aco},o));for(const e of L)if(!e.morto)reage(e,'corta',{a,c:['#ffffff','#c8d4d8','#a83040']});return L}
-HAB.paladino[0].f=function(){const n=evoNiv(0),e=mira(n?46:40),a=HE.ang,r=n?39:30,x=HE.x,y=HE.y,L=pldCorta(r,n?2.2:2,n||MOD.f.sagrado?40:24,{vsAlfa:1,emp:70,dur:.24});if(L.length)guardaFe();somMetal();somGolpe();pldNoSino(r,2.2,1);if(HE.buf.pldFio>0&&mgPerto(x,y,95).length){delete HE.buf.pldFio;pldDescarga(x,y,a)}tn('triangle',1760,1180,.2,.03);const c=Math.cos(a),s=Math.sin(a);
+// passo à frente: ele entra no alcance antes de cortar, e a lâmina deixa um clarão largo no ar
+HAB.paladino[0].f=function(){const n=evoNiv(0),e=mira(66),r=n?39:30,d=e?Math.hypot(e.x-HE.x,e.y-HE.y)-(e.raio||8)*.5-r*.72:0,S=pldSinoV(),p=S&&Math.hypot(S.x-HE.x,S.y-HE.y)<r+20?0:clamp(d,0,32);if(p<3||HE.dash||HE.salto){pldSagrado(n,e);return}
+ const a=HE.ang,x=HE.x,y=HE.y,T=.05+p*.0016;HE.trava=Math.max(HE.trava,T+.1);golpeHeroi(T+.1,-1.5,-2.1);solto(()=>{for(let i=0;i<4;i++)poeiraEm(x-Math.cos(a)*i*2,y+(i%2)*3,1,12)});let foi=0;
+ solto(()=>ef({dur:T+.12,camada:0,up(o){if(foi)return;const u=Math.min(1,o.t/T),k=sai(u);HE.x=clamp(x+Math.cos(a)*p*k,X0,X1);HE.y=clamp(y+Math.sin(a)*p*k,Y0,Y1);if(u>=1){foi=1;if(!(HE.morto>0)){HE.ang=a;comMira(e&&!e.morto?e:null,()=>pldSagrado(n,e))}}},dr(o,u){const w=1-u;for(const q of [-5,1,6]){G.globalAlpha=.5*w;linha(G,x,y-4+q,x+(HE.x-x)*.8,y-4+q+(HE.y-y)*.8,q===1?'#ffffff':'#ffe9a0',.5*w)}G.globalAlpha=1}}))};
+function pldSagrado(n,e){const a=HE.ang,r=n?39:30,x=HE.x,y=HE.y;solto(()=>{ef({dur:.36,camada:1,dr(o,u){const k=2.5*sai(Math.min(1,u*2.8)),f=1-ap(u,.3,1);smear(G,x,y-7,r*.35,r+7,a-1.25,a-1.25+k,['#ffffff','#fff0b8','#ffcf62','#b07a28'],f,.62);luz(G,x+Math.cos(a)*r*.7,y-8+Math.sin(a)*r*.5,24,'#ffe9a0',.45*f)}})});const L=pldCorta(r,n?2.2:2,n||MOD.f.sagrado?40:24,{vsAlfa:1,emp:70,dur:.24});if(L.length)guardaFe();somMetal();somGolpe();pldNoSino(r,2.2,1);if(HE.buf.pldFio>0&&mgPerto(x,y,95).length){delete HE.buf.pldFio;pldDescarga(x,y,a)}tn('triangle',1760,1180,.2,.03);const c=Math.cos(a),s=Math.sin(a);
  solto(()=>{ // ponta da lâmina risca o chão, no mesmo arco do corte
   ef({dur:1.6,camada:0,dr(o,u){const k=sai(Math.min(1,o.t*7)),ab=n?2.2:2;G.globalAlpha=Math.min(1,(1-u)*2.4);for(let i=0;i<26*k;i++){const q=i/25,b=a-ab*.36+ab*.72*q,w=Math.sin(q*3.14)*1.8,X=x+Math.cos(b)*(r-3),Y=y+2+Math.sin(b)*(r-3)*.7;R(G,Math.round(X),Math.round(Y-1),2,1,RE_TERRA[4]);R(G,Math.round(X),Math.round(Y),2,Math.max(1,Math.round(w)),RE_TERRA[0])}G.globalAlpha=1}});
   for(let i=0;i<4;i++){const b=a+(i-1.5)*.4;poeiraEm(x+Math.cos(b)*(r-4),y+Math.sin(b)*(r-4)*.7,1,14)}for(const q of L)pldBrilho(q.x-c*4,q.y-8,9,a+1.2);
@@ -11767,7 +11839,8 @@ function pldEscudoEm(x,y,a,d=0,al=1,e=1){const f=pldFace(a);poeImg(pldEscudoImg(
 function pldEscudoHeroi(x,y,z){const a=pldEscA(),t=6-HE.buf.bloqueio,n=HE.bloqN||1,su=t<.16?1-sai(t/.16):0,re=HE.escT>tempo?Math.max(0,(HE.escT-tempo-.42)*22):0,c=Math.cos(a),s=Math.sin(a),f=pldFace(a),X=x+c*(13-re)+(f===1?0:f===0?-3:3),Y=y-z+(f===0?9:f===2?-6:2)+s*(f===1?4:-re)+su*7;
  pldSombra(X,y+(f===0?8:f===2?-6:2),6,.34,2.4);if(n>1)pldEscudoEm(X+(f===1?c*4:4),Y-2,a,1);pldEscudoEm(X,Y,a,HE.escD?1:0);
  // reflexo frio que passa pela chapa
- const q=(tempo*.55)%1.7;if(q<.5&&f!==2)for(let i=0;i<6;i++){G.globalAlpha=.75;px(G,X-4+q*14-i*.5,Y-14+i*1.8,PLD_A[8])}G.globalAlpha=1}
+ G.save();G.globalCompositeOperation='lighter';G.globalAlpha=.08+.05*Math.sin(tempo*5);if(f!==2)poeImg(pldEscudoImg(f,HE.escD?1:0),X,Y,c<0&&f===1?-1:1,G.globalAlpha,1);G.restore();luz(G,X,Y-9,15,'#ffe9a0',.24+.08*Math.sin(tempo*5));
+ const q=(tempo*.8)%1.1;if(q<.5&&f!==2)for(let i=0;i<6;i++){G.globalAlpha=.75;px(G,X-4+q*14-i*.5,Y-14+i*1.8,PLD_A[8])}G.globalAlpha=1}
 // golpe segurado: a chapa vira para quem bateu, solta faísca e empurra de volta
 function pldBloqueia(v,src,de){const q=src||de||maisPerto(HE.x,HE.y,90),a=q?Math.atan2(q.y-HE.y,q.x-HE.x):HE.ang,duas=HE.bloqN>1;/* golpe pesado parte o escudo inteiro, mesmo com carga sobrando */HE.bloqN-=v>=HE.max*.12?2:1;HE.escA=a;HE.escT=tempo+.6;HE.escD=1;const c=Math.cos(a),s=Math.sin(a),x=HE.x,y=HE.y,X=x+c*13,Y=y+s*9;
  solto(()=>{somBloqueio();tn('square',233,190,.2,.03);treme(3);PARADA=Math.max(PARADA,.05);pldBrilho(X+c*3,Y-10,11,a+1.5708);riscosD(X+c*3,Y-10,9,3,20,['#ffffff','#f0c890','#8a5a30'],.2,.8);pldCacos(X,Y,6,PLD_A,{a,ab:1.6,v:70,z:10,vz:40,dur:1});
@@ -12761,8 +12834,11 @@ const D2_PLA=[['..ef..','.deef.','cddeef','bcddee','.bccd.','..bb..'],['deefe','
 cascaDes=(x,y)=>{const f=Math.min(1,HE.buf.casca*2),n=evoDe('druida',6),b=Math.sin(tempo*3)*.5;
  // ombreiras, peitoral e saiote de casca, miúdos: o rosto e a coroa continuam à vista
  G.globalAlpha=f;const B=(X,Y,l)=>l.forEach((r,q)=>[...r].forEach((c,k)=>{if(c!=='.')px(G,x+X+k,y+Y+q+b,c==='k'?'#100a10':c==='m'?D2_F[4]:D2_M[+c])}));
- B(-7,-12,['.kkk.','k565k','k4543','k343k','.kkk.']);B(3,-12,['.kkk.','k665k','3554k','k443k','.kkk.']);B(-2,-8,['5454','4m43','3432']);B(-4,-4,['k5k44k5k','4k43k4k3','.k.kk.k.']);px(G,x-6,y-13+b,D2_F[5]);px(G,x+5,y-13+b,D2_F[4]);
- for(const s of [-1,1]){px(G,x+s*8-(s>0?1:0),y-13+b,D2_M[6]);if(n){px(G,x+s*9-(s>0?1:0),y-14+b,D2_E[6]);px(G,x+s*8,y-9+b,D2_E[6]);px(G,x+s*6,y-3+b,D2_E[5])}}G.globalAlpha=1;
+ // placas do tamanho de um palmo, com a beira de cima clara e um fio de musgo: dá para ver de longe que ele está encouraçado
+ B(-9,-12,['..kkkk.','.k6665k','k66554k','k5m544k','k44433k','.kkkkk.']);B(3,-12,['.kkkk..','k6665k.','k66554k','k654m4k','k44433k','.kkkkk.']);
+ B(-4,-7,['k66k665k','k54k544k','.kkkkkk.']);B(-6,-4,['k66k666k65k','k54k554k54k','.kk.k4k.kk.','.....k.....']);
+ for(const s of [-1,1])B(s<0?-8:6,-6,['k65k','k54k','.kk.']);px(G,x-8,y-12+b,D2_F[5]);px(G,x-6,y-12+b,D2_F[4]);px(G,x+6,y-12+b,D2_F[5]);
+ for(const s of [-1,1]){if(n){for(let i=0;i<3;i++){px(G,x+s*(6+i*2),y-14-(i&1)+b,D2_E[6]);px(G,x+s*(6+i*2),y-13-(i&1)+b,D2_E[4])}px(G,x+s*6,y-3+b,D2_E[5])}}G.globalAlpha=1;
  if(n>1){for(const [a,c] of [[-6,-9],[6,-8],[0,-6],[1,-5],[-1,-7]])px(G,x+a,y+c+b,(tempo*3+a|0)%3?'#ffc850':'#fff6c8');luz(G,x,y-8,15,'#ffb840',.22*f)}};
 // placa de casca arrancada: comprida, lascada nas duas pontas, fibra correndo e miolo claro embaixo
 const d2Lasca=()=>guarda('d2lasca',()=>{const c=mk(20,10),k=c.getContext('2d');for(let x=0;x<20;x++){const u=x/19,w=3.9*Math.pow(Math.sin(Math.min(1,u*.9+.1)*3.0),.6),b=Math.sin(u*3.1)*1.6;for(let y=0;y<10;y++){const v=(y-5.5+b)/Math.max(.6,w+(hsh(x,3,603)-.5)*1.4);if(Math.abs(v)>1)continue;const f=ruidoPx(x/5,y/1.1,604);px(k,x,y,v>.55?'#f0d8b0':v>.3?D2_M[6]:D2_M[clamp(Math.round(3.4-v*1.3+(f-.5)*3),1,5)])}}return contorna(c,'#100a10')});
@@ -13172,7 +13248,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='fddfcb63';
+const VERSAO_COOP='060f7f58';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
