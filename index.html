@@ -6687,8 +6687,11 @@ const VEL_FALA=[
  {t:'Calma. Respire. Você acordou, e quase ninguém acorda.',o:[['O que era aquilo?',()=>velaPasso(6)]]},
  {t:'Nada que tenha nascido neste mundo. Hoje ele é mais forte que você. Percorra outras terras, cresça, e volte. Ele não vai a lugar nenhum.',o:[['Eu volto mais forte',()=>velaPasso(7)],['Deitar outra vez',()=>velaDorme(),1]]},
  {t:'Vá. Eu guardo a vela acesa até lá.',o:[['Fechar',()=>falaFecha()]]},
- {t:'Ele ainda está de pé, esperando. Você já é mais forte do que naquela noite?',o:[['Deitar e sonhar',()=>velaDorme(),1],['Ainda não',()=>velaPasso(7)]]}];
+ {t:'Ele ainda está de pé, esperando. Você já é mais forte do que naquela noite?',o:[['Deitar e sonhar',()=>velaDorme(),1],['Ainda não',()=>velaPasso(7)]]},
+ // já vencido nesta partida: não sobrou sonho para onde ir
+ {t:'Ele dormiu. Não há mais sonho para onde eu possa levar você esta noite.',o:[['Descanse também',()=>velaPasso(3)]]}];
 const velaSim=()=>venceu(HE.cl,'sonho');
+const sonhoVazio=()=>{const s=SALAS.s1;return !!(s.limpa||s.boss&&s.boss.morto)};
 function velaPasso(i){VEL.p=i;VEL.t=0;mostraVela();somPasso()}
 function mostraVela(){const el=$('npcFala'),q=VEL_FALA[VEL.p],box=$('npcOp');if(!q){el.hidden=true;box.innerHTML='';return}el.hidden=false;el.classList.toggle('conversa',q.o.length>0);el.querySelector('b').textContent='A Veladora';el.querySelector('p').textContent=q.t;box.innerHTML='';
  q.o.forEach(([t,fn,so],i)=>{const b=document.createElement('button');b.type='button';b.textContent=(CEL?'':(i+1)+'. ')+t;if(so&&convidado()){b.disabled=true;const n=document.createElement('small');n.textContent='Só o anfitrião pode decidir.';b.append(n)}b.addEventListener('click',ev=>{ev.stopPropagation();b.blur();if(!b.disabled)fn()});box.append(b)})}
@@ -6699,10 +6702,10 @@ function velaTick(dt){const s=SALA;if(!s.limpa||CINE)return;if(!convidado()){VEL
  if(VEL.on&&tempo>VEL.ate)VEL.on=0;if(!VEL.on)return;
  for(const [x,y,rx,ry] of [[...VE_P,15,7],[VE_C[0][0],VE_C[0][1]-6,19,8]]){const dx=(HE.x-x)/rx,dy=(HE.y-y)/ry,d=Math.hypot(dx,dy);if(d<1&&!HE.salto){HE.x=x+dx/(d||1)*rx;HE.y=y+(d?dy/d:1)*ry}}
  const perto=Math.hypot(HE.x-VE_P[0],HE.y-VE_P[1])<(VEL.caiu||VEL.p>4?130:58)&&!(HE.morto>0);
- if(!perto){if(VEL.p>=0){VEL.p=-1;mostraVela()}}else if(VEL.p<0&&tempo<VEL.caiu);else if(VEL.p<0){const c=VEL.caiu;VEL.caiu=0;velaPasso(velaSim()?4:c?5:VEL.perdeu===HE.cl?8:0)}
+ if(!perto){if(VEL.p>=0){VEL.p=-1;mostraVela()}}else if(VEL.p<0&&tempo<VEL.caiu);else if(VEL.p<0){const c=VEL.caiu;VEL.caiu=0;velaPasso(sonhoVazio()?9:velaSim()?4:c?5:VEL.perdeu===HE.cl?8:0)}
  if((PREPARO_S+=dt)>.1){PREPARO_S=0;preparaSonho()}}
 let PREPARO_S=0,FILA_S=null;function preparaSonho(){if(!FILA_S)FILA_S=sonhoTarefas();const t=FILA_S.shift();if(t)t()}
-function velaDorme(){if(convidado()||CINE||TRANS)return;$('npcFala').hidden=true;$('npcOp').innerHTML='';faz('deita');}
+function velaDorme(){if(convidado()||CINE||TRANS||sonhoVazio())return;$('npcFala').hidden=true;$('npcOp').innerHTML='';faz('deita');}
 FX_.deita=()=>{if(CINE)return;VEL.p=-1;$('npcFala').hidden=true;$('npcOp').innerHTML='';const l=[HE.cl,...(COOP.on?Object.values(COOP.am).filter(a=>a.v).map(a=>a.v.cl):[])].slice(0,3),[x,y]=VE_C[0],vela=()=>[VE_P[0]+13,VE_P[1]-30];
  const [c,em]=abre('deita',{x:x+10,y},7.4,6.4,[[0,1,()=>[x,y-10]],[1.6,1.7,()=>[x+16,y-16]],[4.2,1.9,()=>[x+20,y-18]],[6.6,4,vela],[7.4,4.4,vela]],{alto:0,cls:'luto'});c.dur=8.2;c.semHeroi=1;c.camas=l;
  em(.1,()=>{somCura();muSting('luar')});for(let i=1;i<l.length;i++)em(.2+i*.2,()=>poNoite(...VE_C[i],9,24));em(1.6,()=>falaC('Feche os olhos. Ele já está de pé.'));em(4.6,cavCala);em(5.7,()=>{rd(.6,'highpass',900,.6,.2,300);VEL.apaga=tempo});
@@ -13395,7 +13398,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='dc95bcc8';
+const VERSAO_COOP='d3b62600';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
