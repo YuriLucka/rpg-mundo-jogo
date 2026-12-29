@@ -876,7 +876,7 @@ function heroi(cl,dir,f,w=0,tier=0){const key=cl+dir+f+'_'+w+'_'+tier;if(cache[k
  if(cl==='ladino'){if(costas)r(4,7,6,1,o.lenco||'#c0303a');else if(lado)r(dir==='dir'?6:4,6,4,2,o.lenco||'#c0303a');else if(diag)r(5,6,5,2,o.lenco||'#c0303a');else r(4,6,6,2,o.lenco||'#c0303a');r(4,2,6,1,'#3a3448')}
  if(cl==='druida'){p(4,1,'#4fae4a');p(6,1,'#6fce5a');p(8,1,'#4fae4a');p(9,1,'#2f7a3a');p(5,1,'#ff8ab0')}
  if(X&&X.cab)X.cab(E);
- if(cl==='paladino'&&costas)r(4,8,6,4,'#2f5fc0');
+ if(cl==='paladino'){if(costas)r(4,8,6,4,'#2f5fc0');elmo(p,r,dir,lado,costas,diag,tier);p(3,10,'#8a98a4');p(10,10,'#8a98a4')}
  // arma ou acessório
  const frente=!costas;if(f!==4&&!semArma){
  if(cl==='barbaro'){const x=lado?(dir==='dir'?11:2):11;r(x,3,1,9,'#8a5a32');r(dir==='esq'?x-2:x+1,3,2,3,'#ccd4de')}
@@ -890,7 +890,7 @@ function heroi(cl,dir,f,w=0,tier=0){const key=cl+dir+f+'_'+w+'_'+tier;if(cache[k
  }else{// sem arma no desenho (a arma vem à parte): braços dobrados, mãos na frente da barriga
   if(costas){r(3,8,1,3,o.roupa);r(10,8,1,3,o.roupa);p(3,11,PELE);p(10,11,PELE)}
   else if(lado){const fx=dir==='dir'?7:6;r(fx,8,1,2,o.roupa);p(dir==='dir'?8:5,10,PELE)}
-  else{r(3,8,1,2,o.roupa);r(10,8,1,2,o.roupa);p(4,10,PELE);p(9,10,PELE)}}
+  else{r(3,8,1,2,o.roupa);r(10,8,1,2,o.roupa);p(4,10,cl==='paladino'?'#d4dce4':PELE);p(9,10,cl==='paladino'?'#8a98a4':PELE)}}
  // pano ao vento: capa, chapéu e cabelo balançam (w alterna)
  {const capa=o.capa||(cl==='paladino'?'#2f5fc0':cl==='cacador'?'#2f6a38':cl==='druida'?'#4a7a3a':cl==='ladino'?'#3a3448':null);
   if(capa){if(lado){const b=dir==='dir'?3:10,s2=dir==='dir'?-1:1;r(b,9,1,3,capa);p(b+s2,w?10:11,capa);p(b+s2,12,capa);if(w)p(b+2*s2,11,capa)}
@@ -909,6 +909,16 @@ function heroi(cl,dir,f,w=0,tier=0){const key=cl+dir+f+'_'+w+'_'+tier;if(cache[k
   for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+b;if(X<0||Y<0||X>=W||Y>=H)continue;if(q[(Y*W+X)*4+3]>150){o2[i]=27;o2[i+1]=20;o2[i+2]=38;o2[i+3]=255;break}}}
  d.data.set(o2);c.getContext('2d',{willReadFrequently:true}).putImageData(d,0,0);return cache[key]=c}
 
+// elmo fechado do Paladino: aço inteiro, fenda escura e dois pontos de luz lá dentro
+function elmo(p,r,dir,lado,costas,diag,t){const [A,B,C,D,E]=t===2?['#ffffff','#f0f3f4','#cfd6dc','#939eaa','#5c6672']:['#ffffff','#dfe6ec','#b0bcc8','#7e8b98','#535e6a'],F='#17131d',O='#ffe08a',U='#f0bc4a',V='#b0762a';
+ // cúpula redonda: estreita em cima, cheia nas têmporas, fecha no queixo
+ r(6,0,2,1,A);r(5,1,4,1,B);p(5,1,A);p(8,1,C);r(4,2,6,5,C);r(4,2,2,5,B);p(5,2,A);p(5,3,A);r(9,2,1,5,D);p(8,2,B);r(4,7,6,1,E);r(5,7,4,1,D);
+ // ombreiras: mais largas que a cabeça
+ if(lado){const x=dir==='dir'?5:6;r(x,8,3,2,C);r(x,8,3,1,B);p(x,8,A)}else{r(2,8,2,2,C);r(2,8,2,1,B);p(2,8,A);r(10,8,2,2,D);r(10,8,2,1,C)}
+ if(costas){r(6,1,1,6,B);r(7,1,1,6,D);r(4,6,6,1,D);return}
+ if(lado){const e=dir==='esq',X=x=>e?13-x:x;for(const x of [6,7,8,9])p(X(x),4,F);p(X(8),4,O);p(X(9),3,U);p(X(9),5,U);p(X(9),6,V);p(X(7),6,F);p(X(8),5,D);p(X(6),2,A)}
+ else if(diag){r(5,4,5,1,F);p(6,4,O);p(9,4,O);r(8,1,1,3,U);r(8,5,1,2,V);p(7,6,F);p(9,6,F)}
+ else{r(4,4,6,1,F);p(5,4,O);p(8,4,O);r(6,1,1,3,U);r(7,1,1,3,V);r(6,5,1,2,U);r(7,5,1,2,V);p(5,6,F);p(8,6,F)}}
 function evolucao(k,p,r,cl,tier,e){const {dir,lado,costas,w,o}=e,fr=!costas&&!lado,s2=dir==='esq'?-1:1;
  const atras=fn=>{k.globalCompositeOperation='destination-over';fn();k.globalCompositeOperation='source-over'};
  const OURO='#ecbe3e',OURO2='#fff2a0';
@@ -917,10 +927,14 @@ function evolucao(k,p,r,cl,tier,e){const {dir,lado,costas,w,o}=e,fr=!costas&&!la
   else{r(4,0,6,2,OURO);r(4,0,6,1,OURO2);for(const x of [4,6,8])p(x+(x>5?1:0),-1,OURO);p(7,-2,OURO2);p(7,0,'#e8202a');for(const [x,y] of [[3,1],[2,0],[1,-1],[10,1],[11,0],[12,-1]])p(x,y,'#fff6e0');p(1,-2,'#ffffff');p(12,-2,'#ffffff');
    r(3,8,8,1,'#e8e4dc');p(3,9,'#c8c2b8');p(10,9,'#c8c2b8');if(fr){p(3,10,OURO);p(10,10,OURO)}
    atras(()=>{r(3,8,8,7,'#a01020');r(3,8,8,1,'#e8202a');r(2,13,1,2,'#a01020');p(w?1:12,14,'#a01020');p(w?2:11,15,'#a01020');for(let i=0;i<4;i++)p(4+i*2,15,'#801018')})}}
- if(cl==='paladino'){if(tier===1){r(4,1,6,2,'#d8e0ea');r(4,1,6,1,'#ffffff');if(fr)r(4,3,6,1,'#9aa6b8');p(7,0,'#e8202a');p(7,-1,'#e8202a');p(8,-2,'#ff6a5a');p(w?6:8,-2,'#e8202a');
-   if(!costas){r(5,8,4,4,'#2a4aa8');r(6,9,2,1,OURO);r(6.5|0,8,1,4,OURO)}p(3,8,'#eef3fa');p(10,8,'#eef3fa');p(3,9,'#c0ccd8');p(10,9,'#c0ccd8')}
-  else{r(4,-3,6,1,OURO2);p(3,-2,OURO2);p(10,-2,OURO2);p(5,-3,'#ffffff');r(4,1,6,2,OURO);r(4,1,6,1,OURO2);p(7,0,'#ffffff');p(3,8,OURO2);p(10,8,OURO2);r(2,8,2,2,OURO);r(10,8,2,2,OURO);if(!costas){r(6,9,2,1,'#ffffff');p(7,8,'#ffffff')}
-   atras(()=>{for(const sd of [-1,1]){for(let i=0;i<5;i++){const x0=sd<0?3-i:10+i,yy=5+i;r(sd<0?x0-1:x0,yy,2,6-i,i%2?'#fff6e0':'#ffffff');p(sd<0?x0-1:x0+1,yy-1+(w&&i===4?1:0),'#ffe27a')}}r(4,8,6,7,'#f4f0e0')})}}
+ if(cl==='paladino'){if(tier===1){// penacho vermelho para trás e tabardo azul com cruz
+   const b=dir==='esq'?1:-1,c=lado?6.5+b*1:6;p(6,-1,'#e8202a');p(7,-1,'#c01828');p(lado?6+b:6,-2,'#ff6a5a');p(lado?7+b:7,-2,'#e8202a');if(lado){p(6+2*b+(b>0?1:0),-1,'#e8202a');p(6+3*b+(b>0?1:0),w?0:1,'#a01828')}else if(costas){r(6,0,2,3,'#c01828');p(6,0,'#ff6a5a')}else p(w?5:8,-2,'#a01828');
+   if(!costas&&!lado){r(5,9,4,3,'#2a4aa8');r(6,9,1,3,OURO);r(5,10,4,1,OURO);p(9,11,'#1c3478')}}
+  else{// elmo claro com coroa de três pontas, manto branco de barra dourada e tabardo azul
+   for(const x of [4,9]){p(x,1,OURO);p(x,0,OURO2)}p(6,-1,OURO2);p(7,-1,OURO);p(6,-2,'#ffffff');r(6,0,2,1,OURO);r(4,2,6,1,OURO);p(4,2,OURO2);p(9,2,'#b0762a');
+   if(!costas&&!lado){r(5,9,4,3,'#2a4aa8');r(6,9,1,3,OURO2);r(5,10,4,1,OURO)}
+   const manto=()=>{r(3,10,8,4,'#efe6d0');r(3,10,1,4,'#cdbf9e');r(10,10,1,4,'#a8987a');r(2,13,10,1,'#e0d4b8');r(2,14,10,1,OURO);r(2,14,3,1,OURO2);p(w?1:12,14,OURO)};
+   if(costas){r(3,8,8,6,'#efe6d0');r(6,9,1,5,'#d8caa8');r(9,9,1,5,'#cdbf9e');r(3,14,8,1,OURO)}atras(manto)}}
  if(cl==='cacador'){if(tier===1){p(10,0,'#ff6a4a');p(11,-1,'#ffd24a');p(12,-2,'#ff6a4a');p(3,8,'#8a5a32');p(3,9,'#8a5a32');p(2,8,'#6a4224');r(4,10,6,1,'#6a4224')}
   else{for(const [x,y] of [[4,0],[3,-1],[2,-2],[4,-2],[3,-3],[9,0],[10,-1],[11,-2],[9,-2],[10,-3]])p(x,y,'#e0c090');p(2,-3,'#fff2c8');p(11,-3,'#fff2c8');p(5,1,'#8fe07a');p(8,1,'#8fe07a');p(7,0,'#ff8ab0');
    p(3,8,'#4fae4a');p(10,8,'#4fae4a');p(2,9,'#8fe07a');p(11,9,'#8fe07a');atras(()=>{r(3,8,8,7,'#2f6a30');for(let i=0;i<4;i++){p(3+i*2,15,'#4fae4a');p(4+i*2,14,'#8fe07a')}})}}
@@ -1048,7 +1062,7 @@ function forma(g,px0,py0,ang,u0,u1,v0,v1,fn,esc=1){const c=Math.cos(ang),s=Math.
 const ARMAS={
  barbaro:(u,v)=>{const lim=6-((u-10.5)**2)*.38;if(u>=7.6&&u<=13.4&&v>=-1.6&&v<=lim+1.1){if(v<=lim&&v>=-.6&&u>=8.3&&u<=12.7)return v>lim-1.3?'#ffffff':v>2.2?'#d8dee8':v>.6?'#aab4c4':'#7a8496';return OUT}
   if(u>=-2.5&&u<=12.5){if(Math.abs(v)<.6)return u>11.5?'#5a3a22':(Math.floor(u)%3===0?'#a8743e':'#8a5a32');if(Math.abs(v)<1.5)return OUT}return null},
- paladino:(u,v)=>{if(u>=2.4&&u<=14.5){const hw=u>12?1.3*(14.5-u)/2.5:1.3;if(Math.abs(v)<hw)return Math.abs(v)<.45?'#ffffff':v<0?'#e8eef6':'#9aa6b8';if(Math.abs(v)<hw+.9)return OUT}
+ paladino:(u,v)=>{if(u>=2.4&&u<=14.5){const hw=u>12?1.05*(14.5-u)/2.5:1.05;if(Math.abs(v)<hw)return v<-.35?'#ffffff':v<.35?'#ffe9a0':'#e0a030';if(Math.abs(v)<hw+.75)return OUT}
   if(u>=1&&u<2.4){if(Math.abs(v)<2.2)return u<1.5?'#c89a2a':'#ecbe3e';if(Math.abs(v)<3)return OUT}
   if(u>=-3.2&&u<1){if(Math.abs(v)<.6)return u<-2.4?'#ecbe3e':'#6a4224';if(Math.abs(v)<1.5)return OUT}return null},
  mago:(u,v)=>{const d=Math.hypot(u-13.2,v);if(d<2.5)return d<.9?'#ffffff':v<0?'#b8ecff':'#5ab0f0';if(d<3.4)return OUT;
@@ -1798,16 +1812,16 @@ function danoVelho(e,v,o={}){if(!e||e.morto)return;let m=1;
  if(e.vida<=0&&!e.morto){e.morto=1;e.tm=0;abates++;faiscas(e.x,e.y,10,['#e8e8f0','#a8acb8','#6a6e80'],50,90,6);poeiraEm(e.x,e.y,6,16)}}
 // guarda do Paladino: valor fixo, de propósito. Segura mordida de lobo no começo e quase nada de um golpe de chefe
 const EGIDE_T=4,GUARDA_FE=10;
-function guardaFe(){HE.escudoQ=HE.buf.escudo>0?Math.max(HE.escudoQ||0,GUARDA_FE):GUARDA_FE;HE.buf.escudo=Math.max(HE.buf.escudo||0,4);anel(HE.x,HE.y-8,16,8,.3,'#ffe27a',2,1)}
+function guardaFe(){HE.escudoQ=HE.buf.escudo>0?Math.max(HE.escudoQ||0,GUARDA_FE):GUARDA_FE;HE.buf.escudo=Math.max(HE.buf.escudo||0,4);HE.escK='aco'}
 // golpe de chefe chega sem dono (null): quem responde é o chefe vivo mais perto. Castigo de luta e chão que fere passam false: ninguém para revidar
 const quemBateu=src=>src===null?maisPerto(HE.x,HE.y,900,e=>e.chefe):src||null;
 function feriHeroi(v,src){const de=quemBateu(src);if(!(HE.morto>0))ltRolou(v);if(HE.morto>0||(HE.inv>0&&!ltFraca(v))||HE.rola>0||HE.salto||PARADO>0)return;
- if(HE.buf.egide>0){faiscas(HE.x,HE.y-10,10,RL,60,40,10);HE.egideN=(HE.egideN||0)+1;if(de)dano(de,evoDe('paladino',8)>1?34:15,{emp:evoDe('paladino',8)>1?150:90,cor:'#ffe27a',semCrit:1});somBloqueio();return}
- if(HE.buf.bloqueio>0){/* golpe pesado parte o escudo inteiro, mesmo com carga sobrando */HE.bloqN-=v>=HE.max*.12?2:1;if(HE.bloqN<=0)delete HE.buf.bloqueio;estouro(HE.x+Math.cos(HE.ang)*8,HE.y-8,RL,12);if(src){src.kx+=Math.cos(HE.ang)*120;src.ky+=Math.sin(HE.ang)*120;src.st.atord=.6}somBloqueio();if(evoDe('paladino',1)>1)aoBloquear();return}
+ if(HE.buf.egide>0){pldEgideBate(v,de);return}
+ if(HE.buf.bloqueio>0){pldBloqueia(v,src,de);return}
  if(HE.buf.corrente>0){v=correntePega(v,src);if(v===null)return}
  if(HE.buf.casca>0){v*=.4;cascaRevida(de)}
  if(HE.buf.couro>0)v*=.6;if(HE.buf.fungo>0&&rbPisa(HE.x,HE.y))v*=.6;if(HE.buf.gRuna>0)v*=.4;
- if(HE.buf.escudo>0&&HE.escudoQ>0){const C=HE.cl==='paladino'?RL:RG,a=Math.min(HE.escudoQ,v);HE.escudoQ-=a;v-=a;faiscas(HE.x,HE.y-10,6,C,40,0,10);if(HE.escudoQ<=0){delete HE.buf.escudo;estouro(HE.x,HE.y-10,C,16);faiscas(HE.x,HE.y-10,16,C,70,60,10)}}
+ if(HE.buf.escudo>0&&HE.escudoQ>0){const C=HE.cl==='paladino'?HE.escK==='linho'?PLD_L.slice().reverse():['#ffffff','#d0d8da','#8a98a4','#4c5864']:RG,a=Math.min(HE.escudoQ,v);HE.escudoQ-=a;v-=a;faiscas(HE.x,HE.y-10,6,C,40,0,10);if(HE.escudoQ<=0){delete HE.buf.escudo;estouro(HE.x,HE.y-10,C,16);faiscas(HE.x,HE.y-10,16,C,70,60,10)}}
  v=classeSofre(veuSegura(v));if(v<=0)return;
  if(clx('feri')){v=clx('feri')(v,de);if(v==null||v<=0)return}
  v=Math.round(v*cascaPoc()*armaDefesa());if(v<=0)return;HE.vida-=v;HE.flash=.12;HE.inv=.5;HE.invD=v;HE.invT=tempo;ltFere(v);treme(3);NUM.push({x:HE.x,y:HE.y-20,t:0,s:String(v),c:'#ff6a5a'});somDor();
@@ -1855,7 +1869,6 @@ function cravaExplode(alvo,x,y,fim){if(x===undefined){x=alvo.x;y=alvo.y-8}ef({du
 function adagaCai(sx,sy,tx,ty){const a=Math.atan2(ty-sy,tx-sx);ef({dur:.18,camada:1,dr(e,u){forma(G,sx+(tx-sx)*u,sy+(ty-sy)*u-8,a,-2,10,-3,3,ARMAS.ladino,.8)}});depois(.18,()=>{for(const e of emRaio(tx,ty,11))dano(e,11,{emp:10,cor:'#ffd0d8'});faiscas(tx,ty,3,RC,30,60,2)})}
 function sombraPoca(x,y){ef({dur:.5,camada:0,dr(e,u){G.globalAlpha=1-u;elipse(G,x,y,10*(1-u*.5),4*(1-u*.5),'#1a1028');G.globalAlpha=1}});faiscas(x,y,10,RSo,30,-40,2)}
 function levantaEsq(x,y,atraso=0){depois(atraso,()=>{const es=AL.filter(a=>a.tipo==='esqueleto'&&!a.fim);if(es.length>=6)es[0].fim=1;x=clamp(x,X0,X1);y=clamp(y,Y0,Y1);runa(x,y,14,1,'#7aff9a','#3ac870',0);somOsso();aliado({tipo:'esqueleto',x,y,ttl:MOD.f.exercito?44:22,vel:62,alc:14,dano:MOD.f.exercito?19:12,rit:.8,vida:70,sobe:0})})}
-function martelo(g,x,y,esc){poeImg(esc>1.7?MARTG:MARTG,x,y,1,g.globalAlpha);luz(g,x,y-12,26,'#ffe27a',.5)}
 function espadaGigante(g,x,y,esc,a){G.globalAlpha=a;forma(g,x,y-52,Math.PI/2,-30,54,-15,15,espadaSol,1);G.globalAlpha=1;for(let i=0;i<8;i++)chama(g,x+(i%2?7:-7)*(1-i/14),y-14-i*5,tempo,2+i%3,i,RL,a*.7);luz(g,x,y-30,40,'#ffe27a',.5*a)}
 function foice(g,x,y,ang,esc){const c=Math.cos(ang),s=Math.sin(ang),L=20*esc;for(let i=0;i<L;i++)px(g,x+c*i,y+s*i*.6,i%3?'#7aff9a':'#e0ffe8');const ex=x+c*L,ey=y+s*L*.6;for(let i=0;i<14*esc;i++){const b=ang+1.57+i*.12/esc,rr=i*.9;px(g,ex+Math.cos(b)*rr,ey+Math.sin(b)*rr*.6,i%2?'#ffffff':'#7aff9a');px(g,ex+Math.cos(b)*rr+1,ey+Math.sin(b)*rr*.6,'#3ac870')}luz(g,ex,ey,16,'#7aff9a',.4)}
 function florGigante(g,x,y,k,fade){if(k<=0)return;G.globalAlpha=fade;linha(g,x,y,x,y-10*k,'#2f7a3a');for(let i=0;i<8;i++){const a=i/8*6.283+tempo*.2,r=12*k;elipse(g,x+Math.cos(a)*r,y-12*k+Math.sin(a)*r*.5,6*k,3.5*k,i%2?'#ff8ac8':'#ffb8e0')}elipse(g,x,y-12*k,5*k,3*k,'#ffd24a');elipse(g,x-1,y-13*k,2*k,1.2*k,'#fff6c8');luz(g,x,y-12,26*k,'#ffb8e0',.3*fade);G.globalAlpha=1}
@@ -1883,19 +1896,17 @@ barbaro:[
     ef({dur:1.15,camada:1,dr(e){const u1=ap(e.t,0,.7),u2=ap(e.t,.72,.9),fade=1-ap(e.t,.95,1.15);const ang=aa-2.6+2.6*entra(u2);caiTita(x0,y0-12,ang,TITA_A,Math.min(1,u1*2)*fade,RS)}});
   depois(.9,()=>{treme(10);flash('#ffd0c0',.4);somExplosao(1);const S=new Set();for(let d=14;d<=78;d+=10){const x=x0+Math.cos(aa)*d,y=y0+Math.sin(aa)*d;racha(x,y,4,10,2.5,'#ff5a3a');poeiraEm(x,y,6,20);for(const e of emRaio(x,y,18))if(uma(S,e))dano(e,78,{emp:150,de:[x0,y0],pesado:1})}})}},
 {n:'Avatar da Fúria',d:'Forma final: um urso gigante de fúria se ergue atrás dele por 9 segundos e esmaga o chão em ondas.',cd:30,c:80,f(){HE.forma='avatar';HE.formaT=9;HE.choque=1.2;flash('#ff3a2a',.5);treme(8);somGrito();anel(HE.x,HE.y,6,110,.7,'#ff5a3a',4,1);for(const e of emRaio(HE.x,HE.y,100))dano(e,30,{emp:160,st:{medo:2}})}}],
-paladino:[
-{n:'Golpe Sagrado',d:'Um corte banhado em luz, com dano extra em criaturas despertas.',cd:2.5,c:12,f(){mira(40);if(emArco(HE.x,HE.y,30,HE.ang,2).length)guardaFe();corte(30,2,MOD.f.sagrado?40:24,{R:RL,vsAlfa:1,emp:70,cor:'#ffe27a'});coluna(HE.x+Math.cos(HE.ang)*16,HE.y+Math.sin(HE.ang)*16,.35,'#ffe27a',6,40);somMagia(880)}},
-{n:'Escudo Erguido',d:'Ergue o escudo e cria uma barreira de luz que bloqueia o próximo ataque.',cd:8,c:15,f(){HE.buf.bloqueio=6;HE.bloqN=MOD.f.escudo2?2:1;somBloqueio();anel(HE.x,HE.y,4,22,.3,'#ffe27a',2,1)}},
-{n:'Cura Leve',d:'Recupera parte da vida.',cd:10,c:25,f(){cura(HE.max*.28);anel(HE.x,HE.y,4,30,.5,'#8fe07a',2,0);curaLuz();somCura();ef({dur:1,camada:1,dr(e,u){for(let i=0;i<10;i++){const a=i*.63+u*3,r=10+i%3*3;px(G,HE.x+Math.cos(a)*r,HE.y-4-u*26-i%4*3,i%2?'#ffffff':'#ffe27a')}}})}},
-{n:'Juramento',d:'Crava a espada e consagra o chão, ferindo inimigos que pisam ali e curando o herói.',cd:14,c:30,f(){const x=HE.x,y=HE.y;HE.trava=.35;golpeHeroi(.25,-1.6,1.6);somMagia(520);zona({x,y,r:46,dur:6,tick:.5,cada(e){dano(e,6,{emp:0,cor:'#ffe27a',semCrit:1})},cadaTick(){if(Math.hypot(HE.x-x,HE.y-y)<46)cura(3)},dr(e){const a=Math.min(1,e.t*4,(6-e.t)*2);circulo(G,x,y,46,tempo,'#ffe27a',a*.9,'#fff6c8')},drAr(e){const a=Math.min(1,e.t*4,(6-e.t)*2);G.globalAlpha=a;forma(G,x,y-18,Math.PI/2,-5,15,-7,7,ARMAS.paladino,1);G.globalAlpha=1;luz(G,x,y-10,20,'#ffe27a',.35*a)}})}},
-{n:'Martelo de Luz',d:'Um martelo de luz cai do céu sobre o inimigo e o atordoa.',cd:8,c:25,f(){const [tx,ty]=pontoAlvo(80,160);golpeHeroi(.2,-1.6,-1.6);somMagia(660);runa(tx,ty,24,.6,'#ffe27a','#fff6c8',0);ef({dur:.6,camada:1,dr(e){const k=ap(e.t,.05,.55),z=(1-entra(k))*110;G.globalAlpha=Math.min(1,k*3);martelo(G,tx,ty-z,1.6);G.globalAlpha=1}});depois(.55,()=>{treme(6);somExplosao(.6);estouro(tx,ty-6,RL,16);coluna(tx,ty,.4,'#ffe27a',14,90);racha(tx,ty,7,12,2,'#ffe27a');for(const e of emRaio(tx,ty,30))dano(e,44,{emp:90,de:[tx,ty],st:{atord:1.6},pesado:1})})}},
-{n:'Investida do Escudo',d:'Avança com o escudo à frente como um aríete de luz, empurrando quem estiver no caminho.',cd:6,c:20,f(){mira(140);somGolpe();escudoAriete(.34);dash(HE.ang,110,.34,{inv:1,cor:'#ffe27a',carrega:1,toque(e){dano(e,10,{emp:0})},fim(hits){for(const e of hits)dano(e,24,{emp:160,st:{atord:.8},pesado:1});estouro(HE.x+Math.cos(HE.ang)*14,HE.y+Math.sin(HE.ang)*14-6,RL,14);treme(4)}})}},
-{n:'Aurora',d:'O céu se abre e colunas de luz descem sobre todos os inimigos à vista.',cd:16,c:40,f(){escuro(.25,1.4);somMagia(990);const alvos=vivos().filter(naTela).slice(0,10);alvos.forEach((e,i)=>depois(.15+i*.12,()=>{if(e.morto)return;coluna(e.x,e.y,.55,'#ffe27a',10,140);estouro(e.x,e.y-6,RL,10);dano(e,34,{emp:40,cor:'#ffe27a'});somBrilho()}));if(!alvos.length)for(let i=0;i<5;i++){const [x,y]=frente(20+i*16);depois(i*.1,()=>coluna(x,y,.5,'#ffe27a',8,120))}}},
-{n:'Asas da Aurora',d:'Ganha asas de luz, sobe ao céu e mergulha sobre o inimigo.',cd:12,c:35,f(){const [tx,ty]=pontoAlvo(100,170);HE.asas=1;somMagia(440);salto(tx,ty,.9,80,()=>{HE.asas=0;treme(7);flash('#fff6c8',.4);somExplosao(.7);estouro(tx,ty-6,RL,18);anel(tx,ty,4,52,.45,'#ffe27a',3,0);for(let i=0;i<6;i++)coluna(tx+Math.cos(i*1.05)*22,ty+Math.sin(i*1.05)*12,.4,'#ffe27a',5,60);for(const e of emRaio(tx,ty,42))dano(e,48,{emp:120,de:[tx,ty],pesado:1})})}},
-{n:'Égide',d:'Uma redoma dourada protege o herói e devolve o impacto a quem ataca.',cd:20,c:40,f(){HE.buf.egide=EGIDE_T;somBloqueio();flash('#ffe27a',.25)}},
-{n:'Julgamento Solar',d:'Forma final: um selo solar se abre no céu e uma espada gigante de luz desce sobre o campo.',cd:40,c:90,f(){const [tx,ty]=pontoAlvo(70,170);HE.trava=1.4;HE.ergue=1.3;escuro(.55,1.6);somMagia(330);
-  ef({dur:2.6,camada:1,dr(e){const t=e.t,a=Math.min(1,t*2)*(t<1.9?1:1-ap(t,1.9,2.4));circulo(G,tx,ty,72*Math.min(1,t*1.5),tempo*2,'#ffd24a',a,'#fff6c8');const k=ap(t,.6,1.3);if(t<1.32)espadaGigante(G,tx,ty-(1-entra(k))*170,3.4,Math.min(1,t*2));else espadaCravada(tx,ty,t-1.32)}});
-  depois(1.3,()=>{treme(12);flash('#fff0b8',.5,.28);somExplosao(1.3);coluna(tx,ty,.8,'#ffe27a',30,200);anel(tx,ty,6,115,.7,'#fff6c8',4,0);racha(tx,ty,12,26,4,'#ffd24a');for(const e of emRaio(tx,ty,90))dano(e,130,{emp:200,de:[tx,ty],pesado:1,st:{atord:1.5}})})}}],
+paladino:[ // as funções e os textos estão em _evo_paladino.js
+{n:'Golpe Sagrado',d:'',cd:2.5,c:12,f(){}},
+{n:'Escudo Erguido',d:'',cd:8,c:15,f(){}},
+{n:'Cura Leve',d:'',cd:10,c:25,f(){}},
+{n:'Juramento',d:'',cd:14,c:30,f(){}},
+{n:'Sino Caído',d:'',cd:10,c:25,f(){}},
+{n:'Investida do Escudo',d:'',cd:6,c:20,f(){}},
+{n:'Vozes de Ouro',d:'',cd:16,c:40,f(){}},
+{n:'Procissão de Pedra',d:'',cd:12,c:35,f(){}},
+{n:'Égide',d:'',cd:20,c:40,f(){}},
+{n:'Julgamento Solar',d:'',cd:40,c:90,f(){}}],
 cacador:[
 {n:'Flecha Dupla',d:'Dispara duas flechas seguidas no mesmo alvo.',cd:2.5,c:10,f(){mira(220);for(const t of MOD.f.tripla?[0,.1,.2]:[0,.12])depois(t,()=>{HE.puxa=.12;somArco();proj({x:HE.x,y:HE.y,a:HE.ang,vel:320,alc:240,dano:16,vis:'flecha'})})}},
 {n:'Armadilha',d:'Arma uma armadilha no chão. O primeiro que pisar fica preso por alguns segundos. Até três no campo.',cd:4,c:15,f(){const [x,y]=frente(ateAlvo(120,14,90,14));poeArmadilha(x,y,3);somMetal()}},
@@ -2004,7 +2015,7 @@ function golpeBasico(cl,cd){if(noAuge()&&EVOC[cl]&&!NA_COPIA)return EVOC[cl].bat
  else if(clx('ataque'))cd=clx('ataque')()||cd;
  else switch(cl){
   case 'barbaro':{const l=furiaLonga();mira(l?58:44);corte(l?42:27,l?2.6:1.9,14,l?{R:RS}:{})}cd=.5;somGolpe();break;
-  case 'paladino':mira(44);corte(25,1.8,12,{R:RL});cd=.45;somGolpe();break;
+  case 'paladino':mira(44);pldCorta(25,1.8,12);pldNoSino(27,1.8,0);cd=.45;somGolpe();break;
   case 'ladino':mira(40);corte(21,1.6,9,{R:RC,st:stVeneno()});cd=.26;somGolpe();break;
   case 'cacador':mira(220);HE.puxa=.18;{const q=proj({x:HE.x,y:HE.y,a:HE.ang,vel:300,alc:220,dano:11,vis:'flecha'});if(++PAS.flechas%ricoN()===0)flechaRicochete(q)}cd=.4;somArco();break;
   case 'mago':mira(125);golpeHeroi(.18,-1.6,.3);proj({x:HE.x,y:HE.y,a:HE.ang,vel:230,alc:125,dano:10,vis:'orbe'});cd=.42;somMagia(900);break;
@@ -2082,7 +2093,7 @@ function atualizaProj(p,dt){p.t+=dt;if(p.up)p.up(p,dt);if(p.guia)guiaTiro(p,dt);
  if(p.x<4||p.x>AW-4||p.y<10||p.y>AH-4){if(p.ret&&!p.volta){p.volta=1;p.hits.clear()}else if(!p.ret){p.acabou=1;p.explode&&p.explode(p,p.x,p.y)}}}
 function desenhaProj(p){const x=p.x,y=p.y-p.z,a=p.a;if(p.pele)peleTiro(p,x,y,a);if(p.dr){p.dr(p,x,y,a);return}
  switch(p.vis){
-  case 'flecha':flechaPx(G,x,y,a,3);break;case 'flechaLuz':flechaLuz(p,x,y,a);break;case 'luaLuz':luaLuz(p,x,y,a);break;
+  case 'flecha':flechaPx(G,x,y,a,3);break;case 'flechaLuz':flechaLuz(p,x,y,a);break;case 'arAco':pldArAco(p,x,y,a);break;
   case 'vento':flechaVento(x,y,a);break;case 'lume':lumePx(p,x,y);break;case 'sombraL':sombraPx(p,x,y,a);break;case 'luar':case 'luarD':luarPx(p,x,y,a,p.vis==='luarD');break;
   case 'flechaFogo':flechaPx(G,x,y,a,2);px(G,x-Math.cos(a)*5,y-Math.sin(a)*5-1,Math.floor(tempo*20)%2?'#ffd24a':'#ff6a3a');luz(G,x,y,6,'#ff9a3a',.4);break;
   case 'fogo':cometa(x,y,a,6,26,'fogo');luz(G,x,y,18,'#ff9a3a',.5);break;
@@ -2125,21 +2136,21 @@ function desenhaHeroi(){const cl=HE.cl,tv=formaV();TIER=tv;const x=Math.round(HE
  const aura=HE.forma==='avatar'?'#ff3a2a':HE.buf.furia>0?'#e8202a':HE.buf.forca>0?'#ff8a4a':HE.buf.veneno>0?'#4fae4a':null;
  // efeitos por baixo
  if(cl==='barbaro'&&(HE.forma==='avatar'||HE.buf.furia>0))auraFuria(x,y-z,HE.forma==='avatar');
- if(HE.buf.egide>0){if(!(evoDe('paladino',8)))redoma(x,y-9-z,18,20,'#ffd24a',.95);luz(G,x,y-8,24,'#ffe27a',.3)}
- if(HE.buf.escudo>0){const ce=HE.cl==='paladino'?'#ffe27a':HE.cl==='necromante'?'#e4dcc0':'#8fd0f8';redoma(x,y-9-z,14,15,ce,.8+.15*Math.sin(tempo*8));luz(G,x,y-9,16,ce,.25)}
- if(HE.asas>0&&HE.salto){asasLuz(x,y-z);luz(G,x,y-14-z,20,'#fff6c8',.4)}
+ if(HE.buf.egide>0)pldEgide(x,y,z,0);
+ if(HE.buf.escudo>0&&cl!=='paladino'){const ce=HE.cl==='necromante'?'#e4dcc0':'#8fd0f8';redoma(x,y-9-z,14,15,ce,.8+.15*Math.sin(tempo*8));luz(G,x,y-9,16,ce,.25)}
+ if(cl==='paladino')pldAtras(x,y,z);
  if(HE.rola>0){const c=Math.cos(HE.rang),sn=Math.sin(HE.rang);for(let i=1;i<=3;i++)linha(G,x-c*(6+i*7),y-6-sn*(6+i*7)*.8+(i-2)*3,x-c*(14+i*9),y-6-sn*(14+i*9)*.8+(i-2)*3,'#ffffff',.5*HE.rola/.2);G.save();const cy=y-z;G.translate(x,cy);G.rotate(c*.18);G.translate(-x,-cy)}
  if(HE.forma&&clx('desenhaForma')&&clx('desenhaForma')(x,y,z,esq)){}
  else{const esc=(HE.forma==='avatar'?1.6:1)*(HE.esc||1),temArma=!!ARMAS[cl],incl=esq?Math.PI-HE.ang:HE.ang; // inclinação do golpe na direção do alvo
-  heroiEm(G,cl,x,y,{dir,f,z,esc,alpha,flash:HE.flash>0,aura,auraA:.55,tier:tv});
-  if(temArma&&!HE.semArma){const haste=HASTE.has(cl);let ang=haste?-1.35:.45;if(HE.giro>0||HE.buf.redemo>0)ang=tempo*25;else if(HE.ergue>0)ang=-1.6;else if(HE.golpe){const u=Math.min(1,HE.golpe.t/HE.golpe.dur);ang=HE.golpe.a0+(HE.golpe.a1-HE.golpe.a0)*sai(u);if(HE.golpe.a1>-1)ang+=incl}
+  if(HE.buf.pldCrava>0)pldAjoelha(1);heroiEm(G,cl,x,y,{dir,f,z,esc,alpha,flash:HE.flash>0,aura,auraA:.55,tier:tv});if(HE.buf.pldCrava>0)pldAjoelha(0);
+  if(temArma&&!HE.semArma&&!(HE.buf.pldCrava>0)){const haste=HASTE.has(cl);let ang=haste?-1.35:.45;if(HE.giro>0||HE.buf.redemo>0)ang=tempo*25;else if(HE.ergue>0)ang=-1.6;else if(HE.golpe){const u=Math.min(1,HE.golpe.t/HE.golpe.dur);ang=HE.golpe.a0+(HE.golpe.a1-HE.golpe.a0)*sai(u);if(HE.golpe.a1>-1)ang+=incl}
    if(HE.arma&&HE.golpe)peleGolpe(x,y-7*esc-z,esq,HE.golpe.a1>-1?HE.golpe.a0+incl:HE.golpe.a0,ang,esc);
-   arma(G,cl,x,y,ang,{esq,z,esc,mx:esc,my:(HE.golpe||HE.ergue>0||HE.giro>0?8:7)*esc,alpha,tinge:HE.buf.veneno>0&&cl==='ladino'?'#4fae4a':undefined})}
+   arma(G,cl,x,y,ang,{esq,z,esc,mx:esc,my:(HE.golpe||HE.ergue>0||HE.giro>0?8:7)*esc,alpha,tinge:HE.buf.veneno>0&&cl==='ladino'?'#4fae4a':undefined});if(cl==='paladino')pldFio(x,y,ang,esq,z,esc,(HE.golpe||HE.ergue>0?8:7)*esc)}
   if(cl==='cacador'){G.save();if(esq){G.translate(x*2,0);G.scale(-1,1)}if(HE.puxa>0){G.translate(x,y-8-z);G.rotate(incl);G.translate(-x,-(y-8-z))}G.globalAlpha=alpha;{const q=armaVista('cacador'),ar={z,flecha:HE.puxa>0};q&&q[0]?arcoForja(G,x,y,HE.puxa>0?1:0,ar,q):arcoMao(G,x,y,HE.puxa>0?1:0,ar)}G.restore()}}
  if(HE.rola>0)G.restore();
  if(HE.arma&&!HE.forma&&alpha>.6)armaAura(x,y,z);
  if(HE.buf.redemo>0)acoGira(x,y)
- if(HE.buf.bloqueio>0){const a=HE.ang;escudoFrente(x+Math.cos(a)*12,y-1+Math.sin(a)*7,Math.cos(a)<0?-1:1,HE.bloqN);luz(G,x+Math.cos(a)*10,y-8,10,'#ffe27a',.3)}
+ if(cl==='paladino')pldFrente(x,y,z,esq);if(HE.buf.egide>0)pldEgide(x,y,z,1);
  if(HE.buf.casca>0)cascaDes(x,y-z)}
 // corpo virado ouro ou pedra (Alquimista): guarda a luz do desenho e troca a cor
 const TINTA_METAL={ouro:(r,g,b)=>{const l=(r+g+b)/3;return [Math.min(255,l*1.25+90),Math.min(255,l*1.15+45),l*.7]},tempo:(r,g,b)=>{const l=(r+g+b)/3;return [Math.min(255,l*1.05+60),l*.95+38,l*.7+12]},pedra:(r,g,b)=>{const l=(r+g+b)/3*.75+50;return [l,l*.97,l*.9]}};
@@ -2680,10 +2691,10 @@ Object.assign(ICONES_HAB,{barbaro:[
  I=>{I.fundo(FU.azul);for(const r of [10.5,9.5])I.arco(12,12,r,r,0,6.3,r>10?'#ffd84a':'#fff6c0');I.escudo(12,12,13,15,['#ffd84a','#8ab8f0','#5a88d0','#3a60a8'],K_,()=>{I.r(11,7,2,9,'#fff6c0');I.r(8,9,8,2,'#fff6c0')});I.brilho(5,5,'#ffffff','#ffd84a')},
  I=>{I.fundo(['#4a8a5a','#2e6448','#1c4234','#0e261e']);I.bicho('mao',7,11,['#ffe0c0','#f0b088','#b87050']);I.cam('#1c4234',()=>{I.r(10,1,4,10,'#fff6c0');I.r(7,4,10,4,'#fff6c0');I.r(11,2,2,8,'#ffffff');I.r(8,5,8,2,'#ffffff')});I.brilho(4,8,'#e8ffb0','#8ae05a');I.brilho(20,10,'#e8ffb0','#8ae05a');I.p(3,14,'#8ae05a');I.p(20,4,'#8ae05a')},
  I=>{I.fundo(FU.ouro,12,18);I.arco(12,18.5,10,4,0,6.3,'#ffd84a');I.arco(12,18.5,7.5,2.6,0,6.3,'#fff6c0');for(const x of [3,8,16,21])I.l(x,18,x,11,'#e8b04a');I.espada(12,2,12,20,3.6,['#ffffff','#fff6c0','#c8a04a']);I.p(5,14,'#ffffff');I.p(19,13,'#ffffff')},
- I=>{I.fundo(FU.ouro,12,5);I.coluna(12,0,22,8,['#c89a3a','#a87428','#7a4a20']);I.martelo(12,0,12,13,14,7,LUZ_,'#6a3a10');I.boom(12,22,6,9,['#ffffff','#fff6c0','#ffd84a']);I.p(3,18,'#fff6c0');I.p(21,17,'#fff6c0')},
- I=>{I.fundo(FU.roxo);const z=[[2,21],[18,18],[4,12],[17,8]];for(let i=0;i<3;i++){I.l(z[i][0],z[i][1]+1,z[i+1][0],z[i+1][1]+1,'#5e4a98');I.l(...z[i],...z[i+1],'#ffffff');I.l(z[i][0],z[i][1]-1,z[i+1][0],z[i+1][1]-1,'#a898e0')}for(const [x,y] of [[18,18],[4,12]])I.brilho(x,y,'#ffffff','#ff80b8');I.espada(9,13,21,2,3.2,ACO,SANG);I.espada(15,13,3,2,3.2,ACO,SANG)},
- I=>{I.fundo(['#ffe8a0','#e8a04a','#a8584a','#4e2a48'],12,4,20);I.bola(12,2,7,5,['#ffffff','#ffffff','#fff6c0']);for(const [x,w,y] of [[4,2,20],[12,3,22],[20,2,20]])I.coluna(x,4,y,w)},
- I=>{I.fundo(['#8ac0f0','#5a90d0','#34609e','#1c3868'],12,10);I.asa(9,15,-1,1,LUZ_,'#5a3a18');I.asa(15,15,1,1,LUZ_,'#5a3a18');I.bicho('parado',9,8,['#ffd84a','#c8d4e4','#8494ac','#5a688a','#ffd84a'])},
+ I=>{I.fundo(FU.ouro,12,14);for(const r of [11,10])I.arco(12,15,r,r*.8,2.6,6.8,r>10?'#c8862e':'#ffe9a0');I.cam(K_,()=>{I.r(11,1,2,4,'#8a5a32');I.r(10,4,4,2,'#d0d8da');for(let y=6;y<19;y++){const w=y<8?3:y<14?4:y<17?5+(y-14)*.6:8;for(let x=-w;x<=w;x++)I.p(Math.round(12+x),y,x<-w*.45?'#e8eef0':x<w*.2?'#adb8bf':x<w*.65?'#6b7884':'#4c5864')}I.r(4,18,17,2,'#8a98a4');I.r(4,18,8,1,'#f2f6f4')});I.r(8,9,8,1,'#4c5864');I.r(7,15,10,1,'#4c5864');I.l(3,8,1,5,'#ffe9a0');I.l(21,8,23,5,'#ffe9a0');I.brilho(19,20,'#ffffff','#ffd84a')},
+ I=>{I.fundo(FU.azul,16,12);for(const [y,a,c] of [[5,9,'#ffe9a0'],[9,6,'#fffbe0'],[13,7,'#ffe9a0'],[17,10,'#d8961e']])I.l(1,y,a,y,c);I.escudo(15,12,13,17,['#f2f6f4','#adb8bf','#6b7884','#4c5864'],K_,()=>{I.r(14,5,2,13,'#f0bc4a');I.r(10,9,10,2,'#f0bc4a');I.r(14,5,1,13,'#ffe9a0')});for(const [x,y] of [[4,21],[8,22],[2,19]])I.r(x,y,2,2,'#8a5a32');I.brilho(21,5,'#ffffff','#ffd84a')},
+ I=>{I.fundo(FU.ouro,12,14);const v=(x,y)=>{const h=21-y;I.cam(K_,()=>{I.r(x-2,y,4,h-2,'#d8a038');I.r(x-2,y,1,h-2,'#fffbe0');I.r(x-1,y,1,h-2,'#ffe9a0');I.r(x+1,y,1,h-2,'#8a5a22');I.r(x-1,y+h-2,2,2,'#b0762a')});I.r(x-1,y,2,1,'#3a2410');I.r(x-1,y+h-8,2,2,'#2e1c0a')};v(4,10);v(20,10);v(8,7);v(16,7);v(12,4);for(const [x,y] of [[12,0],[8,3],[16,3]])I.r(x-1,y,2,2,'#ffffff')},
+ I=>{I.fundo(FU.ouro,12,18);for(const [X,Y] of [[1,3],[14,3],[7,7]]){I.cam(K_,()=>{I.r(X+1,Y,6,6,'#aca69c');I.r(X+1,Y,6,1,'#dcd4c0');I.r(X+1,Y+1,1,5,'#c6beb0');I.r(X,Y+6,8,9,'#78747a');I.r(X,Y+6,3,9,'#aca69c');I.r(X+1,Y+8,4,5,'#928d8b');I.r(X+1,Y+8,4,1,'#dcd4c0');I.r(X+7,Y+1,1,10,'#d0d8da')});I.r(X+2,Y+3,4,1,'#17131d');I.p(X+2,Y+3,'#ffe9a0');I.p(X+5,Y+3,'#ffe9a0')}},
  I=>{I.fundo(FU.ouro);for(let y=0;y<24;y++)for(let x=0;x<24;x++){const d=Math.hypot(x-12,(y-19)*.85);if(d<11&&y<20)I.p(x,y,d>9.8?'#fffbd0':d>8.6?'#ffd84a':(x*2+y)%6===0?'#e8b04a':'#a87428')}I.arco(12,19,10,2,0,6.3,'#fff6c0');I.bicho('parado',9,9,['#ffd84a','#c8d4e4','#8494ac','#5a688a','#ffd84a']);I.arco(12,19,8,9,3.6,4.3,'#ffffff');for(const [x,y] of [[2,5],[21,6],[1,12]])I.brilho(x,y,'#ffffff','#ffb13a')},
  I=>{I.fundo(FU.ceu,12,6);I.boom(12,7,11,12,['#fff6c0','#ffd84a','#e8961e']);I.arco(12,7,7.5,7.5,0,6.3,'#ffffff');I.espada(12,0,12,23,5,['#ffffff','#fffbe0','#ffd84a'],OURO,'#7a3a10')}
 ],cacador:[
@@ -3077,18 +3088,18 @@ Object.assign(ICONES_HAB.carta,{
  pa3a:I=>{I.fundo(FUS,12,18);for(const [rx,ry] of [[11,5],[8,3.6]])I.arco(12,17,rx,ry,0,6.3,'#fff6c0');for(let k=0;k<6;k++){const a=k*1.047;I.l(12,17,12+Math.cos(a)*8,17+Math.sin(a)*3.6,'#ffd84a')}I.espada(12,1,12,18,3.4);seta_(I,5,9,1,9);seta_(I,19,9,22,9)},
  pa3b:I=>{I.fundo(FUD,12,18);vulto_(I,6,7);I.corrente(0,8,23,19,LUZ_,'#6a3c0c');I.corrente(23,8,0,19,LUZ_,'#6a3c0c')},
  pa3c:I=>{I.fundo(FUS,12,20);for(const [x,y,h] of [[5,21,13],[19,21,13],[12,23,20]]){I.espada(x,y+2,x,y-h,3,LUZ_,OURO,'#6a3c0c');I.arco(x,y,3.6,1.4,0,6.3,'#ffffff')}},
- pa4a:I=>{I.fundo(FUD,12,16);for(const [rx,ry,c] of [[11.4,4.6,'#d8961e'],[8.6,3.4,'#ffd84a'],[5.6,2.2,'#ffffff']])I.arco(12,18,rx,ry,0,6.3,c);I.martelo(12,1,12,13,12,6,OURO)},
- pa4b:I=>{I.fundo(FUFOGO,12,14);I.chama(5,22,8,14);I.chama(19,22,8,14);I.martelo(12,22,12,8,14,7,['#fffbe0','#ffe27a','#ff9a3a','#d83a18'],'#3a0c14')},
- pa4c:I=>{I.fundo(FUD,12,20);for(const [x,y,w] of [[5,7,8],[19,7,8]]){I.l(x,0,x,y-5,'#d8961e');I.martelo(x,y-6,x,y,w,4,OURO)}I.boom(12,21,9,8,['#ffffff','#ffd84a','#d8961e']);I.martelo(12,4,12,16,13,6,OURO)},
+ pa4a:I=>{I.fundo(FUD,12,18);for(const [rx,ry,c] of [[11.4,4.6,'#d8961e'],[8.6,3.4,'#ffd84a']])I.arco(12,19,rx,ry,0,6.3,c);sino_(I,12,3,1)},
+ pa4b:I=>{I.fundo(FUFOGO,12,14);I.chama(4,22,7,13);I.chama(20,22,7,13);sino_(I,12,3,1,1)},
+ pa4c:I=>{I.fundo(FUD,12,20);I.boom(12,21,10,7,['#ffffff','#ffd84a','#d8961e']);sino_(I,12,1,1);for(const x of [3,20])I.l(x,1,x,9,'#ffe9a0')},
  pa5a:I=>{I.fundo(FUD,16,12);I.tracos('#ffd84a',[[0,6,8],[0,12,5],[0,18,8]]);I.escudo(14,12,14,18,[OURO[1],'#ffffff','#c8d8ff','#8aa0d0'],K_,()=>{I.r(13,5,2,13,OURO[2]);I.r(9,9,10,2,OURO[2])});I.estrela(4,3,2.6,LUZ_,K_);I.estrela(21,3,2.6,LUZ_,K_)},
  pa5b:I=>{I.fundo(FUS,18,6);for(let i=0;i<7;i++){const x=2+i*2.6,y=21-i*1.7;I.bola(x,y,3.4-i*.2,2.2,['#ffffff','#ffe27a','#d8961e'],0,0);if(i%2===0)I.chama(x,y,4,8-i*.5,LUZ_)}I.escudo(19,7,8,10,[OURO[1],'#ffffff','#c8d8ff','#8aa0d0'])},
  pa5c:I=>{I.fundo(FUD);for(const x of [5,19])I.escudo(x,11,9,12,['#ffffff','#fff0b0','#ffd84a','#d8961e'],'#6a3c0c');I.escudo(12,13,11,15,[OURO[1],'#ffffff','#c8d8ff','#8aa0d0'],K_,()=>{I.r(11,7,2,11,OURO[2]);I.r(8,11,8,2,OURO[2])});I.tracos('#fff6c0',[[2,22,4],[10,23,4],[18,22,4]])},
- pa6a:I=>{I.fundo(FUS,12,4);I.coluna(12,0,20,6);I.m(5,8,CORACAO,{k:K_,a:'#e8ffb0',b:'#8ae05a',c:'#3c9a3a'});I.brilho(3,6);I.brilho(20,14)},
- pa6b:I=>{I.fundo(FUD,12,20);for(const [x,y,w] of [[4,18,2],[20,18,2],[12,21,3.4]])I.coluna(x,0,y,w);I.relogio(12,9,5,-90,30)},
- pa6c:I=>{I.fundo(['#ffe9a0','#ff9a5a','#a84a6a','#3a2458'],12,16);I.cam(null,()=>{I.boom(12,16,12,14,['#ffffff','#fff6c0','#ffd84a','#ff9a4a']);I.bola(12,16,5,5,['#ffffff','#fff6c0','#ffd84a'])});chao_(I,17,['#3a2458','#24163e','#140c26']);I.r(3,18,18,1,'#ffd84a');I.r(7,20,10,1,'#d8961e');volta_(I,12,9,7,3.5,5.9)},
- pa7a:I=>{I.fundo(FUD,12,4);for(const [x,y,l] of [[4,3,10],[12,1,14],[20,4,10],[8,12,9],[17,13,9]])pena_(I,x,y,1.35,l)},
- pa7b:I=>{I.fundo(FUS,12,20);I.asa(9,13,-1,.95,LUZ_,'#6a3c0c',4);I.asa(15,13,1,.95,LUZ_,'#6a3c0c',4);for(const [rx,ry,c] of [[11,4,'#ffd84a'],[7,2.4,'#ffffff']])I.arco(12,19,rx,ry,0,6.3,c);for(const x of [5,12,19])I.chama(x,20,4,8,LUZ_)},
- pa7c:I=>{I.fundo(FUD);for(const [x,y,e] of [[5,17,.5],[12,12,.5],[19,7,.5]]){I.asa(x-1,y,-1,e,LUZ_,'#6a3c0c',4);I.asa(x+1,y,1,e,LUZ_,'#6a3c0c',4);seta_(I,x,y-1,x,y+5,'#ffd84a')}},
+ pa6a:I=>{I.fundo(FUS,12,18);voz_(I,15,2);I.m(3,9,CORACAO,{k:K_,a:'#e8ffb0',b:'#8ae05a',c:'#3c9a3a'})},
+ pa6b:I=>{I.fundo(FUD,12,18);voz_(I,6,4);voz_(I,17,4);voz_(I,12,1)},
+ pa6c:I=>{I.fundo(FUD,12,18);for(const [a,b,c,d] of [[4,9,19,5],[4,13,19,10],[4,17,19,15]]){I.l(a,b,c,d,'#ffe9a0');I.l(a,b+1,c,d+1,'#b0762a')}voz_(I,4,2);voz_(I,19,2)},
+ pa7a:I=>{I.fundo(FUD,12,18);for(const [x,y] of [[1,2],[9,1],[17,2],[5,10],[13,10]])cav_(I,x,y)},
+ pa7b:I=>{I.fundo(FUD,12,18);cav_(I,9,10);for(const x of [3,12,20])I.espada(x,x===12?9:20,x,x===12?0:5,2.6)},
+ pa7c:I=>{I.fundo(FUD,12,18);cav_(I,2,8);cav_(I,16,8);I.relogio(12,7,5,-90,30);I.r(1,21,22,1,'#aca69c');I.r(3,22,18,1,'#78747a')},
  pa8a:I=>{I.fundo(FUS);I.arco(12,12,10.6,10.6,0,6.3,'#ffffff');I.arco(12,12,9.4,9.4,0,6.3,'#ffd84a');for(let k=0;k<7;k++){const a=k*.898;I.chama(12+Math.cos(a)*9,15+Math.sin(a)*8,4,6,LUZ_)}I.bicho('parado',8,7,['#fff6c0','#c8d4e4','#8494ac','#4a566e','#ffd84a'])},
  pa8b:I=>{I.fundo(FUD,16,12);I.arco(20,12,12,12,2.1,4.2,'#ffffff');I.arco(20,12,11,11,2.1,4.2,'#ffd84a');I.arco(20,12,9.6,9.6,2.1,4.2,'#d8961e');seta_(I,1,4,8,9,'#ff7a6a');seta_(I,8,12,0,12,'#fff6c0');seta_(I,8,16,1,21,'#fff6c0')},
  pa8c:I=>{I.fundo(FUD);I.boom(12,12,12,14,['#fff6c0','#ffd84a','#d8961e','#6a4a4a']);I.cam('#6a3c0c',()=>I.bola(12,12,6,6,['#ffffff','#fff6c0','#ffd84a','#d8961e']));I.arco(12,12,8,8,0,6.3,'#ffffff')},
@@ -3121,6 +3132,10 @@ Object.assign(ICONES_HAB.carta,{
  ca8c:I=>{I.fundo(FUW,12,5);for(const [x,y,v] of [[0,1,0],[11,5,0],[1,12,0]])I.bicho('falcao',x,y,['#f4e0b8','#b8804a','#7a4c2c','#ffd84a'],v)},
  ca9a:I=>{I.fundo(FUM,12,12);I.boom(17,7,10,14,['#8ae05a','#3c9a3a','#1c5a2c','#14382e']);const k='#0c2a1a';I.cam(k,()=>{I.poly([[2,18],[6,22],[18,10],[14,6]],I.grad(['#d8a868','#9a6a38','#6e4626','#48301c'],5,12,12,18));I.l(5,20,16,9,'#d8ffb0')});I.cam(k,()=>{I.poly([[11,4],[22,1],[20,13]],I.grad(['#ffffff','#e8ffd0','#b8f08a','#8ae05a'],14,2,20,12))});I.cam(k,()=>{for(const [x,y] of [[5,12],[9,8],[12,18],[16,14]]){I.r(x-1,y-1,4,3,'#4fae4a');I.r(x,y-2,2,5,'#4fae4a');I.r(x-1,y-1,2,1,'#d8ffb0');I.p(x+2,y+1,'#2c7a3c')}});for(const [a,b,c,d] of [[4,19,0,19],[4,20,1,23],[6,21,5,24]])I.l(a,b,c,d,'#9a6a38')}
 });
+// Paladino: sino, tubo de órgão e cavaleiro de pedra em miniatura
+function sino_(I,cx,y0,e,br){I.cam(K_,()=>{I.r(cx-1,y0-1,2,3,'#8a5a32');for(let y=0;y<14;y++){const w=y<2?3:y<8?4:y<11?5:y<12?6:8;for(let x=-w;x<=w;x++){const q=br&&y>7;I.p(cx+x,y0+2+y,x<-w*.45?(q?'#ffd890':'#f2f6f4'):x<w*.2?(q?'#f0923c':'#adb8bf'):x<w*.65?(q?'#c8562a':'#6b7884'):(q?'#7a2a1a':'#4c5864'))}}});I.r(cx-4,y0+5,8,1,'#4c5864')}
+function voz_(I,cx,y){const h=21-y;I.cam(K_,()=>{I.r(cx-2,y,5,h-2,'#d8a038');I.r(cx-2,y,2,h-2,'#ffe9a0');I.r(cx+2,y,1,h-2,'#8a5a22');I.r(cx-1,y+h-2,3,2,'#b0762a')});I.r(cx-1,y,3,1,'#5a3a18');I.r(cx-1,y+h-8,3,2,'#2e1c0a');I.r(cx-2,y+h-6,5,1,'#fffbe0')}
+function cav_(I,X,Y){I.cam(K_,()=>{I.r(X+1,Y,4,5,'#aca69c');I.r(X+1,Y,4,1,'#dcd4c0');I.r(X,Y+5,6,6,'#78747a');I.r(X,Y+5,2,6,'#aca69c');I.r(X+5,Y+1,1,7,'#e4ecee')});I.r(X+1,Y+2,4,1,'#17131d');I.p(X+1,Y+2,'#ffe9a0');I.p(X+4,Y+2,'#ffe9a0')}
 
 // ---------- miniaturas das evoluções do Estoico ----------
 const FUA=['#a8662a','#74401e','#442418','#221210'],FUN=['#4a4a78','#30305a','#1e1c3e','#100e22'],FUC=['#7a2438','#521a30','#321026','#1a0818'],FUG=['#6a7a34','#44582a','#283a22','#141e14'];
@@ -3905,7 +3920,7 @@ return iconeHab})();
 // ---------- passivas: uma por classe, sempre ativas ----------
 const PAS={fur:0,furT:0,gig:0,anjo:new Set(),flechas:0,magias:0,florX:0,florY:0,curaT:0};
 const PASSIVAS={barbaro:['Fúria Crescente','Abates seguidos deixam você maior e mais forte. No 5º abate seguido, vira gigante por 5 s.'],
- paladino:['Mão do Anjo','Uma vez por área, um anjo segura o golpe que te derrubaria: fica com 1 de vida, cura e empurra todos.'],
+ paladino:['Mão do Anjo','Uma vez por área, a mão de um anjo de pedra segura o golpe que te derrubaria: você fica com 1 de vida, recupera 40% dela e empurra quem está perto.'],
  cacador:['Ricochete','Toda 4ª flecha salta entre até 3 inimigos, cada salto mais forte.'],
  mago:['Eco Arcano','Uma em cada cinco magias se repete sozinha logo depois, de graça.'],
  necromante:['Colheita','Inimigos derrubados perto de você podem voltar como lobos espirituais aliados por 10 s.'],
@@ -3923,9 +3938,9 @@ function passivaAbate(e,crit,costas){const cl=HE.cl;if(clx('abate'))clx('abate')
   depois(.5,()=>{runa(x,y,10,1,'#7aff9a','#3ac870',0);somOsso();aliado({tipo:'lobo',colheita:1,x,y,ttl:evoc()&&evoc().colheT&&HE.tier>=1&&!NA_COPIA?evoc().colheT:10,vel:90,alc:14,dano:12,rit:.7,vida:50,sobe:0})})}
  if(cl==='ladino'&&crit&&costas){HE.buf.oculto=evoc()&&evoc().sumiu&&HE.tier>=1&&!NA_COPIA?evoc().sumiu:1.5;nuvem(HE.x,HE.y-6,.5,{cor:RSo,n:8});mostraNome('Pelas Costas')}}
 function maoDoAnjo(){if(HE.cl!=='paladino'||!SALA||PAS.anjo.has(SALA.id))return false;PAS.anjo.add(SALA.id);
- HE.vida=1;HE.inv=1.6;PARADA=Math.max(PARADA,.25);treme(6);flash('#fff6c8',.7,.4);mostraNome('Mão do Anjo');
- const x=HE.x,y=HE.y;ef({dur:1.6,camada:1,dr(e,u){const d=Math.min(1,u*3),a=u<.75?1:1-(u-.75)/.25,ay=y-46+sai(d)*20;luz(G,x,ay,22,'#ffe27a',.5*a);G.globalAlpha=a;heroiEm(G,'paladino',x,ay,{dir:'baixo',tier:2,tinge:'#fff6c8',semBrilho:1});G.globalAlpha=1;for(const s of [-1,1])for(let i=0;i<9;i++)px(G,x+s*(5+i),ay-10-i*.5+Math.sin(tempo*16)*2*(i/9),'#ffffff')}});
- depois(.45,()=>{{const f=!!EVOC.paladino&&HE.tier>0;if(f)HE.buf.anjo_=5;cura(HE.max*(f?.6:.4))}anel(x,y,6,90,.7,'#ffe27a',3);anel(x,y,4,60,.6,'#ffffff',2);for(const e of vivos()){const dx=e.x-x,dy=e.y-y,d=Math.hypot(dx,dy)||1;if(d<120){e.kx+=dx/d*(e.chefe?40:220);e.ky+=dy/d*(e.chefe?40:220);e.st.atord=Math.max(e.st.atord||0,e.chefe?.3:1)}}somBloqueio()});return true}
+ HE.vida=1;HE.inv=1.6;PARADA=Math.max(PARADA,.25);treme(6);flash('#dcd4c0',.3,.15);mostraNome('Mão do Anjo');
+ const x=HE.x,y=HE.y,q=maisPerto(x,y,160);solto(()=>pldMao(x,y,q?Math.atan2(q.y-y,q.x-x):HE.ang));
+ depois(.45,()=>{{const f=!!EVOC.paladino&&HE.tier>0;if(f)HE.buf.anjo_=5;cura(HE.max*(f?.6:.4))}solto(()=>{pldOndaTerra(x,y,110,.5);reOnda(x,y-8,90,.2)});for(const e of vivos()){const dx=e.x-x,dy=e.y-y,d=Math.hypot(dx,dy)||1;if(d<120){e.kx+=dx/d*(e.chefe?40:220);e.ky+=dy/d*(e.chefe?40:220);e.st.atord=Math.max(e.st.atord||0,e.chefe?.3:1);reage(e,'lanca',{a:Math.atan2(dy,dx)})}}somBloqueio()});return true}
 function flechaRicochete(p){p.acerta=(p,e)=>{dano(e,p.dano,{emp:30,de:[p.x-p.vx*.05,p.y-p.vy*.05],cor:'#8fe07a'});faiscas(p.x,p.y,8,RN,50,60,6);const n=(p.salto||0)+1;if(n>3)return;
   let alvo=null,md=110;for(const o of vivos()){if(o===e||p.hits.has(o))continue;const d=Math.hypot(o.x-e.x,o.y-e.y);if(d<md){md=d;alvo=o}}if(!alvo)return;
   const a=Math.atan2(alvo.y-e.y,alvo.x-e.x),q=proj({x:e.x,y:e.y,a,vel:340,alc:130,dano:Math.round(p.dano*1.35),vis:'flecha',salto:n,cor:'#8fe07a'});q.hits=new Set(p.hits);q.hits.add(e);flechaRicochete(q);
@@ -11510,107 +11525,429 @@ function pulo(tx,ty,k,v,dur,alto,livre){const n=evoNiv(5);salto(tx,ty,dur,alto,(
 diz(5,{d:'Salta e cai com o machado, deixando todos tontos. Se alguém morrer na queda, salta no próximo com 80% da força, até 4 vezes.',f(){const [tx,ty]=pontoAlvo(90,150);pulo(tx,ty,0,42,.55,46,false)}});
 }
 
-// ---------- evoluções do Paladino ----------
-const LUZ1='#ffe27a',LUZ2='#fff6c8',tintaLuz=tintaDe(ARMAS.paladino,'#ffffff','#ffe27a','#a86a1a');
-const ESCUDO_LUZ=pinta(['.aaaaaaaaa.','aabbbdbbbba','abbbbdbbbbc','abbbbdbbbbc','adddddddddc','abbbbdbbbbc','abbbbdbbbbc','.abbbdbbbc.','.abbbdbbbc.','..abbdbbc..','...abdbc...','....adc....'],{a:'#ffffff',b:'#ffe9a0',c:'#d8961e',d:'#ffb938'},'#6a3c0c'),PENA_=pinta(['..a','.ab','aab','abb','abc','bb.','bc.','c..'],{a:'#ffffff',b:'#fff0b8',c:'#e0a83a'});
-// ---------- desenhos do Paladino ----------
-// escudo erguido na frente do corpo; a segunda carga aparece como um reflexo atrás
-const ESCUDO_ACO=pinta(['.aaaaaaaaaa.','abbbbyybbbbc','abddbyybddbc','abddbyybddbc','abyyyyyyyybc','abyyyyyyyybc','abddbyybddbc','abddbyybddbc','abddbyybddbc','.abdbyybdbc.','.abbbyybbbc.','..abbyybbc..','...abyybc...','....acbc....'],{a:'#ffffff',b:'#c8d4e8',c:'#7a88a8',d:'#4a78d0',y:'#ffd24a'},'#1c2038');
-function escudoFrente(x,y,v,n){if(n>1)poeImg(ESCUDO_LUZ,x+v*5,y+1,v,.45+.2*Math.sin(tempo*6));poeImg(ESCUDO_ACO,x,y,v,1);const q=(tempo*.9)%1.6;if(q<1){G.globalAlpha=.8;for(let i=0;i<9;i++)px(G,x-5+q*10+i*.4-1,y-13+i,'#ffffff');G.globalAlpha=1}}
-// asas: três fileiras de penas, dois quadros
-const ASA=[['...................aa.','................aaabb.','.............aaabbbc..','..........aaabbbbcc...','.......aaabbabbbc.....','....aaabbabbabcc......','..aabbabbabbacc.......','.abbabbabbabcc........','abbabbabbabbc.........','abbabbacbacc..........','abbabbacbac...........','.abbacbac.............','..abcac...............','...ccc................'],['....aaa...............','..aabbbaa.............','.abbabbbbaa...........','abbabbabbbbaa.........','abbabbabbabbbaaa......','.abbabbabbabbbbbaa....','.abbacbabbabbabbbbba..','..abbacbacbabbabbbbc..','...abbacbacbacbbbcc...','....aabcacbaccccc.....','......ccaccac.........','........cc.c..........']].map(l=>pinta(l,{a:'#ffffff',b:'#fff0b8',c:'#e8b03a'},'#a86a1a'));
-function asasLuz(x,y){const f=Math.floor(tempo*9)%2,im=ASA[f];for(const s of [-1,1]){G.save();G.translate(Math.round(x+s*3),Math.round(y-(f?16:24)));G.scale(s,1);G.drawImage(im,0,0);G.restore()}for(let i=0;i<5;i++){const u=(tempo*1.2+i*.2)%1;G.globalAlpha=1-u;px(G,x+Math.sin(i*5)*18,y-10+u*22,'#fff0b8')}G.globalAlpha=1}
-// martelo de luz: cabeça lavrada com sol, cabo de couro
-const MARTG=pinta(['..............hh..............','..............hd..............','.............hhdd.............','.............hhdd.............','..............ld..............','..............hd..............','..............ld..............','..............hd..............','.............yyyy.............','.aaaaaaaaaaaaaaaaaaaaaaaaaaaa.','aabbbbbbbyyaaaaaaaayybbbbbbbbc','abbbbbbbbyybbbbbbbbyybbbbbbbcc','abbccccbbyybbbaabbbyybbccccbcc','abbcyycbbyyabaabaabyybbcyycbcc','abbcyycbbyybaawwaabyybbcyycbcc','abbcyycbbyyaawwwwaayybbcyycbcc','abbcyycbbyybaawwaabyybbcyycbcc','abbcyycbbyyabaabaabyybbcyycbcc','abbccccbbyybbbaabbbyybbccccbcc','abbbbbbbbyybbbbbbbbyybbbbbbccc','bbbbbbbbcyybbbbbbbcyybbbbccccd','.cccccccddddcccccccddddcccddd.'],{a:'#ffffff',b:'#ffe48a',c:'#e8a42e',d:'#9a5a14',y:'#c87a1e',w:'#ffffff',h:'#d8a060',l:'#7a4a22'},'#4a260a');
-// espada do julgamento: lâmina com sulco de runas, guarda em forma de sol
+// ---------- Paladino: pedra, aço e luz dourada ----------
+const PLD_S=['#1c1a20','#302e35','#45424a','#5e5a62','#78747a','#928d8b','#aca69c','#c6beb0','#dcd4c0'],PLD_A=['#141a20','#20262e','#364049','#4c5864','#6b7884','#8a98a4','#adb8bf','#d0d8da','#f2f6f4'],
+ PLD_L=['#4e4438','#75695a','#a09280','#c4b8a2','#dfd6c2','#f3eddf'],PLD_COU=['#1c1012','#3a2220','#5c3a2e','#80573f','#a67c58'],
+ PLD_V=[['#4a3010','#7a5220','#d09a3c','#ffe9a0'],['#4e4022','#86713e','#d8c078','#fffbe0'],['#3e2408','#6a4012','#b8781e','#f0bc4a'],['#443a28','#7c6c4c','#c4b284','#f6ecd0']],PLD_BRA=['#24100e','#54201a','#983a1e','#d8722c','#f8c878'];
+// número do dano na cor da matéria
+const PLD_OU=['#fffbe0','#ffe9a0','#f0bc4a','#b0762a','#5a3a18'];
+const PLD_N={aco:'#ffe9a0',pedra:'#dcd4c0',linho:'#f3eddf',v:['#ffe9a0','#fffbe0','#f0bc4a','#f6ecd0']};
+const pldRgb={},pldC=h=>pldRgb[h]||(pldRgb[h]=[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]);
+// tela pintada de uma vez: f devolve a cor do ponto, ou [cor, força], ou nada
+function pldTela(w,h,f){const c=mk(w,h),k=c.getContext('2d'),I=k.createImageData(w,h),D=I.data;for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i+=4){const q=f(x,y);if(!q)continue;const a=typeof q==='string'?q:q[0],C=pldC(a);D[i]=C[0];D[i+1]=C[1];D[i+2]=C[2];D[i+3]=a===q?255:q[1]}k.putImageData(I,0,0);return c}
+// escultor: junta volumes num mapa de altura e ilumina tudo com a mesma luz, do alto à esquerda
+function pldBloco(w,h){const N=w*h,Z=new Float32Array(N).fill(-99),A=new Float32Array(N),Q=new Array(N);
+ const B={pt(x,y,z,P,a=0){if(x<0||y<0||x>=w||y>=h)return;const i=y*w+x;if(z>Z[i]){Z[i]=z;Q[i]=P;A[i]=a}},
+  // p: [x,y,raio,altura]; o.j: distância entre as juntas; o.ch: quanto o tubo é cheio; o.ru: aspereza; o.lim: até onde desenha (0 a 1)
+  tubo(p,P,o={}){let s=0,T=0;for(let i=1;i<p.length;i++)T+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);const fim=T*(o.lim??1);for(let i=1;i<p.length&&s<fim;i++){const a=p[i-1],b=p[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(L*1.6));for(let q=0;q<n&&s<fim;q++){const u=q/n,X=a[0]+(b[0]-a[0])*u,Y=a[1]+(b[1]-a[1])*u,r=a[2]+(b[2]-a[2])*u,z=(a[3]||0)+((b[3]||0)-(a[3]||0))*u,jt=o.j&&(s%o.j)<1.1;
+    for(let y=Math.floor(Y-r);y<=Y+r;y++)for(let x=Math.floor(X-r);x<=X+r;x++){const d=(x+.5-X)**2+(y+.5-Y)**2;if(d<=r*r)B.pt(x,y,z+Math.sqrt(r*r-d)*(o.ch??1)-(jt?1.1:0),P,(jt?-1.5:0)+(o.ru?(ruidoPx(x/1.9,y/1.7,o.sd||3)-.5)*o.ru:0))}s+=L/n}}return B},
+  face(f){for(let y=0;y<h;y++)for(let x=0;x<w;x++){const q=f(x+.5,y+.5);if(q)B.pt(x,y,q[0],q[1],q[2]||0)}return B},
+  fura(f){for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(f(x+.5,y+.5))Z[y*w+x]=-99;return B},
+  im(o={}){const g=o.g??.55,H=(x,y,z)=>x<0||y<0||x>=w||y>=h||Z[y*w+x]<-90?z-(o.beira??1.2):Z[y*w+x];const c=pldTela(w+2,h+2,(X,Y)=>{const x=X-1,y=Y-1,i=y*w+x,ok=x>=0&&y>=0&&x<w&&y<h&&Z[i]>-90;if(!ok){if(o.k===0)return 0;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const m=x+a,n=y+b;if(m>=0&&n>=0&&m<w&&n<h&&Z[n*w+m]>-90)return o.k||'#0e0c12'}return 0}
+   const z=Z[i],dx=(H(x+1,y,z)-H(x-1,y,z))*g,dy=(H(x,y+1,z)-H(x,y-1,z))*g,m=1/Math.sqrt(dx*dx+dy*dy+1);let l=(dx*.5+dy*.62+.6)*m;for(const [a,b,e] of [[-2,-2,.13],[-4,-5,.1]]){const m=x+a,n=y+b;if(m>=0&&n>=0&&Z[n*w+m]-z>2.6)l-=e}
+   const P=Q[i],n=P.length;return P[clamp(Math.round(l*(n-1)+A[i]+(trama(x,y)-.5)*(o.tr??.7)),0,n-1)]});return c}};return B}
+const pldCurva=(P,n=10)=>{const S=[];for(let i=0;i<P.length-1;i++){const a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],d=P[Math.min(P.length-1,i+2)];for(let j=0;j<n;j++){const u=j/n,q=k=>.5*(2*b[k]+(c[k]-a[k])*u+(2*a[k]-5*b[k]+4*c[k]-d[k])*u*u+(3*b[k]-a[k]-3*c[k]+d[k])*u*u*u);S.push([q(0),q(1),b[2]+(c[2]-b[2])*u,(b[3]||0)+((c[3]||0)-(b[3]||0))*u])}}S.push(P[P.length-1]);return S};
+// peça desenhada na ordem do cenário: quem está na frente cobre, quem está atrás é coberto
+const pldPeca=(dur,y,cena,o={})=>ef(Object.assign({dur,fica:typeof y==='function'?y:()=>y,cena},o));
+const pldSombra=(x,y,rx,al=.4,ry)=>elipse(G,x+rx*.12,y+1,rx,ry||rx*.38,'rgba(14,12,18,'+al+')');
+// lascas de pedra, aço ou vidro que saltam, quicam e ficam no chão. a e ab: para onde vão
+const PLD_LAS={},pldLasca=(P,i)=>PLD_LAS[P[0]+i]||(PLD_LAS[P[0]+i]=pinta([['.ab','abc','bcd','.d.'],['ab.','bbc','.cd'],['ab','bc','cd'],['ab','cd'],['a','c']][i],P.length<5?{a:P[3],b:P[3],c:P[2],d:P[1]}:{a:P[P.length-1],b:P[P.length-3],c:P[P.length>>1],d:P[1]},P.length<5?0:P[0]));
+function pldCacos(x,y,n,P,o={}){const L=[];n=LEVE?Math.ceil(n/2):n;for(let i=0;i<n;i++){const a=(o.a??0)+(Math.random()-.5)*(o.ab??6.283),v=(o.v||60)*(.35+Math.random()*.9);L.push({x:x+Math.cos(a)*(o.r||3),y:y+Math.sin(a)*(o.r||3)/KY,z:(o.z||4)+Math.random()*(o.dz||6),vx:Math.cos(a)*v,vy:Math.sin(a)*v*.62,vz:(o.vz||60)*(.5+Math.random()),i:Math.floor(Math.random()*5),q:0,P:Array.isArray(P[0])?P[i%P.length]:P})}
+ ef({dur:o.dur||1.7,camada:1,up(e,dt){for(const p of L){if(p.q>1)continue;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.vz-=270*dt;if(p.z<=0){p.z=0;p.q++;p.vz=p.q>1?0:Math.abs(p.vz)*.32;p.vx*=.42;p.vy*=.42}}},dr(e,u){const al=1-ap(u,.72,1);for(const p of L){if(p.z>1){G.globalAlpha=al*.3;R(G,Math.round(p.x)-1,Math.round(p.y),3,1,'#101014')}carimba(pldLasca(p.P,p.i),p.x,p.y-p.z,al)}G.globalAlpha=1}})}
+// sino: parciais graves que morrem devagar
+const pldSino=(f=196,v=.05,d=2)=>{for(const [m,q,w] of [[.5,.8,1.1],[1,1,1],[1.19,.5,.8],[2,.45,.55],[2.76,.28,.35],[5.4,.12,.14]])tn('sine',f*m,f*m*.996,d*w,v*q)};
+const pldPedraSom=(v=.2)=>{rd(.28,'lowpass',420,1,v,90);rd(.09,'bandpass',1500,2,v*.5,700)},pldPanoSom=()=>{rd(.22,'bandpass',1700,.8,.08,3200);rd(.3,'bandpass',900,.7,.05,500,.05)};
+// fio de luz curto no ponto do golpe
+const pldBrilho=(x,y,L,a=0,d=.14)=>ef({dur:d,camada:1,dr(e,u){const q=L*sai(Math.min(1,u*2.4));for(let i=-q;i<=q;i++){const w=1.6*(1-Math.abs(i)/(q+1))*(1-u);G.globalAlpha=1-u*u;for(let j=-w;j<=w;j++)px(G,x+Math.cos(a)*i-Math.sin(a)*j,y+Math.sin(a)*i+Math.cos(a)*j,Math.abs(j)<.8?'#ffffff':'#ffdf8a')}G.globalAlpha=1}});
+// o corpo tocado pela luz do vitral veste as cores dele e se encolhe para longe dela
+RE_TOM.pldVit=(l,y,n,q)=>{const V=PLD_V[(Math.floor(y*17+n*2.4)&3)],v=V[l>.62?3:l>.36?2:l>.2?1:0],C=pldC(v);return [C[0]*.72+q[0]*.3,C[1]*.72+q[1]*.3,C[2]*.72+q[2]*.3]};
+RE_P.pldOfusca={d:.42,f(u,t,s){const k=u<.2?u/.2:1-ap(u,.55,1);return {sx:1-.13*k,sy:1-.12*k,r:s*.13*k,dx:s*2.4*k+Math.sin(t*52)*.7*k}}};RE_FIM.pldOfusca='luz';
+// vestir um corpo custa caro: quando vários são tocados juntos, um veste por quadro
+let pldFila_=0,pldFilaT=-1;const pldUmPorVez=f=>{if(tempo>pldFilaT+.2||tempo<pldFilaT)pldFila_=0;pldFilaT=tempo;const k=pldFila_++%6;k?mgTarde(k*.034,f):f()};
+function pldBanha(e,a,c=0,s=.5){reage(e,'pldOfusca',{a});pldUmPorVez(()=>{if(!e.morto)reVestir(e,'pldVit',s)});if(e.chefe&&!(e.pldB>tempo)){e.pldB=tempo+s;const F=reFoto(e),m=mk(RE_L,RE_A),k=m.getContext('2d');k.drawImage(F.b,0,0);k.globalCompositeOperation='source-in';for(let y=0;y<RE_A;y+=7)for(let x=0;x<RE_L;x+=9){k.fillStyle=PLD_V[((x/9|0)*3+(y/7|0)+c)&3][2];k.fillRect(x,y,9,7)}pldPeca(s,()=>e.y+.1,o=>{if(e.morto)return;G.globalAlpha=.5*Math.sin(Math.min(1,o.t/s)*3.14);G.drawImage(m,Math.round(e.x)-RE_X,Math.round(e.y)-RE_Y);G.globalAlpha=1})}
+ for(let i=0;i<3;i++)PT.push({x:e.x+(Math.random()-.5)*12,y:e.y,z:6+Math.random()*14,vx:Math.cos(a)*14,vy:0,vz:16,g:-6,t:0,d:.6,R:['#d8d0c0','#8a8280','#4a4648']})}
+// peça alta fica meio transparente quando o herói (e, se pedido, um inimigo) passa atrás dela
+const pldTapa=(o,x,y,w,h,ini=0)=>{const b=q=>q.y<y&&q.y>y-h&&Math.abs(q.x-x)<w+6,a=!(HE.morto>0)&&b(HE)||ini&&vivos().some(b);return o.tapa=(o.tapa??(a?.45:1))+((a?.45:1)-(o.tapa??1))*.25};
+// risco fino e quebrado no chão, do meio para fora ou de ponta a ponta. w: metade da largura no meio; tr: quanto treme
+function pldRisco(x0,y0,x1,y1,w=1.6,d=2.6,tr=2.4){const L=Math.hypot(x1-x0,(y1-y0)*1.4),n=Math.max(4,Math.round(L)),P=[],sd=(x1*7+y1*3)&63;let o=0;for(let i=0;i<=n;i++){const u=i/n;if(i%5===0)o=(hsh(i,sd,880)-.5)*2*tr;P.push([x0+(x1-x0)*u-(y1-y0)/L*o,y0+(y1-y0)*u+(x1-x0)/L*o*.6,w*Math.pow(1-Math.abs(u*2-1),.6)+.35])}
+ ef({dur:d,camada:0,dr(e,u){const k=Math.ceil(P.length*Math.min(1,e.t/.12));G.globalAlpha=Math.min(1,(1-u)*2.6);for(let i=0;i<k;i++){const [X,Y,q]=P[i];R(G,Math.round(X-q-1),Math.round(Y-q*.6)-1,Math.round(q*2)+2,1,RE_TERRA[4])}for(let i=0;i<k;i++){const [X,Y,q]=P[i];R(G,Math.round(X-q),Math.round(Y-q*.6),Math.max(1,Math.round(q*2)),Math.max(1,Math.round(q*1.2)),RE_TERRA[0])}G.globalAlpha=1}})}
+// ---- 0 Golpe Sagrado e golpe comum: corte de aço com fio claro ----
+const PLD_FIO=['#ffffff','#ffe9a0','#e0a840','#7a8490'];
+// lâmina de ar que corre rente ao chão: meia-lua de aço, barriga para a frente, abrindo sulco
+function pldArAco(p,x,y,a){const c=Math.cos(a),s=Math.sin(a);for(let k=3;k>=0;k--){G.globalAlpha=k?.17*(4-k):1;const X=x-c*k*6,Y=y-s*k*6;for(let i=-13;i<=13;i++){const b=a+i*.085,w=k?1.4:4.4*Math.pow(1-Math.abs(i)/14,.8);for(let j=0;j<=w;j+=.8){const u=j/(w+.1);px(G,X+Math.cos(b)*(13-j)-c*9,Y+Math.sin(b)*(13-j)*.8-s*9,u<.24?'#ffffff':u<.5?PLD_OU[1]:u<.8?PLD_OU[2]:PLD_A[4])}}}G.globalAlpha=1;
+ if(!(p.su>tempo)){p.su=tempo+.03;const X=x,Y=y+(p.z||8);ef({dur:1.8,camada:0,dr(o,u){G.globalAlpha=Math.min(1,(1-u)*2.4);for(let i=-4;i<=4;i++){const w=1.4*(1-Math.abs(i)/6);R(G,Math.round(X+c*i),Math.round(Y+s*i-1),1+w|0,1,RE_TERRA[4]);R(G,Math.round(X+c*i),Math.round(Y+s*i),2,Math.max(1,w|0),RE_TERRA[0])}G.globalAlpha=1}});if(Math.random()<.5)poeiraEm(X,Y,1,10)}}
+function pldCorta(r,ab,v,o={}){const a=HE.ang,L=emArco(HE.x,HE.y,r,a,ab);corte(r,ab,v,Object.assign({R:PLD_FIO,cor:PLD_N.aco},o));for(const e of L)if(!e.morto)reage(e,'corta',{a,c:['#ffffff','#c8d4d8','#a83040']});return L}
+HAB.paladino[0].f=function(){const n=evoNiv(0),e=mira(n?46:40),a=HE.ang,r=n?39:30,x=HE.x,y=HE.y,L=pldCorta(r,n?2.2:2,n||MOD.f.sagrado?40:24,{vsAlfa:1,emp:70,dur:.24});if(L.length)guardaFe();somMetal();somGolpe();pldNoSino(r,2.2,1);if(HE.buf.pldFio>0&&mgPerto(x,y,95).length){delete HE.buf.pldFio;pldDescarga(x,y,a)}tn('triangle',1760,1180,.2,.03);const c=Math.cos(a),s=Math.sin(a);
+ solto(()=>{ // ponta da lâmina risca o chão, no mesmo arco do corte
+  ef({dur:1.6,camada:0,dr(o,u){const k=sai(Math.min(1,o.t*7)),ab=n?2.2:2;G.globalAlpha=Math.min(1,(1-u)*2.4);for(let i=0;i<26*k;i++){const q=i/25,b=a-ab*.36+ab*.72*q,w=Math.sin(q*3.14)*1.8,X=x+Math.cos(b)*(r-3),Y=y+2+Math.sin(b)*(r-3)*.7;R(G,Math.round(X),Math.round(Y-1),2,1,RE_TERRA[4]);R(G,Math.round(X),Math.round(Y),2,Math.max(1,Math.round(w)),RE_TERRA[0])}G.globalAlpha=1}});
+  for(let i=0;i<4;i++){const b=a+(i-1.5)*.4;poeiraEm(x+Math.cos(b)*(r-4),y+Math.sin(b)*(r-4)*.7,1,14)}for(const q of L)pldBrilho(q.x-c*4,q.y-8,9,a+1.2);
+  if(n>1){const q=pldSinoV();if(q){const f=(q.x-x)*c+(q.y-y)*s,l=Math.abs((q.y-y)*c-(q.x-x)*s);if(f>r&&f<135&&l<20)mgTarde(f/230,()=>pldBadala(1))}}
+  if(n>1)proj({x:x+c*10,y:y+s*10,a,vel:230,alc:130,raio:11,pierce:1,dano:20,emp:30,vis:'arAco',cor:PLD_N.aco,acerta(p,q){dano(q,p.dano,{emp:30,de:[p.x-p.vx*.05,p.y-p.vy*.05],cor:p.cor});reage(q,'corta',{a:p.a,c:['#ffffff','#c8d4d8','#a83040']})}})});
+ // 3ª evolução: segundo corte ao contrário, e os dois sulcos se cruzam no alvo
+ if(n>2)depois(.2,()=>{if(HE.morto>0)return;golpeHeroi(.2,1.4,-1.8);somGolpe();somMetal();const b=HE.ang,x=HE.x,y=HE.y;ef({dur:.24,camada:1,dr(q,u){smear(G,x,y-7,5,39,b+1.1,b+1.1-2.2*sai(Math.min(1,u*2.4)),PLD_FIO,1-u,.6)}});const [X,Y]=e&&!e.morto?[e.x,e.y]:frente(28);solto(()=>pldCruz(X,Y,b,x,y))})};
+// espada carregada por um bloqueio: três raios saem da lâmina
+function pldDescarga(x,y,a){solto(()=>{const l=mgPerto(x,y,95).slice(0,3),X=x+Math.cos(a)*16,Y=y-10+Math.sin(a)*11;tn('sawtooth',1400,180,.16,.035);rd(.16,'highpass',2600,1,.12,700);treme(3);l.forEach((e,i)=>mgTarde(i*.05,()=>{if(e.morto)return;pldRaio(X,Y,e.x,e.y-7,.26);dano(e,24,{emp:40,de:[x,y],cor:PLD_N.aco,semCrit:1,st:{atord:.4}});faiscas(e.x,e.y,6,PLD_OU,50,60,8);racha(e.x,e.y,4,7,1.4)}))})}
+// luz que mora na lâmina: um brilho que corre até a ponta e, com a espada carregada, faíscas soltas
+function pldFio(x,y,ang,esq,z,esc,my){const a=esq?Math.PI-ang:ang,c=Math.cos(a),s=Math.sin(a),X=x+(esq?-1:1)*esc,Y=y-my-z,ca=HE.buf.pldFio>0,v=(tempo*(ca?2.6:.8))%(ca?1:1.6);G.save();G.globalCompositeOperation='lighter';G.globalAlpha=ca?.42:.2;for(let u=3;u<14;u++)R(G,Math.round(X+c*u*esc)-1,Math.round(Y+s*u*esc)-1,3,3,PLD_OU[3]);G.restore();
+ if(v<1){const u=(3+v*11)*esc;px(G,X+c*u,Y+s*u,'#ffffff');px(G,X+c*(u-1),Y+s*(u-1),PLD_OU[0])}
+ // descarga curta que salta da lâmina
+ const q=Math.floor(tempo*(ca?14:5)),h=hsh(q,1,891);if(h<(ca?.8:.16)){let A=X+c*(5+h*9)*esc,B=Y+s*(5+h*9)*esc,d=a+(hsh(q,2,891)<.5?1.3:-1.3);for(let i=0;i<(ca?7:4);i++){d+=(hsh(q,i+3,891)-.5)*1.9;A+=Math.cos(d);B+=Math.sin(d);px(G,A,B,i&1?PLD_OU[1]:'#ffffff')}}}
+// dois sulcos cruzados que sangram luz por um instante
+function pldCruz(X,Y,a,x0,y0){treme(4);somExplosao(.35);pldSino(440,.05,1.2);const r=34,D=[[.62,1],[-.62,1]].map(([q])=>[Math.cos(a+q+(Math.abs(Math.sin(a))>.7?.35*Math.sign(q):0))*r,Math.sin(a+q)*r*.72]);
+ for(const [dx,dy] of D)pldRisco(X-dx,Y-dy,X+dx,Y+dy,2.2,2.6,1);
+ ef({dur:.34,camada:1,dr(o,u){D.forEach(([dx,dy],i)=>{const k=sai(clamp(u*3.4-i*.35,0,1)),al=1-u*u;for(let j=0;j<=60*k;j++){const q=j/30-1,w=2.6*(1-q*q)*(1-u);for(let m=-w;m<=w;m++){G.globalAlpha=al;px(G,X+dx*q-(Math.abs(dx)>Math.abs(dy)?0:m),Y-5+dy*q+(Math.abs(dx)>Math.abs(dy)?m:0),Math.abs(m)<w*.45?'#ffffff':PLD_OU[1])}}});G.globalAlpha=1}});
+ torroes(X,Y,8,.9);pldCacos(X,Y,4,PLD_A,{v:60,z:6});for(const q of emRaio(X,Y,r)){dano(q,34,{emp:60,de:[x0,y0],cor:PLD_N.aco,pesado:1,vsAlfa:1});reage(q,'corta',{a:Math.atan2(q.y-y0,q.x-x0),c:['#ffffff','#c8d4d8','#a83040']})}}
+// ---- 2 Cura Leve: faixas de linho sobem enroladas no corpo e se desfazem ----
+function pldFaixas(){const D=1;for(const f of [0,1])pldPeca(D,()=>HE.y+(f?.2:-.2),o=>{if(HE.morto>0)return;const t=o.t/D,x=HE.x,y=HE.y-HE.z;for(let b=0;b<2;b++){const h0=ap(t,b*.1,.42+b*.1),sol=ap(t,.55+b*.06,1);if(h0<=0)continue;const N=60;for(let i=0;i<N*h0;i++){const q=i/N,a=b*3.14+q*7.4-t*5,cima=Math.sin(a)>=0;if(cima!==!!f)continue;const r=7.5+sol*(9+b*3)+Math.sin(q*3.14)*1.5,X=x+Math.cos(a)*r,Y=y-1-q*13+Math.sin(a)*r*.3-sol*(4+q*6);if(sol>0&&hsh(i,b,850)<sol*1.1)continue;G.globalAlpha=1-sol*.5;const l=clamp(3.4+Math.cos(a+2.3)*1.5,1,5)|0;R(G,Math.round(X),Math.round(Y)-1,2,1,PLD_L[Math.min(5,l+1)]);R(G,Math.round(X),Math.round(Y),2,1,PLD_L[l]);px(G,X,Y+1,PLD_L[1])}}G.globalAlpha=1});
+ mgTarde(.62,()=>pldRetalhos(HE.x,HE.y,20,6,10))}
+// pontas do linho que estalam em volta, como chicote; r: até onde alcançam
+function pldEstala(v,forte){const x=HE.x,y=HE.y,r=56,n=forte?6:3,s=Math.random()*6;if(forte){pldPanoSom();rd(.06,'highpass',3000,1,.14,900,.1)}else rd(.05,'highpass',2600,1,.05,1200);
+ ef({dur:.3,camada:1,dr(o,u){for(let i=0;i<n;i++){const a=s+i/n*6.283+(hsh(i,2,851)-.5)*.4,L=r*(.82+hsh(i,3,851)*.18)*Math.sin(Math.min(1,u*1.5+.12)*1.5708)*(1-ap(u,.6,1)*.5);G.globalAlpha=1-ap(u,.55,1);for(let j=7;j<L;j+=.6){const q=j/r,b=a+u*2.1-q*1.7+Math.sin(q*9-u*12+i)*.09,X=x+Math.cos(b)*j,Y=y-8*(1-q*.7)+Math.sin(b)*j/KY,h=1+Math.round(2.4*Math.sin(Math.min(1,q*1.15)*3.14));px(G,X,Y-h+1,PLD_L[5]);for(let m=0;m<h;m++)px(G,X,Y-m+1,PLD_L[m?4:2]);px(G,X,Y+2,PLD_L[0])}}G.globalAlpha=1}});
+ for(const e of emRaio(x,y,r)){dano(e,v,{emp:forte?40:0,de:[x,y],cor:PLD_N.linho,semCrit:1,dot:!forte});reage(e,'rasga',{a:Math.atan2(e.y-y,e.x-x)});if(forte)poeiraEm(e.x,e.y,1,10)}}
+HAB.paladino[2].f=function(){const n=evoNiv(2),sobra=Math.max(0,HE.vida+HE.max*.28-HE.max);cura(HE.max*.28);HE.buf.pldLin=6;somCura();pldPanoSom();solto(()=>{pldFaixas();if(!n)return;if(n>1)mgTarde(.16,()=>{if(!(HE.morto>0))pldEstala(14,1)});let ac=0;
+ // fios que continuam costurando o corpo enquanto a cura dura
+ ef({dur:5.2,camada:1,up(o,dt){if(HE.morto>0){o.t=o.dur;return}ac+=dt;if(ac>=1){ac-=1;cura(HE.max*.015,HE.vida>=HE.max);if(n>1)pldEstala(5,0)}},dr(o,u){const f=Math.min(1,(1-u)*6,Math.max(0,o.t-.8)*3);if(f<=0)return;for(let b=0;b<2;b++)for(let i=0;i<11;i++){const a=o.t*3.2+b*3.14-i*.16,X=HE.x+Math.cos(a)*10,Y=HE.y-HE.z-8+Math.sin(o.t*1.7+b*2)*6+Math.sin(a)*4-i*.3;if(Math.sin(a)<-.2)continue;G.globalAlpha=f*(1-i/12);px(G,X,Y-1,PLD_L[5]);px(G,X,Y,PLD_L[3]);if(i<4)px(G,X,Y+1,PLD_L[1])}G.globalAlpha=1}});
+ if(n>2&&sobra>4){HE.escK='linho';HE.escudoQ=Math.max(HE.buf.escudo>0?HE.escudoQ||0:0,Math.round(Math.min(40,sobra)));HE.buf.escudo=12;NUM.push({x:HE.x,y:HE.y-34,t:0,s:'+'+HE.escudoQ+' escudo',c:PLD_N.linho})}})};
+// ---- 5 Investida do Escudo: chapa na frente, terra levantada em cunha, dois sulcos atrás ----
+function pldCunha(d,a,x0,y0,brasa){const c=Math.cos(a),s=Math.sin(a),P=[[x0,y0]],nx=-s,ny=c*.7;
+ ef({dur:brasa?3.6:2.4,camada:0,up(o,dt){if(HE.dash&&o.t<d+.1)for(let k=0;k<40;k++){const q=P[P.length-1],m=Math.hypot(HE.x-q[0],HE.y-q[1]);if(m<1.8)break;P.push([q[0]+(HE.x-q[0])*1.8/m,q[1]+(HE.y-q[1])*1.8/m])}if(!brasa)return;o.ac=(o.ac||0)+dt;if(o.ac<.4)return;o.ac=0;for(const e of vivos())if(P.some(([x,y])=>Math.hypot(e.x-x,(e.y-y)*KY)<12+e.raio)){dano(e,8,{emp:0,cor:'#f0a060',semCrit:1,dot:1});reage(e,'arde',{d:.4,fim:'queima'})}},
+  dr(o,u){G.globalAlpha=Math.min(1,(1-u)*3);P.forEach(([x,y],i)=>{for(const l of [-6,6]){const X=Math.round(x+nx*l+(hsh(i,l,860)-.5)*1.4),Y=Math.round(y+ny*l+2);R(G,X-2,Y-1,5,1,RE_TERRA[4]);R(G,X-2,Y,5,2,RE_TERRA[1]);R(G,X-1,Y,4,2,brasa?PLD_BRA[1]:RE_TERRA[0]);if(brasa){const w=.5+.5*Math.sin(tempo*6+i*1.7+l);R(G,X-1,Y,3,1,PLD_BRA[w>.7?4:w>.3?3:2]);if(i%10===2){const v=(o.t*1.2+hsh(i,l,861))%1;G.globalAlpha=Math.min(1,(1-u)*3)*(1-v);px(G,X+Math.sin(i+v*5)*3,Y-v*13,v<.4?PLD_BRA[4]:PLD_BRA[2]);G.globalAlpha=Math.min(1,(1-u)*3)}}}});G.globalAlpha=1}});
+ // escudo e cunha de terra: a parte de cima fica atrás dele quando corre para cima
+ const X=()=>HE.x+c*13,Y=()=>HE.y+s*10;pldPeca(d+.16,()=>HE.y+(s<-.5?-.3:.3),o=>{const f=Math.min(1,o.t*14,(d+.16-o.t)*8),x=X(),y=Y();
+   for(let i=0;i<(LEVE?10:22);i++){const l=i&1?1:-1,q=(o.t*4+hsh(i,1,862))%1,w=l*(3+q*13),t=9-q*20,px_=x+c*t+nx*w,py=y+s*t*.8+ny*w,z=Math.sin(q*3.14)*(5+hsh(i,2,862)*8);carimba(TORRAO[i&3],px_,py-z+3,f*(1-q*.7))}
+   for(let k=2;k;k--)pldEscudoEm(x-c*k*7,y-s*k*7+5,a,0,.16*f*k);pldSombra(x,y+5,8,.4*f,3);pldEscudoEm(x,y+5,a,0,f);
+   // ar cortado à frente
+   for(const l of [-1,1])for(let i=0;i<17;i++){const w=l*(1+i*.62),A=x+c*(10-i*1.2)+nx*w,B=y-5+s*(10-i*1.2)+ny*w;G.globalAlpha=f*(1-i/17)*.8;px(G,A,B,i<6?'#ffffff':PLD_A[7])}G.globalAlpha=1})}
+HAB.paladino[5].f=function(){const n=evoNiv(5),D=n?.42:.34;mira(n?170:140);somGolpe();pldPedraSom(.2);const a=HE.ang,x0=HE.x,y0=HE.y,c=Math.cos(a),s=Math.sin(a);solto(()=>{poeiraEm(x0-c*5,y0-s*4,8,22);pldCunha(D,a,x0,y0,n>1);pldEmpurraSino(a,(n?165:110)/D,D)});
+ dash(a,n?165:110,D,{inv:1,cor:PLD_A[6],carrega:1,toque(e){dano(e,10,{emp:0,cor:PLD_N.aco});reage(e,'empurra',{a});somMetal()},fim(hits){for(const e of hits){dano(e,24,{emp:160,st:{atord:n?1.5:.8},pesado:1,cor:PLD_N.aco});reage(e,'lanca',{a})}const X=HE.x+c*15,Y=HE.y+s*13;solto(()=>{treme(hits.length?6:3);somBloqueio();if(hits.length)pldSino(247,.05,1);pldBrilho(X+c*3,Y-9,13,a+1.5708);torroes(X,Y,hits.length?10:5,1);for(let i=0;i<5;i++)poeiraEm(X+c*6-s*(i-2)*7,Y+s*5+c*(i-2)*5,3,18);if(hits.length){reOnda(X,Y-7,30,.18);racha(X,Y,6,14,2)}})}});
+ if(n>2)solto(()=>escolta(x0,y0,a,200,.6,[-30,30],26,14,(x,y,u,v,al)=>{pldSombra(x,y+2,7,.34*al,2.6);for(let i=1;i<4;i++)pldEscudoEm(x-c*i*6,y-s*i*6+2,a,0,al*.2*(1-i/4));pldEscudoEm(x,y+2,a,0,al);for(let i=0;i<4;i++){const q=(tempo*5+i*.25)%1;carimba(TORRAO[i],x+c*(6-q*16)+(i&1?1:-1)*-s*(3+q*7),y+s*(6-q*14)+(i&1?1:-1)*c*(3+q*5)-Math.sin(q*3.14)*7+2,al*(1-q))}},{fecha:.8,emp:130,cor:PLD_N.aco,pesado:1,st:{atord:.6},toque(e){reage(e,'lanca',{a});somMetal()}}))};
+// ---------- usados pelo Arconte: chão aceso e espada de luz ----------
+function solChao(x,y,r,a,t){const f=Math.floor(t*4)&3;carimba(guarda('sol'+r+f,()=>mancha(r,r*.2,(u,i,j,an)=>{if(u>1)return null;const b=trama(i,j),raio=Math.abs(((an+f*.098)/.3927%1+1)%1-.5)*2,q=(1-u)*.75+raio*.5*(1-u*.5);return u>.93?(b<.3?'#ffe27a':null):q>b*1.05+.05?(q>1?'#ffffff':raio>.55?'#ffe27a':'#ffc23a'):null})),x,y,a)}
 function espadaSol(u,v){const F=(u,v)=>{const w=u>38?7.2*(54-u)/16:7.2+Math.max(0,6-u)*.12;if(u>=0&&u<=54&&Math.abs(v)<w)return 1;if(Math.abs(u+3)<3.2-Math.abs(v)*.1&&Math.abs(v)<14)return 2;if(Math.hypot(u+4,v)<6)return 3;if(u<-6&&u>-23&&Math.abs(v)<2)return 4;return Math.hypot(u+25,v)<4?3:0},k=F(u,v);if(!k)return F(u+1.2,v)||F(u-1.2,v)||F(u,v+1.2)||F(u,v-1.2)?'#7a4410':null;const b=trama(Math.floor(u)&3,Math.floor(v)&3)-.5;
  if(k===1){const w=u>38?7.2*(54-u)/16:7.2,q=Math.abs(v)/w;if(q>.82)return '#ffffff';if(Math.abs(v)<1.4&&u<40)return Math.floor(u/3)%3===1&&Math.abs(v)<.9?'#ffffff':'#e8961e';return v+b*3<-1?'#fffbe0':v+b*3<3?'#ffe88a':'#ffc23a'}if(k===2)return Math.abs(v)>10?'#ffffff':v+b*4<0?'#ffd24a':'#c8801e';if(k===3){const d=u<-15?Math.hypot(u+25,v)/4:Math.hypot(u+4,v)/6;return d<.35?'#ffffff':d<.6?'#ff9a3a':'#ffe27a'}return ((u+v*1.5)%5+5)%5<1.6?'#6a3a1a':'#b07038'}
-// chão aceso: raios de sol que nascem do meio, em pontilhado
-function solChao(x,y,r,a,t){const f=Math.floor(t*4)&3;carimba(guarda('sol'+r+f,()=>mancha(r,r*.2,(u,i,j,an)=>{if(u>1)return null;const b=trama(i,j),raio=Math.abs(((an+f*.098)/.3927%1+1)%1-.5)*2,q=(1-u)*.75+raio*.5*(1-u*.5);return u>.93?(b<.3?'#ffe27a':null):q>b*1.05+.05?(q>1?'#ffffff':raio>.55?'#ffe27a':'#ffc23a'):null})),x,y,a)}
-// a espada do julgamento fica cravada, brilhando, e se desfaz em luz de cima para baixo
-function espadaCravada(x,y,t){const s=ap(t,.55,1.2),tr=t<.25?Math.round(Math.sin(t*90)*2*(1-t*4)):0;G.save();G.beginPath();G.rect(x-60,y-230+s*235,120,236);G.clip();espadaGigante(G,x+tr,y,3.4,1);G.restore();
- if(s>0&&s<1){const Y=y-225+s*225;for(let i=0;i<26;i++){const q=(t*1.7+hsh(i,4,71))%1,X=x+(hsh(i,3,71)-.5)*44;G.globalAlpha=1-q;px(G,X+Math.sin(q*7+i)*4,Y-q*26,i%3?LUZ1:'#ffffff');if(i%3===0)px(G,X+Math.sin(q*7+i)*4,Y-1-q*26,LUZ2)}G.globalAlpha=1}luz(G,x,y-30,60,LUZ1,.5*(1-s))}
-// escudo à frente do corpo durante a investida, abrindo uma quilha de luz
-function escudoAriete(d){const a=HE.ang,c=Math.cos(a),s=Math.sin(a),v=c<0?-1:1;ef({dur:d+.12,camada:1,dr(e){const f=Math.min(1,e.t*12,(d+.12-e.t)*9),x=HE.x+c*15,y=HE.y+s*12-9;for(let l=-1;l<2;l+=2)for(let i=0;i<30;i++){const w=l*(3+i*.52),X=x+c*(9-i*1.3)-s*w,Y=y+s*(9-i*1.3)+c*w;G.globalAlpha=f*(1-i/30);px(G,X,Y,i<9?'#ffffff':LUZ1);px(G,X-c,Y-s,i<16?LUZ2:LUZ1);if(trama(i,l+2)>.4)px(G,X-c*3,Y-s*3,'#e8961e')}G.globalAlpha=1;for(let k=2;k;k--)poeImg(ESCUDO_LUZ,x-c*k*7,y-s*k*7+9,v,.22*f,1.4);poeImg(ESCUDO_ACO,x,y+10,v,f,1.35);luz(G,x,y,24,LUZ1,.5*f)}})}
-// cura: facho morno sobre ele e sol no chão
-function curaLuz(){ef({dur:.9,camada:0,dr(e,u){solChao(HE.x,HE.y,20,Math.min(1,u*6,(1-u)*2.5),e.t)}});ef({dur:.9,camada:1,dr(e,u){const f=Math.min(1,u*6,(1-u)*2.5);facho(HE.x,HE.y,13,110,LUZ1,f*.36);luz(G,HE.x,HE.y-8,26,LUZ1,.4*f)}})}
-// chão aceso pela luz
-function chaoLuz(x,y,r,dur,v,o={}){zona({x,y,r,dur,tick:.5,cada(e){dano(e,v,{emp:0,cor:LUZ1,semCrit:1,dot:1,st:o.st})},dr(e){const a=Math.min(1,e.t*5,(dur-e.t)*2.5);solChao(x,y,r,a*.85,e.t)},
- drAr(e){const a=Math.min(1,e.t*5,(dur-e.t)*2.5),m=Math.round(r/5);for(let i=0;i<m;i++){const c=Math.floor(e.t*.9+i/m),u=(e.t*.9+i/m)%1,b=hsh(c,i,61)*6.28,q=Math.sqrt(hsh(c,i,62))*r*.9;G.globalAlpha=a*(1-u);px(G,x+Math.cos(b)*q,y+Math.sin(b)*q/KY-u*16,i%2?'#ffffff':LUZ1)}G.globalAlpha=1}})}
-// meia-lua de luz que voa: usada pelo corte do Golpe Sagrado
-function luaLuz(p,x,y,a){for(let k=3;k>=0;k--){G.globalAlpha=k?.22*(4-k):1;const X=x-Math.cos(a)*k*5,Y=y-Math.sin(a)*k*5;for(let i=-10;i<=10;i++){const b=a+i*.1,r=11,w=k?1:2.6*(1-Math.abs(i)/11);for(let j=0;j<=w;j++)px(G,X+Math.cos(b)*(r-j)-Math.cos(a)*7,Y+Math.sin(b)*(r-j)-Math.sin(a)*7,j<1?'#ffffff':j<2?LUZ2:LUZ1)}}G.globalAlpha=1;luz(G,x,y,16,LUZ1,.5)}
-// espada de luz que brota do chão
-function espadaBrota(x,y,h=1.3,dur=.7){ef({dur,camada:1,dr(e,u){const s=u<.2?sai(u/.2):1-ap(u,.65,1);if(s<.05)return;G.globalAlpha=Math.min(1,s*1.3);solChao(x,y,9,s,tempo);G.save();G.beginPath();G.rect(x-14,y-60,28,60);G.clip();forma(G,x,y+22-26*s*h,-Math.PI/2,-5,15,-7,7,tintaLuz,h);G.restore();G.globalAlpha=1;luz(G,x,y-12*s,18,LUZ1,.45*s)}})}
-function cruzLuz(x,y,r,dur=.45){ef({dur,camada:1,dr(e,u){const L=r*sai(Math.min(1,u*3)),w=3.4*(1-u);for(let i=-L;i<=L;i++){const q=w*(1-Math.abs(i)/(L+1));for(let j=-q;j<=q;j++){px(G,x+i,y+j,Math.abs(j)<1?'#ffffff':LUZ1);px(G,x+j,y+i*1.25,Math.abs(j)<1?'#ffffff':LUZ1)}}luz(G,x,y,r*1.4,LUZ1,.6*(1-u))}})}
-
-// 1. Golpe Sagrado
-evolui('paladino',0,n=>{const e=mira(46);if(emArco(HE.x,HE.y,39,HE.ang,2.2).length)guardaFe();corte(39,2.2,40,{R:RL,vsAlfa:1,emp:70,cor:LUZ1});coluna(HE.x+Math.cos(HE.ang)*18,HE.y+Math.sin(HE.ang)*18,.35,LUZ1,8,50);somMagia(880);const a=HE.ang;
- if(n>1)proj({x:HE.x+Math.cos(a)*8,y:HE.y+Math.sin(a)*8,a,vel:230,alc:130,raio:11,pierce:1,dano:20,emp:30,vis:'luaLuz',cor:LUZ1});
- if(n>2)depois(.2,()=>{golpeHeroi(.2,1.4,-1.8);somGolpe();const b=HE.ang,x=HE.x,y=HE.y;ef({dur:.24,camada:1,dr(q,u){smear(G,x,y-7,5,39,b+1.1,b+1.1-2.2*sai(Math.min(1,u*2.4)),RL,1-u,.6)}});const [X,Y]=e&&!e.morto?[e.x,e.y]:frente(24);solto(()=>{cruzLuz(X,Y-8,26);treme(4);somMagia(1180);faiscas(X,Y,16,RL,80,50,8);for(const q of emRaio(X,Y,34))dano(q,34,{emp:60,de:[x,y],cor:LUZ1,pesado:1,vsAlfa:1})})})});
-
-// 2. Escudo Erguido: aoBloquear é chamado pelo motor a cada golpe segurado
-function aoBloquear(){const n=evoNiv(1),x=HE.x,y=HE.y;solto(()=>{flash('#fff6c8',.4,.2);somMagia(990);cruzLuz(x,y-9,20);ondaEvo(x,y,58,20,{c:LUZ2,c2:LUZ1,cor:LUZ1,emp:190,st:{confuso:1.6}});
- if(n>2)orbita('bastiao',{dur:4,n:3,r:27,raio:9,v:9,vel:3.6,cada:.45,emp:60,cor:LUZ1,des(X,Y,a,t,al){luz(G,X,Y,11,LUZ1,.4*al);poeImg(ESCUDO_LUZ,X,Y+7,1,al)}})})}
-evolui('paladino',1,(n,base)=>{MOD.f.escudo2=1;base()});
-
-// 3. Cura Leve
-evolui('paladino',2,(n,base)=>{const sobra=Math.max(0,HE.vida+HE.max*.28-HE.max);base();solto(()=>{const fere=v=>{const x=HE.x,y=HE.y;ondaEvo(x,y,56,v,{c:'#fff6c8',c2:'#8fe07a',cor:LUZ1,semCrit:1});for(let i=0;i<5;i++)coluna(x+Math.cos(i*1.257)*34,y+Math.sin(i*1.257)*20,.35,LUZ1,4,40)};if(n>1)fere(14);let ac=0;
- ef({dur:5.2,camada:1,up(o,dt){if(HE.morto>0){o.t=o.dur;return}ac+=dt;if(ac>=1){ac-=1;cura(HE.max*.015,HE.vida>=HE.max);if(n>1)fere(5)}},dr(o,u){const f=Math.min(1,(1-u)*6);for(let i=0;i<7;i++){const q=(o.t*.8+i/7)%1,a=i*2.4+o.t;G.globalAlpha=f*(1-q);const X=HE.x+Math.cos(a)*11,Y=HE.y-q*24;px(G,X,Y,'#ffffff');px(G,X-1,Y,'#8fe07a');px(G,X+1,Y,'#8fe07a');px(G,X,Y-1,'#8fe07a');px(G,X,Y+1,'#8fe07a')}G.globalAlpha=1}});
- if(n>2&&sobra>4){HE.buf.escudo=12;HE.escudoQ=Math.max(HE.escudoQ||0,Math.round(Math.min(40,sobra)));somBloqueio();anel(HE.x,HE.y,30,14,.4,LUZ1,3,1);NUM.push({x:HE.x,y:HE.y-34,t:0,s:'+'+HE.escudoQ+' escudo',c:LUZ1})}})});
-
-// 4. Juramento
-evolui('paladino',3,n=>{const x=HE.x,y=HE.y,rr=64,D=8;HE.trava=.35;golpeHeroi(.25,-1.6,1.6);somMagia(520);let vez=0;solto(()=>zona({x,y,r:rr,dur:D,tick:.5,cada(e){dano(e,6,{emp:0,cor:LUZ1,semCrit:1,st:n>1?{lento:.9}:undefined})},
- cadaTick(){if(Math.hypot(HE.x-x,HE.y-y)<rr)cura(2);if(n>2&&++vez%2===0){const l=emRaio(x,y,rr).slice(0,6);if(l.length)somMetal();for(const e of l){const X=e.x,Y=e.y;espadaBrota(X,Y+2);for(const s of [-1,1])espadaBrota(X+s*9,Y+4,.8);dano(e,18,{emp:0,cor:LUZ2})}}},
- dr(e){const a=Math.min(1,e.t*4,(D-e.t)*2);solChao(x,y,rr,a*.45,e.t);circulo(G,x,y,rr,tempo,LUZ1,a,LUZ2);if(n>1){const l=emRaio(x,y,rr);for(const q of l)for(let i=0;i<=8;i++){const u=i/8;px(G,x+(q.x-x)*u,y+(q.y-y)*u+Math.sin(u*3.14)*4,(i+Math.floor(tempo*8))%2?'#ffffff':'#e0a83a');if(i%2)px(G,x+(q.x-x)*u,y+1+(q.y-y)*u+Math.sin(u*3.14)*4,'#8a5a1a')}}},
- drAr(e){const a=Math.min(1,e.t*4,(D-e.t)*2);G.globalAlpha=a;forma(G,x,y-18,Math.PI/2,-5,15,-7,7,ARMAS.paladino,1);G.globalAlpha=1;luz(G,x,y-10,24,LUZ1,.4*a)}}))});
-
-// 5. Martelo de Luz
-function marteloCai(x,y,v,n,esc=1.6){runa(x,y,22,.45,LUZ1,LUZ2,0);somMagia(720);ef({dur:.42,camada:1,dr(e){const k=ap(e.t,0,.4);G.globalAlpha=Math.min(1,k*4);martelo(G,x,y-(1-entra(k))*90,esc);G.globalAlpha=1}});mgTarde(.4,()=>{treme(6);somExplosao(.6);estouro(x,y-6,RL,16);coluna(x,y,.4,LUZ1,14,90);racha(x,y,7,12,2,LUZ1);marteloOnda(x,y,n);for(const e of emRaio(x,y,30))dano(e,v,{emp:60,de:[x,y],st:{atord:1},pesado:1})})}
-function marteloOnda(x,y,n){ondaEvo(x,y,64,18,{c:LUZ2,c2:LUZ1,cor:LUZ1,emp:50});for(let i=0;i<10;i++){const a=i*.628;mgTarde(.08,()=>poeiraEm(x+Math.cos(a)*44,y+Math.sin(a)*26,2,12))}if(n>1)for(const e of emRaio(x,y,30)){e.st.queima=Math.max(e.st.queima||0,4);fragiliza(e,4,'#ffc23a')}}
-evolui('paladino',4,(n,base)=>{base();const e=mira(160),[tx,ty]=e?[e.x,e.y]:frente(80);solto(()=>{mgTarde(.56,()=>marteloOnda(tx,ty,n));if(n>2)for(const k of [1,2])mgTarde(.55+k*.5,()=>{const l=mgPerto(tx,ty,110),v=l[k%(l.length||1)];marteloCai(v?v.x:tx+(k-1.5)*30,v?v.y:ty,30,n,1.6+k*.2)})})});
-
-// 6. Investida do Escudo
-evolui('paladino',5,n=>{mira(170);somGolpe();escudoAriete(.42);const x0=HE.x,y0=HE.y,a=HE.ang,P=[[x0,y0]];dash(a,165,.42,{inv:1,cor:LUZ1,carrega:1,toque(e){dano(e,10,{emp:0})},fim(hits){for(const e of hits)dano(e,24,{emp:160,st:{atord:1.5},pesado:1});estouro(HE.x+Math.cos(a)*14,HE.y+Math.sin(a)*14-6,RL,18);solto(()=>cruzLuz(HE.x+Math.cos(a)*14,HE.y+Math.sin(a)*14-8,16));treme(5)}});
- solto(()=>{if(n>1){let ac=0;ef({dur:3.6,camada:0,up(o,dt){const q=P[P.length-1];if(HE.dash&&Math.hypot(HE.x-q[0],HE.y-q[1])>8)P.push([HE.x,HE.y]);ac+=dt;if(ac<.4)return;ac=0;for(const e of vivos())if(P.some(([x,y])=>Math.hypot(e.x-x,(e.y-y)*KY)<12+e.raio))dano(e,8,{emp:0,cor:LUZ1,semCrit:1,dot:1})},
-  dr(o,u){const f=Math.min(1,(1-u)*4);P.forEach(([x,y],i)=>{solChao(x,y,i%3?9:12,f,o.t+i);const q=(o.t*1.3+i*.21)%1;px(G,x+Math.sin(i*3)*6,y-q*13,q<.5?'#ffffff':LUZ1);if(i%2===0)chama(G,x+Math.cos(i*2)*3,y+1,tempo,2*f,i,RL,f*.9)})}})}
- if(n>2)escolta(x0,y0,a,200,.6,[-30,30],26,14,(x,y,u,v,al)=>{for(let i=1;i<4;i++)poeImg(ESCUDO_LUZ,x-Math.cos(a)*i*6,y-Math.sin(a)*i*6+2,v,al*.25*(1-i/4),1.4);poeImg(ESCUDO_LUZ,x,y+2,v,al,1.4);luz(G,x,y-8,18,LUZ1,.45*al)},{fecha:.8,emp:130,cor:LUZ1,pesado:1,st:{atord:.6}})})});
-
-// 7. Aurora
-evolui('paladino',6,(n,base)=>{const passa=(v,extra)=>{const l=vivos().filter(naTela).slice(0,10);l.forEach((e,i)=>mgTarde(.15+i*.12,()=>{if(e.morto)return;if(extra){coluna(e.x,e.y,.6,LUZ1,13,150);estouro(e.x,e.y-6,RL,13);somBrilho();dano(e,v,{emp:30,cor:LUZ1})}
-  if(HE.vida<HE.max&&!(HE.morto>0)){const x=e.x,y=e.y;cura(2);ef({dur:.5,camada:1,dr(q,u){for(let k=0;k<3;k++){const w=Math.max(0,u-k*.07);px(G,x+(HE.x-x)*w,y-8+(HE.y-y)*w-Math.sin(w*3.14)*14,k?'#8fe07a':'#ffffff')}}})}
-  if(n>1){const X=e.x,Y=e.y;zona({x:X,y:Y,r:17,dur:3.2,tick:.4,cada(q){dano(q,7,{emp:0,cor:LUZ1,semCrit:1,dot:1})},dr(q){const f=Math.min(1,q.t*5,(3.2-q.t)*2);solChao(X,Y,18,f,q.t)},drAr(q){const f=Math.min(1,q.t*5,(3.2-q.t)*2);facho(X,Y,10,95,LUZ1,f*(.55+.1*Math.sin(q.t*5)));for(let k=0;k<5;k++){const c=(q.t*.8+k/5)%1;G.globalAlpha=f*(1-c);px(G,X-8+k*4,Y-c*60,'#ffffff')}G.globalAlpha=1}})}}))};
- base();solto(()=>{passa(0,0);if(n>2)mgTarde(1.9,()=>{escuro(.3,1.4);somMagia(1320);flash('#fff6c8',.35,.4);passa(32,1)})})});
-
-// 8. Asas da Aurora
-function penaCai(x,y,v){ef({dur:.34,camada:1,dr(e,u){const X=x+(1-u)*16,Y=y-(1-u)*76;for(let k=2;k>=0;k--)poeImg(PENA_,X+k*2,Y-k*7,1,k?.3:1,1.2);luz(G,X,Y-4,9,LUZ1,.4)}});mgTarde(.34,()=>{somMetal();faiscas(x,y,6,RL,40,60,3);ef({dur:.8,camada:1,dr(e,u){poeImg(PENA_,x,y+2,1,1-u,1.2)}});for(const e of emRaio(x,y,12))dano(e,v,{emp:15,de:[x,y+4],cor:LUZ1})})}
-evolui('paladino',7,(n,base)=>{const x0=HE.x,y0=HE.y;base();const s=HE.salto;if(!s)return;solto(()=>{const l=mgPerto(x0,y0,170);for(let i=0;i<9;i++){const e=i%3===2?null:l[i%(l.length||1)],a=i*.7,r=20+(i%3)*14;mgTarde(.2+i*.055,()=>penaCai(clamp(e?e.x+(i%2?3:-3):x0+Math.cos(a)*r,X0,X1),clamp(e?e.y:y0+Math.sin(a)*r/KY,Y0,Y1),12))}});
- const f0=s.fim;let k=0;const pousa=()=>{const x=HE.x,y=HE.y;if(n>1)solto(()=>chaoLuz(x,y,44,4,7));if(n>2&&k<2){const l=mgPerto(x,y,150),e=l[(k+1)%(l.length||1)];if(!e)return;k++;HE.asas=1;somMagia(560+k*110);salto(e.x,e.y,.55,58,()=>{HE.asas=0;const X=HE.x,Y=HE.y;solto(()=>{treme(6);somExplosao(.6);estouro(X,Y-6,RL,16);cruzLuz(X,Y-8,22);ondaEvo(X,Y,42,34,{c:LUZ2,c2:LUZ1,emp:100,pesado:1})});pousa()})}};s.fim=()=>{f0&&f0();pousa()}});
-
-// 9. Égide
-evolui('paladino',8,(n,base)=>{base();HE.egideN=0;const vez=RODAS.egide=(RODAS.egide||0)+1,D=EGIDE_T;let ac=.3,fim=0;solto(()=>ef({dur:D+.2,camada:1,up(o,dt){if(fim||RODAS.egide!==vez)return;if(HE.morto>0){fim=1;return}const x=HE.x,y=HE.y;
- if(!(HE.buf.egide>0)){fim=1;if(n>2){const v=40+Math.min(6,HE.egideN||0)*8;treme(11);somExplosao(1.1);flash('#fff6c8',.6,.35);coluna(x,y,.6,LUZ1,26,160);for(let i=0;i<12;i++){const a=i*.5236;ef({dur:.5,camada:1,dr(e,u){const r=12+sai(u)*70;for(let k=0;k<10;k++){G.globalAlpha=(1-u)*(1-k/10);px(G,x+Math.cos(a)*(r-k*1.6),y-8+Math.sin(a)*(r-k*1.6)/KY,k<3?'#ffffff':LUZ1)}G.globalAlpha=1}})}faiscas(x,y,34,RL,130,50,9);ondaEvo(x,y,84,v,{c:'#ffffff',c2:LUZ1,cor:LUZ1,emp:230,pesado:1})}return}
- ac+=dt;if(ac>=.4){ac=0;for(const e of emRaio(x,y,34)){dano(e,5,{emp:0,cor:LUZ1,semCrit:1,dot:1,st:{queima:1}});faiscas(e.x,e.y-4,3,RL,30,20,6)}}},
- dr(o){if(fim||RODAS.egide!==vez)return;const x=HE.x,y=HE.y,p=.5+.2*Math.sin(o.t*7);redoma(x,y-8,34,30,'#ffd24a',p+.35);for(let i=0;i<10;i++){const a=i*.628+o.t*1.4;chama(G,x+Math.cos(a)*33,y+Math.sin(a)*33/KY,tempo,2.2,i,RL,.8)}}}))});
-
-// 10. Julgamento Solar: o selo continua girando e varre o campo com raios
-evolui('paladino',9,(n,base)=>{const e=mira(170),[x,y]=e?[e.x,e.y]:frente(70);base();mgTarde(1.75,()=>{const D=3,toca=new Map(),r=118;somMagia(660);ef({dur:D,camada:1,up(o,dt){o.som=(o.som||0)+dt;if(o.som>.4){o.som=0;somMagia(900+Math.random()*300)}for(const q of vivos()){const d=Math.hypot(q.x-x,(q.y-y)*KY);if(d>r+q.raio||toca.get(q)>tempo)continue;const a=Math.atan2((q.y-y)*KY,q.x-x),g=((a-o.t*2.6)%1.5708+1.5708)%1.5708,m=Math.min(g,1.5708-g);if(d<18||m*d<8+q.raio){toca.set(q,tempo+.38);dano(q,17,{emp:20,de:[x,y],cor:LUZ1});faiscas(q.x,q.y,5,RL,50,40,7)}}},
- dr(o,u){const f=Math.min(1,o.t*4,(1-u)*5);circulo(G,x,y,60,tempo*2,'#ffd24a',f,LUZ2);for(let k=0;k<4;k++){const a=o.t*2.6+k*1.5708,c=Math.cos(a),s=Math.sin(a)/KY;for(let d=10;d<r;d+=1){const w=1.2+d*.045;for(let j=-w;j<=w;j+=1){const v=Math.abs(j)/w;G.globalAlpha=f*(v<.35?.85:.4)*(1-d/r*.5);px(G,x+c*d-Math.sin(a)*j,y+s*d+Math.cos(a)*j/KY,v<.35?'#ffffff':v<.7?LUZ1:'#ffb13a')}}}G.globalAlpha=1;luz(G,x,y,46,LUZ1,.6*f)}})})});
-
-// textos com os números do código
-for(const [i,d] of [[0,'Um corte banhado em luz, mais forte contra feras alfa e chefes. Se acertar, ergue uma guarda que segura '+GUARDA_FE+' de dano por 4 segundos.'],[1,'Ergue o escudo por 6 segundos e bloqueia por inteiro o próximo ataque.'],[2,'Recupera 28% da vida na hora.'],[3,'Crava a espada e consagra o chão por 6 segundos: fere quem pisa ali e cura quem reza.'],[4,'Um martelo de luz cai do céu sobre o inimigo e o deixa tonto.'],[8,'Por 4 segundos uma redoma dourada segura todo o dano e devolve o impacto.']])HAB.paladino[i].d=d;
-
+// ---- 1 Escudo Erguido: chapa de aço amassada, do lado de onde vem o golpe ----
+// perfil do escudo: largo em cima, fechando em ponta
+const pldPerfil=(v,W)=>v<0||v>1?0:v<.42?W*(.94+.06*Math.sin(v*7)):W*Math.pow(Math.cos((v-.42)/.58*1.5708),.72);
+// vista: 0 de frente, 1 de lado, 2 por dentro; d: quanto já apanhou
+const pldEscudoImg=(vi,d=0)=>guarda('pldEs'+vi+d,()=>{const lado=vi===1,W=lado?5.6:8.6,S=.76,w=lado?13:16,h=19,cx=lado?8.5:10.2,AM=[[-3,8,3.6,2.4],[4,14,3,2],[2,5,2.4,1.6],[-1,18,2.6,1.8]].slice(0,1+d*2);
+ const c=pldBloco(w,h).face((x,y)=>{x/=S;y/=S;const v=(y-1)/22,L=pldPerfil(v,W),dx=x-cx+(lado?1.6*Math.sin(v*3.1):0),a=Math.abs(dx);if(!L||a>L)return 0;const u=dx/W;
+  if(vi===2){const mad=Math.abs(((x+40)%4)-2);if(a>L-1.4)return [2.2,PLD_A,-.6];if(Math.abs(y-8)<1.3||Math.abs(y-14)<1.3)return [2.4,PLD_COU,y<9?.6:0];return [1-(mad<.5?.8:0),PLD_COU,-1.2+(ruidoPx(x/1.4,y/5,6)-.5)*1.4]}
+  const bor=a>L-1.7||y<2.9;let z=5.5-u*u*(lado?3.4:4.2)-(v-.35)**2*3+(bor?1.5:0)+(Math.abs(dx)<1.1&&!bor?1:0);for(const [p,q,r,f] of AM){const e=Math.hypot(dx-p*(lado?.62:1),y-q)/r;if(e<1.4)z-=f*Math.exp(-e*e*2)}
+  const risco=!bor&&[0,1,2].some(i=>Math.abs((y-9)-(dx*1.5+i*3.4-3))<.55&&dx>-5&&dx<4.4-i);if(risco)return [z-.7,PLD_A,-2];
+  // resto de tinta antiga: cobalto gasto, que falta onde o aço apanhou
+  if(!bor&&Math.abs(dx)>1.1){const n=ruidoPx(x/2.3+d*2,y/2.1,21);if((dx<0)===(y<11)&&n>.36+d*.06)return [z,PLD_V[1],.1]}return [z,PLD_A,(ruidoPx(x/2.4,y/2.4,5)-.5)*.6]}).im({g:.42});
+ const k=c.getContext('2d');if(vi!==2)for(const [a,b] of [[-W+1.4,2.6],[W-1.6,2.6],[-W+1.5,10],[W-1.7,10],[0,20.6]]){px(k,(cx+a)*S+1,b*S+1,PLD_A[8]);px(k,(cx+a)*S+2,b*S+2,PLD_A[1])}return c});
+const pldFace=a=>Math.abs(Math.cos(a))>.5?1:Math.sin(a)>0?0:2;
+const pldEscA=()=>HE.escT>tempo?HE.escA:HE.ang;
+function pldEscudoEm(x,y,a,d=0,al=1,e=1){const f=pldFace(a);poeImg(pldEscudoImg(f,d),x,y,Math.cos(a)<0&&f===1?-1:1,al,e)}
+function pldEscudoHeroi(x,y,z){const a=pldEscA(),t=6-HE.buf.bloqueio,n=HE.bloqN||1,su=t<.16?1-sai(t/.16):0,re=HE.escT>tempo?Math.max(0,(HE.escT-tempo-.42)*22):0,c=Math.cos(a),s=Math.sin(a),f=pldFace(a),X=x+c*(13-re)+(f===1?0:f===0?-3:3),Y=y-z+(f===0?9:f===2?-6:2)+s*(f===1?4:-re)+su*7;
+ pldSombra(X,y+(f===0?8:f===2?-6:2),6,.34,2.4);if(n>1)pldEscudoEm(X+(f===1?c*4:4),Y-2,a,1);pldEscudoEm(X,Y,a,HE.escD?1:0);
+ // reflexo frio que passa pela chapa
+ const q=(tempo*.55)%1.7;if(q<.5&&f!==2)for(let i=0;i<6;i++){G.globalAlpha=.75;px(G,X-4+q*14-i*.5,Y-14+i*1.8,PLD_A[8])}G.globalAlpha=1}
+// golpe segurado: a chapa vira para quem bateu, solta faísca e empurra de volta
+function pldBloqueia(v,src,de){const q=src||de||maisPerto(HE.x,HE.y,90),a=q?Math.atan2(q.y-HE.y,q.x-HE.x):HE.ang,duas=HE.bloqN>1;/* golpe pesado parte o escudo inteiro, mesmo com carga sobrando */HE.bloqN-=v>=HE.max*.12?2:1;HE.escA=a;HE.escT=tempo+.6;HE.escD=1;const c=Math.cos(a),s=Math.sin(a),x=HE.x,y=HE.y,X=x+c*13,Y=y+s*9;
+ solto(()=>{somBloqueio();tn('square',233,190,.2,.03);treme(3);PARADA=Math.max(PARADA,.05);pldBrilho(X+c*3,Y-10,11,a+1.5708);riscosD(X+c*3,Y-10,9,3,20,['#ffffff','#f0c890','#8a5a30'],.2,.8);pldCacos(X,Y,6,PLD_A,{a,ab:1.6,v:70,z:10,vz:40,dur:1});
+  if(duas||HE.bloqN<=0)pldLarga(X,Y,a,HE.bloqN<=0&&duas?2:1);
+  if(src&&!src.morto){src.kx+=c*120*(src.chefe?.3:1);src.ky+=s*120*(src.chefe?.3:1);src.st.atord=.6;reage(src,'empurra',{a})}
+  if(evoDe('paladino',1)>1)pldEstrondo(a)});HE.buf.pldFio=4;pldBadala(1);if(HE.bloqN<=0){delete HE.buf.bloqueio;HE.escD=0}}
+// a chapa gasta salta do braço, gira no ar e fica caída no chão
+function pldLarga(x,y,a,n=1){for(let i=0;i<n;i++){const b=a+3.1416+(i?-.9:.9),im=pldEscudoImg(0,1),vx=Math.cos(b)*34,vy=Math.sin(b)*22;ef({dur:1.5,camada:1,dr(o,u){const t=Math.min(o.t,.55),k=t/.55,z=Math.sin(k*3.14)*22+4*(1-k),X=x+vx*k,Y=y+vy*k;G.globalAlpha=(1-ap(u,.7,1))*.35;elipse(G,X,Y+1,7,2.6,'#0e0c12');G.save();G.globalAlpha=1-ap(u,.7,1);G.translate(Math.round(X),Math.round(Y-z-3));G.rotate(k<1?k*7.6*(i?-1:1):1.35*(i?-1:1));G.scale(1,k<1?1:.55);G.drawImage(im,-9,-10);G.restore();G.globalAlpha=1}});mgTarde(.55,()=>{somMetal();poeiraEm(x+vx,y+vy,4,12)})}}
+// 2ª evolução: a chapa ressoa como um sino e o ar empurra
+function pldEstrondo(a){const x=HE.x,y=HE.y,n=evoNiv(1);pldSino(330,.05,1.1);reOnda(x,y-8,60,.22,.34);pldSom(x,y,62,3,2.6);for(let i=0;i<10;i++)poeiraEm(x+Math.cos(i*.628)*34,y+Math.sin(i*.628)*20,2,16);
+ for(const e of emRaio(x,y,58)){dano(e,20,{emp:0,cor:PLD_N.aco,st:{confuso:1.6}});mgFora(e,x,y,190);reage(e,'pldRessoa',{a:Math.atan2(e.y-y,e.x-x)})}if(n>2)pldBastiao()}
+// 3ª evolução: três chapas rodam em volta; quem passa por trás do herói é desenhado atrás
+function pldBastiao(){const vez=RODAS.bastiao=(RODAS.bastiao||0)+1,D=4,R_=28,toca=new Map(),pos=(t,i)=>{const b=t*3.6+i*2.094;return [HE.x+Math.cos(b)*R_,HE.y+Math.sin(b)*R_/KY,b]};
+ ef({dur:D,camada:1,up(o){if(RODAS.bastiao!==vez||HE.morto>0){o.t=o.dur;return}for(let i=0;i<3;i++){const [X,Y,b]=pos(o.t,i);for(const e of emRaio(X,Y,9))if(!(toca.get(e)>tempo)){toca.set(e,tempo+.45);dano(e,9,{emp:60,de:[HE.x,HE.y],cor:PLD_N.aco});reage(e,'amassa');pldBrilho(X+Math.cos(b)*5,Y-9,6,b+1.57);faiscas(X,Y,4,['#ffffff','#f0c890','#8a5a30'],40,60,9);somMetal()}}}});
+ for(let i=0;i<3;i++){const p=pldPeca(D,()=>pos(p.t,i)[1],o=>{if(RODAS.bastiao!==vez||HE.morto>0)return;const [X,Y,b]=pos(o.t,i),k=Math.min(1,o.t*6),al=1-ap(o.t,D-.3,D);pldSombra(X,Y,6,.3*al,2.4);pldEscudoEm(X,Y-3+(1-k)*8+Math.sin(o.t*5+i)*.8,b,1,al)})}}
+HAB.paladino[1].f=function(){const n=evoNiv(1);HE.buf.bloqueio=6;HE.bloqN=n||MOD.f.escudo2?2:1;HE.escT=0;HE.escD=0;MOD.f.escudo2=n?1:MOD.f.escudo2;mira(110);golpeHeroi(.2,-1.2,-.4);somBloqueio();pldPedraSom(.12);treme(2);const a=HE.ang,x=HE.x+Math.cos(a)*12,y=HE.y+Math.sin(a)*8+3;solto(()=>{poeiraEm(x,y,8,18);torroes(x,y,4,.6);racha(x,y,5,8,1.6)})};
+// ---- o que o Paladino carrega no corpo: escudo, espada cravada, faixa e placa no braço ----
+const pldCosta=()=>Math.sin(HE.ang)<-.6;
+function pldAjoelha(l){if(l){G.save();G.translate(Math.round(HE.x),Math.round(HE.y));G.scale(1.05,.86);G.translate(-Math.round(HE.x),-Math.round(HE.y))}else G.restore()}
+// espada fincada no chão, com a mesma pele da arma na mão
+function pldCravada(X,Y,al=1){G.save();G.globalAlpha=al;elipse(G,X+2,Y+1,5,2,'rgba(14,12,18,.45)');G.beginPath();G.rect(X-12,Y-40,24,40);G.clip();arma(G,'paladino',X,Y,1.5708,{mx:0,my:12,alpha:al});G.restore();for(const [a,b,c] of [[-3,0,1],[-2,1,0],[1,1,1],[3,0,0]])px(G,X+a,Y+b,RE_TERRA[c?4:1]);G.globalAlpha=1}
+const pldCravaPos=()=>{const s=Math.sin(HE.ang);return Math.abs(Math.cos(HE.ang))>=.5?[Math.sign(Math.cos(HE.ang))*8,3]:s<0?[4,-6]:[0,8]};
+const PLD_PLACA=guarda.bind(null,'pldPl',()=>pldBloco(7,8).face((x,y)=>{const d=Math.abs(x-3.5)/3.3,v=y/8;return d>1-Math.max(0,v-.6)*1.6?0:[3-d*d*2.4+(v<.16||v>.84?.7:0),PLD_A,.5]}).im({g:.6}));
+function pldBraco(x,y,z,esq){const cs=pldCosta(),X=x+(esq?1:-1)*(cs?-4:4),Y=y-z-6,fim=HE.buf.escudo;if(fim<1&&Math.floor(tempo*10)%2)return;
+ if(HE.escK!=='linho'){poeImg(PLD_PLACA(),X,Y+5,esq?-1:1);const q=(tempo*.8)%1.4;if(q<.3)px(G,X-2+q*14,Y-2+q*8,'#ffffff');return}
+ // faixa de linho amarrada, com duas pontas ao vento
+ for(let j=0;j<4;j++)R(G,X-2,Y-2+j,5,1,PLD_L[j===0?5:j===3?2:j&1?4:3]);R(G,X-3,Y-2,1,4,PLD_L[0]);R(G,X+3,Y-2,1,4,PLD_L[0]);const s=esq?1:-1;for(let k=0;k<2;k++)for(let i=0;i<9;i++){const u=i/9,A=X+s*(2+i),B=Y+k*2+Math.sin(tempo*7+i*.7+k*2)*u*2.4+i*(k?.5:.15);px(G,A,B-1,PLD_L[0]);px(G,A,B,PLD_L[i<3?4:5-(k&i&1)]);px(G,A,B+1,i<7?PLD_L[2]:PLD_L[0])}}
+function pldAtras(x,y,z){if(HE.buf.pldCrava>0){const [a,b]=pldCravaPos();if(b<0)pldCravada(x+a,y+b)}if(HE.buf.bloqueio>0&&pldFace(pldEscA())===2)pldEscudoHeroi(x,y,z)}
+function pldFrente(x,y,z,esq){if(HE.buf.pldCrava>0){const [a,b]=pldCravaPos();if(b>=0)pldCravada(x+a,y+b)}if(HE.buf.escudo>0&&HE.escudoQ>0&&!HE.forma)pldBraco(x,y,z,esq);if(HE.buf.bloqueio>0&&pldFace(pldEscA())!==2)pldEscudoHeroi(x,y,z)}
+// a rosácea de pé, para a cena da 3ª forma: o sol atravessa o vidro atrás dele
+const pldRosaPe=guarda.bind(null,'pldRoPe',()=>{const r=47,c=mk(r*2+8,r*2+8),k=c.getContext('2d');for(let y=0;y<r*2+8;y++)for(let x=0;x<r*2+8;x++){const X=x-r-4,Y=y-r-4,d=Math.hypot(X,Y);if(d>r+3)continue;if(d>r-1){px(k,x,y,d>r+2||d<r?'#17131d':X+Y<0?'#e8c878':'#8a6230');continue}const v=pldRosaF(r,X,Y/KY);if(!v)continue;px(k,x,y,v===PLD_CH?'#17131d':v[0]);}return c});
+// ---- 3 Juramento: a espada crava e as lajes de um túmulo antigo sobem do chão e se encaixam ----
+const pldLajes=r=>guarda('pldLj'+r,()=>{const w=r*2+44,ry=r/KY,h=Math.round(ry*2)+24,cx=w/2,cy=h/2,T=[];let n=0;
+ for(let y=-ry-2,l=0;y<ry;l++){const H=11+Math.round(hsh(l,1,840)*3);for(let x=-r-hsh(l,2,840)*10;x<r;){const W=15+Math.round(hsh(l,n++,841)*15),mx=x+W/2,my=y+H/2,d=Math.hypot(mx,my*KY);if(d<r-1)T.push({x:Math.round(cx+x),y:Math.round(cy+y),w:W-1,h:H-1,d:d/r,n:T.length});x+=W}y+=H}
+ const m=(X,Y)=>T.find(t=>X>=t.x&&X<t.x+t.w&&Y>=t.y&&Y<t.y+t.h),im=pldTela(w,h+3,(X,Y)=>{const t=m(X,Y);if(!t)return m(X,Y-1)||m(X,Y-2)?PLD_S[Y&1?1:0]:0;const a=X-t.x,b=Y-t.y,W=t.w,H=t.h;if((a===0||a===W-1)&&(b===0||b===H-1))return 0;
+  let v=4.6+(hsh(t.n,3,842)-.5)*2+(ruidoPx(X/3.4,Y/2.4,t.n)-.5)*2.4+(trama(X,Y)-.5)*.7;if(b===0||a===0)v+=1.8;if(b===H-1||a===W-1)v-=1.8;
+  // cruz ou friso gasto na pedra, e rachadura
+  const k=t.n%5,c=a-(W>>1),e=b-(H>>1);if(k===1&&(c===0&&Math.abs(e)<4||e===-1&&Math.abs(c)<3))v-=2.6;else if(k===1&&(c===1&&Math.abs(e)<4||e===0&&Math.abs(c)<4))v+=1;if(k===3&&b===2&&a>2&&a<W-3)v-=1.6;if(k===3&&b===H-3&&a>2&&a<W-3)v-=1.6;if(k===4&&Math.abs(c-Math.round(Math.sin(b*1.7+t.n)*1.6)-e*.6)<.7)v-=2.6;
+  // musgo nas juntas
+  if((b>H-4||a<2)&&ruidoPx(X/2.4,Y/2,77)>.66)return b&1?'#4a5a38':'#5e7044';return PLD_S[clamp(Math.round(v),1,8)]});return {im,T,w,h:h+3}});
+// salto curto de quem sente a laje bater por baixo dos pés
+RE_P.pldTopa={d:.32,f(u,t,s){const h=Math.sin(Math.min(1,t/.2)*3.14);return {z:5*Math.max(0,h),r:s*.1*h,sy:t>.2?1-.16*(1-ap(t,.2,.32)):1.06,sx:t>.2?1+.12*(1-ap(t,.2,.32)):1}}};RE_FIM.pldTopa='amassa';
+// lâmina de aço que sobe pela junta
+const pldLaminaImg=guarda.bind(null,'pldLm',()=>pldBloco(9,34).face((x,y)=>{const d=x-4.5,W=y<9?3.7*Math.pow(y/9,.8):3.7;return Math.abs(d)>W?0:[4-Math.abs(d)*.9-(Math.abs(d)<.6&&y>10?.9:0),PLD_A,(ruidoPx(x/2,y/5,6)-.5)*.8+(Math.abs(d)>W-1?.9:0)]}).im({g:.6}));
+function pldLamina(x,y,h,i){const D=.85,im=pldLaminaImg(),inc=[0,.2,-.2][i%3];pldPeca(D,y,o=>{const t=o.t,k=t<.09?sai(t/.09):1-entra(ap(t,.52,D));if(k<=0)return;pldSombra(x+3,y,4,.3*k,1.6);G.save();G.beginPath();G.rect(x-20,y-44,40,45);G.clip();G.translate(Math.round(x),Math.round(y+34-34*h*k));G.rotate(inc);G.drawImage(im,-5,0);G.restore()})}
+// corrente de ferro da junta da laje até a pata
+function pldCorrente(x0,y0,x1,y1,s){const d=Math.hypot(x1-x0,y1-y0),n=Math.max(2,Math.round(d/3.4));for(let i=0;i<=n;i++){const u=i/n,X=Math.round(x0+(x1-x0)*u),Y=Math.round(y0+(y1-y0)*u+Math.sin(u*3.14)*(3+s)+Math.sin(tempo*24+i)*.5);if(i&1){R(G,X-1,Y,3,2,'#14121a');px(G,X,Y,PLD_A[5]);px(G,X-1,Y,PLD_A[6])}else{R(G,X-2,Y-1,4,4,'#14121a');R(G,X-1,Y,2,2,PLD_A[4]);px(G,X-1,Y-1+1,PLD_A[7])}}R(G,Math.round(x0)-2,Math.round(y0)-1,4,3,'#14121a');R(G,Math.round(x0)-1,Math.round(y0)-1,2,1,PLD_A[6])}
+HAB.paladino[3].f=function(){const n=evoNiv(3),x=HE.x,y=HE.y,r=n?64:46,D=n?8:6,ry=r/KY;HE.trava=.35;HE.buf.pldCrava=.5;somMetal();pldPedraSom(.3);treme(4);pldSino(165,.04,1.6);let vez=0;const pula=new Map();
+ solto(()=>{const L=pldLajes(r),X0_=Math.round(x-L.w/2),Y0_=Math.round(y-(L.h-3)/2);for(let i=0;i<6;i++)mgTarde(i*.07,()=>{rd(.07,'lowpass',700+i*60,1,.12,200);for(let k=0;k<3;k++){const a=i*1.3+k*2.1;poeiraEm(x+Math.cos(a)*r*i/6,y+Math.sin(a)*ry*i/6,2,10)}});
+  const bate=(X,Y)=>{for(const t of L.T)if(Math.hypot(X0_+t.x+t.w/2-X,(Y0_+t.y+t.h/2-Y)*KY)<13)pula.set(t.n,tempo)};
+  const lj=HE.lajes={x,y,r,vt:tempo,onda(X,Y){for(const t of L.T)pula.set(t.n,tempo+Math.hypot(X0_+t.x+t.w/2-X,(Y0_+t.y+t.h/2-Y)*KY)*.004)}};mgTarde(.12,()=>pldBadala(1,x,y,r));
+  zona({x,y,r,dur:D,tick:.5,up(){lj.vt=tempo},cada(e){dano(e,6,{emp:0,cor:PLD_N.pedra,semCrit:1,dot:1,st:n>1?{lento:.9}:undefined});bate(e.x,e.y);reage(e,'pldTopa');if(Math.random()<.3)poeiraEm(e.x,e.y,1,8)},
+   cadaTick(){if(Math.hypot(HE.x-x,(HE.y-y)*KY)<r)cura(n?2:3);if(n>2&&++vez%2===0){const l=emRaio(x,y,r).slice(0,6);if(l.length){somMetal();rd(.1,'bandpass',2600,2,.08,1200)}const ja=[];for(const e of l){const X=e.x,Y=e.y;if(!ja.some(p=>Math.hypot(p[0]-X,p[1]-Y)<15)){ja.push([X,Y]);pldLamina(X,Y+2,1,0);if(l.length<4){pldLamina(X-8,Y+4,.66,1);pldLamina(X+8,Y+4,.72,2)}torroes(X,Y,1,.6)}dano(e,18,{emp:0,cor:PLD_N.aco});reage(e,'espeta',{c:PLD_A.slice().reverse()})}}},
+   dr(o){const t=o.t;G.save();for(const q of L.T){const a=t-q.d*.42,b=t-(D-.55)-(1-q.d)*.25;if(a<=0)continue;const s=a<.16?1-sai(a/.16):0,f=ap(b,0,.28);if(f>=1)continue;let z=-s*7+(a>.1&&a<.3?Math.sin((a-.1)/.2*3.14)*3:0)-f*5;const p=pula.get(q.n);if(p!==undefined){const v=tempo-p;if(v>=0&&v<.22)z+=Math.sin(v/.22*3.14)*4}
+     const X=X0_+q.x,Y=Y0_+q.y;G.globalAlpha=(1-s)*(1-s)*(1-f);R(G,X,Y+1,q.w,q.h+1,PLD_S[0]);G.globalAlpha=(1-s)*(1-f);G.drawImage(L.im,q.x,q.y,q.w,q.h+2,X,Y-Math.round(z),q.w,q.h+2)}G.restore();G.globalAlpha=1},
+   drAr(o){const t=o.t,al=Math.min(1,t*3,(D-t)*2);
+     // correntes nas patas de quem pisa
+     if(n>1){const L=emRaio(x,y,r).slice(0,LEVE?3:6);for(const e of L)for(const s of L.length>2?[e.x<x?-1:1]:[-1,1])pldCorrente(clamp(e.x+s*(e.raio+9),x-r+4,x+r-4),e.y+4+(s>0?3:0),e.x+s*e.raio*.4,e.y-1,s>0?1:0)}
+     // cinza clara que sobe das juntas até quem reza
+     if(Math.hypot(HE.x-x,(HE.y-y)*KY)<r&&HE.vida<HE.max)for(let i=0;i<9;i++){const u=(t*.7+i/9)%1,a=i*2.4,d=26*(1-u);G.globalAlpha=al*Math.sin(u*3.14)*.9;const X=HE.x+Math.cos(a)*d,Y=HE.y+Math.sin(a)*d/KY-u*12;px(G,X,Y,'#f3eddf');px(G,X,Y+1,'#a09280')}G.globalAlpha=1}});mgTarde(D-.5,()=>{pldPedraSom(.14);poeiraEm(x,y,8,r*.6)})})};
+// ---- 4 Sino Caído: despenca, fica no chão e badala quando os outros golpes o alcançam ----
+// c: rachaduras no ferro (0 a 2); b: boca em brasa
+const pldSinoImg=(c,b)=>guarda('pldSi'+c+b,()=>{const w=44,h=64,cx=22,BL=pldBloco(w,h);BL.tubo([[cx,24,2.4,0],[cx,3,2.1,0]],PLD_COU,{j:3.4});BL.tubo([[cx-1.6,2.6,2.6,1],[cx+1.6,2.6,2.6,1]],PLD_A);BL.tubo([[cx-5,24,2,2],[cx-3.4,18.4,1.7,2],[cx+3.4,18.4,1.7,2],[cx+5,24,2,2]],PLD_A);
+ BL.face((x,y)=>{const dx=x-cx,e=Math.sqrt(Math.max(0,1-(dx/17.6)**2)),v=(y-22-e*4.4*clamp((y-22)/36,0,1))/35;if(v<0||v>1)return 0;const W=v<.13?6.4+Math.sqrt(v/.13)*4.4:10.8+(v-.13)*1.6+5.4*Math.pow((v-.13)/.87,3.1);if(Math.abs(dx)>W)return 0;let z=Math.sqrt(W*W-dx*dx)*.92,a=(ruidoPx(x/2.1,y/2.1,8)-.5)*.9;const s=Math.asin(clamp(dx/W,-1,1));
+  if(v>.19&&v<.25||v>.7&&v<.75||v>.93)z+=1.5;else if(v>.3&&v<.65){const f=Math.abs(((s*2.55+20.5)%1)-.5),t=(v-.3)/.35;if(f<.3&&(t>.42||Math.hypot(f/.3,(.42-t)/.42)<1)){z-=1.3;a-=.7;if(f<.07)z+=1}}
+  for(const [p,q,r] of [[-7,34,3.4],[6,46,3.8],[2,28,2.6]]){const d=Math.hypot(dx-p,y-q)/r;if(d<1.5)z-=2.1*Math.exp(-d*d*2)}
+  if(b){const f=v-.62+(ruidoPx(x/2.4,y/2,31)-.5)*.34;if(f>0)return [z,PLD_BRA,clamp(f*3.6,0,1.5)]}return [z,PLD_A,a]});
+ const im=BL.im({g:.42}),k=im.getContext('2d');for(let i=0;i<c*2;i++){let x=cx+[-9,8,3,-4][i],y=[56,55,40,30][i],a=[-1.2,-2,-1,-1.9][i];for(let n=0;n<14+i*2;n++){a+=(hsh(n,i,77)-.5)*1.1;x+=Math.cos(a)*.9;y+=Math.sin(a);px(k,x,y,b?PLD_BRA[4]:PLD_A[0]);px(k,x+1,y,b?PLD_BRA[3]:PLD_A[1]);px(k,x-1,y,b?PLD_BRA[1]:PLD_A[7])}}return im});
+// onda que levanta a terra em volta
+function pldOndaTerra(x,y,r,d=.42){ef({dur:d,camada:0,dr(e,u){ondaPx(x,y,8+sai(u)*r,6,RE_TERRA[3],u,3);ondaPx(x,y,4+sai(u)*r*.9,4,RE_TERRA[1],u,5)}});ef({dur:d,camada:1,dr(e,u){const R_=10+sai(u)*(r-8),n=LEVE?12:26;for(let i=0;i<n;i++){const a=i/n*6.283+hsh(i,2,78)*.2,q=R_+(hsh(i,3,78)-.5)*8,z=Math.sin(u*3.14)*(5+hsh(i,4,78)*9);carimba(TORRAO[i&3],x+Math.cos(a)*q,y+Math.sin(a)*q/KY-z,1-ap(u,.75,1))}}});for(let i=0;i<8;i++)mgTarde(d*.4,()=>poeiraEm(x+Math.cos(i*.785)*r*.7,y+Math.sin(i*.785)*r*.7/KY,3,14))}
+// raio dourado, fino e quebrado, de um ponto a outro
+function pldRaio(x0,y0,x1,y1,d=.2){const L=Math.hypot(x1-x0,y1-y0),n=Math.max(3,Math.round(L/6)),sd=Math.random()*60|0,nx=-(y1-y0)/(L||1),ny=(x1-x0)/(L||1);ef({dur:d,camada:1,dr(o,u){const f=u<.45?0:1;let X=x0,Y=y0;for(let i=1;i<=n;i++){const v=i/n,w=i===n?0:(hsh(i,sd+f*7,890)-.5)*9,A=x0+(x1-x0)*v+nx*w,B=y0+(y1-y0)*v+ny*w,m=Math.ceil(Math.hypot(A-X,B-Y));for(let j=0;j<=m;j++){const a=X+(A-X)*j/m,b=Y+(B-Y)*j/m;G.globalAlpha=(1-u)*.55;R(G,Math.round(a)-1,Math.round(b)-1,3,3,PLD_OU[2]);G.globalAlpha=1-u*u;px(G,a,b,u<.5?'#ffffff':PLD_OU[1])}X=A;Y=B}G.globalAlpha=1}})}
+// som que se vê: arcos que saem um atrás do outro dos dois lados, grossos no meio, e tremem como corda. n: quantos; am: força do tremor; z: altura de onde sai
+function pldSom(x,y,r,n=3,am=2.4,z=16){n=LEVE?Math.min(2,n):n;const V=.4,D=V+n*.1;ef({dur:D,camada:0,dr(e,u){ondaPx(x,y,8+sai(u)*(r-8),3,PLD_OU[3],u,n)}});
+ ef({dur:D,camada:1,dr(o){for(let i=n-1;i>=0;i--){const u=(o.t-i*.1)/V;if(u<=0||u>=1)continue;const f0=13+(1-(1-u)**1.7)*(r-13),al=Math.min(1,(1-u)*2.2)*(1-i*.14),H=.92-.2*u,N=Math.round(f0*(LEVE?1.4:2.1)),A=am*(1-u*.6);for(const l of [-1,1])for(let j=0;j<=N;j++){const b=(j/N*2-1),a=b*H,g=1-b*b,f=f0+Math.sin(b*13+o.t*52+i*2)*A*g*.55,w=Math.round((1.2+g*2.6)*(1-u*.45)),X=Math.round(x+l*Math.cos(a)*f),Y=Math.round(y-z*(1-u*.35)+Math.sin(a)*f*.86);G.globalAlpha=al*(.35+.65*g);R(G,l>0?X:X-w+1,Y,w,1,PLD_OU[g>.35?2:3]);px(G,X+l,Y,PLD_OU[4]);if(g>.2)R(G,l>0?X+w-2:X-w+2,Y,1,1,u<.55?'#ffffff':PLD_OU[0])}}G.globalAlpha=1}});
+ // o capim e a poeira pulam quando a onda passa
+ for(let i=0;i<(LEVE?4:9);i++){const a=i*.698+Math.random()*.5,d=r*(.35+Math.random()*.6);mgTarde(.05+d/r*.24,()=>poeiraEm(x+Math.cos(a)*d,y+Math.sin(a)*d/KY,1,6))}}
+// quem é pego pela onda treme inteiro, bem rápido, e fica zonzo
+RE_P.pldRessoa={d:.46,f(u,t,s){const k=1-u;return {dx:Math.sin(t*78)*2.6*k,sx:1+Math.sin(t*60)*.07*k,sy:1-Math.sin(t*60)*.06*k,r:Math.sin(t*39)*.05*k}}};RE_FIM.pldRessoa='amassa';
+// o sino que está no chão agora, se houver
+const pldSinoV=()=>{const s=HE.sino;return s&&s.on&&tempo>=s.vt&&tempo-s.vt<.25?s:null};
+// badalada: forte vem de habilidade, fraca do golpe comum. Com x, y e r, só toca se o golpe alcança o sino
+function pldBadala(forte,x,y,r){const s=pldSinoV();if(!s||s.n>=6||tempo-s.tb<(forte&&!s.f?.08:.28)||r&&Math.hypot(s.x-x,(s.y-y)*KY)>r+10)return false;s.n++;s.tb=tempo;s.f=forte;pldCoro(forte,0,1);if(HE.buf.pldLin>0&&HE.vida<HE.max)cura(HE.max*(forte?.04:.02));const n=s.niv,R_=n?84:62,X=s.x,Y=s.y,j=HE.lajes,lj=j&&tempo-j.vt<.25&&tempo>=j.vt&&Math.hypot(j.x-X,(j.y-Y)*KY)<j.r?j:null;
+ solto(()=>{pldSino(196*Math.pow(2,[0,2,4,7,9,12][s.n-1]/12),forte?.1:.06,1.8);treme(forte?4:1.5);
+  pldSom(X,Y,R_,forte?4:2,forte?3:1.8);
+  const S=new Set(emRaio(X,Y,R_));if(lj){lj.onda(X,Y);for(const e of emRaio(lj.x,lj.y,lj.r))S.add(e)}for(const e of S)mgTarde(Math.min(.2,Math.hypot(e.x-X,(e.y-Y)*KY)/R_*.16),()=>{if(e.morto)return;dano(e,forte?18:8,{emp:forte?40:10,de:[X,Y],cor:PLD_N.aco,semCrit:1,st:forte?{atord:.5}:undefined});reage(e,'pldRessoa',{a:Math.atan2(e.y-Y,e.x-X)});if(n>1&&!e.morto){e.st.fragil=Math.max(e.st.fragil||0,4);e.st.queima=Math.max(e.st.queima||0,2)}})});return true}
+// o golpe de espada alcança o sino?
+function pldNoSino(r,ab,forte){const s=pldSinoV(),c=pldVozV();if(s&&Math.hypot(s.x-HE.x,(s.y-HE.y)*KY)<r+18)mgTarde(.07,()=>pldBadala(forte));if(c&&c.L.some(l=>Math.hypot(l.x-HE.x,(l.y-HE.y)*KY)<r+14))mgTarde(.08,()=>pldCoro(forte))}
+// a investida leva o sino na frente do escudo e o solta mais adiante, esmagando quem estiver no caminho
+function pldEmpurraSino(a,v,D){const eu=HE;ef({dur:D+.05,camada:0,up(o){const s=pldSinoV();if(!s||s.vai||o.foi)return;const dx=s.x-eu.x,dy=s.y-eu.y,f=dx*Math.cos(a)+dy*Math.sin(a),l=Math.abs(dy*Math.cos(a)-dx*Math.sin(a));if(f>-6&&f<30&&l<24){o.foi=1;const T=Math.max(0,D-o.t)+.2;s.vai={a,t:0,T,v:(v*Math.max(0,D-o.t)+75)/T,S:new Set()};pldBadala(1);somMetal()}},dr(){}})}
+HAB.paladino[4].f=function(){const n=evoNiv(4),e=mira(160),[tx,ty]=e?[e.x,e.y]:frente(80),b=n>1?1:0,eu=HE,T=.55,D=8;if(eu.sino)eu.sino.sai=1;golpeHeroi(.2,-1.6,-1.6);HE.ergue=.45;rd(.5,'bandpass',300,1.2,.12,1400);tn('sine',520,150,.5,.03);
+ const s=eu.sino={x:tx,y:ty,niv:n,n:0,tb:-9,vt:tempo,on:0,f:0,sai:0,vai:null};let fase=0,t0=0,z=150;
+ solto(()=>{
+  const cai=(r,v,emp)=>{const X=s.x,Y=s.y;treme(8);pldSino(110-fase*12,.085,2.2);somExplosao(.6);rd(.12,'highpass',2400,1,.1,900);quebra(X,Y+2,28,2.8);torroes(X,Y,10,1.1);reOnda(X,Y-6,40,.2);for(let k=0;k<3;k++){const a=k*2.4+fase,L=28;pldRisco(X,Y,X+Math.cos(a)*L,Y+Math.sin(a)*L/KY,2,2.6,3)}for(let k=0;k<7;k++)poeiraEm(X+Math.cos(k*.9)*20,Y+Math.sin(k*.9)*12,3,18);pldSom(X,Y,72,3,3.4);if(b)faiscas(X,Y,LEVE?8:16,['#f8c878','#d8722c','#54201a'],70,90,8);
+   for(const q of emRaio(X,Y,r)){dano(q,v,{emp,de:[X,Y],cor:PLD_N.aco,st:{atord:1.6},pesado:1});reage(q,'amassa',{a:1.57});if(b&&!q.morto){q.st.fragil=Math.max(q.st.fragil||0,4);q.st.queima=Math.max(q.st.queima||0,4)}}
+   if(n){pldOndaTerra(X,Y,64);for(const q of emRaio(X,Y,64)){dano(q,18,{emp:0,cor:'#d6b48a'});mgFora(q,X,Y,50);if(Math.hypot(q.x-X,(q.y-Y)*KY)>26)reage(q,'lanca')}}};
+  const p=pldPeca(99,()=>s.y+7,o=>{if(z>150||fase===0&&o.t<.16)return;const im=pldSinoImg(Math.min(2,s.n>>1),b),v=tempo-s.tb,al=Math.min(1,(o.t-.16)*9)*(.45+.55*pldTapa(o,s.x,s.y+3,5,52+z));
+    if(z>4&&(fase===0||fase===3))for(let k=1;k<4;k++){G.globalAlpha=al*.13*(4-k);G.drawImage(im,Math.round(s.x-im.width/2),Math.round(s.y+8-im.height-z-k*13))}
+    G.save();G.globalAlpha=al;G.translate(Math.round(s.x),Math.round(s.y+8-z));G.rotate(s.vai?Math.sin(o.t*40)*.12:v<.7?Math.sin(v*24)*(s.f?.13:.07)*(1-v/.7):0);if(z<1){G.beginPath();G.rect(-40,-90,80,89);G.clip()}G.drawImage(im,-(im.width>>1),-im.height+(z<1?3:0));
+    // luz quente que corre pela boca do sino depois de cada toque
+    if(v<.4&&z<1){G.globalAlpha=al*(1-v/.4);for(let i=-15;i<=15;i++)R(G,i,-7-Math.round(Math.sqrt(1-(i/16)**2)*-3),1,2,Math.abs(i)%5?PLD_OU[2]:PLD_OU[0])}G.restore();G.globalAlpha=1});
+  ef({dur:99,camada:0,up(o,dt){const t=o.t;const acaba=()=>{fase=9;s.on=0;o.t=o.dur;p.t=p.dur};
+    if(HE.morto>0&&fase>0)return acaba();
+    if(fase===0){z=(1-entra(ap(t,.2,T)))*150;if(t>=T){z=0;fase=1;t0=t;s.on=1;s.vt=tempo;cai(30,44,90)}}
+    else if(fase===1){s.vt=tempo;if(s.vai){const m=s.vai,q=Math.min(dt,m.T-m.t);m.t+=dt;s.x=clamp(s.x+Math.cos(m.a)*m.v*q,X0+14,X1-14);s.y=clamp(s.y+Math.sin(m.a)*m.v*q,Y0+10,Y1);if(Math.random()<.7)poeiraEm(s.x,s.y,2,12);for(const e of emRaio(s.x,s.y,20))if(uma(m.S,e)){dano(e,24,{emp:120,de:[s.x-Math.cos(m.a)*14,s.y-Math.sin(m.a)*14],cor:PLD_N.aco,pesado:1});reage(e,'lanca',{a:m.a})}if(m.t>=m.T)s.vai=null}
+      if(t-t0>D||s.sai||s.n>=6&&tempo-s.tb>.5){s.on=0;if(n>2&&!s.sai){fase=2;t0=t;tn('sine',150,420,.4,.04);const g=mgPerto(s.x,s.y,130);let m=0;for(const e of g){const c=g.filter(q=>Math.hypot(q.x-e.x,(q.y-e.y)*KY)<34).length;if(c>m){m=c;s.nx=e.x;s.ny=e.y}}if(!m){s.nx=s.x;s.ny=s.y}s.ox=s.x;s.oy=s.y}
+       else{const X=s.x,Y=s.y;somMetal();pldPedraSom(.2);pldCacos(X,Y,12,PLD_A,{z:18,v:52,vz:60});poeiraEm(X,Y,8,18);acaba()}}}
+    else if(fase===2){const u=ap(t-t0,0,.4);z=sai(u)*90;s.x=s.ox+(s.nx-s.ox)*u;s.y=s.oy+(s.ny-s.oy)*u;if(u>=1){fase=3;t0=t}}
+    else if(fase===3){const u=ap(t-t0,.05,.25);z=(1-entra(u))*90;if(u>=1){z=0;cai(36,44+s.n*8,130);const X=s.x,Y=s.y;pldCacos(X,Y,LEVE?8:16,PLD_A,{z:20,v:72,vz:80});somMetal();acaba()}}},
+   dr(o){if(fase===9)return;const k=1-clamp(z/150,0,1);pldSombra(s.x,s.y+2,6+k*15,Math.min(1,o.t*6)*(.14+k*.34));
+    if(b&&fase===1)for(let i=0;i<14;i++){const a=i*2.4,d=17+hsh(i,1,79)*7,w=.5+.5*Math.sin(tempo*5+i*2);G.globalAlpha=.4+.5*w;R(G,Math.round(s.x+Math.cos(a)*d),Math.round(s.y+3+Math.sin(a)*d/KY),i%3?1:2,1,PLD_BRA[w>.6?3:2])}G.globalAlpha=1}})})};
+// luz que passou pelo vidro: cor funda, mancha macia, chumbo como sombra fina. al: força perto da beira
+const pldVidro=(i,x,y,al=1)=>{const n=ruidoPx(x/4.6,y/3.2,i+11)*.62+trama(x,y)*.38,V=PLD_V[i&3];if(al<1&&al<trama(x+2,y+1))return 0;return [n>.6?V[3]:V[2],n>.34?196:160]},PLD_CH=['#0a0814',128];
+const pldRosaF=(r,x,y)=>{const u=x/r,v=y*KY/r,d=Math.hypot(u,v),a=Math.atan2(v,u)+6.2832,ch=1.05/r,bo=clamp((1-d)/.09,0,1);if(d>1)return 0;
+ if(d<.15)return pldVidro(2,x+90,y+90);if(d<.15+ch*1.4)return PLD_CH;
+ if(d<.54){const k=a/.7854,f=k-Math.floor(k)-.5,w=Math.sin(clamp((d-.13)/.44,0,1)*3.14)**.6*.44;return Math.abs(f)*d*.7854>w*d*.7854-ch||d>.54-ch*.6?(Math.abs(f)<w+ch/d?PLD_CH:pldVidro(3,x+90,y+90)):pldVidro(Math.floor(k)&1,x+90,y+90)}
+ if(d<.54+ch*1.5)return PLD_CH;const k=a/.5236,f=(k-Math.floor(k)-.5)*.5236*d,m=Math.hypot(f,d-.755),p=Math.floor(k)&1;if(m<.135)return pldVidro(m<.055?(p?2:0):p?0:2,x+90,y+90);if(m<.135+ch*1.2||Math.abs(Math.abs(f)-.2618*d)<ch*.6)return bo<1&&bo<trama(x+90|0,y+90|0)?0:PLD_CH;return pldVidro(d>.755?1:p?3:1,x+90,y+90,bo)};
+// ---- 6 Vozes de Ouro: cinco órgãos de ouro brotam, ficam no campo e repetem cada badalada ----
+const PLD_OUR=['#2e1c0a','#5a3a18','#8a5a22','#b0762a','#d8a038','#f0bc4a','#ffe9a0','#fffbe0'];
+// três tubos de órgão numa base de pedra: corpo liso, boca cortada em ponta, topo aberto. Os altos são graves, os baixos agudos
+const PLD_VH=[31,28,24,30,26],PLD_VN=[0,7,16,4,12];
+const pldVozImg=i=>guarda('pldVz'+i,()=>{const h=PLD_VH[i],w=21,B=pldBloco(w,h),R_=2.75,L=[[4,h*.72],[10.5,h-1],[17,h*(i&1?.6:.82)]];B.face((x,y)=>{for(const [c,k] of L){const d=x-c,T=h-k,e=Math.sqrt(Math.max(0,1-(d/R_)**2))*1.1;if(Math.abs(d)>R_||y<T+1-e)continue;const m=h-9-(c===10.5?1.5:0),z=Math.sqrt(R_*R_-d*d)+(c===10.5?1.4:0);if(y<T+1+e)return [z*.3,PLD_OUR,-3.6];if(y<m+3&&y>m-3+Math.abs(d)*1.7&&Math.abs(d)<1.7)return [z-2,PLD_OUR,-4];if(y>=m+3&&y<m+4.2)return [z+.8,PLD_OUR,.8];return [z,PLD_OUR,(ruidoPx(x/3,y/6,i+4)-.5)*.5]}return 0});
+ B.tubo([[2.4,h-2.6,2.4,3],[10.5,h-2,2.6,4],[18.6,h-2.6,2.4,3]],PLD_S,{ru:1.2,ch:.8,j:6,sd:i+2});return B.im({g:.5})});
+// os órgãos que estão de pé agora, se houver
+const pldVozV=()=>{const c=HE.vozes;return c&&c.on&&tempo>=c.vt&&tempo-c.vt<.25?c:null};
+// coro: soam um depois do outro, e cada inimigo é pego uma vez só. so: soaram sozinhos, sem gastar a voz
+function pldCoro(forte,so,eco){const c=pldVozV();if(!c||c.n>=6&&!so||tempo-c.tb<.25)return;if(!so)c.n++;c.tb=tempo;const S=new Set(),X=HE.x,Y=HE.y;let curou=0;c.L.slice().sort((a,b)=>Math.hypot(a.x-X,a.y-Y)-Math.hypot(b.x-X,b.y-Y)).forEach((l,i)=>mgTarde(i*.055,()=>{if(!c.on&&c.n<6)return;l.tb=tempo;l.f=forte;const h=294*Math.pow(2,PLD_VN[l.i]/12);tn('sine',h,h*.998,.9,forte?.045:.028);tn('triangle',h*2,h*2,.6,.012);solto(()=>{/* no eco do sino e no acorde basta o sopro de luz: os arcos já são do sino */if(!so&&!eco&&i<3)pldSom(l.x,l.y,40,1,forte?2:1.2,20);else ef({dur:.32,camada:0,dr(o,u){ondaPx(l.x,l.y,10+sai(u)*26,2,PLD_OU[2],u,i)}})});
+ for(const e of emRaio(l.x,l.y,38))if(uma(S,e)){dano(e,forte?12:6,{emp:0,cor:PLD_N.aco,semCrit:1,dot:!forte,st:forte?{atord:.25}:undefined});reage(e,'pldRessoa');if(c.niv&&!curou&&!(HE.morto>0)){curou=1;cura(HE.max*(forte?.03:.015))}}}))}
+HAB.paladino[6]={n:'Vozes de Ouro',d:'Cinco pequenos órgãos de ouro brotam debaixo dos inimigos e ficam de pé por 8 segundos. Cada badalada do sino, ou golpe de espada perto de um deles, faz todos soarem e ferirem em volta, até seis vezes.',cd:16,c:40,f(){const n=evoNiv(6),e=mira(180),eu=HE,D=8;golpeHeroi(.25,-1.6,-1.6);HE.ergue=.5;pldPedraSom(.25);tn('triangle',294,588,.5,.05);if(eu.vozes)eu.vozes.on=0;
+ // um em cada inimigo; os que sobram fecham a roda em volta do grupo
+ const V=vivos().filter(naTela).sort((a,b)=>Math.hypot(a.x-HE.x,a.y-HE.y)-Math.hypot(b.x-HE.x,b.y-HE.y)),P=[];for(const q of V)if(P.length<5&&!P.some(o=>Math.hypot(o[0]-q.x,(o[1]-q.y)*KY)<14))P.push([q.x,q.y]);
+ const [mx,my]=P.length?[P.reduce((s,q)=>s+q[0],0)/P.length,P.reduce((s,q)=>s+q[1],0)/P.length]:frente(70);for(let k=0;P.length<5&&k<20;k++){const a=k*2.513-.6,r=k<5?40:58,x=clamp(mx+Math.cos(a)*r,X0+8,X1-8),y=clamp(my+Math.sin(a)*r/KY,Y0+8,Y1-4);if(!P.some(o=>Math.hypot(o[0]-x,(o[1]-y)*KY)<26)||k>14)P.push([x,y])}
+ const c=eu.vozes={L:[],n:0,tb:-9,vt:tempo,on:1,niv:n},S=new Set();
+ solto(()=>{const T=i=>.26+i*.06,peca=[];P.forEach(([x,y],i)=>{const l={x,y,i,tb:-9,f:0};
+   ef({dur:T(i),camada:0,dr(o,u){G.globalAlpha=u;elipse(G,x,y+1,3+u*4,1.4+u*1.4,RE_TERRA[0]);px(G,x-2,y,PLD_OU[1]);px(G,x+2,y+1,PLD_OU[2]);G.globalAlpha=1}});
+   peca.push(pldPeca(D+1,()=>y,o=>{const t=o.t-T(i)+.04;if(t<0)return;const v=tempo-l.tb,k=v<.6?1-v/.6:0,fo=c.on?0:entra(ap(tempo-(c.fim||tempo),0,.35)),im=pldVozImg(i),H=im.height,up=Math.min(1,t/.13),z=t<.13?sai(up):1+Math.sin(Math.min(1,(t-.13)/.16)*3.14)*.07,al=pldTapa(o,x,y,8,H),X=Math.round(x)+Math.round(Math.sin(v*84)*1.3*k*(v<.35?1:0));if(fo>=1)return;
+     pldSombra(x+4,y,12,.38*al*(1-fo),3.4);G.save();G.beginPath();G.rect(x-18,y-70,36,72);G.clip();G.globalAlpha=al;const Y=Math.round(y+2-H*Math.min(1.07,z)*(1-fo));G.drawImage(im,X-11,Y);
+     // o sopro de luz sai pela boca de cima
+     if(k>0)for(const [cx,q0,m] of [[-7,.28,.8],[0,0,1],[6,i&1?.4:.18,.7]]){const h=(l.f?20:12)*m*sai(Math.min(1,v*5)),Y0_=Y+2+Math.round((H-2)*q0);for(let q=0;q<h;q++){const a=1-q/h;G.globalAlpha=al*k*a*.85;R(G,X+cx-1-(q>h*.6?1:0),Y0_-q,q>h*.6?4:3,1,q<h*.4?'#ffffff':PLD_OU[q&1?1:2])}}G.restore();G.globalAlpha=1}));
+   mgTarde(T(i),()=>{if(!c.on)return;c.L.push(l);l.tb=tempo;treme(2.5);somMetal();tn('sine',294*Math.pow(2,PLD_VN[i]/12),294*Math.pow(2,PLD_VN[i]/12),.7,.04);torroes(x,y,4,.7);racha(x,y,4,8,1.6);poeiraEm(x,y,5,14);for(const q of emRaio(x,y,14))if(uma(S,q)){dano(q,30,{emp:20,de:[x,y-4],cor:PLD_N.aco,pesado:i===0,st:{atord:.4}});reage(q,'lanca')}})});
+  let ac=0,cd=1.3;const toca=new Map(),fecha=()=>{if(!c.on)return;c.on=0;c.fim=tempo;for(const l of c.L){pldCacos(l.x,l.y,LEVE?2:4,PLD_OUR.slice(1,6),{z:16,v:34,vz:46,dur:1.1});poeiraEm(l.x,l.y,3,12)}somMetal();tn('sine',784,392,.6,.03)};
+  // ordem em volta do meio, para as cordas nunca se cruzarem
+  const roda=()=>{const mx=c.L.reduce((s,l)=>s+l.x,0)/c.L.length,my=c.L.reduce((s,l)=>s+l.y,0)/c.L.length;return c.L.slice().sort((a,b)=>Math.atan2((a.y-my)*KY,a.x-mx)-Math.atan2((b.y-my)*KY,b.x-mx))};
+  ef({dur:D+1,camada:1,up(o,dt){if(!c.on)return;c.vt=tempo;if(HE.morto>0||o.t>D||c.n>=6&&tempo-c.tb>.6)return fecha();
+    if(n>1){cd-=dt;if(cd<=0&&c.L.length){cd=1.2;pldCoro(0,1)}}
+    if(n>2&&c.L.length>4){ac-=dt;if(ac<=0){ac=.5;const L=roda();for(const e of vivos()){let d=99;for(let i=0;i<5;i++){const a=L[i],b=L[(i+1)%5],x=b.x-a.x,y=(b.y-a.y)*KY,u=clamp(((e.x-a.x)*x+(e.y-a.y)*KY*y)/(x*x+y*y||1),0,1);d=Math.min(d,Math.hypot(e.x-a.x-x*u,(e.y-a.y)*KY-y*u))}if(d<5+e.raio){dano(e,3,{emp:0,cor:PLD_N.aco,semCrit:1,dot:1,st:{lento:.6}});reage(e,'corta',{a:1.57,c:['#ffffff','#ffe9a0','#a83040']})}}}}},
+   dr(){if(!c.on||n<3||c.L.length<5)return;const L=roda();for(let i=0;i<5;i++){const a=L[i],b=L[(i+1)%5],m=Math.max(4,Math.round(Math.hypot(b.x-a.x,b.y-a.y)/(LEVE?2:1))),v=tempo-Math.max(a.tb,b.tb),A=.6+(v<.6?(1-v/.6)*4:0),w=Math.max(1,Math.ceil(Math.abs(b.x-a.x)/m));for(let j=0;j<=m;j++){const u=j/m,X=Math.round(a.x+(b.x-a.x)*u),Y=a.y+(b.y-a.y)*u,q=Math.sin(u*3.1416*3)*Math.sin(u*3.1416)*Math.sin(tempo*48+i)*A,B=Math.round(Y-13+q);G.globalAlpha=.22;R(G,X,Math.round(Y)+1,w,1,'#101014');G.globalAlpha=.9;R(G,X,B+1,w,1,PLD_OU[3]);R(G,X,B,w,1,(j+tempo*40|0)%11<2?'#ffffff':PLD_OU[1])}}G.globalAlpha=1}})})}};
+// ---- 7 Procissão de Pedra: cavaleiros de túmulo se levantam e marcham em linha, levando os inimigos na frente ----
+// retalhos de linho que descem devagar, balançando
+function pldRetalhos(x,y,z,n,r=16){const L=[];for(let i=0;i<(LEVE?n>>1:n);i++){const a=Math.random()*6.283;L.push({x:x+Math.cos(a)*r*Math.random(),y:y+Math.sin(a)*r*.6*Math.random(),z:z*(.6+Math.random()*.6),f:Math.random()*6,s:.7+Math.random()*.6,c:Math.floor(Math.random()*3)})}
+ ef({dur:2.6,camada:1,up(o,dt){for(const p of L){if(p.z>0){p.z=Math.max(0,p.z-24*p.s*dt);p.x+=Math.sin(o.t*3.4*p.s+p.f)*17*dt}}},dr(o,u){const al=1-ap(u,.75,1);for(const p of L){const w=p.z>0?Math.sin(o.t*3.4*p.s+p.f):.3;if(p.z>2){G.globalAlpha=al*.25;R(G,Math.round(p.x)-1,Math.round(p.y),3,1,'#101014')}G.globalAlpha=al;for(let i=-2;i<=2;i++){const X=p.x+i,Y=p.y-p.z+w*i*.7+Math.abs(i)*.4*w;px(G,X,Y-1,PLD_L[4+(p.c&1)]);px(G,X,Y,PLD_L[3]);px(G,X,Y+1,PLD_L[1])}}G.globalAlpha=1}})}
+// v: 0 de frente, 1 de lado, 2 de costas; f: 0 e 1 os passos, 2 a espada descida
+const PLD_SC=PLD_S.slice(1);
+const pldCavImg=(v,f)=>guarda('pldCv'+v+f,()=>{const K=.78,w=27,h=33,cx=15,B=pldBloco(w,h),tb=(p,P,o)=>B.tubo(p.map(q=>[q[0]*K,q[1]*K,q[2]*K+.15,q[3]*K]),P,o),T=(p,o,P=PLD_SC)=>tb(p,P,Object.assign({ru:1,ch:.9},o)),pe=f===1?1:0,la=v===1;
+ // capa de pedra, túnica de pregas, pés
+ if(la)T([[cx-3,17,3.4,-2],[cx-5,36,4,-2]],{sd:3});else T([[cx,17,6.6,-3],[cx,37,7.6,-3]],{sd:3});
+ for(const [q,k] of [[-3,pe],[3,1-pe]])T([[cx+q*(la?.9:1),33,2.7,1],[cx+q*(la?.9:1)+(la?1.6:0),39-k*1.6,2.5,2]],{sd:q+9});
+ T([[cx,33,5.4,2],[cx,20,4.8,3]],{sd:4});for(const q of [-3,0,3])T([[cx+q*1.25,35,1.4,6.4],[cx+q,24,1,6]],{sd:q+14});
+ T([[cx-5,26,1.2,8],[cx+5,26,1.2,8]],{ru:.4});
+ T([[cx-(la?2:6),19,3.2,4],[cx-(la?2:6.6),20.4,3,4]],{sd:6});T([[cx+(la?2:6),19,3.2,4],[cx+(la?2:6.6),20.4,3,4]],{sd:7});
+ // elmo de topo reto
+ B.face((x,y)=>{x/=K;y/=K;const d=x-cx-(la?.6:0),W=y<6?4.2:4.8;if(Math.abs(d)>W||y<4||y>16)return 0;return [11-d*d*.2+(y<5.4?1:0)+(Math.abs(d)<.7&&v!==2?.9:0)+(y>8&&y<9?.8:0),PLD_SC,(ruidoPx(x/2,y/2,9)-.5)*1.2]});
+ // braço e espada de pedra
+ const X=cx+9;if(f===2)T([[X-1,22,2.2,9],[X+2,25,2,10]],{sd:8});else T([[X-1,22,2.2,9],[X+.5,23,2,10]],{sd:8});
+ if(f===2)tb([[X+1,24,1.5,11],[X+5,39,.8,11]],PLD_A,{ch:.7});else{tb([[X+.6,24,1.5,11],[X+.6,3,.7,11]],PLD_A,{ch:.7});tb([[X-2,20.6,.9,12],[X+3.2,20.6,.9,12]],PLD_A)}
+ const im=B.im({g:.5}),k=im.getContext('2d');
+ // fenda do elmo e a luz lá dentro
+ if(v!==2){const a=la?13:10;R(k,a,9,la?4:6,2,'#120e16');for(const q of la?[15]:[11,14]){px(k,q,9,PLD_OU[0]);px(k,q,10,PLD_OU[2])}}
+ // escudo no braço da frente
+ if(v!==2){const e=pldEscudoImg(la?1:0,1),c=mk(e.width,e.height),q=c.getContext('2d');q.drawImage(e,0,0);const I=q.getImageData(0,0,c.width,c.height),D=I.data;for(let i=0;i<D.length;i+=4)if(D[i+3]){const l=D[i]*.4+D[i+1]*.4+D[i+2]*.2,K=pldC(PLD_S[clamp(Math.round(l/30),0,8)]);D[i]=K[0];D[i+1]=K[1];D[i+2]=K[2]}q.putImageData(I,0,0);k.imageSmoothingEnabled=false;k.drawImage(c,0,0,c.width,c.height,la?12:1,16,Math.round(c.width*.8),Math.round(c.height*.8))}
+ return im});
+function pldCavaleiro(q,y,al=1){const im=pldCavImg(q.v,q.f),x=Math.round(q.x);pldSombra(x+1,y,9,.38*al,3.4);G.save();G.globalAlpha=al;G.beginPath();G.rect(x-30,y-60,60,61);G.clip();G.translate(x,Math.round(y+2+(1-q.k)*33-(q.f===1&&q.anda?1:0)));if(q.e<0)G.scale(-1,1);G.drawImage(im,-13,-im.height+1);G.restore();G.globalAlpha=1}
+HAB.paladino[7].f=function(){const n=evoNiv(7);mira(150);golpeHeroi(.25,-1.6,.2);const a=HE.ang,c=Math.cos(a),s=Math.sin(a),x0=HE.x+c*18,y0=HE.y+s*14,O=n?[-40,-20,0,20,40]:[-30,-10,10,30],V=n?165:115,SU=.22,T=V/125,fica=n>2?5:0,la=Math.abs(c)>=.5,v=la?1:s<0?2:0;pldPedraSom(.34);treme(4);pldSino(147,.04,1.6);
+ solto(()=>{const Q=O.map((o,i)=>({o,x:clamp(x0-s*o-(la?Math.sign(c)*Math.abs(o)*.62:0),X0+6,X1-6),y:clamp(y0+(la?Math.sign(c)*o*.95:0)-(la?0:Math.sign(s)*Math.abs(o)*.2),Y0+6,Y1),k:0,f:i&1,v,e:c<0?-1:1,anda:0,cd:.4+i*.17})),S=new Set(),leva=new Map(),fere=new Map(),PC=[];let tocou=0,bateu=0,Tm=T;
+  for(const q of Q){torroes(q.x,q.y,3,.8);poeiraEm(q.x,q.y,4,14)}
+  const D=SU+T+.42+fica,golpe=(q,v,r,f)=>{q.f=2;q.tg=tempo;const X=q.x+c*13,Y=q.y+s*11;for(const e of emRaio(X,Y,r))f(e,v)};
+  const fim=()=>{pldPedraSom(.32);for(const q of Q){for(let k=0;k<3;k++)pldCacos(q.x,q.y,LEVE?2:3,PLD_S,{z:6+k*12,v:20,vz:16,dur:1.5});poeiraEm(q.x,q.y,5,14)}};
+  ef({dur:D,camada:0,up(o,dt){const t=o.t,m=t>SU&&t<SU+Tm;for(const q of Q){q.k=sai(Math.min(1,t/SU));q.anda=m;if(m){q.x=clamp(q.x+c*125*dt,X0+6,X1-6);q.y=clamp(q.y+s*100*dt,Y0+6,Y1);if(!(q.f===2&&tempo-q.tg<.16))q.f=(Math.floor(t*7)+(q.o>0?1:0))&1;if(Math.random()<.12)poeiraEm(q.x,q.y,1,8)}else if(q.f===2&&tempo-q.tg>.3)q.f=0}
+    if(m){for(const q of Q)for(const e of emRaio(q.x+c*9,q.y+s*7,14)){if(!S.has(e)){S.add(e);dano(e,16,{emp:0,cor:PLD_N.pedra});reage(e,'empurra',{a});if(!e.chefe&&e.tipo!=='boneco')leva.set(e,1);/* chefe e boneco de treino não arredam: a linha para nele e golpeia ali */else Tm=Math.min(Tm,t-SU+.1)}}
+     // quem foi pego vai junto, na frente dos escudos
+     for(const e of leva.keys()){if(e.morto)continue;e.x=clamp(e.x+c*125*dt,X0+4,X1-4);e.y=clamp(e.y+s*100*dt,Y0+4,Y1);e.kx=e.ky=0;e.st.atord=Math.max(e.st.atord||0,.12)}
+     if(n>1)for(const q of Q){q.cd-=dt;if(q.cd<=0){q.cd=.42;golpe(q,10,17,(e,v)=>{if(!(fere.get(e)>tempo)){fere.set(e,tempo+.3);dano(e,v,{emp:0,cor:PLD_N.pedra});reage(e,'corta',{a,c:['#ffffff','#c8d4d8','#a83040']})}})}}
+     if(!tocou){const b=pldSinoV();if(b&&Q.some(q=>Math.hypot(q.x-b.x,(q.y-b.y)*KY)<24)){tocou=1;pldBadala(1)}}}
+    if(!bateu&&t>=SU+Tm){bateu=1;const L=new Set();treme(6);somMetal();pldPedraSom(.3);somExplosao(.4);for(const q of Q){golpe(q,36,24,(e,v)=>{if(uma(L,e)){dano(e,v,{emp:fica?35:120,de:[q.x,q.y],cor:PLD_N.aco,pesado:1,st:{atord:.9}});reage(e,'lanca',{a})}});pldRisco(q.x+c*8,q.y+s*7,q.x+c*26,q.y+s*20,1.6,2,2);poeiraEm(q.x+c*14,q.y+s*11,3,14)}for(const q of Q)q.cd=.8+Math.random()*.5}
+    // 3ª evolução: ficam de guarda e batem em quem chega perto
+    if(bateu&&fica&&t>SU+Tm+.4)for(const q of Q){q.cd-=dt;if(q.cd>0)continue;const e=mgPerto(q.x,q.y,34)[0];if(!e)continue;q.cd=1;q.e=e.x<q.x?-1:1;if(!la)q.v=e.y<q.y-6?2:0;q.f=2;q.tg=tempo;dano(e,14,{emp:30,de:[q.x,q.y],cor:PLD_N.pedra});reage(e,'corta',{a:Math.atan2(e.y-q.y,e.x-q.x),c:['#ffffff','#c8d4d8','#a83040']})}
+    if((t>=SU+Tm+.42+fica||o.t+dt>=D)&&!o.fim){o.fim=1;fim();o.t=o.dur;for(const p of PC)p.t=p.dur}},dr(){}});
+  for(const q of Q)PC.push(pldPeca(D,()=>q.y,o=>pldCavaleiro(q,Math.round(q.y),pldTapa(o,q.x,q.y,10,30))))})};
+// ---- 8 Égide: costelas de uma abóbada em ruína saem do chão e se fecham em volta dele ----
+const PLD_COST=[[-90,1],[-138,1],[-42,1],[174,1],[6,1],[128,.36],[52,.3]]; // ângulo e quanto da costela ainda está de pé; as da frente são tocos, para não tapar o herói
+const pldCosP=(R,H,a,u)=>{const r=a*Math.PI/180,k=1-Math.pow(u,2.3);return [Math.cos(r)*R*k,Math.sin(r)*R/KY*k-H*Math.pow(u,.84)]};
+// q: 0 a parte de trás, 1 a da frente; c: rachaduras (0 a 3); v: vidro entre as costelas
+const pldAbobada=(q,g,c,v)=>guarda('pldAb'+q+g+c+v,()=>{const R=g?34:27,H=g?52:45,w=R*2+18,h=H+R+4,cx=w/2,cy=H+Math.round(R/KY)-2,B=pldBloco(w,h);
+ PLD_COST.forEach(([a,l],i)=>{const tras=Math.sin(a*Math.PI/180)<0;if(tras!==!q)return;const P=[];for(let j=0;j<=16;j++){const u=j/16*l,[X,Y]=pldCosP(R,H,a,u);P.push([cx+X,cy+Y,3.1-u*.9,(q?6:0)+u*2])}B.tubo(P,PLD_S,{j:7.5,ru:1.6,sd:i+3,ch:.9});
+  // sapata de cada costela
+  const [X,Y]=pldCosP(R,H,a,0);B.tubo([[cx+X-2.5,cy+Y+1.5,3.2,3],[cx+X+2.5,cy+Y+1.5,3.2,3]],PLD_S,{ru:1.4,sd:i});B.tubo([[cx+X-3,cy+Y+3.4,2.6,5],[cx+X+3,cy+Y+3.4,2.6,5]],PLD_S,{ru:1,sd:i+9});if(l<1){const [m,n]=pldCosP(R,H,a,l);B.tubo([[cx+m-1.4,cy+n-1,1.5,9],[cx+m+.6,cy+n-2.6,.8,9]],PLD_S,{ru:2,sd:i})}});
+ if(!q){B.tubo([[cx-1,cy-H,4.4,8],[cx+1,cy-H,4.4,8]],PLD_S,{ru:.8});B.tubo([[cx,cy-H+4,2.4,7],[cx,cy-H+8,1.2,6]],PLD_S)}
+ const im=B.im({g:.5}),k=im.getContext('2d');
+ // rachaduras com quina clara, e pedaço que falta
+ PLD_COST.forEach(([a,l],i)=>{if((Math.sin(a*Math.PI/180)<0)!==!q)return;for(let j=0;j<c;j++){const u=(.16+hsh(i,j,71)*.7)*l,[X,Y]=pldCosP(R,H,a,u);let x=cx+X-3,y=cy+Y+1;for(let n=0;n<7;n++){y+=(hsh(n,i*3+j,72)-.5)*2.6;px(k,x+n+1,y+1,PLD_S[0]);if(n%2)px(k,x+n+1,y+2,PLD_S[8])}}});
+ if(q||!v)return im;
+ // vidros antigos fechando os vãos de trás
+ const o=mk(w+2,h+2),z=o.getContext('2d'),N=Math.round(R*3.3);for(let i=0;i<=N;i++){const f=i/N,a=174+f*192-(f>1?0:0),an=[174,222,270,318,366];let m=9,e=0;for(let j=0;j<5;j++){const d=Math.abs(a-an[j]);if(d<m)m=d;if(a>an[j])e=j}for(let j=0;j<=H*1.5;j++){const u=j/(H*1.5),[X,Y]=pldCosP(R-1,H,a,u);if(hsh(e,1,73)*.3+.62<u)continue;const lg=u*9%1,ch=lg<.09||Math.abs((a*.09+u*5)%1)<.07,V=PLD_V[(e+Math.floor(u*9))&3],n=ruidoPx(i/3,j/3,8);z.globalAlpha=ch?.8:.5;px(z,cx+X+1,cy+Y+1,ch?PLD_S[0]:n>.66?V[3]:n>.36?V[2]:V[1])}}z.globalAlpha=1;z.drawImage(im,0,0);return o});
+const pldEgG=()=>HE.cl==='paladino'&&evoDe('paladino',8)?1:0;
+function pldEgide(x,y,z,q){const g=pldEgG(),t=EGIDE_T-HE.buf.egide,R=g?34:27,H=g?52:45,c=Math.min(3,Math.ceil((HE.egideN||0)/2)),im=pldAbobada(q,g,c,g),k=t<0?1:Math.min(1,t/.26),up=k<1?1-(1-k)*(1-k):1,tr=HE.egT>tempo?Math.round(Math.sin(tempo*90)*1.4):0;
+ if(!q){G.globalAlpha=.34;elipse(G,x+3,y+2,R+5,(R+5)/KY,'#0e0c12');G.globalAlpha=1}const X=Math.round(x-(im.width>>1))+tr,B=Math.round(y+R/KY+6-H*0),h=Math.max(1,Math.round(im.height*up)),T=Math.round(y-(H+Math.round(R/KY)-2)-1);
+ // sobe da terra: aparece do alto para baixo, como quem brota
+ const falta=im.height-h;G.drawImage(im,0,0,im.width,h,X,T+falta,im.width,h);
+ // pó que escorre das juntas
+ if(q)for(let i=0;i<5;i++){const u=(tempo*.8+i*.21)%1,b=i*1.4;G.globalAlpha=(1-u)*.6;px(G,x+Math.cos(b)*(R-3),y-H*.7+u*H*.7+Math.sin(b)*6,PLD_S[6]);G.globalAlpha=1}}
+// golpe segurado: a costela daquele lado racha e uma lasca volta em quem bateu
+function pldEgideBate(v,src){HE.buf.pldFio=4;pldBadala(1);HE.egideN=(HE.egideN||0)+1;HE.egT=tempo+.16;const n=evoDe('paladino',8),e=src||maisPerto(HE.x,HE.y,80),a=e?Math.atan2(e.y-HE.y,e.x-HE.x):HE.ang,g=pldEgG(),R=g?34:27,x=HE.x+Math.cos(a)*R,y=HE.y+Math.sin(a)*R/KY;
+ solto(()=>{somBloqueio();pldPedraSom(.22);treme(3);pldCacos(x,y,7,PLD_S,{a,ab:2,v:46,z:12,vz:46,dur:1.3});poeiraEm(x,y-8,5,16);if(!src||e.morto)return;/* chão que fere não tem dono: ninguém leva a pedra */const X0_=x,Y0_=y-12,m=n>1,D=.13;ef({dur:D,camada:1,dr(o,u){const X=X0_+(e.x-X0_)*u,Y=Y0_+(e.y-8-Y0_)*u;for(let k=0;k<(m?3:2);k++){G.save();G.globalAlpha=k?.35:1;G.translate(Math.round(X-Math.cos(a)*k*7),Math.round(Y-Math.sin(a)*k*7));G.rotate(o.t*26);const q=m?5:3;R_pedra(q);G.restore()}}});
+  mgTarde(D,()=>{if(e.morto)return;dano(e,m?34:15,{emp:m?150:90,cor:PLD_N.pedra,semCrit:1});reage(e,'amassa',{a});pldCacos(e.x,e.y,m?7:4,PLD_S,{a,ab:2.4,v:40,z:9,dur:1})})})}
+const R_pedra=q=>{G.fillStyle=PLD_S[0];G.fillRect(-q,-q+1,q*2,q*2-1);G.fillStyle=PLD_S[5];G.fillRect(-q+1,-q+2,q*2-2,q*2-3);G.fillStyle=PLD_S[8];G.fillRect(-q+1,-q+2,q,2);G.fillStyle=PLD_S[2];G.fillRect(0,q-3,q-1,2)};
+HAB.paladino[8].f=function(){const n=evoNiv(8),g=n?1:0,D=EGIDE_T,vez=RODAS.egide=(RODAS.egide||0)+1,R=g?34:27;HE.buf.egide=D;HE.egideN=0;golpeHeroi(.25,-1.6,-1.6);pldPedraSom(.34);somBloqueio();treme(5);const x0=HE.x,y0=HE.y;
+ solto(()=>{for(const [a] of PLD_COST){const b=a*Math.PI/180,X=x0+Math.cos(b)*R,Y=y0+Math.sin(b)*R/KY;torroes(X,Y,2,.7);poeiraEm(X,Y,3,14)}ef({dur:.5,camada:0,dr(e,u){ondaPx(x0,y0,R+sai(u)*16,4,RE_TERRA[3],u,2)}});let ac=.3,fim=0;
+  ef({dur:D+.3,camada:1,up(o,dt){if(fim||RODAS.egide!==vez)return;if(HE.morto>0){fim=1;return}const x=HE.x,y=HE.y;if(!(HE.buf.egide>0)){fim=1;pldQuedaAb(x,y,g,n);return}
+   if(!n)return;ac+=dt;if(ac>=.4){ac=0;for(const e of emRaio(x,y,34)){const a=Math.atan2(e.y-y,e.x-x);dano(e,9,{emp:0,cor:PLD_N.v[(tempo*4|0)&3],semCrit:1,dot:1});reage(e,'corta',{a,c:['#ffffff',PLD_V[(tempo*4|0)&3][3],'#a83040']});pldCacos(e.x-Math.cos(a)*6,e.y-Math.sin(a)*4,2,PLD_V,{a,ab:1.5,v:30,z:8,dur:.8})}}},dr(){}})})};
+// fim: a abóbada desaba; na 3ª evolução ela é arremessada para fora, costela por costela
+function pldQuedaAb(x,y,g,n){const R=g?34:27,H=g?52:45;pldPedraSom(.4);treme(n>2?11:4);poeiraEm(x,y,14,26);if(n<3){for(const [a,l] of PLD_COST){const b=a*Math.PI/180;for(let j=0;j<(l<1?2:4);j++){const [X,Y]=pldCosP(R,H,a,(j+.5)/4*l);pldCacos(x+X,y+Math.sin(b)*R/KY,2,PLD_S,{z:Math.max(2,Math.sin(b)*R/KY-Y),v:16,vz:12,dur:1.6})}}return}
+ const v=40+Math.min(6,HE.egideN||0)*8,S=new Set();somExplosao(1);reOnda(x,y-8,88,.24,.4);quebra(x,y+1,30,3);
+ PLD_COST.forEach(([a],i)=>{const b=a*Math.PI/180+(i>4?.0:0),dx=Math.cos(b),dy=Math.sin(b)/KY,T=.34;const p=pldPeca(T+1.1,()=>y+dy*(R+52*sai(Math.min(1,p.t/T))),o=>{const u=Math.min(1,o.t/T),d=R+52*sai(u),z=Math.sin(u*3.14)*26,X=x+dx*d,Y=y+dy*d,al=1-ap(o.t,T+.6,T+1.1);pldSombra(X,Y,8,.36*al,3);G.save();G.globalAlpha=al;G.translate(Math.round(X),Math.round(Y-z-4));G.rotate(u<1?o.t*13*(dx<0?-1:1)+i:1.5+i*.4);G.drawImage(pldNaco(i%3),-9,-5);G.restore()});mgTarde(T,()=>{const X=x+dx*(R+52),Y=y+dy*(R+52);poeiraEm(X,Y,6,18);racha(X,Y,5,9,2.4);pldCacos(X,Y,5,PLD_S,{v:34,vz:44});treme(3)})});
+ for(const e of emRaio(x,y,84)){const d=Math.hypot(e.x-x,(e.y-y)*KY);mgTarde(clamp((d-R)/52*.3,.02,.3),()=>{if(e.morto||S.has(e))return;S.add(e);const a=Math.atan2(e.y-y,e.x-x);dano(e,v,{emp:0,cor:PLD_N.pedra,pesado:1,de:[x,y]});mgFora(e,x,y,230);reage(e,d<44?'amassa':'lanca',{a})})}}
+const pldNaco=i=>guarda('pldNa'+i,()=>pldBloco(18,11).tubo([[2.5,[7,3.5,5][i],2.6],[8,5,3.2],[15.4,[4,7,6][i],2.4]],PLD_S,{j:6,ru:1.8,sd:i+4}).im({g:.5}));
+// ---- passiva: a mão de uma estátua sai do chão e segura o golpe que o derrubaria ----
+const pldMaoImg=guarda.bind(null,'pldMao',()=>{const w=46,h=62,B=pldBloco(w,h),T=(p,o)=>B.tubo(p,PLD_S,Object.assign({ru:1.3,ch:.85},o));
+ // manga de pregas, punho, palma
+ T([[23,61,10,-2],[23,50,8.6,0]],{sd:1});for(const [x,q] of [[15,1],[20,2],[26,1.6],[31,1]])T([[x,61,2.6,6+q],[x+(x<23?1.6:-1.4),50,1.8,6+q]],{sd:x});T([[14.6,50,2.2,8],[23,51.6,2.4,9],[31.4,50,2.2,8]],{sd:4});T([[23,48,6.2,1],[23,40,6.6,2]],{sd:2});
+ T([[17.4,36,6,3],[18,29,5.4,3]],{sd:5});T([[24,36,6.4,3],[24.4,28.6,5.6,3]],{sd:6});T([[29,36,5.4,3],[29.6,29.6,4.8,3]],{sd:7});
+ // dedos: o indicador e o mínimo estão quebrados
+ T([[15.4,25,3.4,4],[14.4,18.6,3,4.4],[13.8,15,2.7,4.2]],{sd:8,j:7});T([[21,24,3.5,4.6],[20.6,14,3.1,5],[20.8,5,2.5,4.4]],{sd:9,j:8});T([[27,24,3.4,4.6],[27.6,15,3,5],[28.2,7.4,2.4,4.4]],{sd:10,j:8});T([[32.4,27,3,4],[33.8,22,2.7,4.2]],{sd:11});
+ T([[13.6,40,3.6,5],[8,33.6,3.2,6],[6,26,2.6,6]],{sd:12,j:7});
+ const im=B.im({g:.5}),k=im.getContext('2d');
+ // topo cru dos dedos quebrados e rachaduras antigas
+ for(const [x,y] of [[13,13],[15,13],[14,12],[33,20],[35,20],[34,19]]){px(k,x,y,PLD_S[8]);px(k,x,y+1,PLD_S[6])}for(const [x0,y0,a0,L,s] of [[14,30,.5,15,1],[31,44,2.5,13,2],[22,20,1.4,9,3]]){let x=x0,y=y0,a=a0;for(let i=0;i<L;i++){a+=(hsh(i,s,871)-.5)*1.1;x+=Math.cos(a);y+=Math.sin(a);px(k,x,y,PLD_S[0]);if(i&1)px(k,x,y+1,PLD_S[8])}}return im});
+function pldMao(x,y,a){const c=Math.cos(a),s=Math.sin(a),X=x+c*22,Y=y+s*17+(s>.3?3:0),D=1.35,im=pldMaoImg(),v=c<0?-1:1;torroes(X,Y,12,1.1);quebra(X,Y+1,20,2.6);poeiraEm(X,Y,8,18);pldPedraSom(.42);somBloqueio();pldSino(131,.05,2);
+ pldPeca(D+.3,()=>Y,o=>{const t=o.t,k=t<.12?sai(t/.12):1,f=ap(t,D-.15,D+.3),tr=t>.12&&t<.4?Math.round(Math.sin(t*80)*1.6*(1-(t-.12)/.28)):0,al=pldTapa(o,X,Y,18,58)*(1-f*f);if(al<=0)return;pldSombra(X+3,Y,15,.4*al,5);G.save();G.globalAlpha=al;G.beginPath();G.rect(X-40,Y-80,80,81);G.clip();G.translate(Math.round(X)-tr*v,Math.round(Y+62*(1-k)+f*20));G.scale(v,1);G.drawImage(im,-24,-61);G.restore()});
+ mgTarde(.12,()=>{pldBrilho(X+c*5,Y-30,15,a+1.5708,.2);pldCacos(X+c*4,Y,8,PLD_S,{a,ab:1.8,v:60,z:26,vz:36});riscosD(X+c*5,Y-28,8,4,22,['#ffffff',PLD_S[7],PLD_S[4]],.22,.8)});
+ // depois de segurar, ela se desmancha de cima para baixo
+ mgTarde(D-.15,()=>{pldPedraSom(.3);for(let i=0;i<6;i++)mgTarde(i*.05,()=>pldCacos(X+(hsh(i,1,872)-.5)*22,Y,4,PLD_S,{z:48-i*8,v:18,vz:10,dur:1.6}));poeiraEm(X,Y,10,20)})}
+// ---- 9 Julgamento Solar: o céu escurece, a sombra cresce e uma espada de aço do tamanho de uma torre desce ----
+const PLD_EH=142,pldEspadaImg=guarda.bind(null,'pldEspa',()=>{const w=66,h=PLD_EH,cx=33,G0=52,V=(x,y)=>{const s=Math.floor((y-G0)/13+(x<cx?0:.5)),f=((y-G0)/13+(x<cx?0:.5))%1;return [s,f]},B=pldBloco(w,h);
+ // lâmina: vinco no meio, sulco fundo, faixa de vidro junto do fio
+ B.face((x,y)=>{const d=x-cx,a=Math.abs(d);if(y<G0||y>h-1)return 0;const t=ap(y,h-38,h-1),W=(13.4-ap(y,G0,h)*2)*(1-Math.pow(t,1.7));if(a>W)return 0;
+  // dentes da guerra no fio
+  for(const [p,q,r] of [[-1,80,3.2],[1,100,2.6],[1,66,2]])if(Math.hypot(d-p*(W+1),y-q)<r)return 0;
+  if(a>W-1.7)return [6-(a-W+1.7)*1.4,PLD_A,1.4];if(a>W-6&&y<h-30){const [s,f]=V(x,y);if(f<.13||a<W-5.2)return [5.6,PLD_A,-3.4];const c=(s*3+(d<0?1:2))&3,n=ruidoPx(x/2,y/3,15);return [5.2+n*.5,[PLD_V[c][0],PLD_V[c][1],PLD_V[c][1],PLD_V[c][2],PLD_V[c][2],PLD_V[c][3]],.6]}
+  const sul=a<2.3&&y<h-44&&y>G0+6;return [7.4-a*.55-(sul?1.9:0),PLD_A,(ruidoPx(x/1.6,y/7,16)-.5)*1.5+(sul?-1.2:0)+(Math.abs(((y-d*.6)%31)-15)<.6&&n9(y)?-1.6:0)]});
+ // guarda em cruz com pontas de folha, punho de couro, pomo de rosácea
+ const g=G0-3;B.tubo([[cx-26,g-1,2,9],[cx-12,g,3.1,10],[cx,g+1,4.4,11],[cx+12,g,3.1,10],[cx+26,g-1,2,9]],PLD_A,{ch:.8});for(const s of [-1,1]){B.tubo([[cx+s*26,g-5,2.2,10],[cx+s*29.5,g-1,2.3,10],[cx+s*26,g+3,2.2,10]],PLD_A)}
+ B.tubo([[cx,g-4,3.3,8],[cx,18,2.7,8]],PLD_COU,{j:3.6,ru:.7});B.face((x,y)=>{const d=Math.hypot(x-cx,y-10);return d>9?0:d>6.6?[11-Math.abs(d-7.8),PLD_A,.4]:d>5.8?[7,PLD_A,-3]:(()=>{const k=Math.atan2(y-10,x-cx)/1.0472+6,f=Math.abs(k%1-.5);return f>.42||Math.abs(d-2.2)<.5?[7,PLD_A,-3]:[7,PLD_V[d<2.2?2:(k|0)&1],0]})()});
+ return B.im({g:.5})}),n9=y=>hsh(y/31|0,1,830)>.4;
+// faixa colorida que o sol atravessando o vidro põe no chão; se alarga para longe
+const pldFaixaImg=i=>guarda('pldFx'+i,()=>pldTela(118,40,(x,y)=>{const w=5+x*.115,d=y-20,a=Math.abs(d);if(a>w||x<7)return 0;const bo=Math.min(1,(w-a)/2.4,(118-x)/9);if(bo<1&&bo<trama(x,y))return 0;const u=(x-a*.8)/27+4,s=Math.floor(u),ch=u%1<.045||Math.abs(a-w*.62)<.6;return ch?['#0a0814',90]:pldVidro(a>w*.62?i+1:i,x+40,y+30)}));
+HAB.paladino[9].f=function(){const n=evoNiv(9),e=mira(170),[x,y]=e?[e.x,e.y]:frente(70);HE.trava=1.4;HE.ergue=1.14;escuro(.6,1.9);if(n)escuro(.26,4.6);tn('sine',62,48,1.3,.12);pldSino(73,.09,3);rd(1,'lowpass',240,1,.12,120);
+ solto(()=>{const T=1.3,F=n?3.1:1,fim=T+F,EN=16;
+  depois(1.14,()=>{if(HE.morto>0)return;golpeHeroi(.24,-1.6,.9)});
+  ef({dur:fim+.9,camada:0,dr(o){const t=o.t,k=ap(t,.15,T),al=Math.min(1,t*3)*(1-ap(t,fim+.3,fim+.9));pldSombra(x+k*3,y+2,5+k*17,(.12+k*.4)*al);if(t>T)for(let i=0;i<9;i++)pldSombra(x+12+i*7,y+5+i*2.4,8-i*.35,.1*al,2.6)}});
+  // poeira do chão puxada para cima antes da queda
+  for(let i=0;i<(LEVE?6:16);i++)mgTarde(.3+i*.05,()=>{const a=i*2.4,r=20+hsh(i,1,831)*66;PT.push({x:x+Math.cos(a)*r,y:y+Math.sin(a)*r/KY,z:1,vx:0,vy:0,vz:26+i,g:-10,t:0,d:.9,R:['#c8bca4','#8a8074','#4a4648']})});
+  const p=pldPeca(fim+.9,()=>y+3,o=>{const t=o.t;if(t<.45)return;const im=pldEspadaImg(),cai=ap(t,1,T),z=t<1?170-sai(ap(t,.45,1))*62-Math.sin(t*3)*2:(1-entra(cai))*108,al=Math.min(1,(t-.45)*4)*pldTapa(o,x,y,22,130,t>T+.4),u=t-T,tr=u>0&&u<.3?Math.round(Math.sin(u*95)*2*(1-u/.3)):0,s=ap(t,fim,fim+.8);
+   if(t>1&&t<T)for(let q=1;q<5;q++){G.globalAlpha=al*.12*(5-q);G.drawImage(im,Math.round(x-34),Math.round(y+EN-im.height-z-q*22))}
+   G.save();G.globalAlpha=al;G.beginPath();G.rect(x-60,y-260+s*250,120,260-s*250);G.clip();G.drawImage(im,Math.round(x-34)+tr,Math.round(y+EN-im.height-z));G.restore();
+   // a beira que se desfaz vira lasca de aço e de vidro
+   if(s>0&&s<1){const Y=y-250+s*250;if(Y>y-130)for(let i=0;i<14;i++){const q=(t*2.2+hsh(i,4,832))%1,X=x+(hsh(i,3,832)-.5)*(Y<y-74?46:22);G.globalAlpha=1-q;carimba(pldLasca(i%3?PLD_A:PLD_V[i&3],i%5),X+Math.sin(q*5+i)*5,Y+q*24,1-q)}G.globalAlpha=1}
+   // luz só no corte
+   if(u>0&&u<.16){const k=1-u/.16;for(let j=0;j<72;j++){const w=1.5*k*(1-j/72);G.globalAlpha=k;R(G,Math.round(x-13+j*.03),Math.round(y-j),Math.ceil(w)+1,1,PLD_OU[j%7?1:0]);R(G,Math.round(x+12-j*.03),Math.round(y-j),Math.ceil(w)+1,1,PLD_OU[j%7?1:0])}G.globalAlpha=1}});
+  mgTarde(T,()=>{treme(12);PARADA=Math.max(PARADA,.08);somExplosao(1.3);somMetal();pldPedraSom(.4);pldSino(98,.12,3.4);
+   ef({dur:.2,camada:0,dr(o,u){const L=90*sai(Math.min(1,u*2.4)),w=3*(1-u);G.globalAlpha=1-u;for(let i=-L;i<=L;i++){const q=w*(1-Math.abs(i)/(L+1));R(G,Math.round(x+i),Math.round(y+2-q/2),1,Math.max(1,Math.round(q)),PLD_OU[1])}G.globalAlpha=1}});
+   quebra(x,y+2,44,4.2);for(let i=0;i<7;i++){const a=i*.898+.2+(hsh(i,2,833)-.5)*.8,L=36+hsh(i,3,833)*54;pldRisco(x,y+1,x+Math.cos(a)*L,y+Math.sin(a)*L/KY,2.6,4,4);if(i%2)pldRisco(x+Math.cos(a)*L*.5,y+Math.sin(a)*L*.5/KY,x+Math.cos(a+.5)*L*.95,y+Math.sin(a+.5)*L*.95/KY,1.2,4,3)}torroes(x,y,22,1.7);pldOndaTerra(x,y,90,.5);reOnda(x,y-8,96,.3,.45);for(let i=0;i<14;i++){const a=i*.449;poeiraEm(x+Math.cos(a)*34,y+Math.sin(a)*20,4,26);mgTarde(.14,()=>poeiraEm(x+Math.cos(a)*74,y+Math.sin(a)*44,3,20))}
+   pldBadala(1,x,y,90);for(const q of emRaio(x,y,90)){const d=Math.hypot(q.x-x,(q.y-y)*KY);dano(q,130,{emp:200,de:[x,y],pesado:1,cor:PLD_N.aco,st:{atord:1.5}});reage(q,d<18+q.raio*.6?'corta':'lanca',{a:d<18?1.57:Math.atan2(q.y-y,q.x-x),c:['#ffffff','#c8d4d8','#4c5864']})}});
+  if(n)mgTarde(T+.35,()=>{const D=2.75,toca=new Map(),r=118,an=t=>t*2.6;ef({dur:D,camada:0,up(o){if(!(o.som>o.t)){o.som=o.t+.5;tn('sine',[392,494,587,740][(o.t*2|0)&3],[392,494,587,740][(o.t*2|0)&3],.8,.03)}for(const q of vivos()){const d=Math.hypot(q.x-x,(q.y-y)*KY);if(d>r+q.raio*.5||toca.get(q)>tempo)continue;const a=Math.atan2((q.y-y)*KY,q.x-x),v=(((a-an(o.t))/1.5708)%4+4)%4,k=Math.round(v),m=Math.abs(v-k)*1.5708;if(d<16||m*d<6+d*.115+q.raio){toca.set(q,tempo+.38);dano(q,17,{emp:0,cor:PLD_N.v[k&3]});pldBanha(q,a,k&3,.36)}}},
+   dr(o,u){const f=Math.min(1,o.t*4,(1-u)*5),k=sai(Math.min(1,o.t*3));for(let i=0;i<4;i++){const a=an(o.t)+i*1.5708;G.save();G.translate(Math.round(x),Math.round(y));G.scale(1,1/KY);G.rotate(a);G.globalAlpha=f;G.drawImage(pldFaixaImg(i),0,0,Math.ceil(118*k),40,0,-20,Math.ceil(118*k),40);if(!LEVE){G.globalCompositeOperation='lighter';G.globalAlpha=f*.3;G.drawImage(pldFaixaImg(i),0,0,Math.ceil(118*k),40,0,-20,Math.ceil(118*k),40)}G.restore()}G.globalAlpha=1}});
+   ef({dur:D,camada:1,dr(o,u){const f=Math.min(1,o.t*4,(1-u)*5);for(let i=0;i<(LEVE?10:36);i++){const a=an(o.t)+(i&3)*1.5708+(hsh(i,1,834)-.5)*.2,d=18+hsh(i,2,834)*96;G.globalAlpha=f*(.4+.5*Math.sin(tempo*2+i)**2);px(G,x+Math.cos(a)*d,y+Math.sin(a)*d/KY-3-hsh(i,3,834)*22,i%3?'#e8dcc0':PLD_N.v[i&3])}G.globalAlpha=1}})});
+  mgTarde(fim+.15,()=>{rd(.5,'highpass',2600,.8,.08,5200);poeiraEm(x,y,8,24)})})};
+// desenhos pesados montados enquanto se anda, um de cada vez
+preAquece('paladino',[()=>pldEscudoImg(0),()=>pldEscudoImg(1),()=>pldEscudoImg(2),()=>pldEscudoImg(0,1),()=>pldEscudoImg(1,1),()=>pldEscudoImg(2,1),()=>pldSinoImg(0,0),()=>pldSinoImg(1,0),()=>pldSinoImg(2,0),()=>pldSinoImg(0,1),()=>pldSinoImg(1,1),()=>pldSinoImg(2,1),
+ ()=>pldAbobada(0,0,0,0),()=>pldAbobada(1,0,0,0),()=>pldAbobada(0,1,0,1),()=>pldAbobada(1,1,0,1),...[1,2,3].flatMap(c=>[()=>pldAbobada(0,0,c,0),()=>pldAbobada(1,0,c,0),()=>pldAbobada(0,1,c,1),()=>pldAbobada(1,1,c,1)]),()=>pldNaco(0),()=>pldNaco(1),()=>pldNaco(2),
+ ...[0,1,2,3,4].map(i=>()=>pldVozImg(i)),
+ ...[0,1,2].flatMap(v=>[0,1,2].map(f=>()=>pldCavImg(v,f))),()=>pldEspadaImg(),...[0,1,2,3].map(i=>()=>pldFaixaImg(i)),()=>pldLajes(46),()=>pldLajes(64),()=>pldLaminaImg(),()=>pldMaoImg(),
+ ...[14,20,26,28,30,32,36,44].flatMap(r=>[0,1,2,3].map(s=>()=>quebraImg(r,s)))]);
+// ---------- textos com os números do código ----------
+for(const [i,d] of [[0,'Um corte de luz com dano extra contra feras alfa e chefes. Se acertar, prende uma placa no braço que segura '+GUARDA_FE+' de dano por 4 segundos.'],
+ [1,'Ergue um escudo de aço por 6 segundos. Ele bloqueia o próximo ataque, empurra quem bateu e carrega a espada: por 4 segundos, o próximo Golpe Sagrado solta raios em até três inimigos.'],
+ [2,'Faixas de linho envolvem o corpo e recuperam 28% da vida na hora. Por 6 segundos, cada badalada do sino também cura você.'],
+ [3,'Crava a espada e faz subir as lajes de um túmulo antigo por 6 segundos: ferem quem pisa e curam você. Se o sino estiver sobre elas, a badalada fere todos que pisam ali.'],
+ [4,'Um sino de aço despenca, esmaga e deixa tonto. Fica no chão por 8 segundos e badala até seis vezes: cada golpe de espada perto dele, e cada ataque que você bloqueia, solta uma onda de som que fere todos em volta.'],
+ [5,'Avança com o escudo à frente e arremessa quem estiver no caminho. Se pegar o sino, leva ele na frente, esmagando o que encontrar.'],
+ [7,'Quatro cavaleiros de pedra se levantam e marcham em linha, arrastam os inimigos na frente dos escudos e golpeiam juntos no fim. Se passarem pelo sino, ele badala.'],
+ [8,'Costelas de uma abóbada em ruína se fecham em volta de você. Por 4 segundos seguram todo o dano. Cada golpe solta uma pedra em quem bateu e carrega a espada para o Golpe Sagrado.'],
+ [9,'Forma final: o céu escurece e uma espada de aço do tamanho de uma torre desce sobre o inimigo, ferindo e atordoando quem estiver perto.']])HAB.paladino[i].d=d;
 // ---------- cartas (textos de docs/evolucoes-dados.mjs) ----------
 cartasEvo('paladino','pa',{0:'sagrado',1:'escudo2'},[
- [['Lâmina Sagrada','O corte sai maior e muito mais forte.'],['Rastro de Luz','O corte segue voando para a frente.'],['Cruz de Luz','Um segundo corte cruza o primeiro e explode em luz.']],
- [['Escudo Firme','Bloqueia dois ataques. Um golpe pesado gasta os dois de uma vez.'],['Clarão','Cada bloqueio solta uma onda que cega e empurra.'],['Bastião','Depois do bloqueio, escudos de luz giram em volta e ferem.']],
- [['Fé Renovada','Continua curando por mais 5 s.'],['Luz que Arde','A cura também fere os inimigos perto.'],['Milagre','O que sobrar da cura vira um escudo de luz.']],
- [['Solo Santo','O chão consagrado fica maior e dura mais.'],['Correntes da Fé','Quem pisa anda devagar.'],['Espadas do Voto','Espadas de luz brotam debaixo de quem está dentro.']],
- [['Onda do Martelo','A batida solta uma onda no chão.'],['Forja Celeste','O alvo fica em brasa e leva 25% a mais de dano.'],['Três Marteladas','O martelo sobe e desce mais duas vezes.']],
- [['Aríete','Empurra mais longe e atordoa.'],['Trilha Dourada','Deixa um rastro de luz que queima quem pisa.'],['Muro de Escudos','Dois escudos de luz avançam ao seu lado.']],
- [['Raio Curador','Cada coluna que acerta cura você um pouco.'],['Luz Teimosa','As colunas ficam acesas por alguns segundos.'],['Segundo Amanhecer','No fim, o céu se abre outra vez.']],
- [['Penas de Luz','Ao subir, penas caem como lâminas.'],['Pouso Sagrado','O mergulho deixa o chão aceso, ferindo por 4 s.'],['Voo da Aurora','Mergulha três vezes, em alvos diferentes ou no mesmo.']],
- [['Redoma Viva','Fica maior e queima quem encosta.'],['Troco Divino','Devolve o dobro do impacto.'],['Sol de Bolso','Quando acaba, a redoma explode em luz.']],
- [['Eclipse Dourado','Depois da espada, o selo gira e raios varrem o campo.']]]);
+ [['Lâmina Sagrada','O corte sai maior e muito mais forte.'],['Corte Corrente','Uma lâmina de ar continua o corte para a frente e abre um sulco no chão.'],['Cruz de Luz','Um segundo corte cruza o primeiro e racha o chão debaixo do alvo.']],
+ [['Escudo Firme','Bloqueia dois ataques. Um golpe pesado gasta os dois de uma vez.'],['Estrondo','Cada bloqueio faz o escudo ressoar: fere, empurra e confunde quem está perto.'],['Bastião','Depois do bloqueio, três escudos de aço giram em volta e ferem quem encosta.']],
+ [['Fé Renovada','Continua curando por mais 5 s.'],['Pontas de Linho','As pontas das faixas estalam em volta e ferem os inimigos perto.'],['Milagre','O que sobrar da cura vira uma faixa no braço, que segura até 40 de dano.']],
+ [['Solo Santo','O chão de lajes fica maior e dura mais.'],['Correntes da Fé','Correntes de ferro prendem as patas: quem pisa anda devagar.'],['Espadas do Voto','Espadas de aço sobem pelas juntas, debaixo de quem está dentro.']],
+ [['Onda do Sino','A queda levanta uma onda de terra, e as badaladas alcançam mais longe.'],['Ferro em Brasa','O sino desce em brasa: a queda e as badaladas queimam, e o inimigo leva 25% a mais de dano por 4 s.'],['Dobre Final','No fim, o sino sobe e despenca no maior grupo perto. Cada badalada deixa essa queda mais forte.']],
+ [['Aríete','Avança mais longe e atordoa por mais tempo.'],['Sulco em Brasa','Os sulcos ficam em brasa e queimam quem pisa.'],['Muro de Escudos','Dois escudos de aço avançam ao seu lado.']],
+ [['Voz que Cura','Cada vez que soam e acertam alguém, você recupera um pouco de vida.'],['Acorde','Soam sozinhos a cada 1,2 s, sem gastar as seis vezes.'],['Cordas de Luz','Cordas de luz ligam os cinco órgãos e cortam quem encosta nelas.']],
+ [['Fileira Longa','São cinco cavaleiros, e eles marcham mais longe.'],['Espadas ao Alto','Durante a marcha, eles também golpeiam quem está na frente.'],['Guarda de Pedra','Depois do golpe, ficam de guarda por 5 s e batem em quem chega perto.']],
+ [['Abóbada Inteira','Fica maior e ganha placas de luz que cortam quem encosta.'],['Pedra Angular','A pedra que volta acerta com mais que o dobro da força.'],['Ruína','Quando acaba, a abóbada é arremessada para fora, mais forte a cada golpe segurado.']],
+ [['Sol na Lâmina','A espada fica cravada, e a luz que sai dela varre o campo em quatro faixas.']]]);
 
 // ---------- evoluções do Caçador ----------
 const VENT='#d8ffe8',ESPI='#8fe07a';
@@ -12711,7 +13048,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='4bb2e998';
+const VERSAO_COOP='8f3c21bf';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
@@ -14489,28 +14826,27 @@ Object.assign(window.__F,{EVOC,EVO_PEDE,AUG,usaAuge,evoluiClasse,escolheDom,pode
 function desenhaAmigo(){classeAtras();desenhaHeroiBase();classeFrente()}
 
 // ---------- Paladino: passiva mais forte, dois dons e o Auge do Arauto da Aurora ----------
-EVOC.paladino={passiva:['Mão do Anjo mais forte','O anjo agora cura 60% da vida, e não 40%. Por 5 segundos depois disso você sofre metade do dano.'],
+EVOC.paladino={passiva:['Mão do Anjo mais forte','A mão agora cura 60% da vida, e não 40%. Por 5 segundos depois disso você sofre metade do dano.'],
  dom:{guarda:['Guarda Viva','A cada 8 segundos, o próximo golpe que você levar perde metade da força.'],
   zelo:['Zelo','Curar a si mesmo deixa seu dano 20% maior por 5 segundos.']},
- el:[],alc:132,cor:['#ffe27a','#fff6c8','#ffffff'],tinta:()=>RL,
- auge:['Auge da Aurora','Lutar enche o Auge. Cheio, por 10 segundos cada golpe solta uma lâmina de sol que atravessa todos. Uma em cada três cura você.'],
- // o corte vira um crescente de luz que corre para a frente
- bate(){mira(132);golpeHeroi(.2,-1.9,1.5);const a=HE.ang,x=HE.x,y=HE.y,S=new Set(),forte=++AUG.n%3===0,H=forte?22:15,A=132;corte(27,2,14,{R:RL,emp:50});somGolpe();somMagia(forte?1180:980);let L=12;
-  ef({dur:.5,camada:1,up(e,dt){if(L>=A)return;L=Math.min(A,L+300*dt);const X=x+Math.cos(a)*L,Y=y+Math.sin(a)*L;for(const q of vivos()){if(S.has(q))continue;const dx=q.x-X,dy=q.y-Y,f=dx*Math.cos(a)+dy*Math.sin(a),l=-dx*Math.sin(a)+dy*Math.cos(a);if(Math.abs(f)<13&&Math.abs(l)<H+q.raio){S.add(q);dano(q,forte?24:16,{emp:40,de:[x,y],cor:'#ffe27a',semCrit:1});faiscas(q.x,q.y-8,6,RL,50,40,6)}}},
-   dr(e,u){if(L>=A&&u>.96)return;const k=L>=A?1-ap(u,.8,1):1,X=x+Math.cos(a)*L,Y=y-9+Math.sin(a)*L;for(let r=3;r>=0;r--)for(let i=-H;i<=H;i++){const c=1-(i/H)**2,b=c*9-5-r*3.4,w=Math.max(1,Math.round(c*(forte?5:4)-r));if(c<.08)continue;G.globalAlpha=k*(r?.42-r*.1:1);const px_=X+Math.cos(a)*b-Math.sin(a)*i,py_=Y+Math.sin(a)*b+Math.cos(a)*i*.8;R(G,Math.round(px_),Math.round(py_),w,2,r?'#ffb84a':c>.55?'#ffffff':'#ffe27a')}G.globalAlpha=1;luz(G,X,Y,24,'#ffe27a',.5*k)}});
+ el:[],alc:132,cor:['#8a98a4','#d0d8da','#ffffff'],tinta:()=>PLD_FIO,
+ auge:['Auge da Aurora','Lutar enche o Auge. Cheio, por 10 segundos cada golpe solta uma lâmina de luz, que atravessa quem estiver na frente. Uma em cada três sai mais forte e cura você.'],
+ // o corte vira uma lâmina de luz que corre para a frente
+ bate(){mira(132);golpeHeroi(.2,-1.9,1.5);const a=HE.ang,x=HE.x,y=HE.y,S=new Set(),q=(++AUG.n)%3,forte=q===0,cq=[2,0,1][q],V=PLD_V[cq],H=forte?22:15,A=132,C=Math.cos(a),N=Math.sin(a);pldCorta(27,2,14,{emp:50});pldNoSino(27,2,0);somGolpe();tn('triangle',forte?784:[0,523,659][q],forte?1568:[0,523,659][q]*2,.35,.04);let L=12;
+  ef({dur:.62,camada:1,up(e,dt){if(L>=A){if(!e.fim){e.fim=1;pldCacos(x+C*A,y+N*A,LEVE?4:9,V,{a,ab:1.6,v:46,z:9,vz:34,dur:.9});rd(.18,'highpass',3200,.8,.05,5600)}return}L=Math.min(A,L+300*dt);const X=x+C*L,Y=y+N*L;for(const q of vivos()){if(S.has(q))continue;const dx=q.x-X,dy=q.y-Y,f=dx*C+dy*N,l=-dx*N+dy*C;if(Math.abs(f)<13&&Math.abs(l)<H+q.raio){S.add(q);dano(q,forte?24:16,{emp:40,de:[x,y],cor:PLD_N.v[cq],semCrit:1});reage(q,'corta',{a,c:['#ffffff',V[3],V[1]]});pldCacos(q.x-C*5,q.y-N*4,3,V,{a,ab:1.4,v:40,z:9,dur:.7})}}},
+   dr(e){if(e.fim)return;const X=x+C*L,Y=y-9+N*L;for(let r=2;r>=0;r--)for(let i=-H;i<=H;i++){const c=1-(i/H)**2,b=c*10-5-r*6,w=c*(forte?8:6.4);if(c<.08)continue;for(let j=0;j<w;j+=.9){const X_=X+C*(b-j)-N*i,Y_=Y+(N*(b-j)+C*i)*.85,u=j/w;G.globalAlpha=r?.24/r:.95;px(G,X_,Y_,u<.2?'#f2f6f4':((i+H)%7===0&&u<.85)||u>.86?'#14121c':u<.5?V[3]:(i+(j|0))&3?V[2]:V[1])}}G.globalAlpha=1;pldSombra(X,y+N*L,H*.8,.18,H*.3)}});
   if(forte)cura(HE.max*.03);return .38},
  tick(dt){},
- sofre(v){if(HE.buf.anjo_>0)v*=.5;if(HE.dom==='guarda'&&HE.tier>0&&!(HE.guT>tempo)){HE.guT=tempo+8;v*=.5;estouro(HE.x,HE.y-9,RL,13);anel(HE.x,HE.y-8,15,5,.3,'#ffe27a',2,1);tn('triangle',520,780,.16,.05)}return v},
- curou(){if(HE.dom==='zelo'&&HE.tier>0){if(!(HE.buf.zelo>0)){anel(HE.x,HE.y-6,4,20,.35,'#ffb84a',2,1);tn('triangle',660,990,.12,.03)}HE.buf.zelo=5}},
- marca(x,y){if(HE.dom==='guarda'&&HE.tier>0&&!(HE.guT>tempo)){// escudinho pronto, que gira em volta
-   const a=tempo*1.6,X=Math.round(x+Math.cos(a)*13),Y=Math.round(y-9+Math.sin(a)*5);R(G,X-3,Y-3,7,5,OUT);R(G,X-2,Y+2,5,2,OUT);px(G,X,Y+4,OUT);R(G,X-2,Y-2,5,4,'#ffe27a');R(G,X-1,Y+2,3,1,'#c8862a');px(G,X,Y+3,'#c8862a');R(G,X,Y-2,1,5,'#ffffff')}
-  if(HE.buf.zelo>0)for(let i=0;i<6;i++){const u=(tempo*1.3+i/6)%1;G.globalAlpha=1-u;px(G,x+Math.sin(i*2.4+tempo*2)*9,y-4-u*24,i%2?'#ffb84a':'#fff6c8')}G.globalAlpha=1;
-  if(HE.buf.anjo_>0)for(const s of [-1,1])for(let i=0;i<8;i++)px(G,x+s*(7+i),y-15-i*.6+Math.sin(tempo*9)*2*(i/8),i%2?'#ffffff':'#ffe27a')},
- // sol nascendo atrás de uma espada em pé
- ico:()=>guarda('icoAugeP',()=>{const c=mk(24,24),k=c.getContext('2d'),P=['#7a2a3a','#c8503a','#f08a3a','#ffc85a'];for(let y=0;y<24;y++)for(let x=0;x<24;x++){const d=Math.hypot(x-11.5,y-15),a=Math.atan2(y-15,x-11.5),b=BAY[y&3][x&3]/16-.5;px(k,x,y,d<7?d<5?'#fff6c8':'#ffe27a':Math.abs(((a/.5236+24)%1)-.5)<.2?'#ffd45a':P[clamp(Math.round(3.4-d/5+b*.9),0,3)])}for(let y=19;y<24;y++)for(let x=0;x<24;x++)px(k,x,y,y===19?'#ffe27a':(x+y)%5?'#5a1a34':'#7a2a3a');
-  for(let j=2;j<17;j++){R(k,10,j,4,1,OUT);R(k,11,j,1,1,'#ffffff');R(k,12,j,1,1,'#c8d0e4')}R(k,11,1,2,1,OUT);R(k,6,15,12,4,OUT);R(k,7,16,10,2,'#ffd45a');R(k,7,17,10,1,'#c8862a');R(k,10,18,4,5,OUT);R(k,11,18,2,4,'#a86a40');return c}).toDataURL()};
-// asas de penas de luz; e: tamanho do pixel, ab: quanto estão abertas
-function asasAurora(g,x,y,e,ab,f=1){const bt=Math.sin(tempo*3.4)*.09;for(const s of [-1,1])for(let k=0;k<7;k++){const a=-1.25+k*.27+bt*(1+k*.3)-(1-ab)*.9*(1-k/7),L=(19-Math.abs(k-1.4)*2.1)*ab;for(let i=3;i<L;i++){const u=i/L,q=a+u*u*.5,X=x+s*Math.cos(q)*i*e,Y=y+Math.sin(q)*i*e;g.globalAlpha=f*(1-u*.35);R(g,Math.round(X),Math.round(Y),e*(u<.75?2:1),e*(u<.75?2:1),u>.82?'#ffb84a':(k+i)%4===0?'#ffe27a':'#fffbe8')}}g.globalAlpha=1}
+ sofre(v){if(HE.buf.anjo_>0)v*=.5;if(HE.dom==='guarda'&&HE.tier>0&&!(HE.guT>tempo)){HE.guT=tempo+8;v*=.5;const q=maisPerto(HE.x,HE.y,90),a=q?Math.atan2(q.y-HE.y,q.x-HE.x):HE.ang;solto(()=>{pldBrilho(HE.x+Math.cos(a)*10,HE.y-9+Math.sin(a)*6,9,a+1.5708);pldCacos(HE.x+Math.cos(a)*8,HE.y+Math.sin(a)*5,4,PLD_A,{a,ab:1.6,v:46,z:9})});somMetal()}return v},
+ curou(){if(HE.dom==='zelo'&&HE.tier>0){if(!(HE.buf.zelo>0)){solto(()=>pldRetalhos(HE.x,HE.y,16,3,9));tn('triangle',440,660,.14,.03)}HE.buf.zelo=5}},
+ marca(x,y){if(HE.dom==='guarda'&&HE.tier>0&&!(HE.guT>tempo)){// escudo pequeno de aço, pronto, que gira em volta
+   const a=tempo*1.6,X=x+Math.cos(a)*14,Y=y-3+Math.sin(a)*5;poeImg(pldEscudoImg(0),X,Y,1,1,.55)}
+  if(HE.buf.zelo>0)for(let i=0;i<6;i++){const u=(tempo*.9+i/6)%1,X=x+Math.sin(i*2.4+tempo*2)*10,Y=y-3-u*24;G.globalAlpha=1-u;px(G,X,Y,PLD_L[5]);px(G,X+1,Y,PLD_L[4]);px(G,X+(i&1),Y+1,PLD_L[2])}G.globalAlpha=1;
+  // pedras da mão que ainda o protegem
+  if(HE.buf.anjo_>0)for(let i=0;i<4;i++){const a=tempo*1.9+i*1.5708;if(HE.buf.anjo_<1&&Math.floor(tempo*9)&1)continue;carimba(pldLasca(PLD_S,i),x+Math.cos(a)*13,y-9+Math.sin(a)*5,1)}},
+ // espada de aço em pé diante de uma rosácea
+ ico:()=>guarda('icoAugeP',()=>{const c=mk(24,24),k=c.getContext('2d');for(let y=0;y<24;y++)for(let x=0;x<24;x++){const d=Math.hypot(x-11.5,y-10.5);px(k,x,y,PLD_S[clamp(Math.round(3-d/8+(trama(x,y)-.5)),0,3)]);if(d<10.4){const a=Math.atan2(y-10.5,x-11.5)/.7854+8.5,f=Math.abs(a%1-.5),s=Math.floor(a);px(k,x,y,d>9.4||d>5.2&&d<6||f>.42?'#0e0c12':PLD_V[d<5.2?(s&1?2:0):s&1?1:3][ruidoPx(x/2,y/2,3)>.5?3:2])}}
+  for(let j=1;j<17;j++){R(k,9,j,6,1,'#0e0c12');R(k,10,j,1,1,PLD_A[8]);R(k,11,j,2,1,PLD_A[6]);R(k,13,j,1,1,PLD_A[4])}R(k,11,0,2,1,PLD_A[8]);R(k,5,15,14,4,'#0e0c12');R(k,6,16,12,1,PLD_A[7]);R(k,6,17,12,1,PLD_A[4]);R(k,10,18,4,6,'#0e0c12');R(k,11,18,2,4,PLD_COU[3]);R(k,11,22,2,1,PLD_A[6]);return c}).toDataURL()};
 
 // ---------- Caçador: ricochete mais rápido, dois dons e o Auge do Senhor dos Bosques ----------
 EVOC.cacador={rico:3,passiva:['Ricochete mais rápido','Uma em cada três flechas salta entre os inimigos. Antes era uma em cada quatro.'],
@@ -14959,7 +15295,7 @@ const mundoLento=()=>{const c=HE.cl==='ocultista'&&!CINE&&CLX.ocultista;return c
   gruda=e=>{const h=chAlto?Math.max(24,e.y-chAlto(e)):40;for(let i=0;i<9;i++){const a=i*.7+tempo*(i%2?.9:-.7),r=e.raio*(.7+hsh(i,1,682)*.7),X=e.x+Math.cos(a)*r,Y=e.y-h*(.15+hsh(i,2,682)*.6)+Math.sin(a)*r*.3,w=3+hsh(i,3,682)*4;elipse(G,X,Y,w+1,w+1,'#7a5cc0');elipse(G,X,Y,w,w,'#08060f');px(G,X|0,Y|0,i%3?'#a890d0':'#ffffff')}};
  const d0=e=>{if(!e.st||!(e.st.mesc>0)||e.morto||e.oculto)return di(e);if(e.chefe||e.espelho){di(e);gruda(e)}else cobertos(e)};
  // retrato do inimigo como está agora, para o golpe poder entortar, cortar e repetir o desenho dele
- OCA.foto=e=>{const a=mk(ML,MA),b=mk(ML,MA),g=a.getContext('2d'),h=b.getContext('2d'),v=G,an=noAr,ss=globalThis.SEM_SOMBRA,f=e.flash,oc=e.oc;g.translate(MX-Math.round(e.x),MY-Math.round(e.y));G=g;globalThis.SEM_SOMBRA=noAr=1;e.flash=0;e.oc=null;try{OUTN.noutra(g,()=>d0(e))}finally{G=v;noAr=an;globalThis.SEM_SOMBRA=ss;e.flash=f;e.oc=oc}h.drawImage(a,0,0);h.globalCompositeOperation='source-in';h.fillStyle='#f4faff';h.fillRect(0,0,ML,MA);return {a,b,h:(e.alt?e.alt*.45:9*(e.esc||1)),k:e.esc||1}};
+ OCA.foto=e=>{const a=mk(ML,MA),b=mk(ML,MA),g=a.getContext('2d',{willReadFrequently:true}),h=b.getContext('2d',{willReadFrequently:true}),v=G,an=noAr,ss=globalThis.SEM_SOMBRA,f=e.flash,oc=e.oc;g.translate(MX-Math.round(e.x),MY-Math.round(e.y));G=g;globalThis.SEM_SOMBRA=noAr=1;e.flash=0;e.oc=null;try{OUTN.noutra(g,()=>d0(e))}finally{G=v;noAr=an;globalThis.SEM_SOMBRA=ss;e.flash=f;e.oc=oc}h.drawImage(a,0,0);h.globalCompositeOperation='source-in';h.fillStyle='#f4faff';h.fillRect(0,0,ML,MA);return {a,b,h:(e.alt?e.alt*.45:9*(e.esc||1)),k:e.esc||1}};
  OCA.poeFoto=(F,x,y,{sx=1,sy=1,rot=0,al=1,br=0,z=0}={})=>{if(al<=0)return;G.save();G.globalAlpha=Math.min(1,al);G.translate(Math.round(x),Math.round(y-z));if(rot){G.translate(0,-F.h);G.rotate(rot);G.translate(0,F.h)}G.scale(sx,sy);G.drawImage(br?F.b:F.a,-MX,-MY);G.restore();G.globalAlpha=1};
  desenhaInimigo=function(e){if(e.st&&e.st.engol>0&&!e.morto){
    // na tela dos amigos o golpe não aparece: um rasgo pequeno mostra para onde o inimigo foi
@@ -16176,7 +16512,7 @@ EV_CENA.paladino[3]={rev:PA_R,luz:'#fff6d8',treme:(t,d)=>d>0?Math.max(0,5-d*5):0
   // sombra comprida que encurta quando o sol sobe
   if(d>.1){g.globalAlpha=.4;const L=Math.round(34*(1.2-d));for(let j=0;j<L;j++)R(g,cx-12-Math.round(j*.35),chao+2+j,24+Math.round(j*.7),1,(j&1)?'#0a0c1c':'#14142a');g.globalAlpha=1}
   const y=chao+2,cy=y-46;
-  if(dep>0)asasAurora(g,cx,y-52,5,sai(ap(dep,.05,.8)),1);
+  if(dep>0){const im=pldRosaPe(),k=sai(ap(dep,.05,.8)),L=Math.round(im.width*(.5+.5*k));g.save();g.globalAlpha=k;g.drawImage(im,Math.round(cx-L/2),Math.round(y-60-L/2),L,L);g.restore();for(let i=0;i<12;i++){const a=i/12*6.2832+dep*.1;for(let j=54;j<54+22*k;j++){g.globalAlpha=k*(1-(j-54)/24)*.7;px(g,cx+Math.cos(a)*j,y-60+Math.sin(a)*j,j&1?'#ffe9a0':'#f0bc4a')}}g.globalAlpha=1}
   // contorno aceso pelo sol
   const P=dep>0?q.nov:q.ant;if(d>.25){g.globalAlpha=Math.min(1,(d-.25)*2);for(const p of P)R(g,cx+p.x*EV_E-1,y+p.y*EV_E-1,EV_E+2,EV_E+2,'#ffe8a0');g.globalAlpha=1}
   const u=ap(t,PA_F+.7,PA_R-.15);if(dep>0)evCorpo(g,q.nov,cx,y);else if(u<=0)evCorpo(g,q.ant,cx,y);else evTroca(g,q,y,u,t,PA_C);
