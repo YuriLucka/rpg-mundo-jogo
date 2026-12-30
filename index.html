@@ -1878,7 +1878,7 @@ function desenhaPortal(g,x,y,t,o={}){const ru=o.runas||0,ab=o.aberto||0,X0=Math.
 
 // ---------- Fase 1: constantes da sala e estado que o motor usa ----------
 // versão de cada arquivo carregado à parte, escrita por build.py: a página nova nunca usa um arquivo antigo guardado no aparelho
-const ARQ_VER={"alquimista": "a5d7269e", "arconte": "6b1804f2", "bardo": "4695c474", "cronomante": "f40af5f1", "dragao": "8e362406", "duelista": "e1bc58dd", "engenhoqueiro": "8e3c3f17", "estoico": "3d621f49", "monge": "3a9317db", "montante": "45f385aa", "ocultista": "f2038ca2", "pugilista": "fda300b9", "samurai": "60b141da", "sentinela": "752303fa", "vampiro": "6e4ab701", "jardim": "f54e4fca", "cidade": "4e5a820a", "abertura": "3c11499f", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e", "mundo": "f630c688"};
+const ARQ_VER={"alquimista": "a5d7269e", "arconte": "6b1804f2", "bardo": "4695c474", "cronomante": "f40af5f1", "dragao": "8e362406", "duelista": "e1bc58dd", "engenhoqueiro": "8e3c3f17", "estoico": "3d621f49", "monge": "3a9317db", "montante": "45f385aa", "ocultista": "f2038ca2", "pugilista": "fda300b9", "samurai": "60b141da", "sentinela": "752303fa", "vampiro": "6e4ab701", "jardim": "f54e4fca", "cidade": "4e5a820a", "abertura": "3c11499f", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e", "mundo": "d5669e8c"};
 let VW=320,VH=180;const AW=560,AH=340,X0=24,X1=AW-24,Y0=40,Y1=AH-18,KY=1.7;
 const cv=document.getElementById('tela');let G=cv.getContext('2d');G.imageSmoothingEnabled=false;
 const uma=(S,e)=>S.has(e)?false:(S.add(e),true);
@@ -14297,7 +14297,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='3bc7fe1f';
+const VERSAO_COOP='5f9d990e';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
@@ -14759,7 +14759,7 @@ const L={
  vila:{n:'Vila de Seivar',x:285,y:462,niv:0,b:'v',tipo:'Sua cidade',txt:'Loja, ferreiro, mural e baú. Tudo começa aqui.'},
  lobo:{n:'Bosque dos Lobos',x:385,y:372,niv:1,b:'v',ok:1,txt:'Mata fechada, lua cheia, matilha.',de:['vila']},
  outono:{n:'Mata do Outono',x:512,y:300,niv:7,b:'o',ok:1,txt:'Folhas que nunca caem. Alguém cantarola lá no fundo.',de:['lobo']},
- lagos:{n:'Lagos Mudos',x:270,y:268,niv:7,b:'l',txt:'Uma vila inteira debaixo da água. O relógio da torre continua andando.',de:['lobo']},
+ lagos:{n:'Capela dos Espinhos',x:270,y:268,niv:10,b:'l',txt:'Um jardim que ninguém mais poda. As rosas brancas mentem, as vermelhas cortam, as negras ficam no sangue.',de:['lobo','pedra']},
  brejo:{n:'Brejo dos Sussurros',x:470,y:468,niv:8,b:'b',ok:1,txt:'A água repete tudo que escuta.',de:['outono','lobo']},
  pedra:{n:'Floresta Petrificada',x:645,y:240,niv:9,b:'p',ok:1,txt:'Árvores de pedra e bichos parados no meio do passo. Nem todos estão parados.',de:['outono']},
  covas:{n:'Colina das Covas',x:630,y:405,niv:9,b:'c',txt:'Covas abertas por dentro. Alguém recolhe os nomes das lápides.',de:['brejo','pedra']},
@@ -14855,7 +14855,7 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 // ---------- mapa de aventura: escolher para onde ir ----------
 // mp: mapa escolhido para jogar; k: lugar em destaque (pode ser um que ainda não existe); vis: lugares fora da névoa
 const AV={cl:'barbaro',mp:'bosque',coop:0,k:'lobo',vis:new Map()};
-const LUG={bosque:'lobo',outono:'outono',brejo:'brejo',pedra:'pedra',jardim:'covas'};for(const m in LUG)MUNDO.L[LUG[m]].mp=m;
+const LUG={bosque:'lobo',outono:'outono',brejo:'brejo',pedra:'pedra',jardim:'lagos'};for(const m in LUG)MUNDO.L[LUG[m]].mp=m;
 const avNome=k=>k==='vila'?'Alvorada':MUNDO.L[k].mp?MAPAS[MUNDO.L[k].mp].n:MUNDO.L[k].n;
 const avEstado=k=>{const m=MUNDO.L[k].mp;return k==='vila'?'':!m?'em breve':venceu(AV.cl,m)?'vencido':'novo'};
 // à mostra: a vila, o que está aberto e os vizinhos por terra do que já foi vencido
@@ -15487,7 +15487,7 @@ function avPinos(){for(const b of AVL.children){const q=MUNDO.L[b.dataset.k];b.s
 function avZoom(z,cx=avW()/2,cy=avH()/2){z=clamp(z,avMin(),avMax());const u=(cx-avX)/avZ,v=(cy-avY)/avZ;avZ=z;avX=cx-u*z;avY=cy-v*z;avAlvo=null;avPinos();avPoe()}
 function avFoca(k,ja){const q=MUNDO.L[k],t=document.querySelector('#aventura .aTopo').offsetHeight,b=0,l=($('avLado').hidden?0:$('avLado').offsetWidth)+document.querySelector('.avBase').offsetWidth/2;avAlvo=[(avW()-l)/2-q.x*avZ,(t+avH()-b)/2-(q.y-8)*avZ];avVx=avVy=0;if(ja){[avX,avY]=avAlvo;avAlvo=null;avPoe()}}
 // quanto o nome desce e a que altura fica a plaquinha, por causa do tamanho de cada desenho
-const AV_DESCE={vila:30,serra:22,brasa:22,suspensas:48,selva:20,canion:20},AV_ALTO={lagos:60,serra:76,brasa:66,castelo:88,esporos:66,naufragio:52,covas:50,deserto:42,campos:64,bambu:56,farol:64,selva:82,templo:70,aurora:70,cristal:64,canion:66,soterrada:58,arena:70,suspensas:60,raiz:116,pedra:62};
+const AV_DESCE={vila:30,serra:22,brasa:22,suspensas:48,selva:20,canion:20},AV_ALTO={lagos:70,serra:76,brasa:66,castelo:88,esporos:66,naufragio:52,covas:50,deserto:42,campos:64,bambu:56,farol:64,selva:82,templo:70,aurora:70,cristal:64,canion:66,soterrada:58,arena:70,suspensas:60,raiz:116,pedra:62};
 // ----- quadro -----
 function loopAventura(ag){if(avLiga||$('aventura').hidden)return;avLiga=1;requestAnimationFrame(quadroAv)}
 function quadroAv(ag){if($('aventura').hidden){avLiga=0;return}requestAnimationFrame(quadroAv);const dt=clamp((ag-avAnt)/1000,0,.05);avAnt=ag;avT+=dt;TEMPO=avT;if(!avZ)return;const t=avT,g=GA,{W,H,L}=MUNDO;
