@@ -1597,7 +1597,11 @@ const MTL=(()=>{const {PI,cos,sin,hypot,round,floor,ceil,min,max,abs,atan2}=Math
   if(mx&&!SEM_LUZ)luz(G,x,y-9*k,30,'#30dc4c',.3);
   try{if(q.k==='roda'){G.save();G.translate(round(x),round(y-9*k));G.rotate((cos(a0)<0?-1:1)*(1-q.u)*-18.85);G.translate(-round(x),-round(y-9*k));dh();G.restore()}else dh()}finally{maxi=0;HE.ang=a0}
   if(!atras)poe();if(n>1&&!semE&&!SEM_LUZ)luz(G,(x+gx)/2,(y-9*k+gy)/2,9+n*2,'#70f070',.03*n);/* a folha acesa clareia o corpo de quem segura */if(mx)fogoC(x,y,k)}
- // parada, com a arma equipada (cidade e tela de heróis): apoiada no ombro, atrás do corpo
+ // na cidade ele anda com a mesma pose do mapa: lâmina no ombro, atrás do corpo, no ritmo do passo. O herói da partida volta como estava
+ const ANG={dir:0,'baixo-dir':PI/4,baixo:PI/2,'baixo-esq':PI*3/4,esq:PI,'cima-esq':-PI*3/4,cima:-PI/2,'cima-dir':-PI/4};
+ function cidade(g,x,y,o,dh){const N={x,y,z:0,esc:1,ang:ANG[o.dir]??PI/2,movendo:!!o.anda,anda:o.t,morto:0,forma:null,rola:0,buf:{},pgP:null,pgQ:0,pgE:0,mtPis:0,mtGr:null,mtQuem:'cidade',arma:o.arma||'',armaN:o.nivel||0,semArma:1},V={},G0=G,t0=tempo;for(const k in N)V[k]=[k in HE,HE[k]];
+  try{G=g;tempo=o.t;Object.assign(HE,N);desenha(dh)}finally{G=G0;tempo=t0;for(const k in V)if(V[k][0])HE[k]=V[k][1];else delete HE[k]}}
+ // parada, com a arma equipada (tela de heróis): apoiada no ombro, atrás do corpo
  const par=(g,x,y,esq,arma,d)=>lamina(g,x+(esq?-6:6),y-6,esq?.72:-.72,-.62,0,{arma,d,em:0});
  // ícone e baú: a espada na diagonal, encolhida até caber
  const ico=(w,arma,d,n=0)=>guarda('mtI'+[w,arma,d,n],()=>{const L=comp(n),e=(w*1.16)/(L+13),f=arma&&MT_FORJA[arma],P=f?ARMA_TOM[arma][d]:null,si=f?(u,v)=>f(u,v,P,d):null,c=Math.SQRT1_2;return imgDe(w-2,w-2,(i,j)=>{const X=i-.2,Y=w-3-j,u=(X+Y)*c/e-12.5,v=(X-Y)*c/e*.62;return ponto(u,v,n,P,d,si)},K)});
@@ -1612,7 +1616,7 @@ const MTL=(()=>{const {PI,cos,sin,hypot,round,floor,ceil,min,max,abs,atan2}=Math
   for(let i=N-1;i>=0;i--){const a=letra(s,n,0),b=letra(s,n,1),w=round(a.width*k),h=round(a.height*k),x=round(X+i*13-w/2+tr),y=round(Y-h/2+(N>1?(1-i)*2:0)),H=round((a.height-2)*fr)+1;G.globalAlpha=.94;G.drawImage(a,x,y,w,h);const y0=a.height-H-(fr>=1?1:0);G.drawImage(b,0,max(0,y0),b.width,b.height-max(0,y0),x,y+round(max(0,y0)*k),w,round((b.height-max(0,y0))*k));if(pop>0){G.globalAlpha=pop;G.drawImage(branco(b),x,y,w,h)}}
   // aviso de que a nota vai cair: a letra pisca de leve
   G.globalAlpha=1}
- return {letra,vulto,fogoC,ponto,img,pose,cod,agora,nota,comp,lamina,rastro,desenha,par,ico,placa,poeP,chefeF,forja:MT_FORJA,TOM,NEON,ACO,NOT,mis,get max(){return maxi},zera(){Object.assign(HE,{pgE:0,pgQ:0,pgP:null,mtN:-1,mtAt:-9,mtF:0,mtS:null,mtUlt:[],mtOc:tempo,mtPop:-9,mtCaiT:-9,mtCai:-9,mtPis:0,mtUl:-1,mtZa:0,mtFin:null,mtG:0,mtGr:null,mtSl:null,mtHab:-9});HE.z=0;delete HE.buf.mtGuar}}})();
+ return {letra,vulto,fogoC,ponto,img,pose,cod,agora,nota,comp,lamina,rastro,desenha,cidade,par,ico,placa,poeP,chefeF,forja:MT_FORJA,TOM,NEON,ACO,NOT,mis,get max(){return maxi},zera(){Object.assign(HE,{pgE:0,pgQ:0,pgP:null,mtN:-1,mtAt:-9,mtF:0,mtS:null,mtUlt:[],mtOc:tempo,mtPop:-9,mtCaiT:-9,mtCai:-9,mtPis:0,mtUl:-1,mtZa:0,mtFin:null,mtG:0,mtGr:null,mtSl:null,mtHab:-9});HE.z=0;delete HE.buf.mtGuar}}})();
 ARMAS.montante=(u,v)=>MTL.ponto(u*3.5,v*1.75);
 
 // ---------- Vampiro: corpo nas três formas e a capa, que é um pano em volta do corpo e serve para todos os lados ----------
@@ -1887,7 +1891,7 @@ function desenhaPortal(g,x,y,t,o={}){const ru=o.runas||0,ab=o.aberto||0,X0=Math.
 
 // ---------- Fase 1: constantes da sala e estado que o motor usa ----------
 // versão de cada arquivo carregado à parte, escrita por build.py: a página nova nunca usa um arquivo antigo guardado no aparelho
-const ARQ_VER={"alquimista": "a5d7269e", "arconte": "b1ac2391", "bardo": "4695c474", "cronomante": "f40af5f1", "dragao": "8e362406", "duelista": "e1bc58dd", "engenhoqueiro": "8e3c3f17", "estoico": "3d621f49", "monge": "3a9317db", "montante": "45f385aa", "ocultista": "4d347ddb", "pugilista": "fda300b9", "samurai": "24aacaf2", "sentinela": "17829312", "vampiro": "6e4ab701", "jardim": "37358de3", "cidade": "2abfdb8b", "abertura": "30ca0a0f", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e", "mundo": "d5669e8c"};
+const ARQ_VER={"alquimista": "a5d7269e", "arconte": "b1ac2391", "bardo": "4695c474", "cronomante": "f40af5f1", "dragao": "8e362406", "duelista": "e1bc58dd", "engenhoqueiro": "8e3c3f17", "estoico": "3d621f49", "monge": "3a9317db", "montante": "45f385aa", "ocultista": "4d347ddb", "pugilista": "fda300b9", "samurai": "24aacaf2", "sentinela": "17829312", "vampiro": "6e4ab701", "jardim": "37358de3", "cidade": "9c738975", "abertura": "30ca0a0f", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e", "mundo": "d5669e8c"};
 let VW=320,VH=180;const AW=560,AH=340,X0=24,X1=AW-24,Y0=40,Y1=AH-18,KY=1.7;
 const cv=document.getElementById('tela');let G=cv.getContext('2d');G.imageSmoothingEnabled=false;
 const uma=(S,e)=>S.has(e)?false:(S.add(e),true);
@@ -14634,7 +14638,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (jogo/testes/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='b39447c0';
+const VERSAO_COOP='97e3f926';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os aparelhos estão com versões diferentes. Voltem todos à tela inicial e esperem alguns segundos: o jogo se atualiza sozinho.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
