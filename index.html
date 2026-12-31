@@ -593,6 +593,7 @@ html.pc #palco{position:fixed;inset:0;margin:auto;width:min(100vw,calc(100dvh*va
 .nvFilme{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#05040a;color:#fff6dc;overflow:hidden}.nvFilme::backdrop{background:#05040a}.nvFilme video{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}.nvSai{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));min-height:44px;padding:0 18px;border:0;background:#3a1c0c;box-shadow:inset 0 0 0 2px #a86c38;color:#ffd24a;font:800 17px/1 "Baloo 2",sans-serif;cursor:pointer}.nvSai:focus-visible{outline:3px solid #7ae8ff}.nvAviso{position:absolute;left:0;right:0;top:46%;margin:0;padding:0 24px;text-align:center;font:700 18px/1.3 "Baloo 2",sans-serif;pointer-events:none}
 .nvSeta{position:absolute;top:calc(50% - 46px);width:44px;height:52px;padding:0;border:0;background:none;cursor:pointer}.nvSeta.esq{left:4px}.nvSeta.dir{right:4px}.nvSeta::before{content:"";position:absolute;inset:8px 8px;background:#3a1c0cd9;box-shadow:inset 0 0 0 2px #a86c38}.nvSeta::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border:solid #ffd24a;border-width:0 0 3px 3px;transform:translate(-30%,-50%) rotate(45deg)}.nvSeta.dir::after{transform:translate(-70%,-50%) rotate(225deg)}.nvSeta:hover::before{background:#7a4a26}
 .nvPe{display:flex;justify-content:center}.nvPe button{width:34px;height:30px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}.nvPe button::before{content:"";width:10px;height:10px;background:#3a1c0c;box-shadow:0 0 0 2px #a86c38}.nvPe button[aria-current=true]::before{background:#ffd24a;box-shadow:0 0 0 2px #3a1c0c}#novs button:focus-visible{outline:3px solid #7ae8ff;outline-offset:-3px}@media(prefers-reduced-motion:reduce){.nvUm{transition:none}}@media(orientation:portrait),(max-height:270px){#novs{display:none}}
+#cidade .trocaE{grid-template-columns:1fr auto 1fr}#cidade .trocaE>.ouro{grid-column:1/-1;justify-content:center}#cidade .teL{display:flex;align-items:center;gap:8px;min-width:0}#cidade .teL .cxItem{position:relative;flex:none;width:60px;height:60px}#cidade .teL .n{position:absolute;right:4px;bottom:0;font-weight:800;font-size:16px;color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000}
 /* ---------- peças da interface (imagens em _moldura.js) ---------- */
 :root{--claro:#fff6e0;--claroS:0 2px 0 #1a2240;--escuro:#40220a;--escuroS:0 1px 0 #ffedaa}
 /* ardósia: todo botão comum */
@@ -1891,7 +1892,7 @@ function desenhaPortal(g,x,y,t,o={}){const ru=o.runas||0,ab=o.aberto||0,X0=Math.
 
 // ---------- Fase 1: constantes da sala e estado que o motor usa ----------
 // versão de cada arquivo carregado à parte, escrita por build.py: a página nova nunca usa um arquivo antigo guardado no aparelho
-const ARQ_VER={"alquimista": "a5d7269e", "arconte": "b1ac2391", "bardo": "4695c474", "cronomante": "f40af5f1", "dragao": "8e362406", "duelista": "e1bc58dd", "engenhoqueiro": "8e3c3f17", "estoico": "3d621f49", "monge": "3a9317db", "montante": "45f385aa", "ocultista": "4d347ddb", "pugilista": "fda300b9", "samurai": "24aacaf2", "sentinela": "17829312", "vampiro": "6e4ab701", "jardim": "37358de3", "cidade": "9c738975", "abertura": "30ca0a0f", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e", "mundo": "d5669e8c"};
+const ARQ_VER={"alquimista": "a5d7269e", "arconte": "b1ac2391", "bardo": "4695c474", "cronomante": "f40af5f1", "dragao": "8e362406", "duelista": "e1bc58dd", "engenhoqueiro": "1fa8a64f", "estoico": "3d621f49", "monge": "3a9317db", "montante": "45f385aa", "ocultista": "4d347ddb", "pugilista": "fda300b9", "samurai": "24aacaf2", "sentinela": "17829312", "vampiro": "6e4ab701", "jardim": "37358de3", "cidade": "79169c51", "abertura": "30ca0a0f", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e", "mundo": "d5669e8c"};
 let VW=320,VH=180;const AW=560,AH=340,X0=24,X1=AW-24,Y0=40,Y1=AH-18,KY=1.7;
 const cv=document.getElementById('tela');let G=cv.getContext('2d');G.imageSmoothingEnabled=false;
 const uma=(S,e)=>S.has(e)?false:(S.add(e),true);
@@ -14638,7 +14639,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (jogo/testes/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='97e3f926';
+const VERSAO_COOP='1b7d28de';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os aparelhos estão com versões diferentes. Voltem todos à tela inicial e esperem alguns segundos: o jogo se atualiza sozinho.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
@@ -15353,7 +15354,7 @@ function saque(tipo,x,y){if(PROVA||ENSAIO||SEM_JOR||!SALA)return;const C=chefeL(
  PEND.moedas+=m;for(const r of I)ganhaRec(HE.cl,r);if(m||I.length)voaSaque(x,y,m,I)}
 function sorteiaChefe(C){const I=[C.rec[0]];const s=temSorte()?.75:.5;if(Math.random()<s)I.push(C.rec[0]);if(Math.random()<s)I.push(C.rec[1]);const [a,b]=((JOR.bolsa||{}).azar||{})[C.id]||[0,0],r=!!C.certo||Math.random()<chanceRaro(a),l=Math.random()<chanceReliquia(b);if(r)I.push(C.rec[2]);if(l)I.push(C.rec[3]);if(C.id==='viuva')I.splice(0,I.length,C.rec[2],'alianca','alianca','alianca',l?C.rec[3]:C.rec[Math.random()<.5?0:1]);PEND.azar[C.id]=[r?0:a+1,l?0:b+1];return I}
 // guarda na hora; as cartas que aparecem depois só mostram o que já é do jogador
-function saqueChefe(C,x,y){const I=sorteiaChefe(C),L=cartasPremio(C,I),nova=!vitorias(C.id);PEND.moedas+=C.moedas;PEND.vit[C.id]=1;for(const c of L)if(c.i==='moeda')PEND.moedas+=c.n;else ganhaRec(HE.cl,c.i,c.n);misConta('chefe',C.id==='viuva'?'tecela':C.id==='guia'?'argueiro':C.id==='generoso'?'semrosto':C.id==='alarife'||C.id==='palimp'?'eglantina':C.id);gravaBolsa();
+function saqueChefe(C,x,y){const I=sorteiaChefe(C),L=cartasPremio(C,I),nova=!vitorias(C.id);PEND.moedas+=C.moedas;PEND.vit[C.id]=1;for(const c of L)if(c.i==='moeda')PEND.moedas+=c.n;else ganhaRec(HE.cl,c.i,c.n);misConta('chefe',C.id==='viuva'?'tecela':C.id==='guia'?'argueiro':C.id==='generoso'?'semrosto':C.id==='alarife'||C.id==='palimp'?'eglantina':C.id);gravaBolsa();viajMuda();
  // o chefe final do mapa entrega depois da essência; os outros, logo que caem
  const z={moeda:C.moedas,cartas:L,nome:C.nome+(C.secreto?' dormiu':' caiu'),nova};SEGURA.push(z);voaSaque(x,y,Math.min(12,C.moedas),[]);depois(C.moedas===120||C.oculta?3.9:1.1,()=>{const i=SEGURA.indexOf(z);if(i<0)return;SEGURA.splice(i,1);abrePremio(z)})}
 let SEGURA=[]; // já guardado, mas ainda não mostrado
@@ -15679,6 +15680,36 @@ function tcPinta(){const T=TC;if(!T)return;$('tcTit').textContent='Troca com '+T
 $('tcOk').addEventListener('click',tcConfirma);$('tcSai').addEventListener('click',tcSair);$('cTroca').addEventListener('click',tcComeca);
 addEventListener('keydown',e=>{if(e.code!=='Escape'||e.repeat||$('tc').hidden)return;e.preventDefault();if(TC)tcSair();else{const b=$('tcCaixa').querySelector('.tcBots button:last-child');if(b)b.click()}});
 Object.assign(window.__F,{Rede,tcEspera:v=>TC_ESPERA=v,TC:()=>TC,CHAMA:()=>CHAMA,tcMexe,tcConfirma,pendTc,tcTrava:()=>{if(TC)TC.trava=0}});
+
+// ---------- Quitéria e Amaro: troca de repetidos e a banca que muda a cada chefe vencido ----------
+// De onde sai cada recurso dos inimigos comuns. Mapa novo: uma linha aqui. Fora da lista ficam a moeda furada e a folha viva, que são achados únicos.
+const REC_MAPA={bosque:['pelo','presa','garganta'],outono:['fio','sedaclara','anzol','lascap','cruzeta','esporo','chapeu','cascarija','seiva'],
+ brejo:['limo','olholodo','cinzafria','chama','panoenc','alianca','pena','bico','sabao'],pedra:['cascalho','dedo','miolo','ardosia','cauda','serragem','palpebra'],
+ jardim:['cascaseca','enxerto','asacetim','pavio','aparas','tocografite','tintaviva','cantomoldura']};
+const donosRec=i=>CHEFES_L.filter(c=>c.rec.includes(i)),mapaAberto=m=>!!MAPAS[m]&&Object.keys(JOR.cls).some(c=>HAB[c]&&aberto(c,m));
+// ---------- Quitéria: 5 iguais por 1 da mesma raridade, só comum e incomum ----------
+const ERVA_PEDE=5;
+// ela só tem o que vem de mapa aberto, ou de chefe já vencido: nada aqui conta segredo
+const temErva=i=>{const D=donosRec(i);return D.length?D.some(c=>vitorias(c.id)>0):Object.keys(REC_MAPA).some(m=>REC_MAPA[m].includes(i)&&mapaAberto(m))};
+const ervaDa=cl=>Object.keys(REC).filter(i=>'ci'.includes(REC[i][1])&&temRec(cl,i)>=ERVA_PEDE),ervaPede=i=>Object.keys(REC).filter(q=>q!==i&&REC[q][1]===REC[i][1]&&temErva(q));
+function trocaErva(cl,da,quer){if(!REC[da]||!'ci'.includes(REC[da][1])||!ervaPede(da).includes(quer))return false;return mudaBolsa(b=>{const d=recDe(b,cl);if((d[da]||0)<ERVA_PEDE)return false;d[da]-=ERVA_PEDE;if(!d[da])delete d[da];d[quer]=(d[quer]||0)+1;b.visto[quer]=1})}
+// ---------- Amaro: 5 peças, uma de cada. O sorteio fica gravado em bolsa.viaj e só muda quando um chefe cai (saqueChefe), nunca pelo relógio nem ao reabrir o jogo ----------
+// Peça: i recurso, c coberta (o chefe dela ainda não caiu), q já comprada, v já vista sem o pano.
+const VIAJ_N=5,precoViaj=i=>donosRec(i).length?({c:40,i:110,r:360})[REC[i][1]]:({c:15,i:50})[REC[i][1]],donoCaiu=i=>donosRec(i).some(c=>vitorias(c.id)>0),viajCoberta=p=>!!p.c&&!donoCaiu(p.i);
+function sorteiaViaj(velho){const L=[],tem=i=>L.some(p=>p.i===i),um=(A,c)=>{A=A.filter(i=>!tem(i)&&!(velho||[]).some(p=>p.i===i));if(!A.length)return;const p={i:A[Math.floor(Math.random()*A.length)]};if(c)p.c=1;L.push(p)};
+ // a peça coberta espera pelo dono: fica até o chefe cair e o jogador vir a peça sem o pano
+ for(const p of velho||[])if(p.c&&!p.q&&!p.v&&REC[p.i])L.push({i:p.i,c:1});
+ const V=CHEFES_L.filter(c=>vitorias(c.id)>0),F=CHEFES_L.filter(c=>!c.oculta&&!c.secreto&&!donosRec(c.rec[2]).some(d=>vitorias(d.id)>0)),de=r=>Object.values(REC_MAPA).flat().filter(i=>REC[i][1]===r),dos=n=>[...new Set(V.map(c=>c.rec[n]))];
+ if(!L.length&&Math.random()<.6)um(F.map(c=>c.rec[2]),1);
+ if(Math.random()<.45)um(dos(2));
+ um(dos(Math.random()<.5?0:1));um(de('i'));um(de('c'));while(L.length<VIAJ_N){const n=L.length;um(de(Math.random()<.4?'i':'c'));if(L.length===n)break}
+ return L.slice(0,VIAJ_N).sort((a,b)=>'cir'.indexOf(REC[a.i][1])-'cir'.indexOf(REC[b.i][1])||(viajCoberta(a)?1:0)-(viajCoberta(b)?1:0))}
+const viajTem=()=>(((JOR.bolsa||{}).viaj||{}).l||[]).filter(p=>p&&REC[p.i]&&precoViaj(p.i));
+const viajChega=()=>{const L=viajTem();if(!L.length)mudaBolsa(b=>{b.viaj={l:sorteiaViaj()}});else if(L.some(p=>p.c&&!p.v&&donoCaiu(p.i)))mudaBolsa(b=>{b.viaj={l:b.viaj.l.map(p=>p.c&&donoCaiu(p.i)?Object.assign({},p,{v:1}):p)}})};
+const viajMuda=()=>{if(!PROVA&&!ENSAIO&&!SEM_JOR)mudaBolsa(b=>{b.viaj={l:sorteiaViaj(((b.viaj||{}).l||[]).filter(p=>p&&REC[p.i]))}})};
+function faltaViaj(p){if(p.q)return 'Você já levou esta.';if(viajCoberta(p))return 'Isto ainda tem dono.';const f=precoViaj(p.i)-moedasDe();return f>0?f===1?'Falta 1 moeda.':'Faltam '+f+' moedas.':''}
+function compraViaj(cl,i){return mudaBolsa(b=>{const l=((b.viaj||{}).l||[]).map(p=>Object.assign({},p)),p=l.find(p=>p.i===i&&!p.q);if(!p||faltaViaj(p))return false;p.q=1;b.viaj=Object.assign({},b.viaj,{l});b.moedas-=precoViaj(i);const d=recDe(b,cl);d[i]=(d[i]||0)+1;b.visto[i]=1})}
+Object.assign(window.__F,{sorteiaViaj,viajMuda,viajTem,viajChega,compraViaj,precoViaj,viajCoberta,trocaErva,ervaPede,ervaDa,REC_MAPA,donosRec,mudaBolsa,aberto,venceMapa});
 
 // ---------- armas: forjadas na cidade com o que os chefes deixam. O chefe dá o poder; a classe dá a forma ----------
 // Guardado em bolsa.arma[classe][chefe]=nível (1 a 5) e bolsa.eq[classe]=chefe. A arma de partida nunca se perde.
