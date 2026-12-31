@@ -1893,7 +1893,7 @@ function desenhaPortal(g,x,y,t,o={}){const ru=o.runas||0,ab=o.aberto||0,X0=Math.
 
 // ---------- Fase 1: constantes da sala e estado que o motor usa ----------
 // versão de cada arquivo carregado à parte, escrita por build.py: a página nova nunca usa um arquivo antigo guardado no aparelho
-const ARQ_VER={"alquimista": "a5d7269e", "arconte": "b1ac2391", "bardo": "4695c474", "cronomante": "f40af5f1", "dragao": "8e362406", "duelista": "e1bc58dd", "engenhoqueiro": "1fa8a64f", "estoico": "3d621f49", "monge": "3a9317db", "montante": "45f385aa", "ocultista": "4d347ddb", "pugilista": "fda300b9", "samurai": "24aacaf2", "sentinela": "17829312", "vampiro": "6e4ab701", "jardim": "94353aad", "cidade": "48a7fc93", "abertura": "30ca0a0f", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e", "mundo": "d5669e8c"};
+const ARQ_VER={"alquimista": "a5d7269e", "arconte": "b1ac2391", "bardo": "bc09a89f", "cronomante": "f40af5f1", "dragao": "8e362406", "duelista": "e1bc58dd", "engenhoqueiro": "1fa8a64f", "estoico": "3d621f49", "monge": "3a9317db", "montante": "45f385aa", "ocultista": "4d347ddb", "pugilista": "fda300b9", "samurai": "24aacaf2", "sentinela": "17829312", "vampiro": "6e4ab701", "jardim": "94353aad", "cidade": "48a7fc93", "abertura": "30ca0a0f", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e", "mundo": "d5669e8c"};
 let VW=320,VH=180;const AW=560,AH=340,X0=24,X1=AW-24,Y0=40,Y1=AH-18,KY=1.7;
 const cv=document.getElementById('tela');let G=cv.getContext('2d');G.imageSmoothingEnabled=false;
 const uma=(S,e)=>S.has(e)?false:(S.add(e),true);
@@ -4384,6 +4384,51 @@ Object.assign(ICONES_HAB.carta,{
   pg8a:I=>{HB[8](I);mais(I)},pg8b:I=>{I.fundo(FC,12,12);vul(I,12,15,1.2);for(const s of [-1,1])for(const r of [7,10])for(let i=-5;i<=5;i++)I.p(Math.round(12+s*(r+1-Math.abs(i)*.35)),8+i,AR[r>8?2:0]);I.cam(K,()=>{I.l(5,2,19,16,SA[1]);I.l(5,3,18,16,SA[1])})},pg8c:I=>{I.fundo(FC,12,12);pun(I,9,14,-30,1.15,2);for(const [x,y,r] of [[19,5,3.6],[20,16,2.8],[8,4,2.4]]){anel(I,x,y,r,r,AR[1]);I.p(x,y,AR[0])}},
   pg9a:I=>{I.fundo(['#c8a070','#7a4e34','#3e241e','#180e10'],12,12,16);I.boom(12,12,5,11,[AR[0],AR[1],AR[2],AR[3]]);vul(I,12,15,.95);for(const [x,y] of [[3,6],[21,6],[3,20],[21,20]])vul(I,x,y,.6)}})}
 
+// ---------- miniaturas do Bardo: ataque, dez habilidades e as cartas de evolução. Tudo é corda, madeira, aço e fogo ----------
+{const K='#140a0e',C=['#fffaf0','#ffe2a6','#d99a4e','#8a4a30'],W=['#f3c9b8','#c8786a','#8f3444','#541a2c'],P=['#ffffff','#d5deec','#94a3c0','#505f86'],A=['#f4efe2','#c2bcb0','#88838a','#514e5c'],M=['#f0c890','#c08a52','#8a5636','#543024'],L=['#fffbe0','#ffd070','#ff9a3a','#d8481e'];
+ const FM=['#6a4430','#4a2c22','#301a18','#1a0d10'],FV=['#6a2436','#481828','#2c101c','#180810'],FN=['#33405f','#232c46','#161c30','#0c101e'],FG=['#8a5428','#5a3420','#361e1a','#1c0f10'],SO=['#5a4a50','#40343c','#2a2028'];
+ const cor=(I,x0,y0,x1,y1,c=C,b=0)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0),1);for(const s of [1,0])for(let i=0;i<=n;i++){const u=i/n,x=Math.round(x0+(x1-x0)*u),y=Math.round(y0+(y1-y0)*u+Math.sin(u*3.14)*b);if(s){I.p(x,y+1,K);I.p(x+1,y,K)}else I.p(x,y,u>.3&&u<.6?c[0]:c[1])}};
+ const vul=(I,x,y,s=1)=>I.cam(K,()=>{I.bola(x,y-6*s,2.5*s,2.5*s,SO);I.haste(x,y-4*s,x,y+2*s,5*s,3.4*s,SO);I.p(x-1,y-6*s,'#e8c070');I.p(x+1,y-6*s,'#e8c070')});
+ const lua=(I,x,y,r,a=0,c=C)=>{for(const s of [1,0])for(let i=-14;i<=14;i++){const b=a+i/14*1.15,v=Math.abs(i)/14;I.p(Math.round(x+Math.cos(b)*r)-s,Math.round(y+Math.sin(b)*r),s?(v<.6?c[2]:K):v<.5?c[0]:v<.85?c[1]:c[2])}};
+ const anel=(I,x,y,rx,ry,c,v=0)=>{for(let i=0;i<80;i++){if(v&&i%v>v*.6)continue;const a=i*.0785;I.p(Math.round(x+Math.cos(a)*rx),Math.round(y+Math.sin(a)*ry),c)}};
+ const rosa=(I,x,y,r,k=1)=>{anel(I,x,y+1,r,r*k,K);anel(I,x,y,r,r*k,C[1]);for(let i=0;i<6;i++){const a=i*1.047;anel(I,x+Math.cos(a)*r*.52,y+Math.sin(a)*r*.52*k,r*.44,r*.44*k,i&1?C[2]:M[1])}anel(I,x,y,r*.26,r*.26*k,C[0])};
+ const mais=(I,x=19,y=5)=>I.cam(K,()=>{I.r(x-1,y-3,2,6,'#fff0b0');I.r(x-3,y-1,6,2,'#fff0b0')});
+ const seta=(I,x,y,d=1)=>I.cam(K,()=>{for(let i=0;i<4;i++)I.r(x+(d>0?i:-i),y-3+i,1,7-i*2,'#fff0b0')});
+ const cura=(I,x=19,y=5)=>I.cam(K,()=>{I.r(x-1,y-3,2,6,'#8fe07a');I.r(x-3,y-1,6,2,'#8fe07a')});
+ const alaude=(I,x,y,s=1)=>I.cam(K,()=>{I.haste(x+3*s,y-3*s,x+10*s,y-10*s,2.4*s,2*s,M);I.bola(x,y,5.6*s,5.2*s,M);I.bola(x+.5,y,1.8*s,1.8*s,[K]);for(const o of [-1,1])I.l(x-3*s,y+2*s+o,x+9*s,y-9*s+o,C[1])});
+ const garfo=(I,x,y,h=18)=>I.cam(K,()=>{const m=y+Math.round(h*.62);for(const q of [-3,3]){I.r(x+q-1,y,1,m-y,A[0]);I.r(x+q,y,1,m-y,A[2])}I.r(x-3,m,6,1,A[1]);I.r(x-2,m+1,4,1,A[2]);I.r(x-1,m+2,1,y+h-m-2,A[0]);I.r(x,m+2,1,y+h-m-2,A[3])});
+ const harpa=(I,x,y,s=1)=>{I.cam(K,()=>{I.r(x,y,2,Math.round(17*s),M[1]);I.r(x,y,1,Math.round(17*s),M[0]);I.r(x-1,y-2,4,3,M[1]);for(let i=0;i<=12*s;i++){const u=i/(12*s),Y=Math.round(y+u*8*s+Math.sin(u*6.28)*-2);I.r(x+i,Y,1,2,M[0]);I.p(x+i,Y+2,M[2])}});for(let j=1;j<5;j++){const i=Math.round(j*2.6*s),u=i/(12*s),Y=Math.round(y+u*8*s+Math.sin(u*6.28)*-2);I.l(x+1+i,Y+3,x+1+i,y+Math.round(16*s),j&1?C[1]:C[0])}};
+ const salg=(I,x,y,q=0)=>{I.cam(K,()=>{I.haste(x,y+18,x,y+3,4,2.6,P);I.r(x-3,y+17,7,2,P[2])});I.cam(K,()=>{I.bola(x,y+4,q?5:9.5,4.4,[P[0],P[1],P[2],P[3]])});for(let i=-5;i<=5;i++){const f=q?.5:.95,X=Math.round(x+i*2*f),t=y+2+Math.round(Math.abs(i)**1.6*.3),h=Math.abs(i)<2?4:9+((i*7+35)%5);for(let j=0;j<h;j++){I.p(X,t+j,j<2?P[0]:i<0?P[1]:P[2]);if(j>1)I.p(X+1,t+j,K)}}};
+ const fogo=(I,x,y,s=1)=>{I.cam(K,()=>{I.haste(x-6*s,y+1,x+6*s,y-2,2.2,2.2,M.slice(1));I.haste(x-6*s,y-2,x+6*s,y+1,2.2,2.2,M.slice(1))});I.cam('#3a1010',()=>{I.poly([[x-5*s,y-1],[x-4*s,y-8*s],[x-1*s,y-5*s],[x+1*s,y-14*s],[x+4*s,y-6*s],[x+5*s,y-1]],L[2]);I.poly([[x-3*s,y-1],[x-1*s,y-5*s],[x+1*s,y-9*s],[x+3*s,y-1]],L[1]);I.r(x-1,y-4*s,2,3*s,L[0])})};
+ const lanca=(I,x,y)=>I.cam(K,()=>{I.poly([[x-6,y+4],[x-1,y-3],[x+6,y-5],[x+2,y+2]],C[1]);I.l(x-5,y+3,x+4,y-4,C[0]);I.r(x-1,y-1,2,2,W[2])});
+ const laco=(I,x,y,w=5)=>{for(const o of [0,3,6]){for(let i=-w;i<=w;i++){const Y=y+o+Math.round((1-(i/w)**2)*1.6);I.p(x+i,Y+1,K);I.p(x+i,Y,Math.abs(i)<2?C[0]:C[1])}}};
+ const cort=I=>{I.fundo(FV,6,18);lua(I,-4,17,11,-.6);lua(I,-2,15,16,-.6);lua(I,0,13,21,-.6)};
+ const HB=[cort,
+  I=>{I.fundo(FG,8,16);for(let i=0;i<30;i++){const u=i/29,x=2+u*20,y=20-u*13+Math.sin(u*9)*2.6;for(const [d,c] of [[1,K],[0,C[1]]])I.p(Math.round(x),Math.round(y+d),c);const z=20-u*13-Math.sin(u*9)*2.6;I.p(Math.round(x),Math.round(z+1),K);I.p(Math.round(x),Math.round(z),W[1])}I.cam(K,()=>{I.poly([[12,4],[17,4],[17,12],[22,15],[22,18],[12,18]],M[2]);I.r(12,4,5,2,W[2]);I.r(12,7,2,8,M[1]);I.r(12,18,10,2,M[3]);I.l(15,9,17,9,C[1]);I.l(15,11,17,12,C[1])})},
+  I=>{I.fundo(FM,12,12);rosa(I,12,12,10.5)},
+  I=>{I.fundo(FV,12,12);vul(I,4,17,.85);vul(I,12,10,.85);vul(I,20,18,.85);cor(I,4,13,12,8);cor(I,12,8,18,13);lanca(I,17,11)},
+  I=>{I.fundo(FG,6,12);vul(I,11,19,1.15);vul(I,20,16,.95);cor(I,0,6,11,12,C,2);cor(I,11,12,20,10,C,2)},
+  I=>{I.fundo(FM,12,8);harpa(I,5,5,1.05)},
+  I=>{I.fundo(FN,14,10);garfo(I,15,3,19);cor(I,0,18,12,12);for(const s of [-1,1])for(const r of [6,8.5])for(let i=-3;i<=3;i++)I.p(Math.round(15+s*(r+1-Math.abs(i)*.3)),7+i,A[r>7?2:1])},
+  I=>{I.fundo(FN,12,8);anel(I,12,20,9,2.4,P[3]);salg(I,12,3)},
+  I=>{I.fundo(FG,12,14);fogo(I,12,20,1.1);for(const [x,y] of [[4,8],[19,5],[7,3],[20,12]])I.p(x,y,L[1])},
+  I=>{I.fundo(FV,12,14);rosa(I,12,17,11,.5);for(const x of [1,6,18,23])cor(I,x,17,12,4,x&1?C:W);cor(I,12,21,12,4);I.boom(12,4,2,5,[C[0],C[0],C[1],C[2]])}];
+ ICONES_HAB.bardo=HB;ICO_ATK.bardo=I=>{I.fundo(FV,9,14);alaude(I,8,16,1.1);lua(I,12,9,9,-.5)};
+ const com=(k,f)=>I=>{HB[k](I);f(I)};
+ Object.assign(ICONES_HAB.carta,{
+  notas5:I=>{I.fundo(FV,4,20);for(let i=0;i<5;i++)lua(I,-7,21,9+i*5,-.6)},bd0b:I=>{I.fundo(FV,12,12);vul(I,12,16,1.4);laco(I,12,11)},bd0c:I=>{I.fundo(FV,12,12);I.boom(12,12,5,10,[C[0],C[1],W[1],W[3]]);for(const [a,b,c,d] of [[3,3,9,9],[21,3,15,9],[3,21,9,15],[21,21,15,15]])cor(I,a,b,c,d)},
+  marcha:com(1,mais),bd1b:com(1,I=>I.cam(K,()=>{I.poly([[4,2],[8,2],[8,6],[6,9],[4,6]],W[1]);I.l(5,3,5,6,W[0])})),bd1c:I=>{I.fundo(FG,12,14);vul(I,17,13,1.05);for(let i=0;i<24;i++)for(const s of [-1,1]){const y=18+Math.round(Math.sin(i*.6)*2.4*s);I.p(i,y+1,K);I.p(i,y,s>0?C[1]:W[1])}I.l(14,17,20,10,C[0])},
+  bd2a:I=>{I.fundo(FM,12,12);rosa(I,12,12,7);for(const [x,y] of [[2,2],[21,2],[2,21],[21,21]])cor(I,x,y,x<12?x+3:x-3,y<12?y+3:y-3);anel(I,12,12,11,11,C[2],4)},bd2b:I=>{I.fundo(FM,12,14);vul(I,12,18,1.4);for(const s of [-1,1])for(const r of [6,8.5,11])for(let i=-3;i<=3;i++)I.p(Math.round(12+s*(r-Math.abs(i)*.35)),9+i,r>9?C[2]:C[1])},bd2c:I=>{I.fundo(FM,12,12);rosa(I,12,12,5.5);for(const [x,y] of [[4,8],[20,8],[4,22],[20,22]])vul(I,x,y,.7);cor(I,4,4,20,4);cor(I,4,18,20,18)},
+  bd3a:I=>{I.fundo(FV,12,12);vul(I,12,17,1.3);anel(I,12,12,10,6,K);anel(I,12,11,10,6,C[1]);lanca(I,19,8);cor(I,14,13,20,21)},bd3b:com(3,cura),bd3c:I=>{I.fundo(FV,8,12);cor(I,0,12,8,12);cor(I,8,12,15,7);cor(I,8,12,15,17);lanca(I,17,6);lanca(I,17,18)},
+  bd4a:I=>{I.fundo(FG,12,12);I.cam(K,()=>{I.haste(8,9,13,15,4.6,4,SO);I.haste(8,9,3,5,2,2,SO);I.haste(9,9,5,14,2,2,SO);I.bola(16,18,3.2,3.2,SO);I.p(17,18,'#e8c070');I.p(15,19,'#e8c070')});cor(I,13,3,22,3,C,1);cor(I,1,19,9,16);for(const [x,y] of [[4,22],[10,22],[20,22]])I.l(x-1,y,x+1,y-1,C[1])},bd4b:com(4,I=>mais(I,20,4)),bd4c:I=>{I.fundo(FG,12,12);I.boom(12,12,4,8,[C[0],C[1],C[2],M[2]]);vul(I,5,16,1);vul(I,19,16,1);seta(I,1,5);seta(I,22,5,-1)},
+  bd5a:I=>{I.fundo(FM,12,8);harpa(I,8,3,.8);for(const [x,h] of [[1,8],[4,10],[20,9],[23,7]])I.l(x,23,x,23-h,C[1]);anel(I,12,20,11,3,C[2],4)},bd5b:I=>{I.fundo(FM,12,12);vul(I,17,18,1.1);for(const [x,c] of [[4,C[2]],[7,C[1]]]){for(let y=1;y<23;y++){const w=Math.round(Math.sin(y*.55)*1.6);I.p(x+w+1,y,K);I.p(x+w,y,c)}}for(const y of [20,22])I.l(12,y,22,y,W[1])},bd5c:I=>{I.fundo(FM,12,12);for(let i=0;i<6;i++){const a=i*1.047;I.cam(K,()=>{for(let j=-4;j<=4;j++){const b=a+j*.11,r=9.5-Math.abs(j)*.35;I.p(Math.round(12+Math.cos(b)*r),Math.round(12+Math.sin(b)*r),Math.abs(j)<2?C[0]:C[1])}});I.l(Math.round(12+Math.cos(a)*3),Math.round(12+Math.sin(a)*3),Math.round(12+Math.cos(a)*6),Math.round(12+Math.sin(a)*6),C[2])}},
+  bd6a:I=>{I.fundo(FN,18,10);garfo(I,20,3,18);vul(I,10,18,1.1);cor(I,0,13,18,11);seta(I,3,5)},bd6b:I=>{I.fundo(FN,12,10);garfo(I,12,2,17);for(const r of [7,10.5])anel(I,12,15,r,r*.45,A[r>8?2:0],r>8?5:0);vul(I,4,21,.7);vul(I,20,21,.7)},bd6c:I=>{I.fundo(FN,14,14);I.boom(12,17,5,10,[C[0],C[1],C[2],M[2]]);I.cam(K,()=>{I.haste(4,3,9,13,2,2,A);I.haste(20,3,15,13,2,2,A)});cor(I,12,14,3,20);cor(I,12,14,21,20)},
+  bd7a:I=>{I.fundo(FN,12,10);salg(I,12,0);for(const [x,y] of [[4,17],[10,20],[19,16]])I.cam(K,()=>{I.p(x,y,P[0]);I.r(x-1,y+1,3,2,P[1])})},bd7b:I=>{I.fundo(FN,12,10);vul(I,12,20,1.3);for(const x of [5,8,12,16,19])cor(I,x,0,x,x===12?6:10,P);I.l(8,14,16,14,P[1])},bd7c:I=>{I.fundo(FN,12,12);salg(I,12,3,1);seta(I,1,14);seta(I,22,14,-1)},
+  bd8a:com(8,mais),bd8b:I=>{I.fundo(FG,6,16);fogo(I,6,21,.8);vul(I,19,17,1);for(let i=0;i<10;i++){const u=i/9;I.p(Math.round(8+u*9),Math.round(9-Math.sin(u*3.14)*5+u*3),L[i>7?0:i>4?1:2])}I.r(16,11,2,2,L[0])},bd8c:I=>{I.fundo(FG,12,14);fogo(I,4,21,.75);fogo(I,20,21,.75);fogo(I,12,22,1.35)},
+  bd9a:I=>{I.fundo(FV,12,16);vul(I,12,12,1.3);laco(I,12,8);for(let i=0;i<8;i++){const x=1+i*3;I.l(x,22-Math.abs(i-3.5),x+1,19-Math.abs(i-3.5),i&1?M[1]:M[0])}anel(I,12,21,10,2,K)},
+  ouvido:I=>{I.fundo(FV,12,12);for(let i=0;i<3;i++){const x=5+i*7;cor(I,x,3,x,20,i===2?[C[0],C[0]]:C);I.cam(K,()=>I.r(x-1,20,3,2,M[1]))}I.boom(19,11,2,4,[C[0],C[1],C[2]])}
+ });}
+
 // ---------- miniaturas do Montante: ataque, dez habilidades e as cartas de evolução ----------
 {const K='#0a0c10',FN=['#2c4438','#1e3028','#14201c','#0c1412'],FT=['#6a5a40','#483c2e','#2e261f','#1a1613'],FV=['#1c7a3a','#125228','#0c321c','#081c12'],FC=['#525a68','#3a404c','#262a34','#16181f'],FS=['#3a5468','#283c4e','#1a2834','#10181f'];
  const AC=MTL.TOM[0],V1=MTL.TOM[2],V2=MTL.TOM[3],N=MTL.TOM[5],TE=['#c8a884','#a07850','#6a4830','#33211a'],HM=['#5e5866','#3e3a48','#24222c'],OU=['#f0dca0','#c8a860','#7a6030'];
@@ -4997,7 +5042,7 @@ const PST={runas:0,aberto:0,fase:'off',suga:0};
 // equilíbrio medido com mede-equilibrio.mjs: quem é frágil bate mais forte
 const FORCA_CL={ladino:1.4,cacador:1.2,mago:1.2,engenhoqueiro:1.06,cronomante:1.2,duelista:1.12,dragao:1.12,sentinela:1.1};
 // acerto das formas evoluídas, medido com mede-classes.mjs: metade entra na 2ª forma, metade na 3ª. Não mexe em quem está começando
-const FORCA_EVO={bardo:.4,barbaro:.75,vampiro:.75,cronomante:.75,cacador:.8,engenhoqueiro:.8,necromante:.68,druida:.8,ladino:.65,duelista:.75,alquimista:.85,pugilista:1.5,samurai:1.25,monge:1.2,paladino:1.2,ocultista:1.15,estoico:1.1};
+const FORCA_EVO={bardo:.62,barbaro:.75,vampiro:.75,cronomante:.75,cacador:.8,engenhoqueiro:.8,necromante:.68,druida:.8,ladino:.65,duelista:.75,alquimista:.85,pugilista:1.5,samurai:1.25,monge:1.2,paladino:1.2,ocultista:1.15,estoico:1.1};
 const VIDA_CL={ladino:195,monge:185,dragao:245,cacador:170,mago:165,pugilista:215,montante:200};
 // o herói novo de uma classe, sem nada da partida anterior
 function zeraHeroi(cl){VELA_USOU.clear();capZera();HE.borN=0;HE.borE=null;LACO_F=null;HE.teN=HE.luzN=HE.ecoN=0;HE.teE=null;HE.cl=cl;poeArma();HE.tier=0;HE.max=160;HE.vida=160;HE.en=HE.enMax;HE.fol=100;HE.nivel=1;HE.xp=0;HE.buf={};HE.forma=null;HE.morto=0;HE.semArma=0;HE.inv=0;HE.kx=HE.ky=0;HE.lento=0;HE.golpe=null;HE.olhaT=0;HE.olhaE=null;HE.dash=null;HE.salto=null;HE.rola=0;HE.trava=HE.ergue=HE.giro=HE.z=0;
@@ -6007,7 +6052,7 @@ const COPIA_PERTO=new Set(['barbaro','paladino','ladino','monge','sentinela','dr
 // habilidades que ela sabe usar: [número, marca no chão, tamanho da marca, alcance]. linha: corre até o ponto; alvo: cai no ponto; volta: em torno dela
 const COPIA_HAB={barbaro:[[3,'linha',12,190],[5,'alvo',42,150],[2,'linha',14,150]],paladino:[[4,'alvo',30,150],[5,'linha',16,130],[3,'volta',46,40]],cacador:[[0,'linha',9,210],[3,'linha',11,210],[4,'alvo',40,170]],
  mago:[[0,'alvo',34,190],[6,'alvo',62,150],[3,'alvo',50,150]],necromante:[[0,'linha',12,210],[7,'volta',62,46],[4,'alvo',46,150]],ladino:[[1,'linha',14,170],[8,'volta',64,46],[0,'linha',14,64]],druida:[[0,'linha',14,170],[5,'linha',28,170],[8,'alvo',62,150]],
- monge:[[1,'linha',16,150],[4,'volta',44,38],[6,'linha',24,180]],bardo:[[0,'linha',16,180],[2,'volta',66,56],[6,'alvo',24,170]],engenhoqueiro:[[2,'alvo',40,150],[5,'linha',26,64],[0,'linha',18,40]],alquimista:[[0,'alvo',26,160],[1,'alvo',34,160],[3,'alvo',42,160]],
+ monge:[[1,'linha',16,150],[4,'volta',44,38],[6,'linha',24,180]],bardo:[[0,'linha',20,150],[2,'volta',62,52],[7,'alvo',60,140]],engenhoqueiro:[[2,'alvo',40,150],[5,'linha',26,64],[0,'linha',18,40]],alquimista:[[0,'alvo',26,160],[1,'alvo',34,160],[3,'alvo',42,160]],
  sentinela:[[3,'linha',16,130],[6,'alvo',76,120],[0,'linha',20,40]],dragao:[[4,'linha',16,150],[6,'alvo',60,150],[5,'linha',28,72]],cronomante:[[0,'linha',10,170],[6,'volta',76,46],[8,'alvo',54,150]],duelista:[[4,'linha',14,150],[6,'linha',22,190],[8,'alvo',76,150]],
  estoico:[[2,'linha',16,170],[4,'linha',30,90],[8,'alvo',34,150]],arconte:[[1,'linha',12,200],[2,'linha',16,150],[7,'alvo',36,80]],vampiro:[[1,'linha',18,140],[4,'linha',12,200],[7,'alvo',44,150]],samurai:[[0,'volta',56,42],[4,'linha',30,170],[7,'alvo',50,150]],ocultista:[[1,'alvo',56,170],[2,'alvo',60,170],[6,'alvo',94,150]],pugilista:[[0,'linha',12,180],[2,'volta',72,46],[6,'linha',18,130]],montante:[[1,'volta',66,42],[5,'linha',12,165],[8,'volta',74,46]]};
 const MUNDOS=new Map();let COPIA_S=null;
@@ -12020,16 +12065,16 @@ const HAB_NOVAS={
   {n:'Contra-ataque',d:'Fica em postura por 1,6 segundo; se for atacado, desvia e devolve o golpe em dobro.',cd:12,c:35},
   {n:'Tornado Ascendente',d:'Chuta para cima girando e cria um tornado que ergue os inimigos e os derruba de volta.',cd:14,c:45},
   {n:'Cem Punhos',d:'Habilidade final: uma tempestade de punhos de chi cobre os inimigos e termina num golpe que ilumina o campo.',cd:35,c:85}],
- bardo:[{n:'Nota Cortante',d:'Dedilha três notas afiadas que voam ondulando para a frente.',cd:2.5,c:12},
-  {n:'Canção de Coragem',d:'Toca uma marcha por 6 segundos: você anda mais rápido e recupera vida a cada compasso.',cd:6,c:18},
-  {n:'Acorde Atordoante',d:'Um acorde desafinado em ondas: fere e deixa tonto quem está por perto.',cd:10,c:22},
-  {n:'Balada do Eco',d:'Uma nota dourada ricocheteia de inimigo em inimigo, mais forte a cada salto.',cd:7,c:25},
-  {n:'Valsa Hipnótica',d:'Uma valsa encantada: os inimigos esquecem a luta e dançam no ritmo, sem atacar.',cd:8,c:28},
-  {n:'Tambores de Guerra',d:'Dois tambores fantasmas seguem você: cada batida fere e empurra os inimigos.',cd:9,c:30},
-  {n:'Raio no Compasso',d:'Rege o céu, e um raio cai em cada tempo do compasso.',cd:12,c:40},
-  {n:'Réquiem',d:'Uma melodia triste faz chover notas escuras; os inimigos ficam fracos e lentos.',cd:12,c:35},
-  {n:'Plateia Fantasma',d:'Uma plateia de espíritos aplaude você: cada aplauso cura e deixa seus golpes mais fortes.',cd:14,c:45},
-  {n:'Sinfonia Final',d:'Habilidade final: uma pauta de luz atravessa o campo, a orquestra da tempestade toca e cada nota é um golpe.',cd:35,c:85}],
+ bardo:[{n:'Corda Cortante',d:'Dedilha três cordas de som que cortam quem está na frente. A última amarra os inimigos que acertar.',cd:2.5,c:12},
+  {n:'Canção da Estrada',d:'Por 6 segundos, você anda mais rápido e recupera vida. O caminho por onde passa vira corda e deixa lento quem pisar, menos chefe.',cd:6,c:18},
+  {n:'Rosácea',d:'O desenho da boca do alaúde se abre no chão à sua volta. Fere, deixa tonto e faz todas as cordas vibrarem.',cd:10,c:22},
+  {n:'Balada do Eco',d:'Uma lançadeira salta de inimigo em inimigo, mais forte a cada salto, e costura um no outro.',cd:7,c:25},
+  {n:'Canto do Cortejo',d:'Os inimigos por perto esquecem a luta e seguem você em fila por 4 segundos, amarrados. Chefe não segue: a corda o corta sem parar.',cd:8,c:28},
+  {n:'Harpa Viva',d:'Cordas se erguem em volta de você por 4 segundos. Quem encosta se corta e é jogado para fora.',cd:9,c:30},
+  {n:'Diapasão',d:'Crava um garfo de aço no chão e estica uma corda dele até você por 5 segundos. Ande: a corda corta quem ela tocar.',cd:12,c:40},
+  {n:'Réquiem',d:'Um salgueiro de cordas de prata cresce no campo. Debaixo dele, os inimigos batem mais fraco e perdem vida. Quem não é chefe também fica lento.',cd:12,c:35},
+  {n:'Fogueira do Viajante',d:'Acende uma fogueira por 6 segundos. Perto dela, você se cura a cada segundo e bate mais forte.',cd:14,c:45},
+  {n:'Última Canção',d:'Habilidade final: a rosácea inteira se abre e as cordas sobem até o alaúde. Você toca, faz silêncio e arrebenta todas de uma vez.',cd:35,c:85}],
  engenhoqueiro:[{n:'Torque',d:'Duas pancadas com a chave; parafusos voam a cada acerto.',cd:2.5,c:12},
   {n:'Atalaia',d:'Monta uma torreta por 10 segundos. Ela atira com tudo em quem você acertou há pouco; sem ordem, atira devagar. Cabem duas.',cd:6,c:18},
   {n:'Carga Rolante',d:'Rola uma bomba de engrenagens que explode e joga os inimigos para longe.',cd:10,c:22},
@@ -12162,10 +12207,10 @@ pugilista:[{n:'Murro no Ar',d:'Soca o ar três vezes. Cada soco empurra uma onda
 
 // ---------- as 21 classes: dados no arquivo principal, combate das novas sob demanda ----------
 Object.assign(HAB,HAB_NOVAS);for(const c in HAB_NOVAS)CD[c]=HAB_NOVAS[c].map(()=>0);
-Object.assign(ENERGIA,{monge:['Chi','#ffd9a0','#c8641e'],bardo:['Inspiração','#ffc8f0','#a02a8a'],engenhoqueiro:['Vapor','#fff2c0','#a8822a'],alquimista:['Reagente','#c8fff0','#2a8a7a'],
+Object.assign(ENERGIA,{monge:['Chi','#ffd9a0','#c8641e'],bardo:['Inspiração','#ffe2a6','#a8622e'],engenhoqueiro:['Vapor','#fff2c0','#a8822a'],alquimista:['Reagente','#c8fff0','#2a8a7a'],
  sentinela:['Runa','#c8dcd0','#3f6460'],dragao:['Ímpeto','#ffd0a0','#c83a1e'],cronomante:['Areia','#fff0b0','#b8862a'],duelista:['Elã','#ffd0d8','#b82a3a'],
  estoico:['Brio','#ffe0a0','#a8601e'],arconte:['Luz','#fffbe0','#c8a030'],vampiro:['Sangue','#ffa0b0','#8a0a1e'],samurai:['Fôlego','#e8f0f6','#5c7890'],ocultista:['Éter','#e8dcff','#5c4490'],pugilista:['Gana','#e8dcc0','#7a5a3c'],montante:['Garra','#c4f0c8','#1c7a3a']});
-Object.assign(DESC,{monge:'Punhos rápidos e combos. O chi enche a cada acerto e premia quem esquiva bem.',bardo:'Alaúde: notas viram projéteis e as músicas dão bônus por perto.',
+Object.assign(DESC,{monge:'Punhos rápidos e combos. O chi enche a cada acerto e premia quem esquiva bem.',bardo:'A música vira corda. Ele amarra os inimigos uns nos outros e faz tudo vibrar.',
  engenhoqueiro:'Chave inglesa, torretas, bombas e robôs. Segura uma posição.',alquimista:'Frascos de ácido, gelo e fogo que se misturam em efeitos novos.',
  sentinela:'Tanque de escudo e martelo. Grava runas e aguenta o meio da horda.',dragao:'Lança de longo alcance, saltos do alto e, com o tempo, um dragão parceiro.',
  cronomante:'Mexe no tempo: deixa lento, para o relógio, volta segundos e chama ecos.',duelista:'Esgrima de precisão: estocadas, aparar no tempo certo e críticos.',
@@ -12178,10 +12223,10 @@ Object.assign(EVO,{monge:['Monge','Punho de Ferro','Mestre do Vento'],bardo:['Ba
  alquimista:['Alquimista','Transmutador','Sábio da Pedra Filosofal'],sentinela:['Sentinela','Guardião Rúnico','Última Muralha'],dragao:['Lanceiro','Cavaleiro Dragão','Senhor dos Dragões'],
  cronomante:['Cronomante','Guardião das Horas','Senhor do Tempo'],samurai:['Ronin','Samurai','Xogum'],ocultista:['Ocultista','Arauto do Abismo','Senhor do Eclipse'],pugilista:['Azarão','Favorito','Banido'],montante:['Exilado','Algoz','Flagelo'],duelista:['Duelista','Mestre Esgrimista','Lâmina Celeste'],estoico:['Andarilho','Casca-Grossa','Estoico'],
  arconte:['Penitente','Juíza','Arconte'],vampiro:['Cria da Noite','Conde','Lorde da Noite']});
-Object.assign(FUNDO,{monge:'#8a5a1e',bardo:'#6a2a5a',engenhoqueiro:'#3a4a5a',alquimista:'#1e5a52',sentinela:'#46453a',dragao:'#7a2a1e',cronomante:'#5a4a1e',
+Object.assign(FUNDO,{monge:'#8a5a1e',bardo:'#541a2c',engenhoqueiro:'#3a4a5a',alquimista:'#1e5a52',sentinela:'#46453a',dragao:'#7a2a1e',cronomante:'#5a4a1e',
  duelista:'#6a1e2a',estoico:'#5a3a1e',arconte:'#6a5a2a',vampiro:'#3a0e1a',samurai:'#4a1c2a',ocultista:'#2c1e58',pugilista:'#4a3a34',montante:'#1e3a2a'});
 Object.assign(PASSIVAS,{monge:['Combo Sem Fim','Cada golpe seguido sem levar dano deixa você mais rápido. No 10º golpe, uma rajada de cem socos sai sozinha.'],
- bardo:['No Ritmo','A música tem batida. Golpes no tempo certo (o anel pisca) dão o dobro de dano e curam um pouco.'],
+ bardo:['Compasso','Algumas habilidades deixam cordas entre os inimigos. A cada quatro golpes comuns, o compasso fecha: o golpe sai em dobro, cura um pouco e faz todas as cordas vibrarem, ferindo quem está preso nelas.'],
  engenhoqueiro:['Nada se Perde','Inimigos derrotados às vezes soltam uma peça. Com cinco peças, você monta sozinho uma torreta pequena.'],
  alquimista:['Transmutação','Inimigos derrotados às vezes viram ouro (energia) ou uma poção que cura.'],
  sentinela:['Inabalável','Nunca é empurrado. Cada golpe recebido carrega as runas; cheias, a próxima martelada solta uma onda de choque.'],
@@ -12208,7 +12253,7 @@ window.__clsPronto=k=>{if(k==='abertura'){AB_SRC=window.__CLS[k];delete window._
 // ---------- cartas próprias das 11 classes novas: três para cada, quase todas de habilidades que abrem cedo ----------
 {const nova=(cl,l)=>{for(const [id,n,d,req] of l)CARTAS.push(G_(id,n,d,()=>MOD.f[id]=1,req===undefined?{cl}:{cl,req}))};
 nova('monge',[['socos5','Cinco Socos','Sequência de Socos dá cinco golpes em vez de três.',0],['palma3','Vento Aberto','Palma de Vento solta três rajadas em leque.',1],['mente','Mente Serena','Meditação cura o dobro e enche mais chi.',2]]);
-nova('bardo',[['notas5','Cinco Notas','Nota Cortante dispara cinco notas em leque.',0],['marcha','Marcha Longa','Canção de Coragem dura o dobro do tempo.',1],['ouvido','Ouvido Afinado','Fica mais fácil acertar no tempo da batida.']]);
+nova('bardo',[['notas5','Cinco Notas','Nota Cortante dispara cinco notas em leque.',0],['marcha','Marcha Longa','Canção de Coragem dura o dobro do tempo.',1],['ouvido','Ouvido Afinado','O compasso fecha a cada três golpes em vez de quatro.']]);
 nova('engenhoqueiro',[['torre2','Par de Torretas','Torreta monta duas de uma vez, e cabem quatro no chão.',1],['bomba2','Bomba Recheada','Bomba de Engrenagem explode maior e mais forte.',2],['sucata','Bom Catador','Bastam três peças para montar a torreta de sucata.']]);
 nova('alquimista',[['acido2','Ácido Forte','A poça do Frasco Ácido fica maior e dura mais.',0],['gelo2','Frio Profundo','Frasco de Gelo alcança mais longe e congela por mais tempo.',1],['ouro2','Mão de Ouro','Inimigos derrotados viram ouro ou poção o dobro de vezes.']]);
 nova('sentinela',[['trovao','Martelo Trovão','Martelada solta uma onda que arremessa quem está em volta.',0],['runaViva','Runa Viva','Runa de Proteção fica maior e cura você aos poucos.',1],['runas3','Pedra Desperta','As runas do corpo enchem com três golpes recebidos.']]);
@@ -14444,16 +14489,16 @@ cartasEvo('monge','mo',{0:'socos5',1:'palma3',2:'mente'},[
  [['Subida Forte','Puxa mais gente para dentro.'],['Queda Livre','Quem cai fica tonto e fere quem está embaixo.'],['Tornado Desperto','O tornado fica andando pelo campo por 4 s.']],
  [['Punho Celeste','Um último punho enorme desce do céu.']]]);
 cartasEvo('bardo','ba',{0:'notas5',1:'marcha'},[
- [['Cinco Notas','Dispara cinco notas em leque.'],['Nota Grudenta','As notas grudam no alvo e estouram juntas.'],['Refrão','As mesmas notas tocam de novo um instante depois.']],
- [['Marcha Longa','Dura o dobro do tempo.'],['Coro de Batalha','Quem está na área também bate mais forte.'],['Compasso Cortante','Cada compasso solta uma onda que fere em volta.']],
- [['Som Alto','As ondas vão mais longe.'],['Ouvido Zunindo','Quem ficou tonto leva 25% a mais de dano.'],['Microfonia','As ondas voltam para você, atingindo de novo.']],
- [['Eco Teimoso','Salta mais vezes e pode voltar ao mesmo alvo.'],['Afinação Perfeita','Cada salto cura você um pouco.'],['Dueto','A nota se parte em duas no meio do caminho.']],
- [['Par Trocado','Quem dança tropeça, esbarra nos outros e se fere.'],['Salão Cheio','A valsa pega mais inimigos.'],['Última Dança','No fim, todos rodopiam e caem com força.']],
- [['Banda Cheia','Surgem dois tambores a mais.'],['Batida Grave','As ondas também deixam lento.'],['Solo de Bateria','Terminam numa sequência rápida que treme o campo.']],
- [['Raio Certeiro','Os raios buscam os inimigos.'],['Pausa Tensa','Faíscas prendem quem foi atingido.'],['Maestro do Trovão','O último compasso traz um raio enorme em cadeia.']],
- [['Lágrimas de Chumbo','As notas escuras ferem ao cair.'],['Peso da Culpa','Cada golpe em quem está fraco dói mais.'],['Cortejo','Sombras de luto atravessam o campo cortando.']],
- [['Bis','A plateia aplaude por mais tempo.'],['Flores no Palco','Jogam flores que ferem os inimigos.'],['Ovação','No fim, todos se levantam e o aplauso explode.']],
- [['Grande Final','O último acorde explode sobre cada inimigo.']]]);
+ [['Cinco Cordas','Dedilha cinco cordas em vez de três.'],['Laço','A última corda se enrola em até três inimigos e segura cada um por um instante.'],['Corda Tesa','O laço aperta até arrebentar e corta quem estiver em volta.']],
+ [['Estrada Longa','Dura o dobro do tempo.'],['Passo Firme','Enquanto toca, você também bate mais forte.'],['Caminho de Fio','A corda que você deixa para trás corta quem pisar nela.']],
+ [['Rosácea Maior','A rosácea se abre maior e fere mais.'],['Ouvido Zunindo','Quem ficou tonto sofre 25% a mais de dano.'],['Pétalas Fechadas','O desenho se fecha, arrasta todos para o meio, menos chefe, e amarra um no outro.']],
+ [['Eco Teimoso','Salta mais vezes. Sem outro alvo, costura o mesmo inimigo ao chão.'],['Ponto Firme','Cada salto cura você um pouco.'],['Dueto','A lançadeira se parte em duas no meio do caminho.']],
+ [['Passo em Falso','Quem segue você tropeça e se fere pelo caminho. No chefe, a corda corta mais fundo.'],['Cortejo Longo','Chama de mais longe e dura 5 segundos.'],['Fim do Canto','No fim, você puxa a corda e todos se chocam no meio.']],
+ [['Duas Oitavas','Um segundo círculo de cordas se ergue por fora.'],['Corda Grave','Quem encosta também fica lento, menos chefe.'],['Cordas ao Vento','No fim, as cordas saem voando para todos os lados.']],
+ [['Corda Retesada','A corda corta mais fundo, segura quem ela toca e puxa para si.'],['Aço Frio','Cada toque do garfo prende por um instante quem está perto dele.'],['Corda Partida','No fim, a corda arrebenta: um estouro no garfo e um corte no caminho todo.']],
+ [['Lágrimas de Prata','Gotas caem dos galhos e ferem os inimigos.'],['Peso do Luto','Seus golpes em quem está enfraquecido doem 30% mais.'],['Último Adeus','No fim, os galhos se fecham em volta do tronco e esmagam quem ficou.']],
+ [['Noite Longa','A fogueira dura 9 segundos.'],['Fagulhas','Brasas saltam do fogo sobre os inimigos.'],['Brasa Alta','No fim, o fogo se levanta e varre tudo em volta.']],
+ [['Grande Final','As cordas soltas enlaçam cada inimigo, erguem e batem no chão.']]]);
 for(const c of CARTAS)if(c.cl==='bardo'&&/^ba\d/.test(c.id))c.ico='bd'+c.id.slice(2); // Bárbaro e Bardo dividem o prefixo; o desenho é de cada um
 cartasEvo('engenhoqueiro','en',{1:'torre2',2:'bomba2'},[
  [['Aço em Brasa','A chave sai em brasa e queima.'],['Rebites','Os parafusos voam como tiros.'],['Sobrecarga','Acelera suas máquinas perto; sem nenhuma, monta uma.']],
@@ -14719,7 +14764,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (jogo/testes/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='c26d4a3b';
+const VERSAO_COOP='704d983d';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os aparelhos estão com versões diferentes. Voltem todos à tela inicial e esperem alguns segundos: o jogo se atualiza sozinho.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
@@ -14894,7 +14939,7 @@ const curaPouco=v=>{cura(v,1);NUM.push({x:HE.x,y:HE.y-24,t:0,s:'+'+Math.round(v)
 const R_GRUPO=90;
 const GRUPO={
  'Grito de Guerra':()=>({buf:{forca:8}}),'Cura Leve':()=>({cura:HE.max*.14}),'Égide':()=>({buf:{egide:EGIDE_T}}),'Escudo Arcano':()=>({buf:{escudo:12},q:40}),
- 'Bomba de Fumaça':()=>({buf:{oculto:4},r:50}),'Canção de Coragem':()=>({buf:{...(evoNiv(1)>1?{forca:12}:{}),coragem:evoNiv(1)?12:6},regen:{v:2,cada:.6,dur:evoNiv(1)?12:6}}),'Plateia Fantasma':()=>({buf:{forca:evoNiv(8)?9:6},regen:{v:3.5,cada:1,dur:evoNiv(8)?9:6}}),
+ 'Bomba de Fumaça':()=>({buf:{oculto:4},r:50}),'Canção da Estrada':()=>({buf:{...(evoNiv(1)>1?{forca:12}:{}),coragem:evoNiv(1)?12:6},regen:{v:2,cada:.6,dur:evoNiv(1)?12:6}}),'Fogueira do Viajante':()=>({buf:{forca:evoNiv(8)?9:6},regen:{v:3.5,cada:1,dur:evoNiv(8)?9:6}}),
  'Coração da Floresta':()=>({cura:HE.max*.5,em:1}),
  'Juramento':()=>({zona:{r:46,dur:6,cura:3,tick:1,cor:'#ffe27a'}}),'Brotar':()=>({zona:{r:46,dur:4,cura:3,tick:.4,cor:'#8fe07a'}}),'Runa de Proteção':()=>({zona:{r:MOD.f.runaViva?44:30,dur:8,runa:1,cura:MOD.f.runaViva?5:0,tick:1,ky:1/KY,cor:'#7ae8ff'}})};
 function coopGrupo(n,x,y){const f=GRUPO[n];if(!f)return;const d=Object.assign({k:'grp',n,x:r1(x),y:r1(y),sala:SALA.id},f());if(d.em)depois(d.em,()=>Rede.envia(d));else Rede.envia(d)}
@@ -16838,25 +16883,26 @@ EVOC.arconte={passiva:['Sentença mais rápida','A coluna de luz cai uma marca d
 // espada de luz que cai e fica um instante cravada
 function arEspada(x,y,v,r){ef({dur:.75,camada:1,dr(f){const t=f.t,u=entra(Math.min(1,t/.16)),z=(1-u)*110,al=1-ap(t,.45,.75),X=Math.round(x),Y=Math.round(y-z);G.globalAlpha=al*.3;if(t<.2)for(let j=0;j<60;j++)R(G,X-1,Y-46-j,3,1,'#ffe27a');G.globalAlpha=al;for(let j=0;j<34;j++){const w=j<4?j*.6:3;R(G,Math.round(X-w-1),Y-j,Math.round(w*2)+3,1,OUT)}for(let j=1;j<34;j++){const w=j<4?j*.5:2;R(G,Math.round(X-w),Y-j,Math.round(w),1,'#fff6c8');R(G,X,Y-j,Math.max(1,Math.round(w)+1),1,j%7===0?'#ffffff':'#ffe27a')}R(G,X-8,Y-37,17,4,OUT);R(G,X-7,Y-36,15,2,'#e8a83a');R(G,X-7,Y-36,15,1,'#ffffff');R(G,X-1,Y-45,4,8,OUT);R(G,X,Y-44,2,7,'#a85a2a');elipse(G,X+.5,Y-46,2.4,2.4,'#ffe27a');luz(G,X,Y-18,26,'#ffe27a',.5*al);G.globalAlpha=1}});depois(.16,()=>{treme(3);somMetal();estouro(x,y-4,RJU,10);anel(x,y,4,r,.3,'#ffe27a',2,1);for(const o of emRaio(x,y,r)){dano(o,v,{emp:40,de:[x,y],cor:'#ffe27a'});if(!o.morto)o.culpa=(o.culpa||0)+1}})}
 
-// ---------- Bardo: tempo mais largo, dois dons e o Auge do Maestro das Tempestades ----------
-const RTEM=['#ffffff','#fff6c8','#ffe04a','#c08aff','#5a3ac8'];
-EVOC.bardo={passiva:['No Ritmo mais fácil','O tempo certo da batida dura mais, então é mais fácil acertar o golpe em dobro.'],
- dom:{bis:['Bis','A cada três golpes no tempo certo, a música se repete: uma clave cai no alvo e fere quem estiver em volta.'],
-  acalanto:['Acalanto','Acertar no tempo certo faz você sofrer 25% menos dano por 1,5 segundo.']},
- el:[],alc:150,cor:['#c08aff','#ffe04a','#ffffff'],tinta:()=>RTEM,
- auge:['Auge da Tempestade','Lutar enche o Auge. Cheio, por 10 segundos cada golpe chama um raio no inimigo mais perto. A cada três golpes, o raio cai em até cinco inimigos.'],
- // chamado pela classe uma vez por batida, quando o golpe acerta no tempo
- noTom(e){if(!(HE.tier>0)||NA_COPIA)return;if(HE.dom==='acalanto'){if(!(HE.buf.acal_>0))anel(HE.x,HE.y-6,6,18,.3,'#a8e0ff',2,1);HE.buf.acal_=1.5}
-  else if(HE.dom==='bis'&&(HE.bdN=(HE.bdN||0)+1)>=3){HE.bdN=0;depois(.25,()=>{if(!e.morto)bdClave(e.x,e.y)})}},
- bate(){mira(150);golpeHeroi(.18,-1.9,.5);const tres=++AUG.n%3===0,V=vivos().filter(e=>naTela(e)&&Math.hypot(e.x-HE.x,e.y-HE.y)<(tres?230:150)).sort((p,q)=>Math.hypot(p.x-HE.x,p.y-HE.y)-Math.hypot(q.x-HE.x,q.y-HE.y)).slice(0,tres?5:1);[392,494,587].forEach((f,i)=>tn('triangle',f*(tres?1.5:1),f*(tres?1.5:1),.25,.03,i*.03));if(!V.length)bdRaio(HE.x+Math.cos(HE.ang)*60,HE.y+Math.sin(HE.ang)*46);V.forEach((e,i)=>depois(.04+i*.06,()=>{if(!e.morto)bdRaio(e.x,e.y)}));return .34},
+// ---------- Bardo: cordas mais firmes, dois dons e o Auge do Maestro ----------
+const RTEM=['#fffaf0','#ffe2a6','#d99a4e','#8f3444','#2c1414'];
+EVOC.bardo={passiva:['Cordas Firmes','As cordas presas nos inimigos duram 3 segundos a mais e vibram 30% mais forte.'],
+ dom:{bis:['Contracanto','Quando o compasso fecha, um aro de som sai de você e fere quem estiver em volta.'],
+  acalanto:['Acalanto','Quando o compasso fecha, você sofre 25% menos dano por 2 segundos.']},
+ el:[],alc:150,cor:['#8f3444','#ffe2a6','#fffaf0'],tinta:()=>RTEM,
+ auge:['Auge do Maestro','Lutar enche o Auge. Cheio, por 10 segundos cada golpe estica uma corda até o inimigo mais perto e arrebenta nele. A cada três golpes, são até cinco inimigos. O compasso continua valendo.'],
+ // chamado pela classe quando o compasso fecha
+ fecha(){if(!(HE.tier>0)||NA_COPIA)return;if(HE.dom==='acalanto')HE.buf.acal_=2;else if(HE.dom==='bis')bdAro(HE.x,HE.y)},
+ bate(){mira(150);CLX.bardo.conta();golpeHeroi(.18,-1.9,.5);const tres=++AUG.n%3===0,V=vivos().filter(e=>naTela(e)&&Math.hypot(e.x-HE.x,e.y-HE.y)<(tres?230:150)).sort((p,q)=>Math.hypot(p.x-HE.x,p.y-HE.y)-Math.hypot(q.x-HE.x,q.y-HE.y)).slice(0,tres?5:1);[392,494,587].forEach((f,i)=>tn('triangle',f*(tres?1.5:1),f*(tres?1.5:1),.25,.03,i*.03));if(!V.length)bdEstica(HE.x+Math.cos(HE.ang)*60,HE.y+Math.sin(HE.ang)*46);V.forEach((e,i)=>depois(.04+i*.06,()=>{if(!e.morto)bdEstica(e.x,e.y)}));return .34},
  tick(dt){},
  sofre(v){return HE.dom==='acalanto'&&HE.tier>0&&HE.buf.acal_>0?v*.75:v},
- marca(x,y){if(!(HE.tier>0))return;if(HE.dom==='bis'&&HE.bdN>0)for(let i=0;i<HE.bdN;i++)bxNota(x-5+i*10,y-29,1,1,1);else if(HE.dom==='acalanto'&&HE.buf.acal_>0)for(let i=0;i<14;i++){const a=i*.4488+tempo*2;if(i%5===4)continue;G.globalAlpha=Math.min(1,HE.buf.acal_*2)*.85;px(G,x+Math.cos(a)*11,y-8+Math.sin(a)*11,i%2?'#ffffff':'#a8e0ff')}G.globalAlpha=1},
- // nuvem escura com uma nota de ouro no lugar do raio
- ico:()=>guarda('icoAugeBd',()=>{const c=mk(24,24),k=c.getContext('2d'),P=['#140a28','#2a1850','#46307c','#6a4aa8'];for(let y=0;y<24;y++)for(let x=0;x<24;x++)px(k,x,y,P[clamp(Math.round(2.6-Math.hypot(x-12,y-14)/5+(BAY[y&3][x&3]/16-.5)*.9),0,3)]);for(const [x,y,r,q] of [[6,8,5,OUT],[12,6,6,OUT],[18,8,5,OUT],[6,8,4,'#8a78c0'],[12,6,5,'#a898d8'],[18,8,4,'#8a78c0'],[11,4,3,'#e0d8f8']])elipse(k,x,y,r,r*.75,q);for(let j=0;j<10;j++){R(k,13,10+j,4,1,OUT);R(k,14,10+j,2,1,'#ffe04a')}R(k,15,10,5,4,OUT);R(k,15,11,4,2,'#ffe04a');elipse(k,11.5,19.5,4.6,3.4,OUT);elipse(k,11.5,19.5,3.6,2.4,'#ffe04a');px(k,10,18,'#ffffff');px(k,14,11,'#ffffff');return c}).toDataURL()};
-function bdRaio(x,y){somRaio();treme(3);raio(x+(Math.random()-.5)*30,y-150,x,y-4,.24,RTEM,3);estouro(x,y-6,RTEM,12);anel(x,y,4,24,.3,'#ffe04a',2,1);for(const e of emRaio(x,y,22))dano(e,17,{emp:40,de:[x,y-20],cor:'#ffe04a'})}
-// clave de ouro que desce, crava e abre ondas
-function bdClave(x,y){[523,659,784].forEach((f,i)=>tn('triangle',f,f,.3,.035,i*.05));ef({dur:.8,camada:1,dr(f,u){const q=entra(Math.min(1,f.t/.18)),al=1-ap(u,.55,1),Y=Math.round(y-(1-q)*70);G.globalAlpha=al;for(let j=0;j<30;j++){R(G,Math.round(x)-1,Y-j,3,1,OUT);R(G,Math.round(x),Y-j,1,1,'#ffe04a')}for(let i=0;i<44;i++){const a=i*.2,r=2+i*.17,X=x+Math.cos(a)*r,Z=Y-11+Math.sin(a)*r;R(G,Math.round(X)-1,Math.round(Z)-1,3,3,OUT)}for(let i=0;i<44;i++){const a=i*.2,r=2+i*.17;R(G,Math.round(x+Math.cos(a)*r),Math.round(Y-11+Math.sin(a)*r),2,1,i%5?'#ffe04a':'#ffffff')}luz(G,x,Y-12,20,'#ffe04a',.5*al);G.globalAlpha=1}});depois(.18,()=>{treme(4);somExplosao(.35);anel(x,y,5,38,.35,'#ffe04a',3,1);for(const e of emRaio(x,y,36))dano(e,24,{emp:50,de:[x,y],cor:'#ffe04a',semCrit:1,dot:1})})}
+ // acalanto: duas voltas de fio em volta do corpo enquanto protege
+ marca(x,y){if(!(HE.tier>0&&HE.dom==='acalanto'&&HE.buf.acal_>0))return;const A=Math.min(1,HE.buf.acal_*2);for(let f=0;f<2;f++)for(let i=0;i<30;i++){const a=i*.1047+.0,X=x+Math.cos(a)*11,Y=y-5-f*8+Math.sin(a)*3.6;G.globalAlpha=A*.9;px(G,X,Y+1,RTEM[4]);px(G,X,Y,(i+Math.floor(tempo*20))%11<2?RTEM[0]:f?'#a84a4c':RTEM[1])}G.globalAlpha=1},
+ // três cordas esticadas que se cruzam sobre a boca do alaúde
+ ico:()=>guarda('icoAugeBd',()=>{const c=mk(24,24),k=c.getContext('2d'),P=['#12060a','#2c1014','#541a2c','#8f3444'];for(let y=0;y<24;y++)for(let x=0;x<24;x++)px(k,x,y,P[clamp(Math.round(2.7-Math.hypot(x-12,y-12)/4.6+(BAY[y&3][x&3]/16-.5)*.9),0,3)]);for(const [r,q] of [[9.5,'#d99a4e'],[8.5,'#8a4a30'],[4,'#d99a4e']])for(let i=0;i<70;i++){const a=i*.09;px(k,12+Math.cos(a)*r,12+Math.sin(a)*r,q)}for(let i=0;i<8;i++){const a=i*.785;px(k,12+Math.cos(a)*6.4,12+Math.sin(a)*6.4,'#ffe2a6')}for(const d of [-4,0,4])for(let i=0;i<30;i++){const x=1+i*.76,y=20-i*.6+d;px(k,x,y+1,'#12060a');px(k,x,y,i>10&&i<20?'#fffaf0':'#ffe2a6')}return c}).toDataURL()};
+// corda do alaúde até o alvo: estica, treme e arrebenta nele
+function bdEstica(x,y){for(const f of [294,587])tn('triangle',f,f*.99,.3,.05);rd(.1,'highpass',3000,1,.08);treme(2);const x0=HE.x,y0=HE.y-9;ef({dur:.28,camada:1,dr(e,u){const X=x,Y=y-8,[ax,ay]=CLX.bardo.luthe();CLX.bardo.fio(ax,ay,X,Y,u<.45?u*9:3,3,1,undefined,0,u<.5?1:1-(u-.5)/.5);for(let i=0;i<9;i++){const a=i*.698,r=2+u*17;G.globalAlpha=1-u;R(G,Math.round(X+Math.cos(a)*r),Math.round(Y+Math.sin(a)*r*.8),2,1,RTEM[i%3])}G.globalAlpha=1}});faiscas(x,y-8,LEVE?3:6,RTEM,45,70,5);for(const e of emRaio(x,y,22)){dano(e,48,{emp:40,de:[x0,y0],cor:'#ffe2a6'});reage(e,'corta',{a:Math.atan2(y-y0,x-x0)})}}
+// contracanto: um aro fino sai dele
+function bdAro(x,y){ef({dur:.36,camada:0,dr(e,u){const r=8+sai(u)*42,n=Math.round(r*2.6);G.globalAlpha=1-u;for(let i=0;i<n;i++){const a=i/n*6.283,q=r+Math.sin(a*10+e.t*40)*1.5;px(G,x+Math.cos(a)*q,y+Math.sin(a)*q/KY+1,RTEM[3]);px(G,x+Math.cos(a)*q,y+Math.sin(a)*q/KY,i%4?RTEM[1]:RTEM[0])}G.globalAlpha=1}});for(const e of emRaio(x,y,48)){dano(e,20,{emp:0,cor:'#ffe2a6',semCrit:1,dot:1});reage(e,'rasga',{fim:'corta'})}}
 
 // ---------- Engenhoqueiro: Nada se Perde com uma peça a menos, dois dons e o Auge do Ferro ----------
 const RVAP=['#ffffff','#f0dcb0','#c09850','#80602a','#38260f'];
@@ -17258,7 +17304,7 @@ const AURA={
  druida:{j:'vento',s:'flor',c:['#6a7420','#a8b83c','#e0e884','#fffff0']},
  monge:{j:'vento',s:'sopro',c:['#245a80','#4c9cc4','#a4e0f0','#ffffff']},
  arconte:{j:'luz',s:'pena',c:['#54401c','#b89440','#ecd488','#fffaea']},
- bardo:{j:'vento',s:'nota',c:['#2a1844','#62409a','#b08ad0','#f4dca0']},
+ bardo:{j:'vento',s:'fiapo',c:['#3a1420','#8f3444','#d99a4e','#ffe2a6']},
  engenhoqueiro:{j:'fogo',s:'porca',c:['#3c2a20','#7c6450','#b8a894','#f0e4d0']},
  alquimista:{j:'sombra',s:'bolha',c:['#2c2c0c','#6a6a1c','#a8a83c','#e8e09c']},
  sentinela:{j:'luz',s:'caco',c:['#2a2a30','#6a675f','#c2baa4','#c8dcd0']},
@@ -17281,9 +17327,9 @@ const auFolha=(cl,n)=>guarda('au'+cl+n,()=>{const A=AURA[cl],S=AU_S,c=mk(S,S*2),
  else if(v+b*.3>(A.j==='luz'?.78:.7))px(k,x,y,A.c[3])}return c});
 // o que se solta da aura: poucas peças pequenas, perto do corpo. a = cor viva, b = cor funda, A = claro, k = escuro
 const AU_PC={brasa:[['.a','ab'],['a']],estrela:[['..a..','..a..','aaAaa','..a..','..a..'],['.a.','aAa','.a.']],po:[['.a.','aAa','.a.'],['A']],folha:[['..aa','.aab','aab.','b...'],['aa..','baa.','.baa','...b']],caveira:[['.AAA.','AAAAA','AkAkA','AAAAA','.A.A.'],['.AAA.','AAAAA','AkAkA','.AAA.']],fumaca:[['.aa.','aaaa','bbbb','.bb.'],['aa','bb']],
- flor:[['.A.','AaA','.A.'],['.aa','aab','bb.']],sopro:[['aaa...','...aaa'],['...aaa','aaa...']],pena:[['...A','..AA','.AAa','.Aa.','a...'],['A...','AA..','aAA.','.aA.','...a']],nota:[['..AA','..A.','..A.','AAA.','AA..'],['.AAAA','.A..A','.A..A','AA.AA']],porca:[['.A.a.','aaaaa','Aa.aa','aaaaa','.a.a.'],['.A.','a.a','.a.']],bolha:[['.aa.','aA.a','a..a','.aa.'],['aa','aa']],
+ flor:[['.A.','AaA','.A.'],['.aa','aab','bb.']],sopro:[['aaa...','...aaa'],['...aaa','aaa...']],pena:[['...A','..AA','.AAa','.Aa.','a...'],['A...','AA..','aAA.','.aA.','...a']],fiapo:[['..AA.','.A..a','a....','.ab..'],['A...','.Aa.','...a','..b.']],porca:[['.A.a.','aaaaa','Aa.aa','aaaaa','.a.a.'],['.A.','a.a','.a.']],bolha:[['.aa.','aA.a','a..a','.aa.'],['aa','aa']],
  caco:[['.A.','AAa','Aab','.b.'],['A.','ab']],petala:[['.aA','aab','ab.'],['Aa.','baa','.ba']],morcego:[['a.....a','aa.a.aa','.aaaaa.','...a...'],['...a...','.aaaaa.','aa.a.aa','.......']]};
-const auPeca=(cl,n)=>guarda('auP'+cl+n,()=>{const A=AURA[cl],c=A.c,m=A.s==='caveira';return pinta(AU_PC[A.s][n],{a:c[2],b:c[1],A:m?'#ece8d0':c[3],k:'#101418'},['caveira','nota','porca','morcego','pena'].includes(A.s)?'#141020':null)});
+const auPeca=(cl,n)=>guarda('auP'+cl+n,()=>{const A=AURA[cl],c=A.c,m=A.s==='caveira';return pinta(AU_PC[A.s][n],{a:c[2],b:c[1],A:m?'#ece8d0':c[3],k:'#101418'},['caveira','fiapo','porca','morcego','pena'].includes(A.s)?'#141020':null)});
 const AU_CAI=new Set(['folha','petala','pena','flor']);
 // tudo sai do relógio do jogo: nada fica guardado, e os amigos veem igual
 function auSolta(A,x,y,f,frente){const s=A.s;
@@ -19843,9 +19889,10 @@ const COMBOS={
   {n:'Entrar e limpar',d:'O zigue-zague deixa você no meio do bando, onde o chute em volta acerta todos.',p:[[5,'Atravessa o grupo'],['e','Os golpes chegam juntos',.5],[4,'Acerta todos em volta'],[0,'O terceiro soco empurra']]},
   {n:'Devolver',d:'Espere o golpe na postura. O troco sai em dobro e abre espaço para o punho.',b:1,p:[[7,'Fique em postura'],['e','Deixe baterem em você',1.6],[3,'Soque quem sobrou']]}],
  bardo:[
-  {n:'Salão parado',d:'Quem dança não ataca nem foge. O raio cai em cada tempo do compasso.',p:[[4,'Todos dançam'],[6,'Um raio a cada tempo'],['a','Toque junto',3]]},
-  {n:'Aplauso',d:'Os aplausos deixam seus golpes mais fortes. A nota que ricocheteia aproveita cada um.',p:[[8,'A plateia aplaude'],['e','Espere os primeiros aplausos',1.5],[3,'Salta de inimigo em inimigo'],['a','Continue tocando',4]]},
-  {n:'Marcha fúnebre',d:'Fracos e lentos, eles não saem de perto dos tambores.',p:[[7,'Enfraquece e atrasa'],[5,'Os tambores seguem você'],['a','Fique perto deles',4]]}],
+  {n:'Bem amarrados',d:'A balada costura um no outro. A rosácea faz todas as cordas vibrarem de uma vez.',p:[[3,'Costura de um em um'],['e','Deixe a lançadeira terminar',1.1],[2,'Todas as cordas vibram'],['a','O quarto golpe vibra de novo',2.4]]},
+  {n:'Fila indiana',d:'Quem segue você vem em fila, bem na linha da corda cortante.',p:[[4,'Eles seguem você'],['e','Ande para longe deles',1],[0,'Corta a fila inteira'],['a','Feche o compasso',2]]},
+  {n:'Linha de aço',d:'O garfo fica no meio do bando. Dando a volta, a corda passa por todos.',p:[[6,'Crave no meio deles'],['e','Ande em volta do garfo',1.2],['a','O quarto golpe faz o garfo tocar',3]]},
+  {n:'Noite de vigília',d:'Debaixo do salgueiro, eles batem fraco. Ao lado do fogo, você bate forte.',p:[[7,'Lentos e fracos'],[8,'Fique perto do fogo'],['a','Bata sem pressa',3]]}],
  engenhoqueiro:[
   {n:'Vapor e raio',d:'O vapor deixa úmido por 5 segundos, e a torre de raios bate 60% mais forte em quem está úmido.',p:[[5,'Sopre em todos'],[6,'Erga a torre logo depois'],['a','Acertar acelera a torre',4]]},
   {n:'Campo minado',d:'O ímã arrasta as minas para o meio do bando.',p:[[4,'Espalhe as três minas'],['e','Deixe as minas caírem',.6],[7,'Puxa minas e sucata até eles']]},
