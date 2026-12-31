@@ -689,6 +689,7 @@ html.cel .bt.hab.ico .nm{inset:3px}html.cel .atk>img,html.cel .rola>img{inset:4p
 html.cel .hab .num{display:none}html.cel .hab.sem:not(.espera)::after{z-index:2}html.cel .bt .evo{z-index:2;bottom:-6px}.evo i{background:#ffdc72;box-shadow:inset -2px -2px 0 #c8801a,0 0 0 2px #0f1426}
 /* habilidade que fica ligada: a peça vira ouro */
 #jogo .ligada{outline:0}html.cel .hab.ligada::before{background-image:var(--hAroL)}html #barraPc .h.ligada{border-image-source:var(--hCasaO)}
+/* combina com o que está em campo agora: anel de ouro em volta do aro */html.cel .bt.liga:not(.pausaBt){box-shadow:0 2px 0 4px #ffe27a,0 2px 0 6px #0f1426}html #barraPc .h.liga{outline:3px solid #ffe27a;outline-offset:0;box-shadow:0 0 0 5px #0f1426;z-index:1}
 html.cel .bt.on{transform:translateY(3px);box-shadow:none}
 /* poções */
 .pocBt{border:6px solid transparent;border-width:6px 6px 8px;border-image:var(--hCasa) 6 6 8 fill/6px 6px 8px stretch;border-radius:0;background:none;box-shadow:none;width:50px;height:52px}.pocBt.so{border-image-source:var(--hCasaO);border-radius:0;box-shadow:none}.pocBt b{right:-3px;bottom:-5px}html.pc .pocBt kbd{left:-9px;top:-10px;width:18px;height:18px;box-sizing:border-box;background:linear-gradient(#8ea0c8 0 2px,#4c5d8a 2px 15px,#1f2845 15px);box-shadow:0 0 0 2px #0f1426;font:800 12px/16px "Baloo 2",sans-serif;color:#fff6e0;text-align:center;text-shadow:none;z-index:2}
@@ -2132,6 +2133,8 @@ const CAM={x:0,y:0},CFG={semCd:false,imortal:true,ondas:true};
 const HE={x:AW/2,y:AH/2+30,ang:-Math.PI/2,cl:'barbaro',tier:0,vida:160,max:160,en:100,enMax:100,fol:100,z:0,inv:0,rola:0,rang:0,anda:0,movendo:false,
  golpe:null,cdAtk:0,buf:{},forma:null,formaT:0,trava:0,flash:0,kx:0,ky:0,morto:0,semArma:0,puxa:0,giro:0,salto:null,dash:null,escudoQ:0,choque:0,ergue:0,asas:0,redT:0};
 let IN=[],AL=[],PJ=[],EF=[],PT=[],NUM=[],AGENDA=[],ARMAD=[],RASTRO=[],ESC=[];
+// quais botões combinam com o que está em campo agora: cada classe põe aqui uma função que recebe o número da habilidade ('a' é o ataque comum)
+const LIGA_HAB={},ligaHab=i=>!!(LIGA_HAB[HE.cl]&&!(HE.morto>0)&&LIGA_HAB[HE.cl](i));
 const ENERGIA={barbaro:['Fúria','#ff7a5a','#a01020'],paladino:['Fé','#fff2a0','#c8961e'],cacador:['Foco','#c8f0a0','#3f8a3a'],mago:['Mana','#a8d8ff','#3a5ac8'],necromante:['Almas','#dfe6c4','#5e7a60'],ladino:['Sombra','#d8b8ff','#5a2a8a'],druida:['Seiva','#d8f0a0','#6a8a2a']};
 const NV=[1,4,7,10,13,16,19,22,25,30];
 
@@ -5155,7 +5158,7 @@ function hud(){augeHud();$('bVida').style.transform=`scaleX(${Math.max(0,HE.vida
  hordasHud();
  barraChefes();
  if($('hRola')){$('cdRola').style.width=HE.fol+'%';$('hRola').classList.toggle('sem',HE.fol<MOD.fol)}
- HAB[HE.cl].forEach((h,i)=>{const c=cardEls[i];if(!c||i>=HE.nivel)return;const r=CD[HE.cl][i],tot=h.cd*MOD.cd;if(r>0){c.cd.hidden=false;c.cd.textContent=Math.ceil(r)}else c.cd.hidden=true;if(!CEL)adiantou(c.b,r);c.bar.style.width=(r>0?100*(1-r/tot):100)+'%';c.b.classList.toggle('sem',HE.en<h.c);if(h.lig)c.b.classList.toggle('ligada',!!(h.ligada&&h.ligada()))});hudCel()}
+ HAB[HE.cl].forEach((h,i)=>{const c=cardEls[i];if(!c||i>=HE.nivel)return;const r=CD[HE.cl][i],tot=h.cd*MOD.cd;if(r>0){c.cd.hidden=false;c.cd.textContent=Math.ceil(r)}else c.cd.hidden=true;if(!CEL)adiantou(c.b,r);c.bar.style.width=(r>0?100*(1-r/tot):100)+'%';c.b.classList.toggle('sem',HE.en<h.c);c.b.classList.toggle('liga',r<=0&&HE.en>=h.c&&ligaHab(i));if(h.lig)c.b.classList.toggle('ligada',!!(h.ligada&&h.ligada()))});hudCel()}
 let escolhida='barbaro';
 const FUNDO={barbaro:'#7a3a2a',paladino:'#3a5aa8',cacador:'#2f6a3a',mago:'#4a3a98',necromante:'#3a2a5a',ladino:'#4a2a3a',druida:'#5a6a2a'};
 function rosto(cl,tam){const c=mk(tam,tam),k=c.getContext('2d');k.imageSmoothingEnabled=false;const im=heroi(cl,'baixo',0,0,0);k.drawImage(im,5,1,12,12,0,0,tam,tam);return c}
@@ -13143,6 +13146,11 @@ function pldMiraSino(){const s=pldSinoV();if(!s||s.vai||HE.alvoA)return null;con
  if(m)m.b=d<24?m.a:b;return m}
 // a investida leva o sino na frente do escudo e o solta mais adiante, esmagando quem estiver no caminho
 function pldEmpurraSino(a,v,D,m){const eu=HE;ef({dur:D+.05,camada:0,up(o){const s=pldSinoV();if(!s||s.vai||o.foi)return;const dx=s.x-eu.x,dy=s.y-eu.y,f=dx*Math.cos(a)+dy*Math.sin(a),l=Math.abs(dy*Math.cos(a)-dx*Math.sin(a));if(f>-6&&f<30&&l<24){o.foi=1;const T=Math.max(0,D-o.t)+.2;const p=v*Math.max(0,D-o.t)+30,/* para onde a espada ainda alcança: o combo continua */vivo=m&&!m.e.morto,ex=vivo?m.e.x-s.x:0,ey=vivo?m.e.y-s.y:0;s.vai={a:vivo?Math.atan2(ey,ex):a,t:0,T,v:Math.max(p,vivo?Math.min(170,Math.hypot(ex,ey)+4):0)/T,S:new Set()};pldBadala(1);somMetal()}},dr(){}})}
+// botões que combinam agora. Perto do sino: espada, Golpe Sagrado e lajes. Longe: Escudo, que o toca de onde estiver, e quem leva ou alcança o sino
+LIGA_HAB.paladino=i=>{const s=pldSinoV(),c=pldVozV(),b=s&&s.n<6?s:null,z=b&&!b.vai?Math.hypot(b.x-HE.x,(b.y-HE.y)*KY):1e9,o=c&&c.n<6&&c.L.some(l=>Math.hypot(l.x-HE.x,(l.y-HE.y)*KY)<41);
+ if(i==='a')return z<57||o;if(i===0)return z<60||o||HE.buf.pldFio>0&&mgPerto(HE.x,HE.y,95).length>0;if(i===3)return z<(evoNiv(3)?64:46);if(i===1)return z>=60&&z<1e9&&!(HE.buf.bloqueio>0)&&mgPerto(HE.x,HE.y,70).length>0;
+ if(i===2)return z<1e9&&HE.vida<HE.max*.7;if(i===5)return z<1e9&&!!pldMiraSino();if(i===6)return z<1e9&&!c;if(i===7)return z>=46&&z<(evoNiv(7)?165:115);
+ if(i===4){const j=HE.lajes;return !s&&!!(j&&tempo-j.vt<.25&&mgPerto(j.x,j.y,j.r).length||c&&c.n<6)}return false};
 HAB.paladino[4].f=function(){const n=evoNiv(4),e=mira(160),[tx,ty]=e?[e.x,e.y]:frente(80),b=n>1?1:0,eu=HE,T=.55,D=8;if(eu.sino)eu.sino.sai=1;golpeHeroi(.2,-1.6,-1.6);HE.ergue=.45;rd(.5,'bandpass',300,1.2,.12,1400);tn('sine',520,150,.5,.03);
  const s=eu.sino={x:tx,y:ty,niv:n,n:0,tb:-9,vt:tempo,on:0,f:0,sai:0,vai:null};let fase=0,t0=0,z=150;
  solto(()=>{
@@ -14537,7 +14545,7 @@ function hudCel(forca){if(!CEL||!celHab.length)return;HAB[HE.cl].forEach((h,i)=>
   b.hidden=trava;b.classList.toggle('trava',trava);if(trava){if(!b.dataset.t){b.dataset.t=1;b.classList.remove('ico');b.querySelector('.nm').innerHTML=ICONE.trava;b.querySelector('.cdn').textContent='Nv '+(i+1)}return}
   if(b.dataset.t){delete b.dataset.t;b.querySelector('.cdn').textContent='';rotuloHab(b,h,i);b.classList.add('nova');setTimeout(()=>b.classList.remove('nova'),1600)}
   const r=CD[HE.cl][i],tot=h.cd*MOD.cd,u=r>0?r/tot:0;b.style.setProperty('--cd',(u*360).toFixed(0)+'deg');b.querySelector('.cdn').textContent=r>0?Math.ceil(r):'';adiantou(b,r);
-  b.classList.toggle('espera',r>0);b.classList.toggle('sem',HE.en<h.c);if(h.lig)b.classList.toggle('ligada',!!(h.ligada&&h.ligada()));b.classList.toggle('pronta',r<=0&&HE.en>=h.c)});
+  b.classList.toggle('espera',r>0);b.classList.toggle('sem',HE.en<h.c);if(h.lig)b.classList.toggle('ligada',!!(h.ligada&&h.ligada()));b.classList.toggle('pronta',r<=0&&HE.en>=h.c);b.classList.toggle('liga',r<=0&&HE.en>=h.c&&ligaHab(i))});$('bAtk').classList.toggle('liga',ligaHab('a'));
  const rf=$('bRola');rf.style.setProperty('--cd',((1-HE.fol/100)*360).toFixed(0)+'deg');rf.classList.toggle('sem',HE.fol<MOD.fol)}
 
 // pausa
@@ -14653,7 +14661,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (jogo/testes/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='23f7e0d7';
+const VERSAO_COOP='3ec60a45';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os aparelhos estão com versões diferentes. Voltem todos à tela inicial e esperem alguns segundos: o jogo se atualiza sozinho.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
@@ -19695,7 +19703,9 @@ const COMBOS={
  paladino:[
   {n:'Badaladas',d:'Cada golpe de espada perto do sino solta uma onda em todos à volta.',p:[[4,'O sino cai e deixa tonto'],['a','Bata perto do sino',4]]},
   {n:'Sino e órgãos',d:'Um golpe perto do sino toca os dois: a onda do sino e todos os órgãos juntos.',p:[[4,'Prende o bando na queda'],[6,'Os órgãos nascem debaixo deles'],['a','Cada golpe toca tudo',5]]},
-  {n:'Terreno sagrado',d:'Com o sino sobre as lajes, a badalada fere todos que pisam ali, e as lajes curam você.',p:[[4,'Primeiro o sino'],[3,'As lajes sobem em volta'],['a','Badale sem sair de cima',5]]}],
+  {n:'Terreno sagrado',d:'Com o sino sobre as lajes, a badalada fere todos que pisam ali, e as lajes curam você.',p:[[4,'Primeiro o sino'],[3,'As lajes sobem em volta'],['a','Badale sem sair de cima',5]]},
+  {n:'Sino empurrado',d:'A Investida joga o sino em quem está atrás dele, e ele para ao alcance da espada.',p:[[4,'O sino cai no bando'],[5,'Empurra o sino no inimigo'],[0,'Badalada forte'],['a','Continue batendo no sino',3]]},
+  {n:'Espada carregada',d:'Bloquear carrega a espada. O Golpe Sagrado solta raios em até três inimigos.',b:1,p:[[1,'Erga o escudo'],['e','Espere baterem em você',1.5],[0,'Os raios saem da espada']]}],
  cacador:[
   {n:'Alvo preso',d:'A chuva de flechas demora a cair, e quem está solto sai dela. Na rede, ninguém sai.',p:[[5,'Prende por 3 segundos'],[4,'Cai inteira em quem está preso'],[7,'Termina com a explosão']]},
   {n:'Recuo armado',d:'O coice da flecha joga você para trás e deixa a armadilha entre você e quem vem.',p:[[1,'Arme na frente'],[3,'Atravessa a fila e recua você'],['a','Atire de longe',3]]},
