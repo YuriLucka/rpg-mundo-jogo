@@ -340,6 +340,8 @@ html.emCine #amigos{opacity:0}#jogo.sonhando #topoInfo>div+div{display:none}#jog
 
 @keyframes nome{0%{opacity:0;clip-path:inset(-20% 50% -40% 50%)}15%{opacity:1}100%{opacity:1;clip-path:inset(-20% -5% -40% -5%)}}
 @keyframes aparece{to{opacity:1}}
+html.patioJ:not(.pc) #chefe{bottom:auto;top:calc(12px + env(safe-area-inset-top));left:calc(300px + env(safe-area-inset-left));right:calc(150px + env(safe-area-inset-right))}
+html.patioJ.pc #chefe{bottom:auto;top:14px}
 html.emCine #barras,html.emCine #topoInfo,html.emCine #hordas,html.emCine #ctl,html.emCine #chefe{opacity:0;pointer-events:none;transition:opacity .4s}
 #barras,#topoInfo,#hordas,#ctl{transition:opacity .4s}
 .creditos{font-size:11px;opacity:.6;margin-top:10px}.creditos a{color:inherit}
@@ -1881,7 +1883,7 @@ function desenhaPortal(g,x,y,t,o={}){const ru=o.runas||0,ab=o.aberto||0,X0=Math.
 
 // ---------- Fase 1: constantes da sala e estado que o motor usa ----------
 // versão de cada arquivo carregado à parte, escrita por build.py: a página nova nunca usa um arquivo antigo guardado no aparelho
-const ARQ_VER={"alquimista": "a5d7269e", "arconte": "6b1804f2", "bardo": "4695c474", "cronomante": "f40af5f1", "dragao": "8e362406", "duelista": "e1bc58dd", "engenhoqueiro": "8e3c3f17", "estoico": "3d621f49", "monge": "3a9317db", "montante": "45f385aa", "ocultista": "f2038ca2", "pugilista": "fda300b9", "samurai": "60b141da", "sentinela": "752303fa", "vampiro": "6e4ab701", "jardim": "ad5558ca", "cidade": "6592b5a8", "abertura": "3c11499f", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e", "mundo": "d5669e8c"};
+const ARQ_VER={"alquimista": "a5d7269e", "arconte": "6b1804f2", "bardo": "4695c474", "cronomante": "f40af5f1", "dragao": "8e362406", "duelista": "e1bc58dd", "engenhoqueiro": "8e3c3f17", "estoico": "3d621f49", "monge": "3a9317db", "montante": "45f385aa", "ocultista": "f2038ca2", "pugilista": "fda300b9", "samurai": "60b141da", "sentinela": "752303fa", "vampiro": "6e4ab701", "jardim": "11f49a76", "cidade": "6592b5a8", "abertura": "3c11499f", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e", "mundo": "d5669e8c"};
 let VW=320,VH=180;const AW=560,AH=340,X0=24,X1=AW-24,Y0=40,Y1=AH-18,KY=1.7;
 const cv=document.getElementById('tela');let G=cv.getContext('2d');G.imageSmoothingEnabled=false;
 const uma=(S,e)=>S.has(e)?false:(S.add(e),true);
@@ -5049,7 +5051,7 @@ function desenha(){if(!SALA)return;CAM.x=Math.round(clamp(HE.x-VW/2,0,AW-VW));CA
  if(SALA.fonte)L.push({y:AH/2-6,f:()=>desenhaFonte(SALA)});
  if(SALA.out)OUTN.cena(L);if(SALA.vela)OUTN.velaCena(L);if(SALA.prova)provaCena(L);if(SALA.trava)L.push({y:39,f:desenhaPassagem});if(CINE&&CINE.tras)L.push({y:Math.max(39.5,CINE.P.y-1),f:CINE.tras});
  if(SALA.chao.arv)for(const t of SALA.chao.arv)if(!arcoTapa(t)&&t.x-t.ox<CAM.x+VW&&t.x-t.ox+t.im.width>CAM.x&&t.y-t.oy<CAM.y+VH&&t.y-t.oy+t.im.height>CAM.y)L.push({y:t.y+4,f:()=>{const a=pecaAlfa(t);if(a<1)G.globalAlpha=a;G.drawImage(t.im,t.x-t.ox,t.y-t.oy)}});
- if(lutaJ)OUTN.JDM.pinta(L,chaoFx,tx,ty);else anelAlcance();
+ if(lutaJ)OUTN.JDM.pinta(L,chaoFx,tx,ty);else if(!OUTN.JDM.noLab())anelAlcance();
  L.sort((a,b)=>a.y-b.y);if(!lutaJ)for(const d of L){d.f();G.globalAlpha=1;G.globalCompositeOperation='source-over'}
  const alvo=Math.max(LUA?.34:0,ESC.length?Math.max(...ESC.map(s=>s.a)):0);escAt+=(alvo-escAt)*.15;
  G.setTransform(1,0,0,1,0,0);if(escAt>.01){G.globalAlpha=escAt;G.fillStyle='#0a0618';G.fillRect(0,0,VW,VH);G.globalAlpha=1}
@@ -10794,7 +10796,7 @@ function perto(x,y,s=SALA){if(livre(x,y,s))return [x,y];for(let r=4;r<340;r+=4)f
 function chegada(s,d){const [x,y]=porta(s,d);return d==='cima'?[x,Y0+12]:d==='baixo'?[x,Y1-12]:d==='esq'?[X0+12,y]:[X1-12,y]}
 // voltas de dentro: vida cheia, em frente ao lugar certo
 const VOLTAS={egl:['j9',340,410],ala:['j6',1452,1160],cai:['j6',1420,1160],oti:['j6',1390,1150]};
-function chega(s,d){if(s.jd){HE.x=AW/2;HE.y=312;return 1}const V=VOLTAS[d];if(V&&V[0]===s.id){[HE.x,HE.y]=perto(...local(s,V[1],V[2]),s);HE.jx=HE.x;HE.jy=HE.y;HE.morto=0;HE.vida=HE.max;HE.en=HE.enMax;HE.inv=1.5;if(d==='cai')depoisJ=['Expulso do labirinto','Suas ressurreições voltaram. Fale com Otília para entrar de novo.'];return 1}const p=(PJ_[s.id]||{})[d]?chegada(s,d):s.id==='j1'?[AW/2,Y1-14]:null;if(!p)return 0;[HE.x,HE.y]=perto(p[0],p[1],s);HE.jx=HE.x;HE.jy=HE.y;return 1}
+function chega(s,d){if(s.jd){HE.x=AW/2;HE.y=s.chefe==='alarife'?279:312;return 1}const V=VOLTAS[d];if(V&&V[0]===s.id){[HE.x,HE.y]=perto(...local(s,V[1],V[2]),s);HE.jx=HE.x;HE.jy=HE.y;HE.morto=0;HE.vida=HE.max;HE.en=HE.enMax;HE.inv=1.5;if(d==='cai')depoisJ=['Expulso do labirinto','Suas ressurreições voltaram. Fale com Otília para entrar de novo.'];return 1}const p=(PJ_[s.id]||{})[d]?chegada(s,d):s.id==='j1'?[AW/2,Y1-14]:null;if(!p)return 0;[HE.x,HE.y]=perto(p[0],p[1],s);HE.jx=HE.x;HE.jy=HE.y;return 1}
 // anda de onde estava para onde quer ir sem atravessar nada; escorrega pelas paredes
 function trava(o){if(!SALA.jardim||!JD||!JD.CHA9)return;const x1=o.x,y1=o.y;let x=o.jx,y=o.jy;if(x===undefined||!livre(x,y)){[x,y]=perto(x1,y1)}
  const D=Math.hypot(x1-x,y1-y);if(D>46&&!livre(x1,y1))[x,y]=perto(x1,y1);else if(D>46){x=x1;y=y1}
@@ -10827,7 +10829,7 @@ function tickJ(dt){if(depoisJ&&!TRANS){banner(...depoisJ);depoisJ=null}const s=S
 function ferida(dt){for(const [k,v,c] of [['sang',.016,'#8a1c28'],['vene',.014,'#3a2a4c']]){if(!(HE[k]>0))continue;HE[k]-=dt;if(HE.morto>0){HE[k]=0;continue}if(k==='sang'&&!HE.movendo)continue;HE[k+'A']=(HE[k+'A']||0)+dt;if(HE[k+'A']>.6){HE[k+'A']=0;ferePouco(HE.max*v)}if(Math.random()<dt*9)PT.push({x:HE.x,y:HE.y,z:8,vx:0,vy:0,vz:0,g:60,t:0,d:.6,R:[c,c]})}}
 // golpe das criaturas e das lutas: machuca e, conforme a cor da rosa, deixa a ferida
 // aqui todo golpe tira uma parte da vida cheia, então ser parrudo não valia nada: a armadura e a falta de cura entram nesta conta. Medido com testa-rosas.mjs
-const COURO_J={montante:.68,pugilista:.7,sentinela:.72,cacador:.76,dragao:.8,duelista:.8,samurai:.8,arconte:.84,engenhoqueiro:.84,ladino:.92};
+const COURO_J={montante:.47,pugilista:.52,sentinela:.72,cacador:.76,dragao:.72,duelista:.8,samurai:.5,arconte:.84,engenhoqueiro:.66,ladino:.78};
 function golpeJ(v,cor=corSala()){const a=HE.vida;feriHeroi(v*(COURO_J[HE.cl]||1),null);if(HE.vida<a){if(cor===1)HE.sang=4;if(cor===2)HE.vene=4;return 1}return 0}
 Object.assign(FX_,{jdAbre(i){if(!ABR[i])ABR[i]=.001;somRacha();treme(3)}});
 
@@ -10950,18 +10952,21 @@ Object.assign(TIPOS,{
  alarife:{vida:1700,vel:0,dano:30,raio:20,esc:1,chefe:1,xp:0,novo:1,alt:74,nome:'Alarife',alvo:'o Alarife',sub:'O último a guardar a porta'},
  jcopia:{vida:900,vel:0,dano:1,raio:13,esc:1,xp:0,novo:1,alt:58}});
 CINE_TXT.eglantina={ep:'Chefe da fase',frase:'Nove invernos de rosas. Nenhuma foi colhida.'};CINE_TXT.alarife={ep:'Chefe da fase',frase:'A porta fica.'};
-const OXJ=40,OYJ=50,KDU={eglantina:'egl',alarife:'ala'};let DU=null;
+// OYJ: onde o quadro dos golpes fica na sala. Na luta de Alarife ele desce junto com quem joga (p.dy), porque o pátio é maior que a tela
+let OYJ=50;const OXJ=40,OYG=-20,DYG=37,FIXO=new Set(['Despertar','Mutirão','Entrega','Desabamento','Compasso']),FORCA_ALA=.72,/* chefe opcional: um erro custa perto de um quarto da vida */poeOY=p=>{OYJ=p&&p.grande?OYG+p.dy:50},KDU={eglantina:'egl',alarife:'ala'};let DU=null;
 const SOMJ={varre:()=>somGolpe(),risco1:()=>somGolpe(),racha:()=>somRacha(1.1),baque:()=>{somPedra(1);treme(5)},voa:()=>somVento(),abre:()=>somBrilho(),sino:()=>{tn('triangle',1320,1320,1.1,.1);tn('sine',660,660,1.4,.08)}};
 // quem o golpe procura: o herói de pé mais perto do chefe
 function alvoD(p){const l=herois();if(!l.length)return [HE.x-OXJ,HE.y-OYJ];const c=p.C[0]||p.pos||p.D.casa;let b=l[0],bd=1e9;for(const h of l){const d=Math.hypot(h.x-OXJ-c[0],h.y-OYJ-c[1]);if(d<bd){bd=d;b=h}}return [b.x-OXJ,b.y-OYJ]}
-function novoDuelo(k){const p=new JD.Duelo(k),pode=()=>!convidado();p.viuO=JE.oti;
+function novoDuelo(k){const p=new JD.Duelo(k),pode=()=>!convidado();p.viuO=JE.oti;p.dy=0;p.grande=k==='ala';poeOY(p);if(p.grande&&!SEM_DESENHO)JD.aqueceG();
  p.som=n=>{if(SOMJ[n]&&!SEM_DESENHO)SOMJ[n]()};p.avisa=(a,b)=>banner(a,b);p.barra=()=>{};p.atira=()=>{};p.tique=()=>{};
- p.mira=(id,u,t0)=>{const M=p.M;if(M[id])return M[id];const [x,y]=alvoD(p),q=[clamp(x,44,436),clamp(y,156,256)];if(u>=t0&&!p.fut&&pode()){M[id]=q;p.novo=1}return q};
- p.leva=(n,q)=>{if(HE.morto>0||HE.inv>0||HE.rola>0||HE.salto||p.cine||p.passa_)return 0;if(q==='veneno'){HE.vene=3.5;HE.inv=.55;ferePouco(Math.round(HE.max*.07));return 1}/* a chefe final bate mais forte a cada forma */if(!golpeJ(HE.max*(p.k==='egl'?Math.min(45,n*(1.2+p.f*.12)):n)/100,p.k==='egl'&&p.f===1?1:0))return 0;p.levou++;return 1};
+ p.mira=(id,u,t0)=>{const M=p.M;if(M[id])return M[id];const [x,y]=alvoD(p),q=p.grande?[clamp(x,8,472),clamp(y,156-p.dy,291-p.dy)]:[clamp(x,44,436),clamp(y,156,256)];if(u>=t0&&!p.fut&&pode()){M[id]=q;p.novo=1}return q};
+ p.leva=(n,q)=>{if(HE.morto>0||HE.inv>0||HE.rola>0||HE.salto||p.cine||p.passa_)return 0;if(q==='veneno'){HE.vene=3.5;HE.inv=.55;ferePouco(Math.round(HE.max*.07));return 1}/* a chefe final bate mais forte a cada forma */if(!golpeJ(HE.max*(p.k==='egl'?Math.min(45,n*(1.2+p.f*.12)):n*FORCA_ALA)/100,p.k==='egl'&&p.f===1?1:0))return 0;p.levou++;return 1};
  p.anda=dt=>{const H=p.H;if(p.cine){const g=p.guia,x=H.x,y=H.y;H.an=0;if(g){const dx=g[0]-x,dy=g[1]-y,d=Math.hypot(dx,dy),v=Math.min(d,150*dt);if(d>.6){H.x+=dx/d*v;H.y+=dy/d*v;H.an=d>1.4}HE.ang=H.an?Math.atan2(dy,dx):-Math.PI/2}
    HE.x=H.x+OXJ;HE.y=H.y+OYJ;HE.movendo=!!H.an;if(H.an)HE.anda+=dt;HE.trava=.12;HE.inv=Math.max(HE.inv,.3);HE.dash=null;return}
   // chão da arena: não sai do salão nem entra no corpo de uma parede erguida
-  let x=HE.x-OXJ,y=HE.y-OYJ;if(!HE.salto){const ok=(a,b)=>p.livre(a,b),lim=(a,b)=>[clamp(a,28,452),clamp(b,149,262)];[x,y]=lim(x,y);if(p.S.length&&!ok(x,y)){if(ok(H.x,y))x=H.x;else if(ok(x,H.y))y=H.y;else if(ok(H.x,H.y)){x=H.x;y=H.y}}HE.x=x+OXJ;HE.y=y+OYJ}H.x=x;H.y=y};
+  let x=HE.x-OXJ,y=HE.y-OYJ;if(!HE.salto){const ok=(a,b)=>p.livre(a,b),[l0,l1,l2,l3]=p.lim,lim=(a,b)=>[clamp(a,l0,l1),clamp(b,l2,l3)];[x,y]=lim(x,y);if(p.S.length&&!ok(x,y)){if(ok(H.x,y))x=H.x;else if(ok(x,H.y))y=H.y;else if(ok(H.x,H.y)){x=H.x;y=H.y}}HE.x=x+OXJ;HE.y=y+OYJ}H.x=x;H.y=y};
+ // o próximo golpe começa perto de quem joga: o quadro desce, e o chefe anda até lá
+ if(p.grande){const seg0=p.segue.bind(p);p.segue=n=>{const nd=FIXO.has(n)?0:clamp(Math.round(alvoD(p)[1]+p.dy-214),0,DYG),dd=nd-p.dy,A=p.C[0]||p.pos||p.D.casa;p.dy=nd;p.H.y-=dd;p.pos=[A[0],A[1]-dd];poeOY(p);seg0(n)}}
  const poe0=p.poe.bind(p);p.poe=n=>{poe0(n);p.novo=1};
  if(!pode())p.proximo=()=>{};
  p.mete=L=>{if(p.fut)return 0;if(p.feitoQ)return 1;p.feitoQ=1;const Q=p.quadro;if(!Q)return 1;Q.jogo();Q.chao();Q.duelo();for(const d of Q.L)L.push([Math.max(0,d.y-OYJ),()=>{Q.jogo();d.f();G.globalAlpha=1;G.globalCompositeOperation='source-over';Q.duelo()}]);return 1};
@@ -11039,16 +11044,19 @@ LJ.duelo={
  entra(s){if(DU&&DU.apr===1)tiraApresenta();DU=null;ESPD=1;ESPT=0},
  tick(dt){if(ESPD&&!convidado()&&SALA.boss){if((ESPT+=dt)<2.5&&!preparaD(60)){DU=null;HE.trava=.2;HE.inv=.5;return}ESPD=0;nasceP(SALA)}const p=DU,e=SALA.boss;if(!p||!JD)return;if(!e)return;if(e.morto){HE.sang=HE.vene=0;return}ferida(dt);if(PARADO>0)return;dt*=mundoLento();
   if(!convidado())apanhaD(p,e);p.passo(dt,0,0);apresenta(p);lugaresD(p,e);guardaD(p,e);if(!convidado()&&p.k==='egl'&&p.vida>0)sincD(p,e);else if(!convidado())sincD(p,e);
-  for(const a of AL){a.x=clamp(a.x,68,492);a.y=clamp(a.y,199,312)}
+  {const [a0,a1,a2,a3]=p.lim;for(const a of AL){a.x=clamp(a.x,a0+OXJ,a1+OXJ);a.y=clamp(a.y,a2+OYJ,a3+OYJ)}}
   if(!convidado()){if(p.fui&&!e.fimD){e.fimD=1;e.x=(p.pos||p.D.casa)[0]+OXJ;e.y=(p.pos||p.D.casa)[1]+OYJ+40;mata(e)}else if(COOP.on){p.env=(p.env||0)-dt;if(p.novo||p.env<=0){p.novo=0;p.env=.2;mandaD(p)}}}},
- fundo(){},cena(){},ambiente(){}};
+ cam(){camG()},fundo(){},cena(){},ambiente(){}};
+// câmera da luta de Alarife: presa ao herói, como nos outros chefes. Ele fica abaixo do meio, porque o chefe é alto, e nunca vai para baixo dos botões
+let CINQ=1;function camG(){const p=DU;if(!p||!p.grande){CINQ=1;CAM.x=40;CAM.y=50;if(JD&&JD.poeVista)JD.poeVista(null);return}
+ CAM.x=Math.round(clamp(HE.x-VW/2,Math.min(4,AW/2-VW/2),CEL?532-VW*.6:Math.max(556-VW,AW/2-VW/2))); CINQ+=((p.cine?1:0)-CINQ)*.06;const y=clamp(HE.y-VH*.72,-20,354-VH);/* nas falas dele a câmera sobe até o rosto */CAM.y=Math.round(lerp(y,Math.min(y,Math.max(-34,HE.y-VH+(CEL?26:50),(p.C[0]||p.D.casa)[1]+OYJ-154)),CINQ))}
 // desenha a luta inteira: o salão, o chão dos golpes do herói, as figuras na ordem certa e a luz
-function pintaD(L,chaoFx,tx,ty){const p=DU;JD.usaG(G);G.imageSmoothingEnabled=false;const duelo=()=>G.setTransform(1,0,0,1,tx,ty),jogo=()=>G.setTransform(1,0,0,1,-CAM.x+tx,-CAM.y+ty);G.fillStyle='#07070c';G.setTransform(1,0,0,1,0,0);G.fillRect(0,0,VW,VH);if(!p)return;
+function pintaD(L,chaoFx,tx,ty){const p=DU;JD.usaG(G);G.imageSmoothingEnabled=false;const vx=p?CAM.x-OXJ:0,vy=p?CAM.y-OYJ:0,duelo=()=>G.setTransform(1,0,0,1,tx-vx,ty-vy);JD.poeVista(p&&p.grande?{x:vx,y:vy,w:VW,h:VH}:null);const jogo=()=>G.setTransform(1,0,0,1,-CAM.x+tx,-CAM.y+ty);G.fillStyle='#07070c';G.setTransform(1,0,0,1,0,0);G.fillRect(0,0,VW,VH);if(!p)return;
  cascaD(L,p);p.quadro={L,chao:chaoFx,duelo,jogo};p.feitoQ=0;JD.poeFala('');JD.poeTreme(0);duelo();const en=p.k==='egl'&&p.nome==='Entrada'&&p.vida>0;JD.poeZoom(en?zoomEn:null);if(!en)zoomFora();try{p.pinta()}finally{JD.fase(0);G.globalAlpha=1;G.globalCompositeOperation='source-over'}
  if(JD.treme>0)TREME=Math.max(TREME,Math.min(9,JD.treme*1.6));const f=JD.falou||'';if(f!==p.fala0){p.fala0=f;if(f)falaC(f);else cavCala()}jogo()}
 // ---- em grupo: quem comanda conta a cada instante onde a luta está ----
-function mandaD(p){const q=p.passa_;Rede.envia({k:'ou',i:0,ev:'jdu',x:[p.k,p.i,r2(p.u),p.f,Math.round(p.vida),p.M,p.J,q?[q.n,q.A.map(Math.round),r2(q.t),q.d]:0,p.pos?p.pos.slice(0,2).map(Math.round):0,r2(p.resta),r2(p.folga||0),p.rev?[r2(p.rev.t),Math.round(p.rev.x),Math.round(p.rev.y)]:0]})}
-Rede.on('msg',d=>{if(d.k!=='ou'||d.ev!=='jdu'||!COOP.on||Rede.anfitriao||!DU||!SALA||SALA.jd!=='duelo')return;const p=DU,[k,i,u,f,v,M,J,q,pos,res,fo,rv]=d.x;p.res=res??1;if(k!==p.k)return;if(i!==p.i||u<p.u-1)p.poe(p.D.T[i][0]);if(Math.abs(p.u-u)>.18)p.u=u;p.f=f;p.max=p.D.vida[f];p.vida=v;p.M=M||{};p.J=J||null;if(pos)p.pos=pos;p.folga=fo||0;if(fo)p.folgou=1;if(rv){if(!p.rev||Math.abs(p.rev.t-rv[0])>.15)p.rev={t:rv[0],x:rv[1],y:rv[2]}}else if(p.rev&&p.rev.t<.3)p.rev=null;p.passa_=q?{n:q[0],A:q[1],t:q[2],d:q[3]}:null});
+function mandaD(p){const q=p.passa_;Rede.envia({k:'ou',i:0,ev:'jdu',x:[p.k,p.i,r2(p.u),p.f,Math.round(p.vida),p.M,p.J,q?[q.n,q.A.map(Math.round),r2(q.t),q.d]:0,p.pos?p.pos.slice(0,2).map(Math.round):0,r2(p.resta),r2(p.folga||0),p.rev?[r2(p.rev.t),Math.round(p.rev.x),Math.round(p.rev.y)]:0,p.dy]})}
+Rede.on('msg',d=>{if(d.k!=='ou'||d.ev!=='jdu'||!COOP.on||Rede.anfitriao||!DU||!SALA||SALA.jd!=='duelo')return;const p=DU,[k,i,u,f,v,M,J,q,pos,res,fo,rv,dy]=d.x;p.res=res??1;if(k!==p.k)return;if(p.grande&&dy!==undefined&&dy!==p.dy){p.dy=dy;poeOY(p)}if(i!==p.i||u<p.u-1)p.poe(p.D.T[i][0]);if(Math.abs(p.u-u)>.18)p.u=u;p.f=f;p.max=p.D.vida[f];p.vida=v;p.M=M||{};p.J=J||null;if(pos)p.pos=pos;p.folga=fo||0;if(fo)p.folgou=1;if(rv){if(!p.rev||Math.abs(p.rev.t-rv[0])>.15)p.rev={t:rv[0],x:rv[1],y:rv[2]}}else if(p.rev&&p.rev.t<.3)p.rev=null;p.passa_=q?{n:q[0],A:q[1],t:q[2],d:q[3]}:null});
 // depois do prêmio, todos voltam para o jardim
 function voltaJ(espera,id,lado){const f=()=>{if(convidado()||TRANS)return;if(premioAberto()||CINE)return depois(.3,f);pedeLuta(id,lado)};depois(espera,f)}
 for(const [t,a,b,fn] of [['eglantina','Eglantina caiu','A capela ficou em silêncio. O jardim está livre.',()=>{JE.egl=1;voltaJ(5.4,'j9','egl')}],['alarife','Alarife caiu','O banco de Otília está vazio.',()=>{JE.ala=1;voltaJ(5.4,'j6','ala')}]])
@@ -11059,7 +11067,8 @@ function caiuForaJ(){HE.vida=0;HE.morto=1;HE.buf={};HE.forma=null;HE.golpe=HE.da
 // insiste até a sala mudar: um pedido feito perto demais de outro é descartado e deixaria o jogador caído
 function voltaForaJ(){if(convidado()||!SALA||SALA.mp!=='jardim'||!SALA.fora)return;if(!TRANS)pedeLuta('j6','cai');depois(.4,()=>voltaForaJ())}
 // a vista das lutas é maior: cabe a arena inteira. Fora delas, volta à vista de sempre
-let VISTA=0;function vistaJ(s){const v=s&&s.jd?s.jd==='lab'?2:1:0;if(v===VISTA)return;VISTA=v;const t=$('tela');document.documentElement.classList.toggle('arenaJ',!!v);document.documentElement.classList.toggle('labJ',v===2);if(v){VH=v===2?180:270;VW=v===2?320:480;t.width=VW;t.height=VH;document.documentElement.style.setProperty('--raz','1.7778');GRADE=fazGrade()}else{VH=180;VW=0;t.height=180;ajustaVista()}}
+let VISTA=0;function vistaJ(s){const v=s&&s.jd?s.jd==='lab'?2:s.chefe==='alarife'?3:1:0,lg=v===3?clamp(Math.round(120*innerWidth/Math.max(1,innerHeight))*2,426,552):480;if(v===VISTA&&(v!==3||VW===lg))return;VISTA=v;const t=$('tela');document.documentElement.classList.toggle('patioJ',v===3);document.documentElement.classList.toggle('arenaJ',!!v);document.documentElement.classList.toggle('labJ',v===2);if(v){VH=v===2?180:v===3?240:270;VW=v===2?320:lg;t.width=VW;t.height=VH;document.documentElement.style.setProperty('--raz',(VW/VH).toFixed(4));GRADE=fazGrade()}else{VH=180;VW=0;t.height=180;ajustaVista()}}
+addEventListener('resize',()=>setTimeout(()=>{if(VISTA===3)vistaJ(SALA)},80));
 
 // ---------- o labirinto pintado: três enigmas, três chamas ----------
 // O labirinto tem o tamanho dele. O herói fica parado no meio da sala do motor e o mapa anda por baixo: assim nada do resto do jogo precisa saber disso.
@@ -11074,6 +11083,8 @@ LJ.lab={
   if(HE.salto){HE.salto=null;HE.z=0}let dx=HE.x-LBX,dy=(HE.y-LBY)*.92;HE.x=LBX;HE.y=LBY;HE.kx=HE.ky=0;if(p.nasc<1||p.fim)dx=dy=0;const n=Math.ceil(Math.hypot(dx,dy)/2.5),hx0=H.x,hy0=H.y;
   for(let i=0;i<n;i++){if(p.vai(H.x+dx/n,H.y))H.x+=dx/n;if(p.vai(H.x,H.y+dy/n))H.y+=dy/n}// o chão anda por baixo do herói: o que ficou para trás anda junto
   const mx=H.x-hx0,my=H.y-hy0;for(const r of VUL)r.t+=dt;VUL=VUL.filter(r=>r.t<.3);for(const r of RASTRO)VUL.push({X:H.x,Y:H.y,dir:r.dir,cl:r.cl,t:0});RASTRO=[];for(const e of EF)if(!e.lab&&e.dr){e.lab=1;const X=H.x,Y=H.y,d=e.dr;e.dr=(q,u)=>{if(!LB)return;G.save();G.translate(Math.round(X-LB.H.x),Math.round(Y-LB.H.y));d(q,u);G.restore()}}for(const q of PT){q.x-=mx;q.y-=my}for(const q of NUM){q.x-=mx;q.y-=my}
+  // se uma parede subir em cima dele, sai para o chão livre mais perto
+  if(!p.vai(H.x,H.y)){let s=0;for(let r=2;r<30&&!s;r+=2)for(let i=0;i<16&&!s;i++){const a=i*.3927,x=H.x+cos(a)*r,y=H.y+sin(a)*r;if(p.vai(x,y)){H.x=x;H.y=y;s=1}}}
   const c0=p.tr;p.passo(dt,0,0);if(p.tr>c0+.05){somPedra(.8);treme(3)}
   if(p.msg!==LBM){LBM=p.msg;const [a,...b]=LBM.split(/(?<=[.!]) /);banner(a.replace(/\.$/,''),b.join(' '))}
   const a=p.feito[1]?null:p.perto();document.documentElement.classList.toggle('puxaJ',a!==null);if(a!==null&&!p.feito[1]&&!LBD){LBD=1;banner('Uma alavanca','Aperte atacar para puxar.')}
@@ -14472,7 +14483,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='afc4d168';
+const VERSAO_COOP='1b28eaed';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
