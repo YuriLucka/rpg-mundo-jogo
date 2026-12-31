@@ -1884,7 +1884,7 @@ function desenhaPortal(g,x,y,t,o={}){const ru=o.runas||0,ab=o.aberto||0,X0=Math.
 
 // ---------- Fase 1: constantes da sala e estado que o motor usa ----------
 // versão de cada arquivo carregado à parte, escrita por build.py: a página nova nunca usa um arquivo antigo guardado no aparelho
-const ARQ_VER={"alquimista": "a5d7269e", "arconte": "6b1804f2", "bardo": "4695c474", "cronomante": "f40af5f1", "dragao": "8e362406", "duelista": "e1bc58dd", "engenhoqueiro": "8e3c3f17", "estoico": "3d621f49", "monge": "3a9317db", "montante": "45f385aa", "ocultista": "f2038ca2", "pugilista": "fda300b9", "samurai": "60b141da", "sentinela": "752303fa", "vampiro": "6e4ab701", "jardim": "16769dca", "cidade": "9ae82392", "abertura": "3c11499f", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e", "mundo": "d5669e8c"};
+const ARQ_VER={"alquimista": "a5d7269e", "arconte": "6b1804f2", "bardo": "4695c474", "cronomante": "f40af5f1", "dragao": "8e362406", "duelista": "e1bc58dd", "engenhoqueiro": "8e3c3f17", "estoico": "3d621f49", "monge": "3a9317db", "montante": "45f385aa", "ocultista": "f2038ca2", "pugilista": "fda300b9", "samurai": "60b141da", "sentinela": "752303fa", "vampiro": "6e4ab701", "jardim": "2a0a234d", "cidade": "9ae82392", "abertura": "3c11499f", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e", "mundo": "d5669e8c"};
 let VW=320,VH=180;const AW=560,AH=340,X0=24,X1=AW-24,Y0=40,Y1=AH-18,KY=1.7;
 const cv=document.getElementById('tela');let G=cv.getContext('2d');G.imageSmoothingEnabled=false;
 const uma=(S,e)=>S.has(e)?false:(S.add(e),true);
@@ -11214,16 +11214,17 @@ function portaTick(d){if(PC_.t>=0){HE.trava=Math.max(HE.trava||0,.1);/* se a sal
 // ---------- Capela dos Espinhos: conversas, tintas e o que o resto do jogo usa ----------
 const SAI_J=[AW/2,Y1-2];
 const PRES={i:-1,on:0,k:''};
-// conversa ao chegar perto: linhas uma a uma, com botão; no fim chama fn
-function conversaJ(k,nome,L,x,y,r,fn){const pt=Math.hypot(HE.x-x,(HE.y-y)*1.2)<r&&!(HE.morto>0);if(PRES.k!==k&&pt){PRES.k=k;PRES.i=-1;PRES.on=0}if(PRES.k!==k)return;
+// conversa ao chegar perto: linhas uma a uma, com botão; no fim chama fn. Com op=[sim,não], a última linha é uma pergunta: o não fecha, e ela só volta depois que o herói se afasta
+function conversaJ(k,nome,L,x,y,r,fn,op){const pt=Math.hypot(HE.x-x,(HE.y-y)*1.2)<r&&!(HE.morto>0);if(PRES.k!==k&&pt){PRES.k=k;PRES.i=-1;PRES.on=0}if(PRES.k!==k)return;
  if(!pt){if(PRES.on){PRES.on=0;falaFecha()}PRES.i=-1;PRES.k='';return}if(PRES.on||PRES.i>=L.length)return;PRES.on=1;PRES.i=0;
- const mostra=()=>falaBox(nome,L[PRES.i],PRES.i===L.length-1,()=>{PRES.i++;if(PRES.i<L.length)mostra();else{PRES.on=0;falaFecha();if(fn)fn()}});mostra()}
+ const mostra=()=>falaBox(nome,L[PRES.i],PRES.i===L.length-1,()=>{PRES.i++;if(PRES.i<L.length){mostra();pergunta()}else{PRES.on=0;falaFecha();if(fn)fn()}});
+ const pergunta=()=>{const box=$('npcOp'),b=box.firstChild;if(!op||PRES.i!==L.length-1||!b)return;b.textContent=(CEL?'':'1. ')+op[0];const n=document.createElement('button');n.type='button';n.textContent=(CEL?'':'2. ')+op[1];n.addEventListener('click',ev=>{ev.stopPropagation();n.blur();PRES.i=L.length;PRES.on=0;falaFecha()});box.append(n)};mostra();pergunta()}
 let QPR=0; // quadros da pintura, preparados um por vez antes da conversa
 function gatilhos(){const n=SALA.jardim,l=(x,y)=>local(SALA,x,y);
  if(n===6&&JD){if(!JE.ala&&QPR<25&&!SEM_DESENHO)JD.cavalete(QPR++);const [x,y]=l(1440,1146);
-  if(!JE.ala)conversaJ('ot'+JE.egl,'A pintora',JD.FAL9[JE.egl],x,y,46,()=>pedeLuta('jl'));
+  if(!JE.ala)conversaJ('ot'+JE.egl,'A pintora',JD.FAL9[JE.egl],x,y,46,()=>pedeLuta('jl'),['Deixe-me ver de perto','Talvez depois']);
   else if(!JE.leu)conversaJ('bil','Bilhete no banco',JD.BILH,x,y,46,()=>{JE.leu=1;if(COOP.on)paraTodos('jdLeu')});
-  else if(JE.tem.every(Boolean)&&!JE.oti)conversaJ('fim','O retrato',['As três cores secam na paleta. Falta o último traço.'],x,y,46,()=>pedeLuta('jo'))}
+  else if(JE.tem.every(Boolean)&&!JE.oti)conversaJ('fim','O retrato',['As três cores secam na paleta. Falta o último traço.'],x,y,46,()=>pedeLuta('jo'),['Dar o último traço','Ainda não'])}
  if(JE.ala&&JE.leu)JD.POT9.forEach(([X,Y,,nome],i)=>{if(JE.tem[i]||!naSala(SALA,X,Y)||!SALA.limpa||HE.morto>0)return;const [x,y]=l(X,Y);if(Math.hypot(HE.x-x,(HE.y-y)*1.2)<26)paraTodos('jdTinta',i,nome)});
  // ela é o fim do mapa: vencida, dá para sair ali mesmo, na porta da capela, ou pelo portão
  if((n===1||n===9)&&JE.egl&&!convidado()){conversaJ('sai',n===9?'A capela':'O portão',[n===9?'A capela está vazia. O jardim não prende mais ninguém.':'O caminho de volta está aberto. Lá fora, o jardim esquece você e fecha de novo.'],...(n===9?l(340,372):SAI_J),n===9?54:34,()=>{if(COOP.on){Rede.envia({k:'portal'});coopPortal()}else saiPelaTrilha()});if(PRES.on&&PRES.k==='sai'){const b=$('npcOp').firstChild;if(b)b.textContent='Sair do jardim'}}
@@ -14532,7 +14533,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (mock/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='34509dc7';
+const VERSAO_COOP='2b006777';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os celulares estão com versões diferentes. Quem tiver o botão Atualizar no menu precisa tocar nele.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
