@@ -988,6 +988,8 @@ function lobo(f,alerta){const W=20,H=13,c=mk(W,H),k=mk(W,H).getContext('2d',{wil
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4;if(q[i+3]>0)continue;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+b;if(X<0||Y<0||X>=W||Y>=H)continue;if(q[(Y*W+X)*4+3]>150){o2[i]=27;o2[i+1]=20;o2[i+2]=38;o2[i+3]=255;break}}}
  d.data.set(o2);c.getContext('2d',{willReadFrequently:true}).putImageData(d,0,0);return c}
 
+// a distância pronta do navegador é lenta, e os desenhos ponto a ponto a chamam milhares de vezes por quadro
+{const lenta=Math.hypot;Math.hypot=function(a,b){return arguments.length===2?Math.sqrt(a*a+b*b):lenta.apply(Math,arguments)}}
 // ---------- palco e efeitos ----------
 const W=160,H=90,CHAO_Y=64;
 const ap=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
@@ -1079,7 +1081,7 @@ function apanha(t,golpes,forca=6){let dx=0,flash=false,dor=0;for(const h of golp
 // arma desenhada à parte e girada pela mão
 function forma(g,px0,py0,ang,u0,u1,v0,v1,fn,esc=1){const c=Math.cos(ang),s=Math.sin(ang),cs=[[u0,v0],[u1,v0],[u0,v1],[u1,v1]].map(([u,v])=>[px0+(u*c-v*s)*esc,py0+(u*s+v*c)*esc]);
  const xa=Math.floor(Math.min(...cs.map(p=>p[0]))),xb=Math.ceil(Math.max(...cs.map(p=>p[0]))),ya=Math.floor(Math.min(...cs.map(p=>p[1]))),yb=Math.ceil(Math.max(...cs.map(p=>p[1])));
- for(let y=ya;y<=yb;y++)for(let x=xa;x<=xb;x++){const dx=(x+.5-px0)/esc,dy=(y+.5-py0)/esc,u=dx*c+dy*s,v=-dx*s+dy*c;if(u<u0||u>u1||v<v0||v>v1)continue;const col=fn(u,v);if(col){g.fillStyle=col;g.fillRect(x,y,1,1)}}}
+ /* vizinhos da mesma cor saem num traço só */for(let y=ya;y<=yb;y++){let cr='',xr=0,n=0;for(let x=xa;x<=xb;x++){const dx=(x+.5-px0)/esc,dy=(y+.5-py0)/esc,u=dx*c+dy*s,v=-dx*s+dy*c;if(u<u0||u>u1||v<v0||v>v1)continue;const col=fn(u,v);if(col){if(n&&col===cr&&x===xr+n)n++;else{if(n){g.fillStyle=cr;g.fillRect(xr,y,n,1)}cr=col;xr=x;n=1}}}if(n){g.fillStyle=cr;g.fillRect(xr,y,n,1)}}}
 const ARMAS={
  // machado de duas lâminas: a grande em meia-lua, a de trás menor, e uma cinta de ferro no cabo
  barbaro:(u,v)=>{const d=u-9.8,lam=(q,larg,fim)=>{const l=larg+q*.66,f=fim-d*d*.1;return q>.4&&Math.abs(d)<l&&q<f?1:q>-.2&&Math.abs(d)<l+.95&&q<f+.95?2:0},a=lam(v,1.5,6),b=a===1?0:lam(-v,1.2,3.9);
@@ -1602,7 +1604,7 @@ const MTL=(()=>{const {PI,cos,sin,hypot,round,floor,ceil,min,max,abs,atan2}=Math
  // sinal que cada arma de chefe deixa na folha
  const MT_FORJA={guardia:(u,v,P,d)=>{const q=hypot(u-12,v),w=hypot(u-13.6,v+.3);return q<2.6&&w>1.9?P[4]:d&&hypot(u-22,v)<2&&hypot(u-23.2,v+.2)>1.5?P[4]:null},
   presa:(u,v,P,d)=>{for(const c of d?[9,14,19,24]:[10,16])if(abs(v)<2.6&&abs(u-c-abs(v)*.9)<.7)return P[4];return null}};
- const chefeF=bola=>{for(const q of ['fantoche','tecela','papalua','semrosto','insone'])MT_FORJA[q]=(u,v,P,d)=>bola(u-13,v,0,0,d?2.8:2.2,P,d)};
+ const chefeF=bola=>{for(const q of ['fantoche','tecela','papalua','semrosto','insone','eglantina','alarife','palimp'])MT_FORJA[q]=(u,v,P,d)=>bola(u-13,v,0,0,d?2.8:2.2,P,d)};
  // ---------- a letra da nota: enche de baixo para cima ----------
  const LT={D:['aaaaaa..','aaaaaaa.','aa...aaa','aa....aa','aa....aa','aa....aa','aa....aa','aa...aaa','aaaaaaa.','aaaaaa..'],C:['..aaaaa.','.aaaaaaa','aaa...aa','aa......','aa......','aa......','aa......','aaa...aa','.aaaaaaa','..aaaaa.'],B:['aaaaaa..','aaaaaaa.','aa...aa.','aa...aa.','aaaaaa..','aaaaaaa.','aa....aa','aa....aa','aaaaaaaa','aaaaaaa.'],A:['...aa...','..aaaa..','..aaaa..','.aa..aa.','.aa..aa.','aa....aa','aaaaaaaa','aaaaaaaa','aa....aa','aa....aa'],S:['.aaaaaa.','aaaaaaaa','aa....aa','aaa.....','.aaaaa..','..aaaaa.','.....aaa','aa....aa','aaaaaaaa','.aaaaaa.']};
  const NOT=['D','C','B','A','S','SSS'],letra=(c,n,cheia,p=0)=>guarda('mtL'+c+n+cheia+p,()=>{const l=p?LT[c]:dobra(LT[c]),h=l.length,w=l[0].length,C=cheia?TOM[n]:['#151a26','#1f2636','#2a3246'];return imgDe(w+5,h,(x,y)=>{const s=round((h-1-y)*.22),q=l[y][x-s];if(!q||q==='.')return null;if(!cheia)return C[y<h*.4?2:1];const up=y?l[y-1][x-s]:'.',b=y<h-1?l[y+1][x-s]:'.';return up!=='a'?C[5]:b!=='a'?C[2]:y<h*.5?C[4]:C[3]},'#0a0c14')});
@@ -1885,7 +1887,7 @@ function desenhaPortal(g,x,y,t,o={}){const ru=o.runas||0,ab=o.aberto||0,X0=Math.
 
 // ---------- Fase 1: constantes da sala e estado que o motor usa ----------
 // versão de cada arquivo carregado à parte, escrita por build.py: a página nova nunca usa um arquivo antigo guardado no aparelho
-const ARQ_VER={"alquimista": "a5d7269e", "arconte": "6b1804f2", "bardo": "4695c474", "cronomante": "f40af5f1", "dragao": "8e362406", "duelista": "e1bc58dd", "engenhoqueiro": "8e3c3f17", "estoico": "3d621f49", "monge": "3a9317db", "montante": "45f385aa", "ocultista": "f2038ca2", "pugilista": "fda300b9", "samurai": "60b141da", "sentinela": "752303fa", "vampiro": "6e4ab701", "jardim": "37358de3", "cidade": "833406b3", "abertura": "30ca0a0f", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e", "mundo": "d5669e8c"};
+const ARQ_VER={"alquimista": "a5d7269e", "arconte": "679ffcb9", "bardo": "4695c474", "cronomante": "f40af5f1", "dragao": "8e362406", "duelista": "e1bc58dd", "engenhoqueiro": "8e3c3f17", "estoico": "3d621f49", "monge": "3a9317db", "montante": "45f385aa", "ocultista": "a7c63a35", "pugilista": "fda300b9", "samurai": "60b141da", "sentinela": "752303fa", "vampiro": "6e4ab701", "jardim": "37358de3", "cidade": "2abfdb8b", "abertura": "30ca0a0f", "celesta": "fbece866", "clarinete": "d74e7902", "contrabaixo": "2e5b75fb", "coral": "d08f15e9", "cordas": "a34b93f1", "flauta": "9ec9b8c6", "glock": "e6ee4dc0", "harpa": "5675a4e3", "metais": "4602dce6", "oboe": "b06dc7d8", "pan": "9b4270f1", "pizz": "90189809", "sinos": "f8578508", "taiko": "609fd48e", "timpano": "6f7a6baa", "tremolo": "008f0830", "trompa": "ca2fa856", "trompete": "9d8a0b74", "violao": "c6337748", "violoncelo": "2f4759b4", "peerjs": "01f0915e", "mundo": "d5669e8c"};
 let VW=320,VH=180;const AW=560,AH=340,X0=24,X1=AW-24,Y0=40,Y1=AH-18,KY=1.7;
 const cv=document.getElementById('tela');let G=cv.getContext('2d');G.imageSmoothingEnabled=false;
 const uma=(S,e)=>S.has(e)?false:(S.add(e),true);
@@ -1986,6 +1988,12 @@ const Rede=(()=>{
 // Cada desenho é montado uma vez, guardado e depois só carimbado na tela.
 const GUARDA={},guarda=(k,f)=>GUARDA[k]||(GUARDA[k]=f());
 const TRAMA=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]],trama=(x,y)=>(TRAMA[y&3][x&3]+.5)/16;
+// põe de uma vez uma lista de cores (uma por ponto, linha a linha) numa tela nova: o mesmo desenho que ponto a ponto, sem milhares de comandos
+const COR_N=new Map(),corN=c=>{let n=COR_N.get(c);if(n===undefined){let m=/^#([0-9a-f]{3,8})$/i.exec(c),r;if(m&&(m[1].length===6||m[1].length===3)){const h=m[1].length===3?[...m[1]].map(q=>q+q).join(''):m[1];r=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)).concat(255)}else{const g=mk(1,1).getContext('2d',{willReadFrequently:true});g.fillStyle=c;g.fillRect(0,0,1,1);r=g.getImageData(0,0,1,1).data}n=(r[3]<<24|r[2]<<16|r[1]<<8|r[0])>>>0;if(COR_N.size<4000)COR_N.set(c,n)}return n};
+function poePontos(g,w,h,M){const D=g.createImageData(w,h),B=new Uint32Array(D.data.buffer);for(let i=0;i<w*h;i++)if(M[i])B[i]=corN(M[i]);g.putImageData(D,0,0)}
+// junta pontos vizinhos da mesma cor num traço só; termina com corre(g). Serve para desenho que muda a cada quadro
+let CO_C='',CO_X=0,CO_Y=0,CO_N=0;
+function corre(g,x,y,c){if(CO_N&&c===CO_C&&y===CO_Y&&x===CO_X+CO_N){CO_N++;return}if(CO_N){g.fillStyle=CO_C;g.fillRect(CO_X,CO_Y,CO_N,1)}if(c===undefined){CO_N=0;return}CO_C=c;CO_X=x;CO_Y=y;CO_N=1}
 // desenho letra a letra, com contorno opcional
 function pinta(ls,cs,k){const w=Math.max(...ls.map(l=>l.length))+2,h=ls.length+2,c=mk(w,h),g=c.getContext('2d'),tem=(x,y)=>{const q=ls[y-1]&&ls[y-1][x-1];return q&&q!=='.'};for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(tem(x,y))px(g,x,y,cs[ls[y-1][x-1]]);else if(k&&(tem(x-1,y)||tem(x+1,y)||tem(x,y-1)||tem(x,y+1)))px(g,x,y,k)}return c}
 // dobra um desenho de letras alisando as escadinhas: serve para fazer a versão grande sem pixel dobrado
@@ -1995,7 +2003,7 @@ function ruidoPx(x,y,s=0){const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b,f=t=
 // contorno torto de mancha: nunca passa de 1
 const beira=(a,s)=>.84+.07*Math.sin(a*3+s)+.05*Math.sin(a*5+s*2.3)+.04*Math.sin(a*9+s*4.1);
 // mancha no chão, vista de cima; cor(u,x,y,a) recebe u de 0 no meio a 1 na beira
-function mancha(r,s,cor){const ry=Math.ceil(r/KY),w=r*2+7,h=ry*2+7,c=mk(w,h),g=c.getContext('2d');for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=x-r-3,j=(y-ry-3)*KY,a=Math.atan2(j,i),q=cor(Math.hypot(i,j)/r/beira(a,s),x,y,a);if(q)px(g,x,y,q)}return c}
+function mancha(r,s,cor){const ry=Math.ceil(r/KY),w=r*2+7,h=ry*2+7,c=mk(w,h),W=Math.ceil(w),M=new Array(W*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=x-r-3,j=(y-ry-3)*KY,a=Math.atan2(j,i);M[y*W+x]=cor(Math.hypot(i,j)/r/beira(a,s),x,y,a)}poePontos(c.getContext('2d'),W,h,M);return c}
 const carimba=(im,x,y,a=1,k=1)=>{if(a<=0||k<=0)return;const w=Math.round(im.width*k),h=Math.round(im.height*k);G.globalAlpha=Math.min(1,a);G.drawImage(im,Math.round(x-w/2),Math.round(y-h/2),w,h);G.globalAlpha=1};
 // chão queimado: carvão no meio, cinza e terra chamuscada na beira
 function chaoQueimado(x,y,r,a){r=Math.max(4,Math.round(r/3)*3);const s=((x*7+y*3)|0)&3;carimba(guarda('q'+r+s,()=>mancha(r,s*1.7+r,(u,i,j)=>{const n=ruidoPx(i/3,j/2,s);if(u>1||u>.62&&(u-.62)/.38+n*.35>trama(i,j)+.3)return null;const v=u+n*.55;return v<.42?'#1a1214':v<.66?'#2a1c1a':v<.92?'#3c2a20':n>.62?'#6a5a48':'#4e3826'})),x,y,a*.86);
@@ -2039,7 +2047,7 @@ function cratera(x,y,r,a,brilho){carimba(crateraImg(r),x,y,a);G.globalAlpha=a;co
 smear=function(g,cx,cy,r0,r1,a0,a1,C,alpha=1,achata=1){if(Math.abs(a1-a0)<.05||alpha<=0)return;const lo=Math.min(a0,a1),T=6.28318,ext=Math.min(Math.abs(a1-a0),T-.35),ini=a1>a0?a1-ext:a1,x0=Math.floor(cx-r1-1),x1=Math.ceil(cx+r1+1);g.globalAlpha=Math.min(1,alpha*1.15);
  for(let y=Math.floor(cy-r1*achata-1);y<=Math.ceil(cy+r1*achata+1);y++)for(let x=x0;x<=x1;x++){const dx=x+.5-cx,dy=(y+.5-cy)/achata,r=Math.hypot(dx,dy);if(r<r0||r>r1)continue;let a=(Math.atan2(dy,dx)-ini)%T;if(a<0)a+=T;if(a>ext)continue;
   const s=a1>a0?a/ext:1-a/ext,rr=(r-r0)/(r1-r0),risco=hsh(Math.floor(r*1.15),7,41),larg=(.2+.8*s)*(s>.93?(1-s)/.07*.8+.2:1),fora=1-rr;if(fora>larg)continue;const d=Math.min(1,s*1.5+.12-risco*.45);if(d*alpha**.5<=trama(x&3,y&3)*.95)continue;
-  const q=fora/larg*.8+(risco-.5)*.34+(1-s)*.22;g.fillStyle=C[Math.max(0,Math.min(C.length-1,Math.floor(q*C.length)))];g.fillRect(x,y,1,1)}g.globalAlpha=1};
+  const q=fora/larg*.8+(risco-.5)*.34+(1-s)*.22;corre(g,x,y,C[Math.max(0,Math.min(C.length-1,Math.floor(q*C.length)))])}corre(g);g.globalAlpha=1};
 // clareia ou escurece uma cor: k de -1 a 1
 const tomDe=(h,k)=>'#'+[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16);return Math.max(0,Math.min(255,Math.round(k>0?v+(255-v)*k:v*(1+k)))).toString(16).padStart(2,'0')}).join('');
 // coluna de luz: feixes verticais de larguras diferentes, beira pontilhada, pé que se espalha no chão
@@ -2102,7 +2110,7 @@ function funilPx(w,h,f,pal,s=0){return guarda('fun'+w+'_'+h+'_'+f+pal.join('')+s
 function massaPx(x,y,r,pal,a=1,s=0,k=1,t=tempo){const f=Math.floor(t*6)&7,im=guarda('mas'+r+s+f+pal.join(''),()=>{const ry=r/KY+7,w=Math.round(r*2+22),h=Math.round(ry*2+18),b=f*.7854,ox=Math.cos(b)*.5,oy=Math.sin(b)*.5;return imgDe(w,h,(X,Y)=>{const i=X-w/2+.5,j=Y-h/2+.5,d=Math.hypot(i/(r+3),j/(ry+2));if(d>1.25)return null;const p=ruidoPx(i/15+ox+7,j/9+oy+3,s+31)-.5,q=ruidoPx(i/12-oy+2,j/8+ox+8,s+47)-.5,N=(u,v)=>ruidoPx(u/12+p*1.7+ox,v/7.5+q*1.6-oy*.8,s)*.66+ruidoPx(u/5.5+p*1.8+4,v/3.8+q*1.8-oy,s+9)*.34,n=N(i,j),D=1.02-d*d*.95+(n-.5)*1.9;if(D<.24||D<.46&&(D-.24)*4.5<trama(X,Y))return null;const v=j/ry*.42+(N(i+2.2,j+3)-n)*3+(D<.6?.22:0)+(trama(X,Y)-.5)*.22;return pal[Math.max(0,Math.min(pal.length-1,Math.floor((v+.82)/1.64*pal.length)))]})});if(k<.99){G.globalAlpha=a;const w=Math.round(im.width*k),h=Math.round(im.height*k);G.drawImage(im,Math.round(x-w/2),Math.round(y-h/2),w,h);G.globalAlpha=1}else carimba(im,x,y,a)}
 const bafo=(x,y,r,pal,a=1,s=0)=>carimba(bafoImg(Math.max(3,Math.round(r)),s&3,pal),x,y,a);
 // imagem feita por função f(x,y) -> cor, com contorno; e desenho que cresce do chão (k de 0 a 1), pés em (x,y)
-function imgDe(w,h,f,k){const c=mk(w+2,h+2),g=c.getContext('2d'),M=[];for(let y=0;y<h;y++)for(let x=0;x<w;x++)M.push(f(x,y)||0);const t=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&M[y*w+x];for(let y=-1;y<=h;y++)for(let x=-1;x<=w;x++){const q=t(x,y);if(q)px(g,x+1,y+1,q);else if(k&&(t(x-1,y)||t(x+1,y)||t(x,y-1)||t(x,y+1)))px(g,x+1,y+1,k)}return c}
+function imgDe(w,h,f,k){const c=mk(w+2,h+2),g=c.getContext('2d'),M=[];for(let y=0;y<h;y++)for(let x=0;x<w;x++)M.push(f(x,y)||0);const t=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&M[y*w+x];const W=Math.ceil(w)+2,H_=Math.ceil(h)+2,S=new Array(W*H_);for(let y=-1;y<=h;y++)for(let x=-1;x<=w;x++){const q=t(x,y);if(q)S[(y+1)*W+x+1]=q;else if(k&&(t(x-1,y)||t(x+1,y)||t(x,y-1)||t(x,y+1)))S[(y+1)*W+x+1]=k}poePontos(g,W,H_,S);return c}
 function brota(im,x,y,k,a=1,v=1,e=1){if(k<=0||a<=0)return;const h=Math.max(1,Math.round(im.height*Math.min(1,k)));G.save();G.globalAlpha=a;G.translate(Math.round(x),Math.round(y));G.scale(v*e,e);G.drawImage(im,0,0,im.width,h,-(im.width>>1),-h,im.width,h);G.restore();G.globalAlpha=1}
 // desenho em texto usado como função de forma(): gira sem borrar; o meio do texto fica em (0,0)
 const txtF=(ls,cs,k)=>{const h=ls.length>>1,w=ls[0].length>>1,f=(u,v)=>{const l=ls[Math.floor(v+.5)+h],c=l&&l[Math.floor(u+.5)+w];return c&&c!=='.'?cs[c]:null};return k?bordaF(f,k):f};
@@ -2191,7 +2199,7 @@ function feriHeroi(v,src){const de=quemBateu(src);if(!(HE.morto>0))ltRolou(v);if
  if(HE.buf.escudo>0&&HE.escudoQ>0){const C=HE.cl==='paladino'?HE.escK==='linho'?PLD_L.slice().reverse():['#ffffff','#d0d8da','#8a98a4','#4c5864']:RG,a=Math.min(HE.escudoQ,v);HE.escudoQ-=a;v-=a;faiscas(HE.x,HE.y-10,6,C,40,0,10);if(HE.escudoQ<=0){delete HE.buf.escudo;estouro(HE.x,HE.y-10,C,16);faiscas(HE.x,HE.y-10,16,C,70,60,10)}}
  v=classeSofre(veuSegura(v));if(v<=0)return;
  if(clx('feri')){v=clx('feri')(v,de);if(v==null||v<=0)return}
- v=Math.round(v*cascaPoc()*armaDefesa());if(v<=0)return;HE.vida-=v;HE.flash=.12;HE.inv=.5;HE.invD=v;HE.invT=tempo;ltFere(v);treme(3);NUM.push({x:HE.x,y:HE.y-20,t:0,s:String(v),c:'#ff6a5a'});somDor();
+ v=Math.round(v*cascaPoc()*armaDefesa(de));if(v<=0)return;capFeriu();HE.vida-=v;HE.flash=.12;HE.inv=.5;HE.invD=v;HE.invT=tempo;ltFere(v);treme(3);NUM.push({x:HE.x,y:HE.y-20,t:0,s:String(v),c:'#ff6a5a'});somDor();
  if(src){const dx=HE.x-src.x,dy=HE.y-src.y,d=Math.hypot(dx,dy)||1;HE.kx+=dx/d*90;HE.ky+=dy/d*90}
  if(HE.cl==='barbaro')HE.en=Math.min(HE.enMax,HE.en+6);
  if(clx('aposFeri'))clx('aposFeri')(v,de);
@@ -2712,6 +2720,9 @@ Object.assign(ARMA_TOM,{
  semrosto:[['#dcfff6','#74d4c8','#28848a','#103c48','#f0fbff'],['#ffffff','#a4ecff','#386cb4','#141c42','#ff5a7a']],
  insone:[['#fff0d8','#d4bce8','#8664b4','#3a285c','#ffb03a'],['#ffffff','#e8a4ff','#a03cd4','#2c0e4c','#ffe27a']]});
 PELES.push('fantoche','tecela','papalua','semrosto','insone');
+// os três da Capela
+Object.assign(ARMA_TOM,{eglantina:[['#fff8ec','#dccdbf','#9a8880','#46363c','#c82a3a'],['#f0a49c','#b4283a','#661222','#260a14','#fff4e6']],palimp:[['#fffaf0','#ddd3bb','#a0957f','#35323c','#93303e'],['#a8a2bc','#4d4958','#211e29','#08070b','#f6eedb']],alarife:[['#f4ead2','#cbbd9f','#8e816b','#463e34','#d8a040'],['#c4c0c8','#827e88','#4c4854','#201d28','#a8b45a']]});PELES.push('eglantina','alarife','palimp');
+let ESTILO_BOLA={};
 {const el=(x,y,a,b,r,q)=>((x-a)/r)**2+((y-b)/(q||r))**2<1,tom=(y,w,P)=>y<-w*.35?P[0]:y<w*.4?P[1]:P[2],
  gira=(u,v,a,b,r)=>{const c=Math.cos(r),s=Math.sin(r),x=u-a,y=v-b;return [x*c+y*s,y*c-x*s]},OURO='#ffd24a',FE=['#c8ccd8','#7c8296','#4a4e62'],
  // cada peça recebe coordenadas próprias. lam: ponta para +x; asa: cresce para +y; bola: em volta de 0,0
@@ -2766,10 +2777,29 @@ PELES.push('fantoche','tecela','papalua','semrosto','insone');
   estoico:(u,v,P,d)=>bola(u,v,11,0,2.1,P,d)||(u>=7&&u<=15&&Math.abs(v)<3.7-Math.abs(u-11)*.18?Math.abs(u-8.6)<.6||Math.abs(u-13.4)<.6?FE[v<-1?0:v<1.4?1:2]:(v*1.1%1.7+1.7)%1.7<.35?P[3]:tom(v,3.4,P):null)||asa(u,v-(v>0?3:-3),11,d?3:1.8,P)||cabo(u,v,-3.4,7.2,P),
   arconte:(u,v,P,d)=>{if(u>4&&u<11.6&&Math.abs(v)<.36)return d?P[4]:'#fff6c8';return bola(u,v,1.8,0,1.5,P,d)||lam(u,v,2.8,0,0,12.2,1.5,P,d)||asa(u,v,2.2,5.6,P)||(d?asa(u,v,.4,4.2,P,1)||asa(u,v,4,3.4,P):null)||cabo(u,v,-2.6,1.4,P)},
   vampiro:(u,v,P,d)=>lam(u,v,2.4,-.2,-.04,10.6,1.35,P,d)||(d?lam(u,v,2.4,1.6,.2,6.4,.8,P,d):null)||asa(u,v,1.6,2.8,P,1)||bola(u,v,-2.7,0,1.1,P,d)||cabo(u,v,-2.3,1.5,P)}};
+ // ---- Capela
+ Object.assign(ESTILO,{
+  // lâmina de osso com espinhos tortos dos dois lados e um veio de seiva; flor aberta; galho que se enrola no cabo
+  eglantina:{lam:(x,y,L,w,P,d)=>{if(x<0||x>L)return null;const k=x/L,h=w*(1-k*.75)*.72+.2,e=((x+(y>0?1.5:0))%3+3)%3,p=x<L*.86&&e<1.5?(1.5-e)*.95:0;if(Math.abs(y)>h+p)return null;if(Math.abs(y)>h)return y<0?P[1]:P[2];return w>1&&Math.abs(y-Math.sin(x*1.1)*.3)<.36&&k<.75?P[4]:tom(y,h,P)},
+   bola:(x,y,r,P,d)=>{const m=Math.hypot(x,y),a=Math.atan2(y,x),b=r*(.9+.16*Math.abs(Math.cos(a*2.5)));if(m>b)return null;const C=d?['#ffffff','#f0e2d4','#c0a8a0','#6c4c50']:['#f08a80','#c82a3a','#841626','#400a18'];if(r<1.4)return m<r*.4?C[3]:y<0?C[0]:C[1];const s=((a/6.283+m/r*1.5)%1+1)%1;return m<r*.22?C[0]:s<.2?C[3]:y<-r*.2?C[0]:y<r*.35?C[1]:C[2]},
+   asa:(x,y,l,P)=>{if(y<0||y>l)return null;const k=y/l,c=Math.sin(k*3.4)*l*.2;if(Math.abs(x-c)<.7*(1-k)+.35)return x<c?'#94866a':'#5e5342';const e=Math.abs(k-.5)*l;return e<.7&&x-c>0&&x-c<1.7-e?P[1]:k>.8&&Math.hypot(x-c,y-l+.6)<.9?P[4]:null},
+   cab:(u,v,P)=>{const s=Math.sin(u*1.5);return Math.abs(v)<.8?Math.abs(v-s*.7)<.4?'#94866a':v<0?P[2]:P[3]:Math.abs(v)<1.3&&v*s>0&&Math.abs(s)>.88?'#5e5342':null}},
+  // papel de aquarela com a ponta mergulhada em tinta; pote de tinta; cabo de pincel com virola de latão
+  palimp:{lam:(x,y,L,w,P,d)=>{if(x<0||x>L)return null;const k=x/L,h=w*(k<.16?.75:1-Math.pow(k,3)*.85)*.85+.15;if(Math.abs(y)>h)return null;const b=(d?.34:.62)+Math.sin(y*2.1+1)*.09;if(k>b)return y<-h*.35?'#5a5668':k<b+.07?'#35323c':'#0d0c12';if(k<.1)return P[4];return y<-h*.3?P[0]:y<h*.4?P[1]:P[2]},
+   bola:(x,y,r,P,d)=>{const m=Math.hypot(x,y);if(m>r)return null;if(r<1.4)return y<0?P[1]:P[3];if(y<-r*.55)return Math.abs(x)<r*.55?(y<-r*.8?P[4]:P[0]):null;return y>-r*.05+Math.sin(x*1.2)*.5?(x<-r*.4&&y<r*.3?'#5a5668':'#0d0c12'):x<-r*.3?P[0]:x<r*.4?P[1]:P[2]},
+   asa:(x,y,l,P)=>{if(y<0||y>l)return null;const k=y/l,h=k<.55?.55:k<.7?.95:1.25*(1-k)*3.2+.2;return Math.abs(x)<h?k<.55?(x<0?'#b88850':'#6a4628'):k<.7?'#dcc088':x<-.2?P[3]:'#0d0c12':null},
+   cab:(u,v,P)=>Math.abs(v)<.85?((u%6+6)%6<1?(v<0?'#dcc088':'#8c6c34'):v<-.1?'#a87848':'#5e3c26'):null},
+  // pedra em blocos com junta escura e degrau na ponta; prumo com cinta de bronze; madeira de andaime amarrada
+  alarife:{lam:(x,y,L,w,P,d)=>{if(x<0||x>L)return null;const n=Math.min(3,Math.floor(x/L*4)),h=[1,1,.8,.5][n]*w+.12;if(Math.abs(y)>h)return null;const j=x/L*4%1;if(x>.5&&j<.45/(L/4))return P[3];return d&&n<3&&Math.abs(y-(j-.5)*h)<.34?P[4]:w>1&&y<h*.05&&y>-h*.12&&n%2?P[3]:y<-h*.3?P[0]:y<h*.45?P[1]:P[2]},
+   bola:(x,y,r,P,d)=>{const h=x<0?r*.95:r*.95*(1-x/(r*1.15));if(x<-r*.8||Math.abs(y)>h)return null;if(r<1.4)return y<0?P[4]:P[2];return Math.abs(x+r*.25)<r*.17?(y<0?'#f0c870':P[4]):y<-h*.3?P[0]:y<h*.4?P[1]:P[2]},
+   asa:(x,y,l,P)=>{if(y<0||y>l)return null;const h=y>l-1.4?1.5:.95;return Math.abs(x)<h?y>l-1.8&&y<l-1.4?P[3]:x<-.2?P[0]:x<.5?P[1]:P[2]:null},
+   cab:(u,v,P)=>Math.abs(v)<.85?((u%3.2+3.2)%3.2<.9?(v<0?'#d8c49a':'#9a8660'):v<-.1?'#9a6a42':'#5e3c26'):null}});
+ for(const q of ['eglantina','alarife','palimp'])ESTILO_BOLA[q]=ESTILO[q].bola;
  for(const q in ESTILO)ARMA_FORJA[q]=PLANTA(ESTILO[q],q)}
 // arcos: o contorno de cada um segue o chefe
 const ARCO_Q={fantoche:i=>[4.4*(1-(i/9)**2)-(Math.abs(i)%4===3?1:0),Math.abs(i)%4===3?0:1],tecela:i=>{const m=Math.abs(i);return [4.8*(1-(m/9)**2)+(m>6?(m-6)*1.1:0),m<4?1:m<8?1:0]},papalua:i=>[4*(1-(i/9)**2)+Math.sin(i*1.1)*.9,Math.abs(i)>7?1:Math.abs(i)<3?2:1],
  semrosto:i=>{const m=Math.abs(i);return [5.4*(1-(m/9.5)**1.5),m<2?1:m<7?2:0]},insone:i=>[4.4*(1-(i/9)**2),Math.abs(i)>7?0:Math.abs(i)%3===2?2:1]};
+Object.assign(ARCO_Q,{palimp:i=>{const m=Math.abs(i);return [4.2*(1-(m/9)**2.4)-(m>7?1:0),m<2?2:m<6?1:0]},eglantina:i=>{const m=Math.abs(i);return [4.6*(1-(m/9)**2)+Math.sin(i*1.4)*.5,m===4||m===7?2:m<3?1:0]},alarife:i=>{const m=Math.abs(i);return [m<3?4:m<6?3:m<8?1:-1,m<8?1:0]}});
 function arcoChefe(g,x,y,puxa,o,q){const d=q[1]>=5,P=ARMA_TOM[q[0]][d?1:0],f=ARCO_Q[q[0]],z=o.z||0,bx=x+4,by=y-8-z,X=i=>Math.round(bx+f(i)[0]),W=i=>f(i)[1];
  for(let i=-10;i<=10;i++){const k=Math.abs(i)===10?0:W(i);R(g,X(clamp(i,-9,9))-k-1,by+i,k+3,1,OUT)}
  for(let i=-9;i<=9;i++)for(let k=0;k<=W(i);k++){const m=Math.abs(i);px(g,X(i)-k,by+i,m<2?(k?P[3]:P[4]):q[0]==='fantoche'&&m%4===3||q[0]==='tecela'&&(i+k&3)===0?P[q[0]==='tecela'?0:4]:k===0?P[i<2?0:1]:k===1?P[1]:P[2])}
@@ -2821,6 +2851,25 @@ function tiroQ(p,x,y,a){const q=PELES[(p.pele-1)>>1],d=p.pele%2?0:1;if(!RASTRO_Q
 const BOTAO_Q={fantoche:[['#9a6236','#6c4224','#422614','#1e100a'],['#b8482e','#80281e','#481214','#200808']],tecela:[['#8c7ca4','#5e5078','#3a3050','#1a1428'],['#c4742e','#884418','#4e220c','#221006']],papalua:[['#4e8a46','#2e6034','#1a3c26','#0a1c14'],['#5a9a58','#2c6a4e','#163e3a','#081c20']],semrosto:[['#2c8088','#1a545e','#0e323c','#06161c'],['#3460a4','#203c74','#121f48','#080c22']],insone:[['#7456a4','#4c3676','#2e1e4c','#140c24'],['#8c34bc','#5c1c86','#340c54','#180428']]};
 const SINAL_Q={fantoche:(g,P)=>{for(const x of [3,6,9])for(let j=1;j<9-(x===6?0:2);j++)px(g,x,j,'#ffd24a');for(let x=2;x<=10;x++)px(g,x,2,P[0])},tecela:(g,P)=>{for(let i=0;i<8;i++){px(g,1+i,1,P[0]);px(g,1,1+i,P[0]);px(g,1+i,1+i,P[1])}for(const r of [4,7])for(let i=0;i<=r;i++)px(g,1+i,1+r-i,P[0])},papalua:(g,P)=>{for(let y=2;y<9;y++)for(let x=2;x<9;x++){const m=Math.hypot(x-5,y-5);if(m<3.6)px(g,x,y,m>2.8?P[1]:x+y<9?'#ffffff':P[4])}},
  semrosto:(g,P)=>{for(const [r,c] of [[4.4,P[1]],[2.4,P[0]]])for(let i=0;i<26;i++){const a=i/26*6.283;px(g,Math.round(6+Math.cos(a)*r),Math.round(5+Math.sin(a)*r*.6),c)}},insone:(g,P)=>{px(g,5,2,P[4]);px(g,5,3,'#ffffff');px(g,4,3,P[4]);px(g,6,3,P[4]);px(g,5,4,P[4]);for(let y=5;y<10;y++)for(let x=4;x<7;x++)px(g,x,y,x<5?P[0]:P[1])}};
+// ---- Capela: rastros, botão e sinal
+Object.assign(RASTRO_Q,{
+ // três cortes finos e uma chuva de pétalas que cai girando
+ eglantina:{golpe(x,y,Q){const {P,u,f,r,a,b,d}=Q;for(const [q,w] of d?[[1,2],[.82,1.6],[.62,1.2]]:[[1,2],[.78,1.4]])smear(G,x,y,r*q-w,r*q,a,b,['#ffffff',P[1],'#c82a3a','#661222'],.95*f,.9);
+   for(let i=0;i<(d?11:7);i++){const t=a+(b-a)*(.1+hsh(i,2,98)*.9),w=r*(.6+hsh(i,3,98)*.45)+u*6,g=Math.sin(tempo*11+i*2),X=Math.round(x+Math.cos(t)*w+g*2),Y=Math.round(y+Math.sin(t)*w*.9+u*u*10);G.globalAlpha=f;R(G,X,Y,Math.abs(g)>.5?2:1,1,i%3?'#fff4e6':'#c82a3a');px(G,X+(g>0?1:0),Y+1,i%3?'#c0a8a0':'#661222')}},
+  tiro(p,x,y,a,Q){const {P,n,c,s,d}=Q;for(let i=1;i<n;i++){const w=Math.sin(i*.55+p.dist*.12)*1.8;G.globalAlpha=1-i/n;px(G,Math.round(x-c*i-s*w),Math.round(y-s*i+c*w),i<5?'#ffffff':'#94866a');if(i%5===2)for(let k=1;k<3;k++)px(G,Math.round(x-c*(i+k)-s*(w+(i%2?k:-k))),Math.round(y-s*(i+k)+c*(w+(i%2?k:-k))),'#5e5342')}
+   for(let i=0;i<(d?5:3);i++){const j=7+i*5,w=Math.sin(tempo*6+i*2)*5;if(j<n+4){G.globalAlpha=1-j/(n+9);R(G,Math.round(x-c*j-s*w),Math.round(y-s*j+c*w+j*.15),2,1,i%2?'#c82a3a':'#fff4e6')}}
+   G.globalAlpha=1;const r=d?5:4;forma(G,x,y,a,-r,r+2,-r,r,(q,v)=>ESTILO_BOLA.eglantina(q,v,r,P,d),1)}},
+ // uma pincelada só, grossa no meio e seca no fim, com respingos
+ palimp:{golpe(x,y,Q){const {P,u,f,r,a,b,d}=Q,k=Math.min(1,u*1.6),n=Math.ceil(r*Math.abs(b-a));for(let i=0;i<n;i++){const v=i/n;if(v>k)break;const t=a+(b-a)*v,w=(d?6:4.6)*Math.sin(Math.min(1,v*1.25+.12)*3.1)+.8;for(let q=0;q<w;q++){if(v>.55&&hsh(q,i>>3,97)<(v-.55)*1.5)continue;G.globalAlpha=f;px(G,Math.round(x+Math.cos(t)*(r-q)),Math.round(y+Math.sin(t)*(r-q)*.9),q<1?P[d?4:0]:q<2?'#5a5668':'#0d0c12')}}
+   for(let i=0;i<(d?9:5);i++){const t=a+(b-a)*(.3+hsh(i,2,96)*.75),w=r*(1+hsh(i,3,96)*.3)+u*5;G.globalAlpha=f;R(G,Math.round(x+Math.cos(t)*w),Math.round(y+Math.sin(t)*w*.9+u*u*8),i%3?1:2,i%3?1:2,'#17151c')}},
+  tiro(p,x,y,a,Q){const {P,n,c,s,d}=Q;for(let i=1;i<n;i++){const w=Math.max(0,2.6*(1-i/n));for(let q=-w;q<=w;q++){if(i>n*.4&&hsh(q+4,i>>2,95)<i/n*.8)continue;G.globalAlpha=1-i/(n+4);px(G,Math.round(x-c*i-s*q),Math.round(y-s*i+c*q),q<-w+1?'#5a5668':'#0d0c12')}}G.globalAlpha=1;const r=d?5:4;forma(G,x,y,a,-r,r+1,-r,r,(q,v)=>ESTILO_BOLA.palimp(q,v,r,P,d),1)}},
+ // blocos de pedra que se encaixam ao longo do corte e caem
+ alarife:{golpe(x,y,Q){const {P,u,f,r,a,b,d}=Q,n=d?9:8,k=Math.min(1,u*1.3);smear(G,x,y,r*.62,r*.72,a,b,[P[0],P[1],P[2]],.7*f,.8);for(let i=0;i<n;i++){const q=(i+.5)/n;if(q>k)continue;const e=Math.min(1,(k-q)*5),t=a+(b-a)*q,w=r*(1.06-.12*e),X=Math.round(x+Math.cos(t)*w),Y=Math.round(y+Math.sin(t)*w*.9+(u>1?(u-1)*(u-1)*60:0)),z=d?3:2;G.globalAlpha=f;R(G,X-z-1,Y-z,z*2+2,z*2+1,OUT);R(G,X-z,Y-z+1,z*2,z*2-1,P[1]);R(G,X-z,Y-z+1,z*2,1,P[0]);R(G,X-z,Y+z-1,z*2,1,P[2]);if(d)px(G,X,Y,P[4]);if(i%2)R(G,X-1+hsh(i,2,99)*6,Y+4+u*8,1,1,P[2])}},
+  tiro(p,x,y,a,Q){const {P,n,c,s,d}=Q;for(let i=5;i<n;i++)if(i%4<3){G.globalAlpha=1-i/n;px(G,Math.round(x-c*i),Math.round(y-s*i),i%4===1?P[4]:'#84848e');if(i%4===1)for(const k of [-1,1])px(G,Math.round(x-c*i-s*k),Math.round(y-s*i+c*k),'#4c4c58')}
+   for(let i=0;i<4;i++){const j=5+((p.dist*.6+i*6)%n);G.globalAlpha=1-j/(n+8);px(G,Math.round(x-c*j-s*(i*3-5)),Math.round(y-s*j+c*(i*3-5)+j*.25),P[1+(i&1)])}
+   G.globalAlpha=1;const r=d?6:5;forma(G,x,y,a,-r,r+1,-r,r,(q,v)=>ESTILO_BOLA.alarife(q,v,r,P,d),1)}}});
+Object.assign(BOTAO_Q,{palimp:[['#8f8672','#5f594c','#3a372f','#1a1916'],['#4d4958','#322f3a','#1e1c24','#0e0d12']],eglantina:[['#7a5a5c','#523a42','#32222c','#160e16'],['#7e2030','#541422','#300a16','#14040a']],alarife:[['#7c7464','#544e44','#34302c','#181614'],['#5c6040','#3e4230','#262a22','#101210']]});
+Object.assign(SINAL_Q,{palimp:(g,P)=>{for(let i=0;i<6;i++){px(g,8-i,1+i,'#b88850');px(g,9-i,1+i,'#6a4628')}px(g,3,7,'#dcc088');px(g,2,7,'#dcc088');px(g,2,8,P[3]);px(g,1,8,'#0d0c12');px(g,1,9,'#0d0c12')},eglantina:(g,P)=>{for(let y=1;y<10;y++)for(let x=1;x<10;x++){const c=ESTILO_BOLA.eglantina(x-5,y-5,3.8,P,0);if(c)px(g,x,y,c)}},alarife:(g,P)=>{for(let y=0;y<4;y++)px(g,5,y,P[0]);for(let j=0;j<6;j++)for(let x=-3+Math.max(0,j-1)*.8;x<=3-Math.max(0,j-1)*.8;x++)px(g,Math.round(5+x),4+j,j===1?'#d8a040':x<0?P[0]:P[1])}});
 
 // ---------- livros do Ocultista: a arma dele. Cada chefe muda a capa, as páginas e o enfeite; desperto, o livro ganha mais enfeite e luz ----------
 // n: nome; c: capa do claro ao escuro; m: metal; p: páginas; s: símbolo da capa; f: fundo do botão; o: enfeite para fora da capa (g, desperto)
@@ -2840,6 +2889,13 @@ const LIVRO_Q={
   s:(g,d)=>{for(let y=-5;y<=5;y++)for(let x=-4;x<=4;x++)if((x/4.2)**2+(y/5.4)**2<1)px(g,11+x,12+y,x+y<-2?'#ffffff':x+y<3?'#dce8ec':'#a8c0c8');if(d)for(let i=0;i<11;i++)px(g,11+[0,0,1,0,-1,0,1,1,0,-1,0][i],7+i,'#ff5a7a')},o:(g,d)=>{if(d)for(const [x,y] of [[1,6],[2,16],[22,8],[21,19]]){px(g,x,y,'#a4ecff');px(g,x,y+1,'#386cb4')}}},
  insone:{n:'Livro de Cabeceira',c:['#d4bce8','#8664b4','#3a285c'],m:['#ffb03a','#a86420'],p:'#fff0d8',f:['#6a4a94','#46306a','#2a1c44','#120c22'],
   s:(g,d)=>{for(let x=-5;x<=5;x++){const h=Math.round(3*Math.sqrt(1-(x/5.4)**2));for(let y=-h;y<=h;y++)px(g,11+x,12+y,'#fff0d8')}R(g,10,10,3,5,d?'#a03cd4':'#8664b4');R(g,11,11,1,3,'#1a1028')},o:(g,d)=>{for(const x of d?[6,11,16]:[11]){R(g,x,1,2,3,'#fff0d8');px(g,x,0,'#ffb03a');px(g,x+1,-0,'#ffe27a')}}}};
+Object.assign(LIVRO_Q,{
+ palimp:{n:'Livro dos Rostos Apagados',c:['#ddd3bb','#a0957f','#4e483c'],m:['#93303e','#5e1a26'],p:'#fffaf0',f:['#8f8672','#5f594c','#3a372f','#1a1916'],
+  s:(g,d)=>{for(let y=-6;y<=6;y++)for(let x=-4;x<=4;x++){const r=Math.hypot(x/4.4,y/5.8);if(r<1)px(g,11+x,12+y,r>.76?'#4e483c':'#f6eedb')}for(let i=0;i<(d?34:22);i++){const a=i*.9;px(g,Math.round(11+Math.cos(a)*(i%5)*.75),Math.round(12+Math.sin(a*1.3)*(i%6)*.75),'#0d0c12')}},o:(g,d)=>{for(const y of d?[5,9,13,17]:[7,15]){R(g,18,y,2,2,'#0d0c12');px(g,19,y+2,'#35323c')}}},
+ eglantina:{n:'Livro das Rosas Contadas',c:['#e8dccc','#a8948a','#56444a'],m:['#c82a3a','#7c1426'],p:'#fff4e6',f:['#7a5a5c','#523a42','#32222c','#160e16'],
+  s:(g,d)=>{for(let y=-5;y<=5;y++)for(let x=-5;x<=5;x++){const c=ESTILO_BOLA.eglantina(x,y,4.6,ARMA_TOM.eglantina[d?1:0],0);if(c)px(g,11+x,12+y,c)}if(d)for(const [x,y] of [[7,7],[15,7],[7,17],[15,17]])px(g,x,y,'#c82a3a')},o:(g,d)=>{for(const y of d?[4,8,12,16,20]:[6,12,18]){R(g,18,y,3,1,'#94866a');px(g,21,y-1,'#5e5342');if(d){R(g,1,y,3,1,'#94866a');px(g,1,y-1,'#5e5342')}}}},
+ alarife:{n:'Livro da Planta Perdida',c:['#d8ccb0','#94886e','#4e463a'],m:['#d8a040','#80561e'],p:'#f4ead2',f:['#7c7464','#544e44','#34302c','#181614'],
+  s:(g,d)=>{const L='#2a2622';for(const [x,y,w,h] of [[7,7,9,1],[7,7,1,10],[15,7,1,7],[7,16,9,1],[9,9,5,1],[9,9,1,5],[13,11,1,4],[11,11,1,4]])R(g,x,y,w,h,L);px(g,11,12,d?'#a8b45a':'#d8a040');if(d)for(const [x,y] of [[8,8],[14,15],[8,15]])px(g,x,y,'#a8b45a')},o:(g,d)=>{for(const x of d?[6,11,16]:[11]){R(g,x,20,1,2,'#84848e');R(g,x-1,22,3,1,'#d8a040');px(g,x,23,'#80561e')}}}});
 const LIVRO_T={};
 // livro fechado, 24 x 24: capa, lombada, cantos de metal e o miolo aparecendo à direita e embaixo
 function livroFechado(q,d){const k='f'+q+d;if(LIVRO_T[k])return LIVRO_T[k];const L=LIVRO_Q[q],m=mk(24,24),g=m.getContext('2d'),a=mk(24,24),h=a.getContext('2d');
@@ -4345,7 +4401,7 @@ const DES={
  manto:I=>pano(I,VEU),agua:I=>I.gota(12,14,6,['#ffffff','#8ad8e8','#3a86a8','#1c4460']),foice:I=>I.cam(K_,()=>{I.arco(8,18,13,14,-1.7,-.1,'#ffffff');I.arco(8,18,12,13,-1.7,-.1,'#b8d0dc');I.arco(8,18,11,12,-1.65,-.15,'#6a8494')}),rosto:I=>I.cam(K_,()=>{I.bola(12,12,7,9,['#ffffff','#e0e8ec','#a8b8c4','#6a7c8c']);I.arco(9,11,1.6,1,0,3.1,'#4a5a6a');I.arco(15,11,1.6,1,0,3.1,'#4a5a6a')}),
  mochila_m:I=>I.cam(K_,()=>{I.arco(12,6,4,4,3.1,6.4,'#5e3a1e');I.arco(12,6,3,3,3.1,6.4,'#c88a4a');I.poly([[5,8],[19,8],[21,14],[20,21],[4,21],[3,14]],O.grad(['#f0b878','#c88246','#94562c','#5e341c'],4,7,20,21));I.poly([[4,7],[20,7],[20,13],[16,15],[8,15],[4,13]],O.grad(['#ffd49a','#dc9a58','#a8662f','#7a4622'],4,7,20,15));I.l(5,13,8,14,'#5e341c');I.l(16,14,19,13,'#5e341c');I.r(10,12,4,6,'#7a5a1a');I.r(10,12,3,5,'#ffd24a');I.p(11,14,'#7a4a10');I.p(10,12,'#fff6c8');for(const x of [6,9,15,18])I.p(x,19,'#e8b070')}),
  pedido_m:I=>I.cam(K_,()=>{I.poly([[5,4],[19,3],[20,19],[17,21],[6,20]],O.grad(['#fffbe8','#f4e4b8','#d8bc84','#b08c58'],5,4,20,21));for(const [y,w] of [[9,10],[12,11],[15,8]])I.r(8,y,w,1,'#8a6242');I.bola(12.5,5,2,2,SANG);I.p(12,4,'#ffffff');I.poly([[17,21],[20,19],[17,18]],'#b08c58')}),
- ch_bosque:I=>chaveI(I,['#f4fff0','#b8c8c0','#7a9088','#3e5450'],['#d8ffb0','#5ac05a','#22703a'],0),ch_outono:I=>chaveI(I,['#ffe0b8','#e09048','#a85428','#5e2a1a'],['#fff0a0','#ffa03a','#c84a1a'],1),ch_pedra:I=>chaveI(I,['#f4f6fa','#a8b0c0','#687084','#363c50'],['#fff0b0','#e8a03a','#a8481a'],0),ch_brejo:I=>chaveI(I,['#d8f0f0','#6ab0b0','#34707c','#1e3e50'],['#e0fff0','#5ae8c0','#1a8a88'],2),
+ ch_jardim:I=>chaveI(I,['#fff8ec','#dccdbf','#9a8880','#46363c'],['#f0a49c','#c82a3a','#661222'],1),ch_bosque:I=>chaveI(I,['#f4fff0','#b8c8c0','#7a9088','#3e5450'],['#d8ffb0','#5ac05a','#22703a'],0),ch_outono:I=>chaveI(I,['#ffe0b8','#e09048','#a85428','#5e2a1a'],['#fff0a0','#ffa03a','#c84a1a'],1),ch_pedra:I=>chaveI(I,['#f4f6fa','#a8b0c0','#687084','#363c50'],['#fff0b0','#e8a03a','#a8481a'],0),ch_brejo:I=>chaveI(I,['#d8f0f0','#6ab0b0','#34707c','#1e3e50'],['#e0fff0','#5ae8c0','#1a8a88'],2),
  cura:I=>{I.frasco(12,13,7.4,['#ffb0b0','#ff4a5a','#a01838']);I.r(11,12,3,1,'#ffffff')},pforca:I=>{I.frasco(12,13,7.4,['#ffe08a','#ff8a2a','#a83a18']);I.m(9,11,['..a.','.ab.','abbb','.bb.'],{a:'#fff6c0',b:'#ffd84a'})},casca:I=>{I.frasco(12,13,7.4,['#d8dcd0','#8a9484','#444c44']);I.m(9,10,['aaaaaaa','abbbbba','abbbbba','.abbba.','..aba..','...a...'],{a:'#fff6dc',b:'#5a6a52'})},preciso:I=>{I.frasco(12,13,7.4,['#f0b8cc','#b04a70','#5a1e3a']);I.arco(12,14,3.4,3.4,0,6.3,'#ffeef4');I.r(11,13,2,2,'#ffffff')},impeto:I=>{I.garrafa(12,4,['#f0c090','#b8623a','#7a3222','#401a14']);for(const y of [12,15])I.m(9,y,['..aa..','.a..a.','a....a'],{a:'#fff0d0'})},lucido:I=>{I.frasco(12,13,7.4,['#c0c8f0','#5a64b0','#2a2e66']);I.m(9,11,['aaaaa','.aba.','..a..','.a.a.','abbba'],{a:'#ffffff',b:'#a8b8f0'})},sorte:I=>{I.garrafa(12,4,['#e8ffb0','#8ae05a','#3c9a3a','#1c5a2c']);I.p(12,12,'#1c5a2c')},folego:I=>{I.garrafa(12,4,['#f0f8ff','#8ad4ff','#3a7ac0','#1c3a78'])},fenix:I=>{I.boom(12,13,11,10,['#ffb13a','#d83a18','#5e1420']);I.frasco(12,14,6.4,['#fffbe0','#ffc23a','#e8501a'])}};
 // as 19 formas da arma da Guardiã
 const ARMA={montante:I=>{const m=MTL.ico(24,'',0),d=m.getContext('2d').getImageData(0,0,m.width,m.height).data;for(let y=0;y<m.height&&y<24;y++)for(let x=0;x<m.width&&x<24;x++){const i=(y*m.width+x)*4;if(d[i+3])I.p(x,y,'#'+[d[i],d[i+1],d[i+2]].map(v=>v.toString(16).padStart(2,'0')).join(''))}},pugilista:I=>I.cam(K_,()=>{for(let y=0;y<24;y++)for(let x=0;x<24;x++){const c=PGL.ponto((x-11.5)/1.5,(y-12)/1.5,-.785,0);if(c)I.p(x,y,c)}}),ocultista:I=>{I.cam(K_,()=>{I.r(5,3,15,18,LU[1]);I.r(5,3,3,18,LU[3]);I.r(8,3,12,1,LU[0]);I.r(7,20,13,1,'#f4ecd8');for(const y of [6,12,17])I.r(5,y,3,1,OURO[1]);for(const [x,y] of [[18,3],[18,18]])I.r(x,y,2,2,OURO[0])});I.lua(14,11,4.4,OURO,.5)},samurai:I=>I.cam(K_,()=>{for(let q=0;q<=40;q++){const u=q/40,x=7+u*14,y=17-u*14-Math.sin(u*3.14)*2.2;for(let e=-1;e<=1;e+=.5)I.p(x+e*.7,y+e*.7,q>38?LU[0]:e<0?LU[0]:e<.6?LU[1]:LU[2])}I.haste(5,15,9,19,1.8,1.8,OURO);I.haste(2,22,6,18,2.2,2.2,['#ff7a70','#c43a40','#6a1424']);for(const k of [0,2])I.p(3+k,21-k,'#2a1420')}),barbaro:I=>I.machado(4,21,18,4,8,LU,K_,1),paladino:I=>I.espada(4,20,20,3,4.4,LU,OURO),cacador:I=>{I.cam(K_,()=>{for(let i=0;i<=30;i++){const a=-1.25+i/30*2.5,X=5+Math.cos(a)*13,Y=12+Math.sin(a)*10.6;I.r(X,Y,2,2,LU[i<10?0:i<20?1:2])}I.r(17,10,3,5,MAD[1])});I.l(9,2,9,22,'#e8ecff');I.flecha(4,12,21,12,LU,['#9fb0e0','#7a90e0','#56659c'])},
@@ -4590,7 +4646,7 @@ const DURO=new Set(['preso','atord','congel','sono','prisao','medo','confuso']);
 function dano(e,v,o={}){if(!e||e.morto)return;if(PELE_ATQ)ECO_V=Math.max(ECO_V,v);if(e.espelho)return copiaFere(e,v,o);if(e.q===3&&e.tipo==='reflexo')return OUTN.epToca(e,o);
  if(e.inv>0){if(!o.dot&&Math.random()<.4)NUM.push({x:e.x,y:e.y-20*(e.esc||1),t:0,s:'0',c:'#9aa3b2'});return}
  if(e.prende===1&&e.tipo==='semrosto')v=OUTN.epDevolve(e,v,o);let m=MOD.dano*forcaPoc()*forcaArma()*forcaDom(e,o);if(!o.semBonus){/* somam, não multiplicam: juntos passavam de 6 vezes o dano */m*=1+(HE.buf.forca>0?.5:0)+(HE.buf.furia>0?(1-HE.vida/HE.max)*1.2:0)+(HE.buf.coracao>0?.6:0)}
- if(o.vsAlfa&&(e.tipo==='alfa'||e.chefe))m*=1.6;m*=multPassiva(e,o)*ltMomento(e);if(e.resJ!==undefined)m*=e.resJ;/* guarda dos chefes do jardim */if(furioso(e))m*=FU_DEF;if(e.st.fragil>0)m*=1.25;if(e.frente>0&&!o.dot&&hrFrente(e)){m*=e.frente;if(!(e.bloT>tempo)){e.bloT=tempo+.3;somBloqueio();faiscas(e.x+(e.lado||1)*e.raio,e.y-18,5,HRO,60,40,6)}}const costas=!o.dot&&pelasCostas(e);const crit=!o.semCrit&&(o.crit||costas||Math.random()<MOD.crit+armaCrit()+critPoc()||!!(clx('crit')&&clx('crit')(e,o)));if(crit)m*=2;
+ if(o.vsAlfa&&(e.tipo==='alfa'||e.chefe))m*=1.6;m*=multPassiva(e,o)*ltMomento(e)*armaDano(e,o);if(e.resJ!==undefined)m*=e.resJ;/* guarda dos chefes do jardim */if(furioso(e))m*=FU_DEF;if(e.st.fragil>0)m*=1.25;if(e.frente>0&&!o.dot&&hrFrente(e)){m*=e.frente;if(!(e.bloT>tempo)){e.bloT=tempo+.3;somBloqueio();faiscas(e.x+(e.lado||1)*e.raio,e.y-18,5,HRO,60,40,6)}}const costas=!o.dot&&pelasCostas(e);const crit=!o.semCrit&&(o.crit||costas||Math.random()<MOD.crit+armaCrit()+critPoc()||!!(clx('crit')&&clx('crit')(e,o)));if(crit)m*=2;
  if(e.st.marca&&!o.marca)e.st.marca.n++;if(!o.dot)bateImpeto();
  const val=Math.max(1,Math.round(v*m));augeGanha(v);classeBate(e,o);if(convidado())coopBate(e,val,crit,costas);else{e.vida-=val;OUTN.snTrava(e)}e.flash=ltPisca(e);e.dor=e.chefe?0:.22;if(e.st.sono&&!o.dot&&!(o.st&&o.st.sono))delete e.st.sono;/* só golpe acorda: veneno, abelha e mato que fere aos poucos não */
  if(o.st)for(const k in o.st){let d=o.st[k];if(e.chefe&&DURO.has(k))d=Math.min(.8,d*.25);e.st[k]=Math.max(e.st[k]||0,d)}
@@ -4875,7 +4931,7 @@ const FORCA_CL={ladino:1.4,cacador:1.2,mago:1.2,engenhoqueiro:1.06,cronomante:1.
 const FORCA_EVO={bardo:.4,barbaro:.75,vampiro:.75,cronomante:.75,cacador:.8,engenhoqueiro:.8,necromante:.68,druida:.8,ladino:.65,duelista:.75,alquimista:.85,pugilista:1.5,samurai:1.25,monge:1.2,paladino:1.2,ocultista:1.15,estoico:1.1};
 const VIDA_CL={ladino:195,monge:185,dragao:245,cacador:170,mago:165,pugilista:215,montante:200};
 // o herói novo de uma classe, sem nada da partida anterior
-function zeraHeroi(cl){VELA_USOU.clear();LACO_F=null;HE.teN=HE.luzN=HE.ecoN=0;HE.teE=null;HE.cl=cl;poeArma();HE.tier=0;HE.max=160;HE.vida=160;HE.en=HE.enMax;HE.fol=100;HE.nivel=1;HE.xp=0;HE.buf={};HE.forma=null;HE.morto=0;HE.semArma=0;HE.inv=0;HE.kx=HE.ky=0;HE.lento=0;HE.golpe=null;HE.olhaT=0;HE.olhaE=null;HE.dash=null;HE.salto=null;HE.rola=0;HE.trava=HE.ergue=HE.giro=HE.z=0;
+function zeraHeroi(cl){VELA_USOU.clear();capZera();HE.borN=0;HE.borE=null;LACO_F=null;HE.teN=HE.luzN=HE.ecoN=0;HE.teE=null;HE.cl=cl;poeArma();HE.tier=0;HE.max=160;HE.vida=160;HE.en=HE.enMax;HE.fol=100;HE.nivel=1;HE.xp=0;HE.buf={};HE.forma=null;HE.morto=0;HE.semArma=0;HE.inv=0;HE.kx=HE.ky=0;HE.lento=0;HE.golpe=null;HE.olhaT=0;HE.olhaE=null;HE.dash=null;HE.salto=null;HE.rola=0;HE.trava=HE.ergue=HE.giro=HE.z=0;
  Object.assign(MOD,{dano:FORCA_CL[cl]||1,cd:1,vel:1,fol:30,en:1,crit:.1,cura:0,f:{}});PEGOU=new Set();for(const c in CD)CD[c].fill(0);AL=[];for(const k in pegas)delete pegas[k];passivaReset();classeZera();HE.vb=VIDA_CL[cl]||160;HE.max=HE.vida=HE.vb}
 // vida máxima: a conta exata fica em HE.vb e só o que aparece é arredondado, para dar o mesmo número jogando ou voltando ao jogo
 function vidaX(k){HE.vb*=k;HE.max=Math.round(HE.vb)}
@@ -4986,8 +5042,8 @@ const marcaEvo=(b,i)=>{const n=evosDe(i).length;if(!n)return;const s=document.cr
 // ---------- laço ----------
 const tec={},ANA={x:0,y:0,on:false};let ant=performance.now(),ultHud=0,escAt=0;
 // um erro num efeito não pode congelar a partida: o laço segue e, se o erro se repetir, os efeitos da tela são limpos
-let ERROS=0;
-function loop(ag){requestAnimationFrame(loop);alivia(ag,PAUSA||CINE||TRANS||document.hidden);if(pulaQuadro(ag,ant))return;try{passoJogo(ag);ERROS=0}catch(e){if(++ERROS===3){EF=[];PJ=[];PT=[];ARMAD=[]}if(ERROS<=3)setTimeout(()=>{throw e})}}
+let ERROS=0;const QLACO={p:0};
+function loop(ag){requestAnimationFrame(loop);alivia(ag,PAUSA||CINE||TRANS||document.hidden);if(pulaQuadro(ag,ant,QLACO))return;try{passoJogo(ag);ERROS=0}catch(e){if(++ERROS===3){EF=[];PJ=[];PT=[];ARMAD=[]}if(ERROS<=3)setTimeout(()=>{throw e})}}
 // quadro atrasado: até 15 por segundo o jogo segue em tempo real, sem câmera lenta
 function passoJogo(ag){let dt=Math.max(0,Math.min(.067,(ag-ant)/1000));ant=ag;const real=dt;COOP.dt=dt;olhaChefe(dt);auSom();
  if(TRANS){TRANS.t+=real;if(TRANS.t>=.25&&!TRANS.ok){TRANS.ok=1;entraSala(TRANS.id,TRANS.lado)}if(TRANS.t>=.5)TRANS=null}
@@ -5039,7 +5095,8 @@ function olhaChefe(dt){const p=SALA&&SALA.prova,b=SALA&&(SALA.out||p)&&SALA.boss
 function camFoco(){const f=HE.foco,k=f.k*f.k*(3-2*f.k),x=HE.x,y=HE.y;HE.x=x+(f.x-x)*k;HE.y=y+(f.y-y)*k;CAM.x=Math.round(clamp(HE.x-VW/2,0,AW-VW));CAM.y=camY();HE.x=x;HE.y=y}
 // peça alta na frente do herói fica meio transparente, para ele não sumir atrás dela
 function pecaAlfa(t){const h=t.oy,w=t.im.width,x=HE.x-(t.x-t.ox),atras=!CINE&&!(HE.morto>0)&&h>34&&HE.y<t.y+4&&HE.y-7>t.y-h&&x>w*.14&&x<w*.86;let a=t.alfa===undefined?1:t.alfa;a+=((atras?.5:1)-a)*.18;if(a>.985)a=1;return t.alfa=a}
-function desenha(){if(!SALA)return;CAM.x=Math.round(clamp(HE.x-VW/2,0,AW-VW));CAM.y=camY();if(HE.foco)camFoco();if(CINE)cineCam();else if(SALA.mp==='jardim')OUTN.JDM.cam();else if(SALA.pedra)OUTN.PDR.cam();else if(SALA.brejo)OUTN.GEN.cam();const tx=TREME>0?Math.round((Math.random()-.5)*TREME):0,ty=TREME>0?Math.round((Math.random()-.5)*TREME):0;
+let QDRO=0;// número do quadro
+function desenha(){if(!SALA)return;QDRO++;CAM.x=Math.round(clamp(HE.x-VW/2,0,AW-VW));CAM.y=camY();if(HE.foco)camFoco();if(CINE)cineCam();else if(SALA.mp==='jardim')OUTN.JDM.cam();else if(SALA.pedra)OUTN.PDR.cam();else if(SALA.brejo)OUTN.GEN.cam();const tx=TREME>0?Math.round((Math.random()-.5)*TREME):0,ty=TREME>0?Math.round((Math.random()-.5)*TREME):0;
  G.setTransform(1,0,0,1,0,0);G.globalAlpha=1;G.globalCompositeOperation='source-over';G.imageSmoothingEnabled=false;G.fillStyle='#163d22';G.fillRect(0,0,VW,VH);
  G.setTransform(1,0,0,1,-CAM.x+tx,-CAM.y+ty);if(SALA.sonho)OUTN.vazio();if(SALA.mp==='jardim')OUTN.JDM.fundo();else G.drawImage(SALA.chao,0,0);
  if(SALA.mp!=='jardim')for(const d in SALA.saidas)if(!(SALA.trava&&d==='cima'))temVeu(d)?veuChao(d):barreiraChao(d,1-SALA.portaK);if(SALA.trava)passagemChao();
@@ -5134,7 +5191,8 @@ function hordasHud(){const s=SALA;if(!s)return;/* sala sem inimigos não tem o q
 // ---------- menu inicial ----------
 $('telaMenu').width=INICIO.largura;$('telaMenu').height=INICIO.altura;const GM=$('telaMenu').getContext('2d');GM.imageSmoothingEnabled=false;let tMenu=0,antMenu=performance.now();
 function mostraMenu(){anotaFora();if(COOP.sala)coopSai();for(const id of ['jogo','escolha','coop','aventura','troca','cidade'])$(id).hidden=true;$('menu').hidden=false;$('chefe').hidden=true;poeMenu();setTimeout(()=>$($('bCont').hidden?'bNovo':'bCont').focus(),30);setTimeout(abTalvez,60);requestAnimationFrame(loopMenu)}
-function loopMenu(ag){if($('menu').hidden)return;if(pulaQuadro(ag,antMenu))return requestAnimationFrame(loopMenu);const dt=Math.max(0,Math.min(.05,(ag-antMenu)/1000));antMenu=ag;if(AB||FECHOU)return requestAnimationFrame(loopMenu);tMenu+=dt;TEMPO=tMenu;
+const QMENU={p:0};
+function loopMenu(ag){if($('menu').hidden)return;if(pulaQuadro(ag,antMenu,QMENU))return requestAnimationFrame(loopMenu);const dt=Math.max(0,Math.min(.05,(ag-antMenu)/1000));antMenu=ag;if(AB||FECHOU)return requestAnimationFrame(loopMenu);tMenu+=dt;TEMPO=tMenu;
  INICIO.desenha(GM,tMenu,dt);requestAnimationFrame(loopMenu)}
 $('bNovo').addEventListener('click',()=>{liga();if(temJornada())return abreAventura(ultimaClasse());HER.menu=0;$('menu').hidden=true;$('escolha').hidden=false;montaEscolha();setTimeout(()=>{const b=$('classes').querySelector('button');b&&b.focus()},30)});
 
@@ -10953,7 +11011,7 @@ function preparoJ(){const T=[];for(const [k,M] of [['seco',3],['enx',3],['cet',2
 // ---------- Capela dos Espinhos: Eglantina e Alarife ----------
 // A luta é a mesma do desenho (Duelo, em jogo/arte/capela/_duelo.js). Aqui ela troca o boneco dela pelo herói de verdade, com todas as classes:
 // o chefe vira um inimigo comum do motor (posição e vida saem do duelo) e as zonas de golpe ferem quem está jogando nesta tela.
-novaSala('je',{mp:'jardim',nome:'Capela dos Espinhos',g:[-3,-3],sd:151,out:[1,1],nv:[11,12],oculta:1,jd:'duelo',chefe:'eglantina',jardim:0});
+novaSala('je',{mp:'jardim',nome:'Capela dos Espinhos',g:[-3,-3],sd:151,out:[1,1],nv:[11,12],oculta:1,jd:'duelo',chefe:'eglantina',arena:1,jardim:0});
 novaSala('ja',{mp:'jardim',nome:'O centro do labirinto',g:[-3,-2],sd:153,out:[1,1],nv:[11,12],oculta:1,fora:1,jd:'duelo',chefe:'alarife',jardim:0});
 Object.assign(TIPOS,{
  eglantina:{vida:1250,vel:0,dano:30,raio:15,esc:1,chefe:1,xp:0,novo:1,alt:62,nome:'Eglantina',alvo:'Eglantina',sub:'A armadura que as roseiras vestiram'},
@@ -12209,7 +12267,8 @@ function reBloco(F,tr){const [x0,y0,x1,y1]=F.c,m=(x0+x1)/2,W=(x1-x0)/2+4,H=y1-y0
  for(let n=0;n<3+tr*4;n++){let X=m+(hsh(n,1,96)-.5)*W*1.4,Y=B-H*(.2+hsh(n,2,96)*.6),a=hsh(n,3,96)*6.283;for(let i=0;i<5+tr*12;i++){a+=(hsh(i,n,97)-.5)*1.3;X+=Math.cos(a);Y+=Math.sin(a);if(Math.abs(X-m)<W-1&&Y<B&&Y>B-alt(X))px(k,X,Y,tr>.5?'#ffffff':'#d0f0ff')}}for(let i=0;i<H*.45;i++){px(k,m-W*.55+i*.35,B-H*.8+i,'#ffffff');if(i%2)px(k,m-W*.55+i*.35+2,B-H*.76+i,'#ffffff')}
  for(let i=0;i<7;i++){const X=m+(i-3)*W*.36,L=4+hsh(i,4,96)*7,s=(i-3)*.35;for(let j=0;j<L;j++){const w=Math.max(0,(1-j/L)*2.2);for(let q=-w;q<=w;q++)px(k,X+s*j+q,B+3-j,q<0?'#ffffff':'#6aa8dc')}}return c}
 // roupa que o corpo veste enquanto o efeito dura; repinta poucas vezes por segundo
-function reVeste(e,tp,x,y){let m=RE_V.get(e);const pede=!m||m.tp!==tp,ritmo=tp==='gelo'?9e9:LEVE?.4:.16;if(pede||tempo-m.t>ritmo||tempo<m.t){const F=reFoto(e);m=m&&!pede?m:{tp};m.t=tempo;m.F=F;m.im=reTinge(F.a,tp);if(tp==='gelo'){m.g=[0,.5,1].map(q=>reBloco(F,q));m.de=e.st.congel}RE_V.set(e,m)}
+let RE_Q=-1;
+function reVeste(e,tp,x,y){let m=RE_V.get(e);const pede=!m||m.tp!==tp,ritmo=tp==='gelo'?9e9:LEVE?.4:.16;/* no máximo um inimigo por quadro refaz a pele; os outros esperam a vez, sem ninguém notar */if(pede||(tempo-m.t>ritmo||tempo<m.t)&&RE_Q!==QDRO){RE_Q=QDRO;const F=reFoto(e);m=m&&!pede?m:{tp};m.t=tempo;m.F=F;m.im=reTinge(F.a,tp);if(tp==='gelo'){m.g=[0,.5,1].map(q=>reBloco(F,q));m.de=e.st.congel}RE_V.set(e,m)}
  G.drawImage(m.im,x-RE_X,y-RE_Y);if(tp==='gelo'){const r=1-clamp((e.st.congel||0)/Math.max(.1,m.de),0,1);G.drawImage(m.g[r>.8?2:r>.5?1:0],x-RE_X,y-RE_Y);for(let i=0;i<3;i++){const u=(tempo*.5+i/3)%1;G.globalAlpha=(1-u)*.5;px(G,x+(hsh(i,1,98)-.5)*22+u*6,y-4-hsh(i,2,98)*14+u*5,'#ffffff')}G.globalAlpha=1}
  if(tp==='queima'){const c=m.F.c;for(let i=0;i<(LEVE?3:7);i++){const u=(tempo*(1.1+hsh(i,3,98))+hsh(i,4,98))%1,X=x-RE_X+c[0]+hsh(i,5,98)*(c[2]-c[0]),Y=y-RE_Y+c[1]+(c[3]-c[1])*(.2+hsh(i,6,98)*.7)-u*13;G.globalAlpha=1-u;R(G,Math.round(X),Math.round(Y),u<.4?2:1,u<.4?2:1,u<.3?'#fff0b0':u<.6?'#ff9a3a':'#6a5a58');G.globalAlpha=1}}
  if(tp==='veneno'){const c=m.F.c;for(let i=0;i<4;i++){const u=(tempo*.9+i/4)%1,X=x-RE_X+c[0]+hsh(i,7,98)*(c[2]-c[0]);G.globalAlpha=1-u*u;R(G,Math.round(X),Math.round(y-RE_Y+c[1]+(c[3]-c[1])*(.3+u*.7)),1,2,i&1?'#e8ffa0':'#98b840')}G.globalAlpha=1}}
@@ -12247,7 +12306,9 @@ const reDano=dano;dano=function(e,v,o={}){if(!e||e.morto||e.espelho||e.eu||NA_CO
 // corte atravessado: risco que abre, borda escura e respingo na direção da lâmina
 const reCorte=(e,a,c,L=0)=>{L=L||Math.min(26,(e.raio||8)*1.2+6);c=c||RE_COR.corta;const s=(Math.random()-.5)*.7,h=e.alt?e.alt*.45:8*(e.esc||1);ef({dur:.3,camada:1,dr(o,u){const X=e.x,Y=e.y-h,b=a+1.2+s,k=sai(Math.min(1,u*3.4));G.globalAlpha=1-u*u;for(let i=-L;i<=L*(k*2-1);i++){const w=2*(1-(i/L)**2)*(1-u);for(let j=-w-1;j<=w+1;j++)px(G,X+Math.cos(b)*i-Math.sin(b)*j,Y+Math.sin(b)*i*.9+Math.cos(b)*j,Math.abs(j)>w?'#4a1420':Math.abs(j)<w*.5?c[0]:c[1])}G.globalAlpha=1}});for(let i=0;i<6;i++)PT.push({x:e.x,y:e.y,z:h,vx:Math.cos(a)*(40+i*12)+(Math.random()-.5)*40,vy:Math.sin(a)*(30+i*8),vz:20+Math.random()*40,g:170,t:0,d:.4,R:c})};
 // onda que entorta a imagem; k quanto entorta
-const reLen=mk(4,4),reLente=(x,y,Q,k)=>{if(LEVE||SEGURO||Q<8)return;x=Math.round(x);y=Math.round(y);const w=Math.ceil(Q*1.35),h=Math.ceil(w/1.35),N=7;if(reLen.width<w*2||reLen.height<h*2){reLen.width=Math.max(w*2,reLen.width);reLen.height=Math.max(h*2,reLen.height)}const M=G.getTransform(),g=reLen.getContext('2d');g.clearRect(0,0,w*2,h*2);g.drawImage(G.canvas,x-w+M.e,y-h+M.f,w*2,h*2,0,0,w*2,h*2);for(let i=0;i<N;i++){const r=Q*(1-i/N),v=(i+.5)/N,s=1+k*Math.sin(v*3.14);G.save();G.beginPath();G.ellipse(x,y,r,r/1.4,0,0,6.3);G.clip();G.translate(x,y);G.scale(s,s);G.drawImage(reLen,0,0,w*2,h*2,-w,-h,w*2,h*2);G.restore()}};
+// curvar o que já está na tela obriga a copiá-la: uma vez por quadro basta. Com vários golpes juntos, vale a primeira distorção
+let LEN_Q=-1;const lenVez=()=>LEN_Q!==QDRO&&(LEN_Q=QDRO,true);
+const reLen=mk(4,4),reLente=(x,y,Q,k)=>{if(LEVE||SEGURO||Q<8||!lenVez())return;x=Math.round(x);y=Math.round(y);const w=Math.ceil(Q*1.35),h=Math.ceil(w/1.35),N=7;if(reLen.width<w*2||reLen.height<h*2){reLen.width=Math.max(w*2,reLen.width);reLen.height=Math.max(h*2,reLen.height)}const M=G.getTransform(),g=reLen.getContext('2d');g.clearRect(0,0,w*2,h*2);g.drawImage(G.canvas,x-w+M.e,y-h+M.f,w*2,h*2,0,0,w*2,h*2);for(let i=0;i<N;i++){const r=Q*(1-i/N),v=(i+.5)/N,s=1+k*Math.sin(v*3.14);G.save();G.beginPath();G.ellipse(x,y,r,r/1.4,0,0,6.3);G.clip();G.translate(x,y);G.scale(s,s);G.drawImage(reLen,0,0,w*2,h*2,-w,-h,w*2,h*2);G.restore()}};
 const reOnda=(x,y,R_,k=.16,d=.32)=>ef({dur:d,camada:1,dr(e,u){reLente(x,y,10+sai(u)*R_,k*(1-u))}});
 const TORRAO=[['.aa.','abbc','bccd','.dd.'],['.ab.','abcd','.cd.'],['ab','cd'],['a.','bc']].map(l=>pinta(l,{a:RE_TERRA[4],b:RE_TERRA[3],c:RE_TERRA[2],d:RE_TERRA[1]},RE_TERRA[0]));
 // torrões que voam, quicam e ficam um tempo no chão
@@ -12268,8 +12329,13 @@ const labaImg=(h,i,f,cs)=>guarda('laba'+h+'_'+i+'_'+f+cs[2],()=>{const W=Math.ro
 const labareda=(x,y,h,i=0,al=1,cs=RE_FOGO)=>{h=Math.max(6,Math.round(h/3)*3);const im=labaImg(h,((i%3)+3)%3,Math.floor(tempo*13+i*2.7)&7,cs),t=(tempo*1.3+i*.37)%1;G.globalAlpha=al;G.drawImage(im,Math.round(x-im.width/2),Math.round(y-h-2));G.globalAlpha=al*(1-t);px(G,x+Math.sin(i*3+t*5)*h*.25,y-h*(.6+t*.75),t<.5?cs[1]:cs[3]);G.globalAlpha=1};
 // contorno escuro em volta de uma imagem pronta
 const contorna=(c,cor='#100a10')=>{const o=mk(c.width+2,c.height+2),z=o.getContext('2d');for(const [a,b] of [[0,1],[2,1],[1,0],[1,2]])z.drawImage(c,a,b);z.globalCompositeOperation='source-in';z.fillStyle=cor;z.fillRect(0,0,o.width,o.height);z.globalCompositeOperation='source-over';z.drawImage(c,1,1);return o};
-// desenhos pesados montados aos poucos enquanto se anda, um a cada quadro par: preAquece('druida',[()=>img(0),…])
-const PRE_={},preAquece=(cl,L)=>{PRE_[cl]={L,i:0,q:0}},preTick=()=>{const p=PRE_[HE.cl];if(p&&p.i<p.L.length&&(p.q^=1))p.L[p.i++]()};
+// desenhos pesados montados fora da luta: preAquece('druida',[()=>img(0),…]). Primeiro na tela de carregamento, com tempo contado;
+// o que sobrar sai com a sala vazia, um a cada quadro par; com inimigo vivo espera, para não engasgar o golpe.
+// Quem chama duas vezes soma as listas
+const PRE_={},preAquece=(cl,L)=>{const p=PRE_[cl];if(p)p.L.push(...L);else PRE_[cl]={L,i:0,q:0}},
+ preUma=cl=>{const p=PRE_[cl];if(!p||p.i>=p.L.length)return false;p.L[p.i++]();return true},
+ preTick=()=>{const p=PRE_[HE.cl];if(p&&p.i<p.L.length&&!vivos().length&&++p.q>=2){p.q=0;preUma(HE.cl)}},
+ PRE_MS=2000,preTarefas=cl=>{let gasto=0;return Array.from({length:24},()=>()=>{const a=performance.now();while(gasto+performance.now()-a<PRE_MS&&performance.now()-a<PRE_MS/24&&preUma(cl));gasto+=performance.now()-a})};
 
 // ---------- evoluções do Mago: três por habilidade, uma na final ----------
 
@@ -12479,7 +12545,7 @@ const bbLonge=(e,x,y)=>Math.atan2(e.y-y,e.x-x);
 // arco de ferro: a barriga fica sempre do lado de fora, com fio claro, corpo grosso e cauda que se desfaz. a0 é a cauda, a1 a ponta
 function bbArco(cx,cy,r0,r1,a0,a1,al=1,ky=.6,quente=0){const T=6.28318,ext=Math.min(Math.abs(a1-a0),T-.3);if(ext<.06||al<=0)return;const ini=a1>a0?a1-ext:a1,W=r1-r0,q0=al**.6,C=quente>1?['#ffe2ae','#ee9440','#b8451c','#5e1a10']:quente?['#e6cfa4',BB_F[1],BB_F[2],BB_B[1]]:BB_F;
  for(let y=Math.floor(cy-r1*ky-1);y<=cy+r1*ky+1;y++)for(let x=Math.floor(cx-r1-1);x<=cx+r1+1;x++){const i=x+.5-cx,j=(y+.5-cy)/ky,r=Math.hypot(i,j);if(r<r0||r>r1+1.2)continue;let a=(Math.atan2(j,i)-ini)%T;if(a<0)a+=T;if(a>ext)continue;const s=a1>a0?a/ext:1-a/ext,g=s>.9?(1-s)/.1:Math.pow(s/.9,.75);if(s*1.5*q0+.06<=trama(x&3,y&3))continue;
-  if(r>r1){if(s>.3&&g>.25){G.fillStyle=BB_F[4];G.fillRect(x,y,1,1)}continue}const w=Math.max(1,W*g),q=(r1-r)/w;if(q>1)continue;const risco=hsh(Math.floor(r*1.1),5,41)*.24-.12,v=q+risco*(q>.2?1:0);G.fillStyle=C[v<.15?0:v<.4?1:v<.74?2:3];G.fillRect(x,y,1,1)}}
+  if(r>r1){if(s>.3&&g>.25)corre(G,x,y,BB_F[4]);continue}const w=Math.max(1,W*g),q=(r1-r)/w;if(q>1)continue;const risco=hsh(Math.floor(r*1.1),5,41)*.24-.12,v=q+risco*(q>.2?1:0);corre(G,x,y,C[v<.15?0:v<.4?1:v<.74?2:3])}corre(G)}
 // sulco redondo que o ferro abre no chão; f diz até onde já passou
 function bbSulco(x,y,r,d=2.4,a0=0){const n=Math.ceil(r*4.6),s=(x*3+y)&31,L=[];for(let i=0;i<n;i++){const u=i/n,h=hsh(i>>3,s,33);if(h<.16)continue;const a=a0+u*6.283,R_=r+(hsh(i>>2,s,34)-.5)*2.2;L.push([Math.round(x+Math.cos(a)*R_),Math.round(y+Math.sin(a)*R_/KY),u,h>.55?2:1])}
  ef({dur:d,camada:0,dr(e,u){const k=e.t/.22;G.globalAlpha=Math.min(1,(1-u)*2.4)*.9;for(const [X,Y,v,w] of L)if(v<k)R(G,X,Y+1,w+1,1,BB_T[0]);for(const [X,Y,v,w] of L)if(v<k)R(G,X,Y,w,1,BB_T[3]);G.globalAlpha=1}})}
@@ -12674,10 +12740,14 @@ const PC_L=50,PC_W=25,PC_T=11,PC_Z=.81,PC_N=10,PC_O=[84,92];
 const PC_CIMA=['#a98556','#87663f','#6a4a30','#4a3322'],PC_BAIXO=['#7d5a3c','#5c4029','#432d1e','#2c1c13'],PC_LADO=['#94704a','#6a4a30','#4a3222','#2e1e14'];
 // contorno comido da placa: u da dobradiça (0) até a beira de perto (PC_L), v para os lados
 const pcDentro=(u,v)=>{const n=.5+.5*Math.sin(v*.21+1)*Math.sin(v*.47),m=Math.sin(u*.23)*1.6+Math.sin(u*.61+2)*1.2;return u>=1.5+n*2&&u<=PC_L-1-3.4*n-Math.abs(v)*.09&&Math.abs(v)<=PC_W-2.2+m-Math.max(0,u-38)*.3};
+const PC_ZS=(()=>{const L=[];for(let z=PC_L+PC_T+1;z>=0;z-=.8)L.push(z);return L})();
 const placaImg=(q,f)=>guarda('bbPl'+q+'_'+f,()=>{const a=q*Math.PI/8,c=Math.cos(a),s=Math.sin(a),th=f/PC_N*Math.PI,C=Math.cos(th),S=Math.sin(th);
  return imgDe(168,150,(i,j)=>{const X=i-PC_O[0],Y=j-PC_O[1];
   // o olhar entra por cima e pela frente: desce na altura até tocar na placa
-  for(let z=PC_L+PC_T+1;z>=0;z-=.8){const g=(Y+z*PC_Z)*KY,al=X*c+g*s,v=g*c-X*s;if(v>PC_W+1||v<-PC_W-1)continue;const u=-al*C+z*S,w=-al*S-z*C;if(w<0||u<0||u>PC_L||w>PC_T)continue;if(!pcDentro(u,v))continue;
+  // só as alturas em que o olhar pode estar dentro da caixa da placa; o resto é ar
+  let zA=0,zB=99;const cabe=(k,m,lo,hi)=>{if(Math.abs(m)<1e-6){if(k<lo-.01||k>hi+.01)zB=-1;return}const a=(lo-k)/m,b=(hi-k)/m;zA=Math.max(zA,Math.min(a,b));zB=Math.min(zB,Math.max(a,b))},a0=X*c+Y*KY*s,a1=PC_Z*KY*s;
+  cabe(Y*KY*c-X*s,PC_Z*KY*c,-PC_W-1,PC_W+1);cabe(-a0*C,-a1*C+S,0,PC_L);cabe(-a0*S,-a1*S-C,0,PC_T);if(zA>zB+1)return null;
+  for(let n=Math.max(0,Math.floor((PC_ZS[0]-zB)/.8)-1);n<PC_ZS.length&&PC_ZS[n]>zA-1;n++){const z=PC_ZS[n],g=(Y+z*PC_Z)*KY,al=X*c+g*s,v=g*c-X*s;if(v>PC_W+1||v<-PC_W-1)continue;const u=-al*C+z*S,w=-al*S-z*C;if(w<0||u<0||u>PC_L||w>PC_T)continue;if(!pcDentro(u,v))continue;
    const fundo=PC_T-1.6-2.4*ruidoPx(u/6+9,v/6+9,77)-Math.max(0,Math.abs(v)-17)*.35;if(w>fundo+1)continue;
    const U=Math.round(u)+40,V=Math.round(v)+60,t=(hsh(U,V,78)-.5)*.34;
    if(w<1.1){/* a face pisada */const l=.62+C*.22-S*c*.2-S*s*.12+t+(ruidoPx(u/5,v/5+20,79)-.5)*.6,r=ruidoPx(u/9+3,v/9+13,80);return Math.abs(r-.5)<.028?PC_CIMA[3]:PC_CIMA[l>.86?0:l>.5?1:l>.2?2:3]}
@@ -14483,18 +14553,21 @@ $('cheia').addEventListener('click',()=>telaCheia(true).then(confereCheia));setT
 const CHAVE_QUALI='gd-graficos';
 let LEVE=(()=>{try{return localStorage.getItem(CHAVE_QUALI)==='simples'}catch(e){return false}})();
 // no Simples a tela é desenhada no máximo 30 vezes por segundo, em passo firme
-const pulaQuadro=(ag,antes,min=30)=>LEVE&&ag>=antes&&ag-antes<min;
+// no Detalhado, no máximo 60 (62 de folga, para tela de 60 nunca perder quadro). Tela de 90, 120 ou 144 desenhava tudo isso à toa e esquentava o aparelho.
+// q guarda a hora do próximo quadro de cada laço; ela não atrasa mais que 1,5 ms, para um engasgo não virar dois quadros colados
+const QUADRO=1000/62,pulaQuadro=(ag,antes,q)=>{if(LEVE){q.p=0;return ag>=antes&&ag-antes<30}if(q.p&&ag<q.p-4&&q.p-ag<QUADRO*2)return true;q.p=Math.max((q.p||0)+QUADRO,ag+QUADRO-1.5);if(q.p>ag+QUADRO*2)q.p=ag+QUADRO;return false};
 // alívio automático: se o aparelho não acompanha a luta, os enfeites ficam no Simples só até sair daquela sala. A escolha de quem joga não muda
 const ALIV={u:0,n:0,l:0,s:null};
 function alivia(ag,parado){const d=ag-ALIV.u;ALIV.u=ag;const s=typeof SALA==='undefined'?null:SALA;if(s!==ALIV.s){ALIV.s=s;ALIV.n=ALIV.l=0;if(ALIV.on){ALIV.on=0;LEVE=ALIV.antes}}
- if(LEVE||parado||d<=0||d>400)return;ALIV.n++;if(d>42)ALIV.l++;if(ALIV.n>=75){if(ALIV.l>=42){ALIV.antes=LEVE;ALIV.on=1;LEVE=true}ALIV.n=ALIV.l=0}}
+ if(LEVE||parado||d<=0||d>400)return;ALIV.n++;if(d>30)ALIV.l++;if(ALIV.n>=75){if(ALIV.l>=42){ALIV.antes=LEVE;ALIV.on=1;LEVE=true}ALIV.n=ALIV.l=0}}
 function poeQuali(simples){ALIV.on=0;LEVE=!!simples;try{localStorage.setItem(CHAVE_QUALI,LEVE?'simples':'detalhado')}catch(e){}mostraQuali()}
 function mostraQuali(){document.documentElement.classList.toggle('leve',LEVE);for(const b of document.querySelectorAll('.bQuali'))b.setAttribute('aria-pressed',String((b.dataset.q==='1')===LEVE))}
 for(const b of document.querySelectorAll('.bQuali'))b.addEventListener('click',()=>poeQuali(b.dataset.q==='1'));
 mostraQuali();
-// halo de luz: no Simples vem pronto de uma imagem por cor e tamanho, sem o reflexo no chão
+// halo de luz: vem pronto de uma imagem por cor e tamanho; no Simples, com menos tamanhos e sem o reflexo no chão
 const LUZ_IMG={},luzCheia=luz;
-luz=function(g,x,y,r,c,a){if(!LEVE)return luzCheia(g,x,y,r,c,a);if(a<=0||r<=0)return;const R0=Math.max(4,Math.round(r/4)*4),k=c+R0;let im=LUZ_IMG[k];
+let LUZ_N=0;
+luz=function(g,x,y,r,c,a){if(SEM_LUZ||a<=0||r<=0)return;/* perto do chão do menu o halo tem reflexo, e só a versão cheia faz */if(!LEVE&&(r>72||r>=12&&y<CHAO_Y+2&&y>CHAO_Y-46))return luzCheia(g,x,y,r,c,a);const ps=LEVE?4:2,R0=Math.max(ps,Math.round(r/ps)*ps),k=c+R0;let im=LUZ_IMG[k];if(!im&&++LUZ_N>500){LUZ_N=1;for(const q in LUZ_IMG)delete LUZ_IMG[q]}
  if(!im){im=LUZ_IMG[k]=mk(R0*2,R0*2);const q=im.getContext('2d'),d=q.createRadialGradient(R0,R0,0,R0,R0,R0);d.addColorStop(0,hexA(c,1));d.addColorStop(1,hexA(c,0));q.fillStyle=d;q.fillRect(0,0,R0*2,R0*2)}
  const a0=g.globalAlpha,o=g.globalCompositeOperation;g.globalAlpha=a0*Math.min(1,a);g.globalCompositeOperation='lighter';g.drawImage(im,Math.round(x)-R0,Math.round(y)-R0);g.globalAlpha=a0;g.globalCompositeOperation=o};
 const faiscasCheias=faiscas;
@@ -14537,14 +14610,14 @@ function desenhaSala(){const t=SL.t,{w,h}=SL,treme_=Math.sin(t*7)+Math.sin(t*11.
   if(pronto){for(let k=0;k<7;k++){const f=(t*.45+k/7)%1,b=k*2.4;px(GS,x+Math.cos(b)*15,y+Math.sin(b)*4-f*24,f<.5?'#ffffff':cor)}if(u<.5)anelG(GS,x,y,8+u*36,3+u*12,2,cor,1-u*2)}
   if(q&&q.cl)heroiEm(GS,q.cl,x,y+1,{dir:'baixo',f:0,tier:0,z:u<.45?Math.round(Math.sin(u/.45*Math.PI)*9):0});else vulto(x,y)});
  SL.fg.forEach(([x,y],i)=>{fogueira(x,y,t,i*5);luz(GS,x,y-5,20,'#ff9a3a',.2+.03*treme_)})}
-function loopSala(ag){if($('coop').hidden){SL.liga=0;return}if(pulaQuadro(ag,SL.ant))return requestAnimationFrame(loopSala);const dt=clamp((ag-SL.ant)/1000,0,.05);SL.ant=ag;SL.dt=dt;SL.t+=dt;TEMPO=SL.t;salaMede();desenhaSala();requestAnimationFrame(loopSala)}
+function loopSala(ag){if($('coop').hidden){SL.liga=0;return}if(pulaQuadro(ag,SL.ant,SL))return requestAnimationFrame(loopSala);const dt=clamp((ag-SL.ant)/1000,0,.05);SL.ant=ag;SL.dt=dt;SL.t+=dt;TEMPO=SL.t;salaMede();desenhaSala();requestAnimationFrame(loopSala)}
 function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSala',na);if(!SL.liga){SL.liga=1;SL.ant=performance.now();requestAnimationFrame(loopSala)}}
 
 // ---------- jogar com amigos: sala, espera e heróis dos outros celulares ----------
 // Rede (jogo/testes/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='f0619d4d';
+const VERSAO_COOP='ea197b14';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os aparelhos estão com versões diferentes. Voltem todos à tela inicial e esperem alguns segundos: o jogo se atualiza sozinho.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
@@ -14948,9 +15021,9 @@ function ensaia(cl,i,niv){const som=AC,on=COOP.on,sala=COOP.sala,vz=COOP.vazio,a
   AC=som;COOP.on=on;COOP.sala=sala;COOP.vazio=vz;ant=ag;PAUSA=pausa;ENSAIO=0;scrollTo(0,rola)}}
 // lista de tarefas curtas, uma por quadro da tela de carregamento
 function tarefasPreparo(cl){const T=[];const mp=PREP_MP||'bosque';for(const s of salasDe(mp))if(!s.chao)T.push(()=>{if(!s.chao)s.chao=chaoSala(s)});if(mp!=='bosque'&&!OUTN.pronto(mp))T.push(...OUTN.tarefas(mp),()=>OUTN.pronto(mp,1));
- if(!PREPARADAS[cl]){for(const niv of [3,0])for(let i=0;i<10;i++)T.push(()=>ensaia(cl,i,niv));T.push(()=>{PREPARADAS[cl]=1})}return T}
+ if(!PREPARADAS[cl]){for(const niv of [3,0])for(let i=0;i<10;i++)T.push(()=>ensaia(cl,i,niv));T.push(()=>{PREPARADAS[cl]=1})}T.push(...preTarefas(cl));return T}
 
-Object.assign(window.__F,{fotoPartida,continuaPartida});
+Object.assign(window.__F,{preparaJogo,preFalta:cl=>PRE_[cl]?PRE_[cl].L.length-PRE_[cl].i:0,fotoPartida,continuaPartida});
 
 // ---------- para onde ir: minimapa com os caminhos ligados, seta na saída e texto com a direção ----------
 const ROTULO={dir:'a direita',esq:'a esquerda',cima:'cima',baixo:'baixo'},PASSO_G={dir:[1,0],esq:[-1,0],cima:[0,-1],baixo:[0,1]};
@@ -15611,7 +15684,16 @@ const FORJA={guardia:{muda:'O despertar muda a aparência e deixa o corte maior.
  nomes:{barbaro:'Machado do Reflexo',paladino:'Espada sem Nome',cacador:'Arco da Água Parada',mago:'Cajado do Espelho Fundo',necromante:'Fêmur Afogado',ladino:'Reflexos Iguais',druida:'Galho Submerso',monge:'Faixas da Correnteza',bardo:'Alaúde do Lago Mudo',engenhoqueiro:'Chave da Comporta',alquimista:'Frascos de Água que Lembra',sentinela:'Martelo da Represa',dragao:'Lança do Barqueiro',cronomante:'Ponteiro da Maré Escura',samurai:'Katana sem Dono',duelista:'Florete do Outro Lado',estoico:'Barril Naufragado',arconte:'Espada do Rosto Vazio',vampiro:'Adaga do Afogado',ocultista:'Livro em Branco',pugilista:'Luvas da Água Fria',montante:'Montante da Água Funda'}},
  insone:{poder:'8% mais chance de golpe crítico.',desperto:'8% mais chance de golpe crítico. Uma vez por área, um golpe mortal deixa você com 1 de vida.',muda:'O despertar muda a aparência e segura um golpe mortal por área.',
  custo:[[['lencol', 3], ['ceravela', 1], ['fio', 5], 260], [['lencol', 2], ['fio', 4], 130], [['lencol', 3], ['ceravela', 1], 200], [['lencol', 3], ['mascara', 1], 290], [['noite', 1], 390]],
- nomes:{barbaro:'Machado da Vigília Longa',paladino:'Espada da Vela Acesa',cacador:'Arco da Madrugada',mago:'Cajado da Última Vela',necromante:'Fêmur Insepulto',ladino:'Pálpebras Cortadas',druida:'Galho de Papoula',monge:'Faixas de Lençol',bardo:'Alaúde da Canção sem Sono',engenhoqueiro:'Chave do Quarto Fechado',alquimista:'Frascos de Cera Quente',sentinela:'Martelo do Pesadelo',dragao:'Lança do Olho Aberto',cronomante:'Ponteiro das Três da Manhã',samurai:'Katana da Vigília',duelista:'Florete Sonâmbulo',estoico:'Barril da Noite em Claro',arconte:'Espada do Juízo Desperto',vampiro:'Adaga da Máscara Partida',ocultista:'Livro de Cabeceira',pugilista:'Luvas da Noite sem Fim',montante:'Montante da Noite em Claro'}}};
+ nomes:{barbaro:'Machado da Vigília Longa',paladino:'Espada da Vela Acesa',cacador:'Arco da Madrugada',mago:'Cajado da Última Vela',necromante:'Fêmur Insepulto',ladino:'Pálpebras Cortadas',druida:'Galho de Papoula',monge:'Faixas de Lençol',bardo:'Alaúde da Canção sem Sono',engenhoqueiro:'Chave do Quarto Fechado',alquimista:'Frascos de Cera Quente',sentinela:'Martelo do Pesadelo',dragao:'Lança do Olho Aberto',cronomante:'Ponteiro das Três da Manhã',samurai:'Katana da Vigília',duelista:'Florete Sonâmbulo',estoico:'Barril da Noite em Claro',arconte:'Espada do Juízo Desperto',vampiro:'Adaga da Máscara Partida',ocultista:'Livro de Cabeceira',pugilista:'Luvas da Noite sem Fim',montante:'Montante da Noite em Claro'}},
+ eglantina:{poder:'12% mais dano em inimigos com menos da metade da vida.',desperto:'12% mais dano em inimigos com menos da metade da vida. A cada 8 segundos de luta, uma rosa brota perto do inimigo. Passe por cima dela: você cura 3% da vida e seu próximo golpe sai 60% mais forte.',muda:'O despertar muda a aparência e faz brotar rosas perto do inimigo.',
+ custo:[[['petala',3],['galhosangra',1],['cascaseca',5],250],[['petala',2],['cascaseca',4],125],[['petala',3],['galhosangra',1],195],[['petala',3],['manopla',1],280],[['rosanome',1],375]],
+ nomes:{barbaro:'Machado da Poda',paladino:'Espada do Roseiral',cacador:'Arco de Espinheiro',mago:'Cajado da Rosa Aberta',necromante:'Fêmur Florido',ladino:'Espinhos Gêmeos',druida:'Galho Enxertado',monge:'Faixas de Cetim Rubro',bardo:'Alaúde da Valsa Vazia',engenhoqueiro:'Chave do Jardim',alquimista:'Frascos de Seiva Rubra',sentinela:'Martelo da Capela',dragao:'Lança da Roseira',cronomante:'Ponteiro da Vindima',samurai:'Katana da Pétala Caída',duelista:'Florete de Eglantina',estoico:'Barril de Vinho de Rosas',arconte:'Espada da Rosa Branca',vampiro:'Adaga do Jardim Sedento',ocultista:'Livro das Rosas Contadas',pugilista:'Luvas da Dama Oca',montante:'Montante da Última Colheita'}},
+ alarife:{poder:'Cada 4 segundos de luta sem levar golpe deixam você 4% mais forte, até 12%. Levar um golpe zera.',desperto:'Cada 4 segundos de luta sem levar golpe deixam você 4% mais forte, até 12%. Levar um golpe zera. Com a força cheia, seu golpe derruba um prumo de pedra sobre o alvo e fere em volta, uma vez a cada 8 segundos.',muda:'O despertar muda a aparência e derruba um prumo de pedra sobre o alvo.',
+ custo:[[['argamassa',3],['elo',1],['pavio',5],300],[['argamassa',2],['pavio',4],150],[['argamassa',3],['elo',1],230],[['argamassa',3],['prumo',1],330],[['quinta',1],440]],
+ nomes:{barbaro:'Machado do Canteiro',paladino:'Espada da Pedra Angular',cacador:'Arco da Abóbada',mago:'Cajado do Fio de Prumo',necromante:'Fêmur Emparedado',ladino:'Cunhas Gêmeas',druida:'Galho entre as Pedras',monge:'Faixas de Cal',bardo:'Alaúde do Corredor Mudo',engenhoqueiro:'Chave Mestra',alquimista:'Frascos de Cal Viva',sentinela:'Martelo do Alarife',dragao:'Lança do Andaime',cronomante:'Ponteiro do Compasso',samurai:'Katana do Corte Reto',duelista:'Florete do Esquadro',estoico:'Barril da Cisterna',arconte:'Espada do Quinto Guardião',vampiro:'Adaga da Fresta',ocultista:'Livro da Planta Perdida',pugilista:'Luvas da Mão Pesada',montante:'Montante da Última Viga'}},
+ palimp:{poder:'O quinto acerto no mesmo inimigo o deixa borrado por 4 segundos. Borrado, ele fere você 12% menos.',desperto:'O quinto acerto no mesmo inimigo o deixa borrado por 4 segundos. Borrado, ele fere você 12% menos. A mancha guarda 20% do dano que ele levar. Quando seca, estoura nele e em quem estiver perto.',muda:'O despertar muda a aparência e faz a mancha estourar.',
+ custo:[[['fitachapeu',3],['espatula',1],['aparas',5],280],[['fitachapeu',2],['aparas',4],140],[['fitachapeu',3],['espatula',1],215],[['fitachapeu',3],['semrostoret',1],305],[['pincelinvernos',1],410]],
+ nomes:{barbaro:'Machado da Tela Partida',paladino:'Espada da Folha em Branco',cacador:'Arco do Traço Fino',mago:'Cajado da Última Camada',necromante:'Fêmur Pincelado',ladino:'Estiletes de Ateliê',druida:'Galho a Carvão',monge:'Faixas de Linho Cru',bardo:'Alaúde da Natureza-Morta',engenhoqueiro:'Chave do Cavalete',alquimista:'Frascos de Tinta Fresca',sentinela:'Martelo do Retrato',dragao:'Lança da Pincelada Longa',cronomante:'Ponteiro dos Quarenta Invernos',samurai:'Katana de Nanquim',duelista:'Florete do Bico de Pena',estoico:'Barril de Aguarrás',arconte:'Espada do Rosto Ausente',vampiro:'Adaga de Raspar Tela',ocultista:'Livro dos Rostos Apagados',pugilista:'Luvas Manchadas',montante:'Montante do Quadro Inacabado'}}};
 // ordem em que a forja mostra as armas: a mesma do livro
 const forjaveis=cl=>CHEFES_L.map(c=>c.id).filter(q=>FORJA[q]&&(vitorias(q)||nivelArma(cl,q)));
 const ARMA_MULT=[1,1.08,1.14,1.2,1.26,1.32];
@@ -15641,7 +15723,7 @@ function sombraPx(p,x,y,a){const P=PRESA_TOM[1],u=Math.min(1,p.dist/p.alc),al=Ma
 // chamado depois de cada dano do herói. ecoA marca o dano que o próprio poder causou, para um não puxar o outro
 let LACO_F=null;
 const danoPoder=(e,v,o={})=>dano(e,v,Object.assign({ecoA:1,semCrit:1,semBonus:1,emp:0},o)),forcaBase=()=>MOD.dano*forcaPoc()*forcaArma();
-function armaAcerto(e,val,o){if(HE.armaN<5||o.dot||o.ecoA||HE.morto>0)return;const q=HE.arma;
+function armaAcerto(e,val,o){if(HE.arma==='alarife'||HE.arma==='palimp')capAcerto(e,val,o);if(HE.armaN<5||o.dot||o.ecoA||HE.morto>0)return;const q=HE.arma;
  if(q==='fantoche'){if(!(LACO_F&&LACO_F.t>tempo&&(LACO_F.a===e||LACO_F.b===e)&&(!LACO_F.b||!LACO_F.b.morto&&!LACO_F.a.morto))){let b=null,bd=130;for(const i of vivos()){const d=Math.hypot(i.x-e.x,i.y-e.y);if(i!==e&&d<bd){bd=d;b=i}}LACO_F={a:e,b,t:tempo+4};fioFx(LACO_F)}
   const b=LACO_F.a===e?LACO_F.b:LACO_F.a;danoPoder(b||e,val*(b?.3:.1)/forcaBase(),{cor:'#ffd24a'})}
  else if(q==='tecela'){if(HE.teE!==e){HE.teE=e;HE.teN=0}if(++HE.teN>=4){HE.teN=0;teiaFx(e);danoPoder(e,14,{cor:'#ffcc80',st:{lento:e.chefe?.8:2.5}})}}
@@ -15661,9 +15743,58 @@ function armaUsou(h,x,y,f0,n0){if(HE.arma!=='semrosto'||HE.armaN<5||HE.buf.refCd
 const VELA_USOU=new Set();
 function armaVela(){if(HE.arma!=='insone'||HE.armaN<5||!SALA||VELA_USOU.has(SALA.id))return false;VELA_USOU.add(SALA.id);HE.vida=1;HE.morto=0;HE.inv=1.8;const P=ARMA_TOM.insone[1];flash('#e8a4ff',.4,.4);banner('Ainda acordado','A vela segurou o golpe. Ela só reacende na próxima área.');tn('sine',440,880,.5,.06);
  ef({dur:1.6,camada:1,dr(e,u){for(let i=0;i<12;i++){const a=i*.5236+u*3,r=22*(1-u*.4);G.globalAlpha=1-u;estrelaPx(HE.x+Math.cos(a)*r,HE.y-10+Math.sin(a)*r*.6-u*10,i%2?P[4]:P[1],P[2],i%3===0)}G.globalAlpha=1;luz(G,HE.x,HE.y-10,28,P[1],.5*(1-u))}});return true}
+// ---------- armas da Capela ----------
+// Eglantina: fere mais quem já está fraco; desperta, brota uma rosa para colher. Alarife: a obra cresce enquanto ninguém acerta você.
+// Otília: o quinto acerto borra; desperta, a mancha guarda dano e estoura. capZera limpa tudo a cada partida.
+const ROSA_CD=8,ROSA_VIDA=6,OBRA_T=4,PRUMO_CD=8,BORRA_T=4;let CAP={rosa:null,rT:0,obT:0,obra:0,luz:-9};
+function capZera(){CAP={rosa:null,rT:0,obT:0,obra:0,luz:-9}}
+const capLuta=()=>vivos().some(e=>Math.hypot(e.x-HE.x,e.y-HE.y)<260);
+// multiplica todo dano do herói. O golpe da rosa vale por um instante, para um golpe largo pegar todos de uma vez
+function armaDano(e,o){if(HE.arma==='alarife')return 1+CAP.obra*.04;if(HE.arma!=='eglantina')return 1;let m=e.vida<e.max*.5?1.12:1;if(o.dot||o.ecoA)return m;
+ if(HE.buf.rosa>0){delete HE.buf.rosa;CAP.luz=tempo;petalasFx(e.x,e.y-10);somGolpe()}if(tempo-CAP.luz<.15)m*=1.6;return m}
+function capTick(dt){if(HE.morto>0||!SALA)return;
+ if(HE.arma==='alarife'){if(CAP.obra<3&&capLuta()&&(CAP.obT+=dt)>=OBRA_T){CAP.obT=0;CAP.obra++;tn('triangle',220+CAP.obra*60,160,.12,.05);rd(.08,'lowpass',700,1,.08)}if(CAP.obra&&Math.abs(tempo-(CAP.fx||-9))>.4){CAP.fx=tempo;obraFx()}/* trocar de sala limpa os efeitos: os blocos voltam sozinhos */}
+ else if(HE.arma==='eglantina'&&HE.armaN>=5){const R0=CAP.rosa;if(R0){R0.t+=dt;if(R0.s!==SALA||R0.t>=ROSA_VIDA)CAP.rosa=null;else if(R0.t>.35&&Math.hypot(HE.x-R0.x,(HE.y-R0.y)*1.3)<15&&!HE.salto){CAP.rosa=null;colheRosa(R0)}}
+  if(capLuta()&&(CAP.rT+=dt)>=ROSA_CD){const e=maisPerto(HE.x,HE.y,260);if(e){CAP.rT=0;brotaRosa(e)}}}}
+// levou golpe: a obra cai
+function capFeriu(){if(HE.arma!=='alarife')return;CAP.obT=0;if(!CAP.obra)return;CAP.obra=0;rd(.2,'lowpass',500,1,.12);faiscas(HE.x,HE.y,10,['#f4ead2','#cbbd9f','#8e816b'],50,50,6)}
+// a rosa nasce do lado do inimigo que dá para quem joga, sempre fora do corpo dele
+function brotaRosa(e){let a=Math.atan2(HE.y-e.y,HE.x-e.x)+(Math.random()-.5)*1.1;const d=e.raio+20,Z=CAP.rosa={x:clamp(e.x+Math.cos(a)*d,X0+10,X1-10),y:clamp(e.y+Math.sin(a)*d*.8,Y0+10,Y1-6),t:0,s:SALA};if(Math.hypot(Z.x-HE.x,Z.y-HE.y)<20){Z.x=clamp(Z.x+Math.sin(a)*26,X0+10,X1-10);Z.y=clamp(Z.y-Math.cos(a)*20,Y0+10,Y1-6)}
+ tn('sine',660,990,.25,.04);tn('sine',990,1320,.3,.03,.12);ef({dur:ROSA_VIDA+.3,camada:0,dr(o){if(CAP.rosa!==Z){o.t=o.dur;return}rosaPx(Z)}})}
+function rosaPx(Z){const x=Math.round(Z.x),y=Math.round(Z.y),k=sai(Math.min(1,Z.t*2.2)),mu=ap(Z.t,ROSA_VIDA-1.4,ROSA_VIDA),al=mu>0&&Math.floor(tempo*9)%2?.55:1,h=Math.round(9*k-mu*3);luz(G,x,y-h,20,'#ff8a8a',.35*k*(1-mu*.6));
+ G.globalAlpha=.4*k;for(let i=-7;i<=7;i++)for(let j=-2;j<=2;j++)if((i/7.2)**2+(j/2.6)**2<1)px(G,x+i,y+j,'#120a14');G.globalAlpha=al;
+ for(let i=0;i<h;i++){const w=Math.round(Math.sin(i*.55)*1.1);px(G,x+w,y-i,i%3?'#4e6a3a':'#7c9a50');px(G,x+w+1,y-i,'#2c4024')}
+ if(k>.4){for(const [a,b,c] of [[-1,-3,1],[1,-5,-1]]){R(G,x+a*3-1,y+b,3,1,'#7c9a50');R(G,x+a*3-1,y+b+1,3,1,'#2c4024')}}
+ const r=4.6*ap(k,.35,1)*(1-mu*.25),P=ARMA_TOM.eglantina[0],Y=y-h-2;for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++){const c=r>1.4&&ESTILO_BOLA.eglantina(i,j,r,P,0);if(c)px(G,x+i,Y+j,c)}
+ if(k>=1&&!mu)for(let i=0;i<3;i++){const u=(tempo*.55+i/3)%1;G.globalAlpha=Math.sin(u*Math.PI);px(G,x+Math.round(Math.sin(i*2.1+u*4)*8),Y+3-Math.round(u*14),i%2?'#fff4e6':'#f08a80')}G.globalAlpha=1}
+function colheRosa(Z){cura(Math.max(1,Math.round(HE.max*.03)));HE.buf.rosa=8;tn('sine',784,1568,.2,.06);tn('triangle',1174,1760,.25,.04,.08);petalasFx(Z.x,Z.y-10);
+ const fim=tempo+8;ef({dur:8,camada:1,dr(o){if(!(HE.buf.rosa>0)||HE.arma!=='eglantina'||HE.morto>0){o.t=o.dur;return}for(let i=0;i<5;i++){const a=tempo*3+i*1.257,x=Math.round(HE.x+Math.cos(a)*13),y=Math.round(HE.y-8+Math.sin(a)*5);if(Math.sin(a)<-.1&&Math.abs(Math.cos(a))<.7)continue;R(G,x,y,2,1,i%2?'#fff4e6':'#e04a54');px(G,x+(i&1),y+1,i%2?'#c0a8a0':'#841626')}luz(G,HE.x,HE.y-8,20,'#e04a54',.3)}})}
+function petalasFx(x,y){for(let i=0;i<14;i++){const a=i*.449+Math.random()*.3,v=18+Math.random()*26,s=Math.random()*6;ef({dur:.7+Math.random()*.3,camada:1,dr(o,u){const d=v*sai(u),X=Math.round(x+Math.cos(a)*d+Math.sin(u*7+s)*2),Y=Math.round(y+Math.sin(a)*d*.7+u*u*16);G.globalAlpha=1-u*u;R(G,X,Y,Math.sin(u*9+s)>0?3:2,1,i%3?'#e04a54':'#fff4e6');R(G,X,Y+1,2,1,i%3?'#841626':'#c0a8a0');G.globalAlpha=1}})}}
+// a obra: blocos assentados no chão em volta dos pés, um por degrau de força
+function obraFx(){const T=[0,0,0];ef({dur:1e6,camada:0,dr(o){if(HE.arma!=='alarife'||!CAP.obra||HE.morto>0){o.t=o.dur;return}CAP.fx=tempo;const P=ARMA_TOM.alarife[0];for(let i=0;i<CAP.obra;i++){if(!T[i])T[i]=tempo;const k=Math.min(1,(tempo-T[i])*5),a=[2.5,.64,1.57][i],x=Math.round(HE.x+Math.cos(a)*13),y=Math.round(HE.y+3+Math.sin(a)*7-(1-k)*8);G.globalAlpha=k*.95;R(G,x-4,y-3,9,6,'#1c1814');R(G,x-3,y-2,7,2,P[0]);R(G,x-3,y,7,2,P[1]);R(G,x-3,y+1,7,1,P[2]);px(G,x,y-1,CAP.obra>2?'#ffd070':P[4]);px(G,x-2,y,P[2]);G.globalAlpha=1}if(CAP.obra>2)luz(G,HE.x,HE.y+4,20,'#d8a040',.28+.08*Math.sin(tempo*5))}})}
+function capAcerto(e,val,o){if(o.ecoA||HE.morto>0)return;
+ if(HE.arma==='alarife'){if(HE.armaN>=5&&CAP.obra>2&&!o.dot&&!(HE.buf.prumoCd>0)){HE.buf.prumoCd=PRUMO_CD;caiPrumo(e)}return}
+ if(e.borT>tempo){if(HE.armaN>=5)e.borQ+=val*.2;return}
+ if(o.dot)return;if(HE.borE!==e){HE.borE=e;HE.borN=0}if(++HE.borN<5)return;HE.borN=0;e.borT=tempo+BORRA_T;e.borQ=0;borraFx(e)}
+// prumo de pedra: a sombra cresce no chão, o fio estica e o peso cai no lugar do alvo
+function caiPrumo(e){const D=.5;let X=e.x,Y=e.y,caiu=0;tn('sawtooth',900,240,.4,.02);
+ ef({dur:1.5,camada:0,up(o){if(o.t<D*.7&&!e.morto){X=e.x;Y=e.y}if(!caiu&&o.t>=D){caiu=1;treme(5);rd(.34,'lowpass',420,1.2,.3,90);tn('sine',120,44,.2,.1);racha(X,Y,7,26,1.4,'#ffd070');poeiraEm(X,Y,10,26);faiscas(X,Y-4,12,['#f4ead2','#cbbd9f','#8e816b'],80,80,7);for(const i of emRaio(X,Y,34))danoPoder(i,36,{emp:60,de:[X,Y],cor:'#ffd070',pesado:1})}},dr(o){const k=Math.min(1,o.t/D);if(o.t>D+.3)return;G.globalAlpha=.25+.3*k;for(let j=-7;j<=7;j++)for(let i=-18;i<=18;i++)if((i/(18*k+1))**2+(j/(7*k+1))**2<1&&(k>.9||(i+j)&1))px(G,Math.round(X)+i,Math.round(Y)+j,'#0e0a12');G.globalAlpha=1}});
+ ef({dur:1.1,camada:1,dr(o){const u=o.t<D?(o.t/D)**2.4:1,al=o.t<D+.35?1:Math.max(0,1-(o.t-D-.35)/.25),x=Math.round(X),y=Math.round(Y-(1-u)*150),P=ARMA_TOM.alarife[0];G.globalAlpha=al;
+  // peso de pedreiro: argola, cinta de bronze e um corpo de pedra em seis lados que afina até a ponta
+  for(let i=0;i<150&&y-31-i>CAM.y-8;i++)px(G,x,y-31-i,i%4<2?'#d8c49a':'#8c7a56');for(const [i,j] of [[-1,-31],[0,-31],[1,-31],[-2,-30],[2,-30],[-1,-29],[0,-29],[1,-29]])px(G,x+i,y+j,'#d8a040');
+  const W=[3,5,7,8,9,9,9,9,9,9,9,8,8,7,7,6,6,5,5,4,4,3,3,2,2,1,1,0];W.forEach((w,j)=>{const Y1_=y-28+j,cin=j>2&&j<6;for(let i=-w-1;i<=w+1;i++){const f=i/(w+.01);px(G,x+i,Y1_,Math.abs(i)>w||j===0?'#1c1814':cin?(f<-.45?'#ffe0a0':f<.35?'#d8a040':'#8c5e20'):f<-.4?P[0]:f<.35?P[1]:P[2])}});
+  for(const [i,j] of [[-4,-19],[-3,-18],[3,-20],[4,-15],[-1,-12]]){px(G,x+i,y+j,P[2]);px(G,x+i,y+j+1,P[3])}if(u>=1&&o.t<D+.12){G.globalAlpha=.8;ondaPx(x,y,10+(o.t-D)*200,3,'#fff0c8',(o.t-D)/.12)}G.globalAlpha=1}})}
+// mancha: tinta escorrendo pelo corpo; desperta, engrossa com o dano guardado e estoura ao secar ou quando o alvo cai
+function borraFx(e){const N=HE.armaN,fim=e.borT,alt=()=>e.novo||e.pv?Math.min(46,(chAlto?e.y-chAlto(e):30)*.55):Math.min(30,14*(e.esc||1));tn('sine',240,120,.25,.07);rd(.18,'lowpass',900,1,.08);let X=e.x,Y=e.y,ok=0;
+ const estoura=()=>{if(ok)return;ok=1;const q=e.borQ||0;e.borT=0;e.borQ=0;if(N<5||HE.arma!=='palimp'||q<1||HE.morto>0)return;tn('sawtooth',160,60,.25,.07);rd(.25,'lowpass',1200,1,.16,300);treme(3);const v=q/(forcaBase()*armaDano(e,{ecoA:1}));for(const i of emRaio(X,Y,42))danoPoder(i,v,{cor:'#d8ccf0',emp:20,de:[X,Y]});
+  ef({dur:.8,camada:1,dr(o,u){for(let i=0;i<26;i++){const a=i*.2417+hsh(i,1,61)*.4,r=(16+hsh(i,2,61)*30)*sai(Math.min(1,u*2)),x=Math.round(X+Math.cos(a)*r),y=Math.round(Y-10+Math.sin(a)*r*.7+u*u*14),z=Math.max(1,Math.round((i%5?3:5)*(1-u*.8)-hsh(i,3,61)*2));G.globalAlpha=1-u*u;for(let q=-z;q<=z;q++){const w=Math.round(Math.sqrt(z*z-q*q)*1.05);R(G,x-w,y+q,w*2+1,1,'#0d0c12')}if(z>1){px(G,x-1,y-z+1,'#a8a2bc');px(G,x-2,y-z+2,'#5a5668')}for(let q=1;q<4;q++)px(G,Math.round(x-Math.cos(a)*(z+q*2)),Math.round(y-Math.sin(a)*(z+q*2)*.7),'#211e29')}G.globalAlpha=1}});
+  ef({dur:2.4,camada:0,dr(o,u){G.globalAlpha=.6*(1-u);for(let j=-9;j<=9;j++)for(let i=-24;i<=24;i++){const m=Math.hypot(i/24,j/9)+nzB(i/5,j/3,44)*.4;if(m<.85)px(G,Math.round(X)+i,Math.round(Y)+j,m<.6?'#0d0c12':'#211e29')}G.globalAlpha=1}})};
+ ef({dur:BORRA_T+.4,camada:1,up(o){if(!e.morto){X=e.x;Y=e.y}if(!ok&&(e.morto||tempo>=fim))estoura()},dr(o){if(ok){o.t=o.dur;return}const k=Math.min(1,o.t*5),h=alt(),L=e.raio*.95+3+Math.min(5,(e.borQ||0)*.02),sd=(e.id||7)*3;for(let i=0;i<(LEVE?7:12);i++){const a=i*2.4,x=Math.round(X+Math.cos(a)*L*hsh(i,1,sd)),y0=Y-h*(.55+hsh(i,2,sd)*.75),c=(o.t*.5+hsh(i,3,sd))%1,z=(1.6+hsh(i,4,sd)*2.2)*k;
+   forma(G,x,y0,0,-z,z,-z*.7,z*.7,(q,v)=>Math.hypot(q,v*1.4)>z?null:q+v<-z*.5?'#5a5668':'#0d0c12',1);const n=Math.round(3+c*8);for(let j=0;j<n;j++){G.globalAlpha=(1-c)*.95;px(G,x,Math.round(y0+z*.5)+j,j===n-1?'#5a5668':'#0d0c12')}G.globalAlpha=1}
+  const y=Math.round(Y-h*1.7-6),r=Math.max(0,(fim-tempo)/BORRA_T);R(G,Math.round(X)-9,y,18,4,'#0d0c12');R(G,Math.round(X)-8,y+1,Math.round(16*r),2,'#f6eedb')}})}
 // passivas que valem desde a forja
-let LUME_T=0;function armaTick(dt){if(HE.arma!=='papalua'||HE.morto>0){LUME_T=0;return}LUME_T+=dt;if(LUME_T>=2){LUME_T-=2;if(HE.vida<HE.max&&HE.vida>0){cura(1,1);NUM.push({x:HE.x+6,y:HE.y-20,t:0,s:'+1',c:'#a0d868'})}}}
-const armaDefesa=()=>HE.arma==='fantoche'?.9:1,armaCrit=()=>HE.arma==='insone'?.08:0,armaRec=()=>HE.arma==='semrosto'?1.1:1,armaEn=()=>HE.arma==='tecela'?1.25:1;
+let LUME_T=0;function armaTick(dt){capTick(dt);if(HE.arma!=='papalua'||HE.morto>0){LUME_T=0;return}LUME_T+=dt;if(LUME_T>=2){LUME_T-=2;if(HE.vida<HE.max&&HE.vida>0){cura(1,1);NUM.push({x:HE.x+6,y:HE.y-20,t:0,s:'+1',c:'#a0d868'})}}}
+const armaDefesa=de=>HE.arma==='fantoche'?.9:HE.arma==='palimp'&&de&&de.borT>tempo?.88:1,armaCrit=()=>HE.arma==='insone'?.08:0,armaRec=()=>HE.arma==='semrosto'?1.1:1,armaEn=()=>HE.arma==='tecela'?1.25:1;
 function armaAtaque(){if(HE.arma!=='guardia'||!(HE.buf.luar>0))return;delete HE.buf.luar;HE.buf.luarCd=LUAR_ESPERA;const d=HE.armaN>=5,a=HE.ang;
  proj({x:HE.x+Math.cos(a)*6,y:HE.y+Math.sin(a)*4,a,vel:d?270:240,alc:d?150:112,dano:d?30:22,raio:d?17:12,emp:70,pierce:d,cor:d?'#d8b8ff':'#c8d8ff',vis:d?'luarD':'luar'});
  tn('sine',1568,520,.26,.05);rd(.2,'bandpass',2600,2,.1,700)}
@@ -15695,7 +15826,7 @@ function iconeAtaque(cl=HE.cl,q=HE.arma,n=HE.armaN){if(!q)return iconeHab('atk',
  for(const [x,y] of [[12,2],[17,19],[20,15],[13,21]]){px(g,x,y,'#ffffff');if(d)px(g,x+1,y,L[1])}
  const t=mk(24,24);desenhaArmaEm(t.getContext('2d'),cl,q,n);g.drawImage(t,0,0);return ICO_ARMA[k]=c.toDataURL()}
 const folhaIcones=(Q='guardia')=>Object.keys(ARMA_INI).map(cl=>[['',0],[Q,1],[Q,5]].map(i=>iconeArma(cl,...i)));
-Object.assign(window.__F,{clsPede,CLS_OK,CLS_NOVAS,VELA_USOU,laco:()=>LACO_F,armaTick,ARMA_FORJA,forjaveis,folhaIcones,iconeArma,iconeAtaque,iconeHab,PASSIVAS,EVO,folhaBotoes:(Q='guardia')=>Object.keys(ARMA_INI).map(cl=>[['',0],[Q,1],[Q,5]].map(i=>iconeAtaque(cl,...i))),FORJA,forjaArma,equipaArma,nivelArma,armaEq,faltaForja,folhaArmas,poeArma,nomeArma,esquiva,PJ:()=>PJ,releJornada:()=>{JOR=leJornada()}});
+Object.assign(window.__F,{cap:()=>CAP,armaDano,clsPede,CLS_OK,CLS_NOVAS,VELA_USOU,laco:()=>LACO_F,armaTick,ARMA_FORJA,forjaveis,folhaIcones,iconeArma,iconeAtaque,iconeHab,PASSIVAS,EVO,folhaBotoes:(Q='guardia')=>Object.keys(ARMA_INI).map(cl=>[['',0],[Q,1],[Q,5]].map(i=>iconeAtaque(cl,...i))),FORJA,forjaArma,equipaArma,nivelArma,armaEq,faltaForja,folhaArmas,poeArma,nomeArma,esquiva,PJ:()=>PJ,releJornada:()=>{JOR=leJornada()}});
 
 // ---------- cidade: cada jogador entra na sua, sem sala e sem inimigos. A arte é baixada à parte e some da memória quando a luta começa ----------
 let CD_SRC=null,CD_OBRA=null,cdVez=0;const CD_INS=['violao','flauta','harpa','cordas','contrabaixo','clarinete','celesta'];
@@ -16170,13 +16301,13 @@ $('lvUsa').addEventListener('click',async()=>{
 Object.assign(window.__F,{levaCodigo,levaLe});
 
 // ---------- chaves: feitas pelo chaveiro da cidade, abrem direto a arena do chefe final de um mapa ----------
-// Moram na bolsa, junto das moedas, e servem a todos os heróis. Mapa novo ganha chave sozinho: basta ter sala com `trava` e chefe em CHEFES_L (e o ícone ch_<mapa>).
+// Moram na bolsa, junto das moedas, e servem a todos os heróis. Mapa novo ganha chave sozinho: basta ter sala com `trava` (ou `arena`, se a porta for própria) e chefe em CHEFES_L (e o ícone ch_<mapa>).
 // Regra do usuário: só existe chave de chefe já vencido; quem não venceu não vê a chave nem fica sabendo que ela existe.
 const CHAVE_MAX=50;
-const arenaDe=mp=>Object.values(SALAS).find(s=>s.mp===mp&&s.trava),ladoArena=s=>Object.keys(s.saidas||{}).find(d=>(SALAS[s.saidas[d]]||{}).mp===s.mp)||'baixo';
+const arenaDe=mp=>Object.values(SALAS).find(s=>s.mp===mp&&(s.trava||s.arena)),ladoArena=s=>Object.keys(s.saidas||{}).find(d=>(SALAS[s.saidas[d]]||{}).mp===s.mp)||'baixo';
 const donoDe=mp=>{const s=arenaDe(mp);return s&&CHEFES_L.find(c=>c.id===(s.chefeB||s.chefe))};
 const mapasChave=()=>Object.keys(MAPAS).filter(m=>{const c=donoDe(m);return c&&vitorias(c.id)>0});
-const chavesDe=mp=>Math.max(0,Math.floor(((JOR.bolsa||{}).chaves||{})[mp])||0),nomeChave=mp=>'Chave do '+MAPAS[mp].curto,precoChave=mp=>donoDe(mp).moedas;
+const chavesDe=mp=>Math.max(0,Math.floor(((JOR.bolsa||{}).chaves||{})[mp])||0),nomeChave=mp=>'Chave '+(mp==='pedra'||mp==='jardim'?'da ':'do ')+MAPAS[mp].curto,precoChave=mp=>donoDe(mp).moedas;
 function faltaChave(mp,n=1){if(!mapasChave().includes(mp))return 'Ainda não.';if(chavesDe(mp)+n>CHAVE_MAX)return chavesDe(mp)>=CHAVE_MAX?'Você já tem o máximo.':'Só cabem mais '+(CHAVE_MAX-chavesDe(mp))+'.';const f=precoChave(mp)*n-moedasDe();return f>0?f===1?'Falta 1 moeda.':'Faltam '+f+' moedas.':''}
 function mudaChave(b,mp,n){b.chaves=Object.assign({},b.chaves);b.chaves[mp]=Math.max(0,Math.floor(b.chaves[mp])||0)+n}
 function compraChave(mp,n=1){return mudaBolsa(b=>{if(faltaChave(mp,n))return false;b.moedas-=precoChave(mp)*n;mudaChave(b,mp,n)})}
@@ -16585,7 +16716,7 @@ function snSolido(w,f,alto,ym,emenda){const I=1/KY,h=Math.ceil(ym*I*2)+alto+4,ax
  for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++){const X=i-ax;for(let Y=Math.min(ym,(alto-ay+j+1)*KY);Y>=-ym;Y--){const Z=ay+Y*I-j;if(Z<0)break;const t=f(X,Y,Z);if(t===null)continue;if(ZT)ZT[j*w+i]=Z;
    const topo=nada(X,Y,Z+1.4),l=topo?1.15+(nada(X,Y+2.6,Z)?.55:0):(nada(X-2.2,Y,Z)?.75:0)-(nada(X+2.2,Y,Z)?.95:0),b=(trama(i,j)-.5)*.75;
    M[j*w+i]=t>=15?SN_RU[clamp(Math.round(t-20+b*.6),0,3)]:t>=6?SN_MU[clamp(Math.round(t-10+l*.6+1+b),0,2)]:SN_PD[clamp(Math.round(2.95+t*.92+l+b),1,5)];break}}
- const q=(i,j)=>i>=0&&j>=0&&i<w&&j<h&&M[j*w+i],base=[];for(let i=0;i<w;i++){base[i]=-1;for(let j=0;j<h;j++){const v=q(i,j);if(v){px(k,i,j,v);base[i]=j}else if(q(i-1,j)||q(i+1,j)||q(i,j-1)||q(i,j+1)){/* emenda: a peça encosta na de trás, então o piso não leva risco em cima */if(ZT&&q(i,j+1)&&ZT[(j+1)*w+i]<emenda&&!q(i-1,j)&&!q(i+1,j))continue;px(k,i,j,SN_PD[0]);base[i]=j}}}
+ const S=new Array(w*h),q=(i,j)=>i>=0&&j>=0&&i<w&&j<h&&M[j*w+i],base=[];for(let i=0;i<w;i++){base[i]=-1;for(let j=0;j<h;j++){const v=q(i,j);if(v){S[j*w+i]=v;base[i]=j}else if(q(i-1,j)||q(i+1,j)||q(i,j-1)||q(i,j+1)){/* emenda: a peça encosta na de trás, então o piso não leva risco em cima */if(ZT&&q(i,j+1)&&ZT[(j+1)*w+i]<emenda&&!q(i-1,j)&&!q(i+1,j))continue;S[j*w+i]=SN_PD[0];base[i]=j}}}poePontos(k,w,h,S);
  const P=new Path2D();for(let i=0;i<w;i++)if(base[i]>=0)P.rect(i,-60,1,base[i]+61);
  const sw=w+alto,s=mk(sw,h),z=s.getContext('2d');z.fillStyle='#0c0c14';for(let j=0;j<h;j++)for(let i=0;i<sw;i++){const X=i-ax,Y=(j-ay)*KY;for(let Z=0;Z<alto;Z+=3)if(f(X-Z*.6,Y-Z*.42,Z)!==null){z.fillRect(i,j,1,1);break}}
  return Object.assign(c,{ax,ay,corte:P,som:s,alto})}
@@ -16594,7 +16725,7 @@ function solidoM(w,alto,ym,f,PAL,borda='#0d0b0d'){const I=1/KY,h=Math.ceil(ym*I*
  for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++){const X=i-ax;for(let Y=Math.min(ym,(alto-ay+j+1)*KY);Y>=-ym;Y-=.8){const Z=ay+Y*I-j;if(Z<0)break;const t=f(X,Y,Z);if(t===null)continue;const m=Math.floor(t/10),P=PAL[m];if(P.length<2){M[j*w+i]=P[0];break}
    let a=0,b=0,d=0;for(const r of [1.1,2.3]){a+=e(X+r,Y,Z)-e(X-r,Y,Z);b+=e(X,Y+r,Z)-e(X,Y-r,Z);d+=e(X,Y,Z+r)-e(X,Y,Z-r)}
    const v=-a*.2+b*.06+d*.2+(t-m*10-5)*.14+(trama(i,j)-.5)*.16;M[j*w+i]=P[clamp(Math.floor((.62-v)*P.length*.78),0,P.length-1)];break}}
- const q=(i,j)=>i>=0&&j>=0&&i<w&&j<h&&M[j*w+i];for(let i=0;i<w;i++)for(let j=0;j<h;j++){const v=q(i,j);if(v)px(k,i,j,v);else if(q(i-1,j)||q(i+1,j)||q(i,j-1)||q(i,j+1))px(k,i,j,borda)}
+ const q=(i,j)=>i>=0&&j>=0&&i<w&&j<h&&M[j*w+i],S=new Array(w*h);for(let i=0;i<w;i++)for(let j=0;j<h;j++){const v=q(i,j);if(v)S[j*w+i]=v;else if(q(i-1,j)||q(i+1,j)||q(i,j-1)||q(i,j+1))S[j*w+i]=borda}poePontos(k,w,h,S);
  return Object.assign(c,{ax,ay})}
 const poeSM=(im,x,y,z=0)=>G.drawImage(im,Math.round(x)-im.ax,Math.round(y-z)-im.ay);
 // põe a peça no chão; k de 0 (enterrada) a 1 (de pé)
