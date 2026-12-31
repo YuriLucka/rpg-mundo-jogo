@@ -13019,7 +13019,7 @@ function pldCunha(d,a,x0,y0,brasa){const c=Math.cos(a),s=Math.sin(a),P=[[x0,y0]]
    for(let k=2;k;k--)pldEscudoEm(x-c*k*7,y-s*k*7+5,a,0,.16*f*k);pldSombra(x,y+5,8,.4*f,3);pldEscudoEm(x,y+5,a,0,f);
    // ar cortado à frente
    for(const l of [-1,1])for(let i=0;i<17;i++){const w=l*(1+i*.62),A=x+c*(10-i*1.2)+nx*w,B=y-5+s*(10-i*1.2)+ny*w;G.globalAlpha=f*(1-i/17)*.8;px(G,A,B,i<6?'#ffffff':PLD_A[7])}G.globalAlpha=1})}
-HAB.paladino[5].f=function(){const n=evoNiv(5),D=n?.42:.34;mira(n?170:140);somGolpe();pldPedraSom(.2);const a=HE.ang,x0=HE.x,y0=HE.y,c=Math.cos(a),s=Math.sin(a);solto(()=>{poeiraEm(x0-c*5,y0-s*4,8,22);pldCunha(D,a,x0,y0,n>1);pldEmpurraSino(a,(n?165:110)/D,D)});
+HAB.paladino[5].f=function(){const n=evoNiv(5),D=n?.42:.34;const ms=pldMiraSino();if(ms){HE.ang=HE.olhaA=ms.b;HE.olhaE=null;HE.olhaT=.42}else mira(n?170:140);somGolpe();pldPedraSom(.2);const a=HE.ang,x0=HE.x,y0=HE.y,c=Math.cos(a),s=Math.sin(a);solto(()=>{poeiraEm(x0-c*5,y0-s*4,8,22);pldCunha(D,a,x0,y0,n>1);pldEmpurraSino(a,(n?165:110)/D,D,ms)});
  dash(a,n?165:110,D,{inv:1,cor:PLD_A[6],carrega:1,toque(e){dano(e,10,{emp:0,cor:PLD_N.aco});reage(e,'empurra',{a});somMetal()},fim(hits){for(const e of hits){dano(e,24,{emp:160,st:{atord:n?1.5:.8},pesado:1,cor:PLD_N.aco});reage(e,'lanca',{a})}const X=HE.x+c*15,Y=HE.y+s*13;solto(()=>{treme(hits.length?6:3);somBloqueio();if(hits.length)pldSino(247,.05,1);pldBrilho(X+c*3,Y-9,13,a+1.5708);torroes(X,Y,hits.length?10:5,1);for(let i=0;i<5;i++)poeiraEm(X+c*6-s*(i-2)*7,Y+s*5+c*(i-2)*5,3,18);if(hits.length){reOnda(X,Y-7,30,.18);racha(X,Y,6,14,2)}})}});
  if(n>2)solto(()=>escolta(x0,y0,a,200,.6,[-30,30],26,14,(x,y,u,v,al)=>{pldSombra(x,y+2,7,.34*al,2.6);for(let i=1;i<4;i++)pldEscudoEm(x-c*i*6,y-s*i*6+2,a,0,al*.2*(1-i/4));pldEscudoEm(x,y+2,a,0,al);for(let i=0;i<4;i++){const q=(tempo*5+i*.25)%1;carimba(TORRAO[i],x+c*(6-q*16)+(i&1?1:-1)*-s*(3+q*7),y+s*(6-q*14)+(i&1?1:-1)*c*(3+q*5)-Math.sin(q*3.14)*7+2,al*(1-q))}},{fecha:.8,emp:130,cor:PLD_N.aco,pesado:1,st:{atord:.6},toque(e){reage(e,'lanca',{a});somMetal()}}))};
 // ---------- usados pelo Arconte: chão aceso e espada de luz ----------
@@ -13133,9 +13133,16 @@ function pldBadala(forte,x,y,r){const s=pldSinoV();if(!s||s.n>=6||tempo-s.tb<(fo
   pldSom(X,Y,R_,forte?4:2,forte?3:1.8);
   const S=new Set(emRaio(X,Y,R_));if(lj){lj.onda(X,Y);for(const e of emRaio(lj.x,lj.y,lj.r))S.add(e)}for(const e of S)mgTarde(Math.min(.2,Math.hypot(e.x-X,(e.y-Y)*KY)/R_*.16),()=>{if(e.morto)return;dano(e,forte?18:8,{emp:forte?40:10,de:[X,Y],cor:PLD_N.aco,semCrit:1,st:forte?{atord:.5}:undefined});reage(e,'pldRessoa',{a:Math.atan2(e.y-Y,e.x-X)});if(n>1&&!e.morto){e.st.fragil=Math.max(e.st.fragil||0,4);e.st.queima=Math.max(e.st.queima||0,2)}})});return true}
 // o golpe de espada alcança o sino?
-function pldNoSino(r,ab,forte){const s=pldSinoV(),c=pldVozV();if(s&&Math.hypot(s.x-HE.x,(s.y-HE.y)*KY)<r+18)mgTarde(.07,()=>pldBadala(forte));if(c&&c.L.some(l=>Math.hypot(l.x-HE.x,(l.y-HE.y)*KY)<r+14))mgTarde(.08,()=>pldCoro(forte))}
+function pldNoSino(r,ab,forte){const s=pldSinoV(),c=pldVozV();if(s&&Math.hypot(s.x-HE.x,(s.y-HE.y)*KY)<r+30)mgTarde(.07,()=>pldBadala(forte));if(c&&c.L.some(l=>Math.hypot(l.x-HE.x,(l.y-HE.y)*KY)<r+14))mgTarde(.08,()=>pldCoro(forte))}
+// com o sino por perto e alguém atrás dele, a investida mira no sino e o joga nesse inimigo, mesmo com outro mais perto do herói.
+// Entre vários, escolhe a linha que pega mais gente. Quem segura o direcional para outro lado não é desviado
+function pldMiraSino(){const s=pldSinoV();if(!s||s.vai||HE.alvoA)return null;const dx=s.x-HE.x,dy=s.y-HE.y,d=Math.hypot(dx,dy),b=Math.atan2(dy,dx),dif=(p,q)=>Math.abs(Math.atan2(Math.sin(p-q),Math.cos(p-q)));if(d>85)return null;
+ let k=(tec.dir?1:0)-(tec.esq?1:0),l=(tec.baixo?1:0)-(tec.cima?1:0);if(ANA.on){k=ANA.x;l=ANA.y}const anda=k||l,qa=Math.atan2(l,k),v=vivos();let m=null;if(anda&&d>=24&&dif(qa,b)>1.3)return null;
+ for(const e of v){const ex=e.x-s.x,ey=e.y-s.y,r=Math.hypot(ex,ey),a=Math.atan2(ey,ex);if(r>150||r<4||d>=24&&dif(a,b)>.75||d<24&&anda&&dif(qa,a)>1.3)continue;
+  const n=v.filter(q=>{const X=q.x-s.x,Y=q.y-s.y,f=X*Math.cos(a)+Y*Math.sin(a);return f>0&&f<r+20&&Math.abs(Y*Math.cos(a)-X*Math.sin(a))<18+q.raio}).length;if(!m||n>m.n||n===m.n&&r<m.r)m={n,r,a,e}}
+ if(m)m.b=d<24?m.a:b;return m}
 // a investida leva o sino na frente do escudo e o solta mais adiante, esmagando quem estiver no caminho
-function pldEmpurraSino(a,v,D){const eu=HE;ef({dur:D+.05,camada:0,up(o){const s=pldSinoV();if(!s||s.vai||o.foi)return;const dx=s.x-eu.x,dy=s.y-eu.y,f=dx*Math.cos(a)+dy*Math.sin(a),l=Math.abs(dy*Math.cos(a)-dx*Math.sin(a));if(f>-6&&f<30&&l<24){o.foi=1;const T=Math.max(0,D-o.t)+.2;s.vai={a,t:0,T,v:(v*Math.max(0,D-o.t)+75)/T,S:new Set()};pldBadala(1);somMetal()}},dr(){}})}
+function pldEmpurraSino(a,v,D,m){const eu=HE;ef({dur:D+.05,camada:0,up(o){const s=pldSinoV();if(!s||s.vai||o.foi)return;const dx=s.x-eu.x,dy=s.y-eu.y,f=dx*Math.cos(a)+dy*Math.sin(a),l=Math.abs(dy*Math.cos(a)-dx*Math.sin(a));if(f>-6&&f<30&&l<24){o.foi=1;const T=Math.max(0,D-o.t)+.2;const p=v*Math.max(0,D-o.t)+30,/* para onde a espada ainda alcança: o combo continua */vivo=m&&!m.e.morto,ex=vivo?m.e.x-s.x:0,ey=vivo?m.e.y-s.y:0;s.vai={a:vivo?Math.atan2(ey,ex):a,t:0,T,v:Math.max(p,vivo?Math.min(170,Math.hypot(ex,ey)+4):0)/T,S:new Set()};pldBadala(1);somMetal()}},dr(){}})}
 HAB.paladino[4].f=function(){const n=evoNiv(4),e=mira(160),[tx,ty]=e?[e.x,e.y]:frente(80),b=n>1?1:0,eu=HE,T=.55,D=8;if(eu.sino)eu.sino.sai=1;golpeHeroi(.2,-1.6,-1.6);HE.ergue=.45;rd(.5,'bandpass',300,1.2,.12,1400);tn('sine',520,150,.5,.03);
  const s=eu.sino={x:tx,y:ty,niv:n,n:0,tb:-9,vt:tempo,on:0,f:0,sai:0,vai:null};let fase=0,t0=0,z=150;
  solto(()=>{
@@ -13150,7 +13157,7 @@ HAB.paladino[4].f=function(){const n=evoNiv(4),e=mira(160),[tx,ty]=e?[e.x,e.y]:f
   ef({dur:99,camada:0,up(o,dt){const t=o.t;const acaba=()=>{fase=9;s.on=0;o.t=o.dur;p.t=p.dur};
     if(HE.morto>0&&fase>0)return acaba();
     if(fase===0){z=(1-entra(ap(t,.2,T)))*150;if(t>=T){z=0;fase=1;t0=t;s.on=1;s.vt=tempo;cai(30,44,90)}}
-    else if(fase===1){s.vt=tempo;if(s.vai){const m=s.vai,q=Math.min(dt,m.T-m.t);m.t+=dt;s.x=clamp(s.x+Math.cos(m.a)*m.v*q,X0+14,X1-14);s.y=clamp(s.y+Math.sin(m.a)*m.v*q,Y0+10,Y1);if(Math.random()<.7)poeiraEm(s.x,s.y,2,12);for(const e of emRaio(s.x,s.y,20))if(uma(m.S,e)){dano(e,24,{emp:120,de:[s.x-Math.cos(m.a)*14,s.y-Math.sin(m.a)*14],cor:PLD_N.aco,pesado:1});reage(e,'lanca',{a:m.a})}if(m.t>=m.T)s.vai=null}
+    else if(fase===1){s.vt=tempo;if(s.vai){const m=s.vai,q=Math.min(dt,m.T-m.t);m.t+=dt;s.x=clamp(s.x+Math.cos(m.a)*m.v*q,X0+14,X1-14);s.y=clamp(s.y+Math.sin(m.a)*m.v*q,Y0+10,Y1);if(Math.random()<.7)poeiraEm(s.x,s.y,2,12);for(const e of emRaio(s.x,s.y,20))if(uma(m.S,e)){dano(e,44,{emp:120,st:{atord:.8},de:[s.x-Math.cos(m.a)*14,s.y-Math.sin(m.a)*14],cor:PLD_N.aco,pesado:1});reage(e,'lanca',{a:m.a})}if(m.t>=m.T)s.vai=null}
       if(t-t0>D||s.sai||s.n>=6&&tempo-s.tb>.5){s.on=0;if(n>2&&!s.sai){fase=2;t0=t;tn('sine',150,420,.4,.04);const g=mgPerto(s.x,s.y,130);let m=0;for(const e of g){const c=g.filter(q=>Math.hypot(q.x-e.x,(q.y-e.y)*KY)<34).length;if(c>m){m=c;s.nx=e.x;s.ny=e.y}}if(!m){s.nx=s.x;s.ny=s.y}s.ox=s.x;s.oy=s.y}
        else{const X=s.x,Y=s.y;somMetal();pldPedraSom(.2);pldCacos(X,Y,12,PLD_A,{z:18,v:52,vz:60});poeiraEm(X,Y,8,18);acaba()}}}
     else if(fase===2){const u=ap(t-t0,0,.4);z=sai(u)*90;s.x=s.ox+(s.nx-s.ox)*u;s.y=s.oy+(s.ny-s.oy)*u;if(u>=1){fase=3;t0=t}}
@@ -13218,7 +13225,11 @@ const pldCavImg=(v,f)=>guarda('pldCv'+v+f,()=>{const K=.78,w=27,h=33,cx=15,B=pld
  if(v!==2){const e=pldEscudoImg(la?1:0,1),c=mk(e.width,e.height),q=c.getContext('2d');q.drawImage(e,0,0);const I=q.getImageData(0,0,c.width,c.height),D=I.data;for(let i=0;i<D.length;i+=4)if(D[i+3]){const l=D[i]*.4+D[i+1]*.4+D[i+2]*.2,K=pldC(PLD_S[clamp(Math.round(l/30),0,8)]);D[i]=K[0];D[i+1]=K[1];D[i+2]=K[2]}q.putImageData(I,0,0);k.imageSmoothingEnabled=false;k.drawImage(c,0,0,c.width,c.height,la?12:1,16,Math.round(c.width*.8),Math.round(c.height*.8))}
  return im});
 function pldCavaleiro(q,y,al=1){const im=pldCavImg(q.v,q.f),x=Math.round(q.x);pldSombra(x+1,y,9,.38*al,3.4);G.save();G.globalAlpha=al;G.beginPath();G.rect(x-30,y-60,60,61);G.clip();G.translate(x,Math.round(y+2+(1-q.k)*33-(q.f===1&&q.anda?1:0)));if(q.e<0)G.scale(-1,1);G.drawImage(im,-13,-im.height+1);G.restore();G.globalAlpha=1}
-HAB.paladino[7].f=function(){const n=evoNiv(7);mira(150);golpeHeroi(.25,-1.6,.2);const a=HE.ang,c=Math.cos(a),s=Math.sin(a),x0=HE.x+c*18,y0=HE.y+s*14,O=n?[-40,-20,0,20,40]:[-30,-10,10,30],V=n?165:115,SU=.22,T=V/125,fica=n>2?5:0,la=Math.abs(c)>=.5,v=la?1:s<0?2:0;pldPedraSom(.34);treme(4);pldSino(147,.04,1.6);
+// a fileira prefere passar pelo sino quando, indo por ele, pega pelo menos tanta gente quanto indo direto no mais perto
+function pldRumoSino(V,w){const s=pldSinoV();if(!s||HE.alvoA)return;const d=Math.hypot(s.x-HE.x,s.y-HE.y);if(d<8||d>V)return;const pega=a=>vivos().filter(e=>{const X=e.x-HE.x,Y=e.y-HE.y,f=X*Math.cos(a)+Y*Math.sin(a);return f>0&&f<V+30&&Math.abs(Y*Math.cos(a)-X*Math.sin(a))<w+e.raio}).length,b=Math.atan2(s.y-HE.y,s.x-HE.x),q=HE.ang;let m=null;
+ for(let i=0;i<=8;i++){const a=q+Math.atan2(Math.sin(b-q),Math.cos(b-q))*i/8,X=s.x-HE.x,Y=s.y-HE.y,f=X*Math.cos(a)+Y*Math.sin(a);if(f<0||Math.abs(Y*Math.cos(a)-X*Math.sin(a))>w+4)continue;const k=pega(a);if(!m||k>m.k)m={k,a}}
+ if(m&&m.k&&m.k>=pega(q)){HE.ang=HE.olhaA=m.a;HE.olhaE=null;HE.olhaT=.42}}
+HAB.paladino[7].f=function(){const n=evoNiv(7);mira(150);pldRumoSino(n?165:115,n?40:30);golpeHeroi(.25,-1.6,.2);const a=HE.ang,c=Math.cos(a),s=Math.sin(a),x0=HE.x+c*18,y0=HE.y+s*14,O=n?[-40,-20,0,20,40]:[-30,-10,10,30],V=n?165:115,SU=.22,T=V/125,fica=n>2?5:0,la=Math.abs(c)>=.5,v=la?1:s<0?2:0;pldPedraSom(.34);treme(4);pldSino(147,.04,1.6);
  solto(()=>{const Q=O.map((o,i)=>({o,x:clamp(x0-s*o-(la?Math.sign(c)*Math.abs(o)*.62:0),X0+6,X1-6),y:clamp(y0+(la?Math.sign(c)*o*.95:0)-(la?0:Math.sign(s)*Math.abs(o)*.2),Y0+6,Y1),k:0,f:i&1,v,e:c<0?-1:1,anda:0,cd:.4+i*.17})),S=new Set(),leva=new Map(),fere=new Map(),PC=[];let tocou=0,bateu=0,Tm=T;
   for(const q of Q){torroes(q.x,q.y,3,.8);poeiraEm(q.x,q.y,4,14)}
   const D=SU+T+.42+fica,golpe=(q,v,r,f)=>{q.f=2;q.tg=tempo;const X=q.x+c*13,Y=q.y+s*11;for(const e of emRaio(X,Y,r))f(e,v)};
@@ -13334,10 +13345,10 @@ for(const [i,d] of [[0,'Um corte de luz com dano extra contra feras alfa e chefe
  [2,'Faixas de linho envolvem o corpo e recuperam 28% da vida na hora. Por 6 segundos, cada badalada do sino também cura você.'],
  [3,'Crava a espada e faz subir as lajes de um túmulo antigo por 6 segundos: ferem quem pisa e curam você. Se o sino estiver sobre elas, a badalada fere todos que pisam ali.'],
  [4,'Um sino de aço despenca, esmaga e deixa tonto. Fica no chão por 8 segundos e badala até seis vezes: cada golpe de espada perto dele, e cada ataque que você bloqueia, solta uma onda de som que fere todos em volta.'],
- [5,'Avança com o escudo à frente e arremessa quem estiver no caminho. Se pegar o sino, leva ele na frente, esmagando o que encontrar.'],
+ [5,'Avança com o escudo à frente e arremessa quem estiver no caminho. Com o sino por perto, o escudo empurra ele em cima de quem estiver do outro lado, esmagando o que encontrar.'],
  [7,'Quatro cavaleiros de pedra se levantam e marcham em linha, arrastam os inimigos na frente dos escudos e golpeiam juntos no fim. Se passarem pelo sino, ele badala.'],
  [8,'Costelas de uma abóbada em ruína se fecham em volta de você. Por 4 segundos seguram todo o dano. Cada golpe solta uma pedra em quem bateu e carrega a espada para o Golpe Sagrado.'],
- [9,'Forma final: o céu escurece e uma espada de aço do tamanho de uma torre desce sobre o inimigo, ferindo e atordoando quem estiver perto.']])HAB.paladino[i].d=d;
+ [9,'Forma final: o céu escurece e uma espada de aço do tamanho de uma torre desce sobre o inimigo, ferindo e atordoando quem estiver perto. Se o sino estiver ali, ele badala.']])HAB.paladino[i].d=d;
 // ---------- cartas (textos de docs/evolucoes-dados.mjs) ----------
 cartasEvo('paladino','pa',{0:'sagrado',1:'escudo2'},[
  [['Lâmina Sagrada','O corte sai maior e muito mais forte.'],['Corte Corrente','Uma lâmina de ar continua o corte para a frente e abre um sulco no chão.'],['Cruz de Luz','Um segundo corte cruza o primeiro e racha o chão debaixo do alvo.']],
@@ -14642,7 +14653,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (jogo/testes/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='a517f994';
+const VERSAO_COOP='23f7e0d7';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os aparelhos estão com versões diferentes. Voltem todos à tela inicial e esperem alguns segundos: o jogo se atualiza sozinho.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
