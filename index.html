@@ -421,8 +421,6 @@ html.pc #jogo>.teclas{display:none}html.pc #desc{position:fixed;left:50%;bottom:
 #aventura[hidden],#troca[hidden],#novaVersao[hidden],#instala[hidden]{display:none}#instala ol{margin:0;padding-left:1.4em;text-align:left;font-weight:600;line-height:1.5}
 #aventura>.aTopo,.avPe{position:relative;z-index:2;pointer-events:none}#aventura>.aTopo button,.avPe>*{pointer-events:auto}.avPe{margin-top:auto;display:flex;flex-direction:column;align-items:flex-end;gap:7px}
 .avMapa{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;background:#071426}.avMapa:active{cursor:grabbing}#avLugares{position:absolute;left:0;top:0;width:0;height:0}
-#avLado{position:absolute;z-index:3;right:0;top:0;bottom:0;width:calc(272px + env(safe-area-inset-right));padding-right:env(safe-area-inset-right);background:#171128f7;border-left:3px solid #5a4470;display:flex;flex-direction:column}#avLado[hidden]{display:none}#aventura:has(#avLado:not([hidden]))>.aTopo,#aventura:has(#avLado:not([hidden]))>.avPe{margin-right:268px}#avLado h2{margin:12px 14px 4px;font:700 19px/1.1 "Baloo 2",sans-serif;color:var(--gold)}#avNomes{flex:1;overflow-y:auto;padding:0 9px 12px;scrollbar-width:thin;scrollbar-color:#5a4470 #171128;overscroll-behavior:contain}
-#avNomes h3{margin:9px 5px 4px;font:700 13px/1.2 "Baloo 2",sans-serif;color:#c9b8dc}#avNomes button{width:100%;min-height:46px;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:9px;align-items:center;text-align:left;padding:4px 8px;margin-bottom:4px;border:2px solid transparent;border-radius:8px;background:#241a3c;color:#fff;cursor:pointer}#avNomes button:hover{background:#30234e}#avNomes .sel{border-color:#ffd24a;background:#3a2a58}#avNomes canvas{width:34px;height:34px;border-radius:5px;image-rendering:pixelated;background:#28305a}#avNomes b{font:700 15px/1.1 "Baloo 2",sans-serif}#avNomes i{font:700 13px/1 "Baloo 2",sans-serif;color:#ffd890}
 #telaAv{position:absolute;left:0;top:0;transform-origin:0 0;image-rendering:pixelated;will-change:transform}
 .avPino,.avBreve{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;min-width:92px;min-height:44px;padding:0 6px;border:0;background:none;color:#fff;cursor:inherit;white-space:nowrap;text-shadow:-2px 0 #14101e,2px 0 #14101e,0 -2px #14101e,0 2px #14101e,-1.5px -1.5px #14101e,1.5px 1.5px #14101e,-1.5px 1.5px #14101e,1.5px -1.5px #14101e,0 3px 4px #000}
 .avPino b,.avBreve b{font:800 16px/1.15 "Baloo 2",sans-serif}.avPino small,.avBreve small{font:700 13px/1.15 "Baloo 2",sans-serif;color:#d8d4e4}.avPino.venc small{color:#8ad468}.avPino.novo small{color:#ffb04a}.avPino.sel b,.avBreve.sel b{color:#ffe27a}.avPino.cidade small{color:#a8ffd0}
@@ -443,7 +441,7 @@ html.pc #jogo>.teclas{display:none}html.pc #desc{position:fixed;left:50%;bottom:
 .trCard{flex:none;scroll-snap-align:center;width:104px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px;border:3px solid #3a4270;border-radius:8px;background:var(--fundo,#28305a);color:#fff;cursor:pointer;opacity:.72;transition:transform .12s,opacity .12s}
 .trCard canvas{width:68px;height:68px;image-rendering:pixelated}.trCard b{font:700 14px/1.1 "Baloo 2",sans-serif;white-space:nowrap}.trCard small{font:700 12px/1.2 "Baloo 2",sans-serif;color:#d8dcf0}.trCard.tem small{color:#ffe27a}
 .trCard.sel{opacity:1;border-color:#ffd24a;transform:scale(1.08);box-shadow:0 0 16px rgba(255,210,74,.55)}
-@media (max-width:999px){#aventura:has(#avLado:not([hidden]))>.avPe{visibility:hidden}}#avIr:disabled{background:#3a3148;color:#c8bcd8;border-color:#5a4470;box-shadow:none;cursor:default}@media (max-height:420px){#aventura{gap:5px;padding-top:8px;padding-bottom:8px}#avVila{bottom:8px}.avBase{width:256px;padding:7px 10px 9px;gap:6px}.avInfo p{font-size:13.5px;line-height:1.2}}
+#avIr:disabled{background:#3a3148;color:#c8bcd8;border-color:#5a4470;box-shadow:none;cursor:default}@media (max-height:420px){#aventura{gap:5px;padding-top:8px;padding-bottom:8px}#avVila{bottom:8px}.avBase{width:256px;padding:7px 10px 9px;gap:6px}.avInfo p{font-size:13.5px;line-height:1.2}}
 @media (min-width:1000px) and (min-height:560px){.avBase{width:320px}.avInfo b{font-size:21px}.avInfo p{font-size:16px}#avVila{width:96px;height:96px;font-size:17px}#avVila svg{width:58px;height:58px}}@media (max-width:560px){.avIc{font-size:0;gap:0;padding:0 9px}}
 /* introdução */
 #abertura{position:fixed;inset:0;z-index:20;background:#05060e;display:grid;place-items:center;transition:opacity .4s}#abertura[hidden]{display:none}#abertura.sai{opacity:0;pointer-events:none}
@@ -600,12 +598,12 @@ html.pc #palco{position:fixed;inset:0;margin:auto;width:min(100vw,calc(100dvh*va
 /* ---------- peças da interface (imagens em _moldura.js) ---------- */
 :root{--claro:#fff6e0;--claroS:0 2px 0 #1a2240;--escuro:#40220a;--escuroS:0 1px 0 #ffedaa}
 /* ardósia: todo botão comum */
-:is(.volta,.trSeta,#ajFecha,#cd-fecha,.pTr button,.ajG button,.ajSeg button,.trB,.trSeg button,.sec,#avNomes button):not(#x),#pausa #vhX,html #cidade #cd-topo button:not(#cd-sair),.jpCanto,.bSaida:not([hidden]),#menu .menuBots .grande:not(#bCont):not(#bNovo),#menu .menuBots #bCont:not([hidden])~#bNovo,#menu #bAjMenu,#menu #bSaiMenu,#jogo .bt.pausaBt{border:2px solid transparent;border-image:var(--mPedra) 16 fill/16px repeat;border-radius:0;background:none;box-shadow:none;clip-path:none;color:var(--claro);text-shadow:var(--claroS);image-rendering:pixelated}
+:is(.volta,.trSeta,#ajFecha,#cd-fecha,.pTr button,.ajG button,.ajSeg button,.trB,.trSeg button,.sec):not(#x),#pausa #vhX,html #cidade #cd-topo button:not(#cd-sair),.jpCanto,.bSaida:not([hidden]),#menu .menuBots .grande:not(#bCont):not(#bNovo),#menu .menuBots #bCont:not([hidden])~#bNovo,#menu #bAjMenu,#menu #bSaiMenu,#jogo .bt.pausaBt{border:2px solid transparent;border-image:var(--mPedra) 16 fill/16px repeat;border-radius:0;background:none;box-shadow:none;clip-path:none;color:var(--claro);text-shadow:var(--claroS);image-rendering:pixelated}
 /* ouro: a ação principal e o que está ligado */
 .grande:not(:disabled):not(#x),#menu .menuBots #bCont,#menu .menuBots #bNovo:first-child,#menu .menuBots #bCont[hidden]+#bNovo,#aventura .avIda .grande:not(:disabled),.ouro:not(:disabled):not(#x),#cidade #cd-agir{border:2px solid transparent;border-image:var(--mOuro) 16 fill/16px repeat;border-radius:0;background:none;box-shadow:none;clip-path:none;color:var(--escuro);text-shadow:var(--escuroS);image-rendering:pixelated}
 :is(.ajSeg button,.trSeg button,#lvAbas .volta,.sec,.trB):is([aria-pressed=true],.on):not(#x){border-image-source:var(--mOuro);color:var(--escuro);text-shadow:var(--escuroS)}
 :is(.grande,.ouro):active:not(:disabled):not(#x){border-image-source:var(--mOuroBaixo)}:is(.volta,.trSeta,.pTr button,.ajG button,.trB,.sec,.jpCanto,.bSaida,.pausaBt,#cd-topo button,#avVila):active{transform:translateY(1px);filter:brightness(.86)}
-@media (hover:hover){:is(.volta,.grande,.trSeta,.pTr button,.ajG button,.trB,.sec,.jpCanto,.bSaida,#cd-topo button,#avNomes button,#avVila):hover{filter:brightness(1.12)}}
+@media (hover:hover){:is(.volta,.grande,.trSeta,.pTr button,.ajG button,.trB,.sec,.jpCanto,.bSaida,#cd-topo button,#avVila):hover{filter:brightness(1.12)}}
 /* respiro: a letra nunca encosta na ponta da peça */
 .volta:not(.avIc):not(#avEu):not(#x){padding:0 20px 3px}.aTopo .volta:not(#avEu):not(#x){padding:0 18px 3px 14px}#lvAbas .volta:not(#x){padding:0 17px 3px}.grande:not(#x){padding:0 28px 3px}#aventura .avIda .grande:not(#x){padding:0 12px 3px}.pBots .volta,.pBots .grande{min-height:48px}.pBots{gap:14px}
 .mIc{image-rendering:pixelated;flex:none}.aTopo .volta:has(.mIc){display:flex;align-items:center;gap:8px}
@@ -625,7 +623,7 @@ html.pc #palco{position:fixed;inset:0;margin:auto;width:min(100vw,calc(100dvh*va
 #avEuMenu{border:10px solid transparent;border-image:var(--mJanela) 20 fill/20px repeat;border-radius:0;background:none;padding:2px;image-rendering:pixelated}
 #aventura #avVila{width:92px;height:88px;border:0;border-radius:0;background:var(--mVila) 0 0/100% 100% no-repeat;justify-content:flex-end;padding:0 0 10px;font-size:16px;color:var(--claro);text-shadow:var(--claroS);image-rendering:pixelated}#aventura #avVila.certo{filter:brightness(1.25)}
 #aventura #avVila.chama::after{right:-5px;top:-6px;width:24px;height:24px;border-radius:0;background:var(--mLacre) 0 0/100% 100% no-repeat;color:#fbe6c0;text-shadow:0 1px 0 #4c1a20;padding-bottom:3px;box-sizing:border-box}
-#avLado{background:var(--mFundo) 0 0/96px;border-left:4px solid #d8ac52;box-shadow:inset 2px 0 0 #0f1426,-2px 0 0 #0f1426;image-rendering:pixelated}#avNomes button:not(#x){min-height:52px;padding:4px 14px 7px 10px}#avNomes .sel:not(#x){color:var(--gold)}#avNomes canvas{border-radius:0;box-shadow:0 0 0 2px #0f1426}
+
 /* cidade */
 #cd-painel,#tcCaixa{background:var(--mFundo) 0 0/96px;image-rendering:pixelated;border-color:#d8ac52}#cd-hud{background:none;border:4px solid transparent;border-image:var(--mPedra) 16 fill/16px repeat;border-radius:0;padding:2px 10px 5px 8px;image-rendering:pixelated}
 html #cidade #cd-topo button:not(#cd-sair){padding:0 0 4px;width:62px;height:56px}html #cidade #cd-topo :is(svg,img){width:28px;height:28px}#cidade #cd-agir{padding:4px 24px 8px}
@@ -633,7 +631,7 @@ html #cidade #cd-topo button:not(#cd-sair){padding:0 0 4px;width:62px;height:56p
 /* sala de amigos */
 #coop .cBloco{border-image:var(--mJanela) 20 fill/20px repeat}#coop .cCampo{border-image:var(--mPedra) 16 fill/16px repeat;padding:2px 14px 5px}
 #aventura>.aTopo>.volta,#aventura #avEu{min-height:48px}#avHeroi b{line-height:1;font-size:15px}#avHeroi span{line-height:1.15}#avHeroi>span,#avHeroi>div{padding-top:2px}
-#avLado{width:calc(304px + env(safe-area-inset-right))}#aventura:has(#avLado:not([hidden]))>.aTopo,#aventura:has(#avLado:not([hidden]))>.avPe{margin-right:300px}#avNomes button:not(#x){font-size:15px}
+
 /* escolha do herói: lista à esquerda, palco e botões no meio, habilidades à direita */
 html.cel #escolha,html.pc #escolha{position:fixed;inset:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;box-sizing:border-box;background:var(--mFundo) 0 0/96px;image-rendering:pixelated}#escolha[hidden]{display:none!important}
 html.cel #escolha{padding:8px calc(12px + env(safe-area-inset-right)) 10px calc(12px + env(safe-area-inset-left))}html.pc #escolha{padding:clamp(12px,3vh,30px) max(20px,calc((100vw - 1180px)/2)) clamp(12px,3vh,30px)}
@@ -732,9 +730,8 @@ html #barraPc .h .cdv{font-size:24px;background:rgba(12,16,34,.68);text-shadow:0
 </section>
 <section id="aventura" aria-label="Mapa de aventura" hidden>
 <div class="avMapa"><canvas id="telaAv" width="320" height="160" aria-hidden="true"></canvas><div id="avLugares"></div></div>
-<header class="aTopo"><button class="volta" id="avVolta">Voltar</button><h1>Mapa de aventura</h1><div class="avQuem"><button type="button" class="volta" id="avEu" aria-expanded="false" aria-controls="avEuMenu"><span id="avHeroi"></span><i aria-hidden="true"></i></button><div id="avEuMenu" hidden><button class="volta" id="avTroca">Trocar classe</button><button class="volta" id="avVer">Habilidades</button></div></div><button class="volta avIc" id="avLivro" aria-label="Livro e recursos">Livro</button><button type="button" class="volta avIc" id="avAbre" aria-label="Lista de mapas" aria-controls="avLado" aria-expanded="false">Lista</button></header><button type="button" id="avVila" aria-label="Ir para a vila"><span>Vila</span></button>
+<header class="aTopo"><button class="volta" id="avVolta">Voltar</button><h1>Mapa de aventura</h1><div class="avQuem"><button type="button" class="volta" id="avEu" aria-expanded="false" aria-controls="avEuMenu"><span id="avHeroi"></span><i aria-hidden="true"></i></button><div id="avEuMenu" hidden><button class="volta" id="avTroca">Trocar classe</button><button class="volta" id="avVer">Habilidades</button></div></div><button class="volta avIc" id="avLivro" aria-label="Livro e recursos">Livro</button></header><button type="button" id="avVila" aria-label="Ir para a vila"><span>Vila</span></button>
 <div class="avPe"><button type="button" class="volta" id="avChave" hidden><img alt="" draggable="false"><span>Usar chave</span><b></b></button><div class="avBase"><div class="avInfo"><b id="avNome"></b><p id="avTxt" role="status"></p></div><button type="button" id="avPoc" hidden><span>Poções</span><span></span></button><div class="avIda"><button class="grande" id="avIr">Partir</button></div></div></div>
-<aside id="avLado" aria-label="Mapas por dificuldade" hidden><h2>Mapas por dificuldade</h2><div id="avNomes"></div></aside>
 <div id="avPocCx" hidden role="dialog" aria-label="Poções para o mapa"><div><div id="avPocL"></div><button type="button" class="grande" id="avPocFecha">Pronto</button></div></div>
 </section>
 <div id="evolui" hidden role="dialog" aria-labelledby="evNome"><canvas id="evTela" aria-hidden="true"></canvas><div id="evTit"><span id="evForma"></span><b id="evNome"></b></div><div id="evCaixa"><small>O que mudou</small><div id="evLista"></div><button type="button" class="grande" id="evOk">Continuar</button></div></div><section id="cidade" aria-label="Alvorada, a cidade" hidden>
@@ -14722,7 +14719,7 @@ function ligaSala(){const na=!$('cSala').hidden;$('coop').classList.toggle('naSa
 // Rede (jogo/testes/coop/_rede.js) cuida da ligação; COOP (em _cabeca.js) guarda o estado da partida em grupo.
 const COR_JOG={1:'#ffd24a',2:'#8fd0f8',3:'#ff8ad8'},ATRASO_VISTA=100;
 // sai do conteúdo do jogo (build.py): só jogam juntos aparelhos com a mesma versão
-const VERSAO_COOP='ef2cbaf1';
+const VERSAO_COOP='c26d4a3b';
 const COOP_TXT={naoExiste:'Não achei essa sala. Confira o código.',cheia:'A sala já tem 3 jogadores.',versao:'Os aparelhos estão com versões diferentes. Voltem todos à tela inicial e esperem alguns segundos: o jogo se atualiza sozinho.',
  semLigacao:'Não deu para conectar. Confira se todos estão no mesmo Wi-Fi e se não é a rede de visitantes.',servico:'Não consegui criar a ligação. Confira a internet e tente de novo.'};
 const coopAviso=t=>{$('cAviso').textContent=t||''};
@@ -15282,7 +15279,6 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 const AV={cl:'barbaro',mp:'bosque',coop:0,k:'lobo',vis:new Map()};
 const LUG={bosque:'lobo',outono:'outono',brejo:'brejo',pedra:'pedra',jardim:'lagos'};for(const m in LUG)MUNDO.L[LUG[m]].mp=m;
 const avNome=k=>k==='vila'?'Alvorada':MUNDO.L[k].mp?MAPAS[MUNDO.L[k].mp].n:MUNDO.L[k].n;
-const avEstado=k=>{const m=MUNDO.L[k].mp;return k==='vila'?'':!m?'em breve':venceu(AV.cl,m)?'vencido':'novo'};
 // à mostra: a vila, o que está aberto e os vizinhos por terra do que já foi vencido
 function avVisiveis(cl){const V=new Map([['vila',1]]),feito=k=>k==='vila'||!!MUNDO.L[k].mp&&venceu(cl,MUNDO.L[k].mp);for(const k in MUNDO.L){const q=MUNDO.L[k];if(q.mp?aberto(cl,q.mp):(q.de||[]).some(feito))V.set(k,feito(k)?1:0)}return V}
 let VILA_CERTO=0;
@@ -15295,14 +15291,13 @@ const lutaEm=(cl,mp)=>!!AV.luta&&!!SALA&&HE.cl===cl&&SALA.mp===mp;
 function some3(...ids){for(const id of ids)$(id).hidden=true}
 // sem partida parada, o destaque vai para o mapa mais fácil que ainda falta vencer
 const avProximo=cl=>{const l=mapasDe(cl);return l.find(m=>!venceu(cl,m))||l[l.length-1]};
-function abreAventura(cl,coop=0){anotaFora();if(!HAB[cl])cl='barbaro';AV.cl=cl;AV.coop=coop;AV.luta=0;CHV_CERTO='';some3('menu','escolha','jogo','coop','fim','morte','pausa','cidade');$('aventura').hidden=false;pedeMundo();avAbreLado(innerWidth>=1100);const g=!coop&&partidaGuardada(cl),l=mapasDe(cl);AV.mp=g&&l.includes(SALAS[g.sala].mp)?SALAS[g.sala].mp:avProximo(cl);AV.k=LUG[AV.mp];AV_POS.k='';avZ=0;montaAventura();requestAnimationFrame(loopAventura);setTimeout(()=>$('avIr').focus(),30)}
+function abreAventura(cl,coop=0){anotaFora();if(!HAB[cl])cl='barbaro';AV.cl=cl;AV.coop=coop;AV.luta=0;CHV_CERTO='';some3('menu','escolha','jogo','coop','fim','morte','pausa','cidade');$('aventura').hidden=false;pedeMundo();const g=!coop&&partidaGuardada(cl),l=mapasDe(cl);AV.mp=g&&l.includes(SALAS[g.sala].mp)?SALAS[g.sala].mp:avProximo(cl);AV.k=LUG[AV.mp];AV_POS.k='';avZ=0;montaAventura();requestAnimationFrame(loopAventura);setTimeout(()=>$('avIr').focus(),30)}
 function montaAventura(){avPocPoe();$('avPocCx').hidden=true;const cl=AV.cl,p=progresso(cl),box=$('avLugares');avEuAbre(0);VILA_CERTO=0;const vb=$('avVila');vb.hidden=!!AV.coop;vb.classList.remove('certo','chama');vb.lastChild.textContent='Vila';$('avEu').disabled=!!AV.coop;box.innerHTML='';AV.vis=avVisiveis(cl);if(!AV.vis.has(AV.k)||MUNDO.L[AV.k].mp&&MUNDO.L[AV.k].mp!==AV.mp)AV.k=LUG[AV.mp];
  const h=$('avHeroi');h.innerHTML='';const t=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=EVO[cl][(p||{}).tier||0];s.textContent='Nível '+nivelDe(cl);t.append(b,s);h.append(rosto(cl,48),t);
  const poe=(k,classe,nome,txt,faz)=>{const b=document.createElement('button'),n=document.createElement('b'),q=document.createElement('small');b.type='button';b.dataset.k=k;b.className=classe+(k===AV.k?' sel':'');if(k!=='vila')b.setAttribute('aria-pressed',String(k===AV.k));n.textContent=nome;q.textContent=txt;b.append(n,q);b.addEventListener('click',faz);box.append(b);return b};
  for(const id in MAPAS){const k=LUG[id];if(AV.vis.has(k))poe(k,'avPino'+(venceu(cl,id)?' venc':' novo'),MAPAS[id].n,venceu(cl,id)?'Vencido':'Nível '+MAPAS[id].niv+' ou mais',()=>avEscolhe(k))}
  for(const k of AV.vis.keys())if(k!=='vila'&&!MUNDO.L[k].mp){const b=poe(k,'avBreve',MUNDO.L[k].n,'Nível '+MUNDO.L[k].niv,()=>avEscolhe(k)),e=document.createElement('em');e.textContent='em breve';b.append(e)}
  if(!AV.coop){const pr=misProntos(cl),al=chamaAlba(cl),b=poe('vila','avPino cidade','Alvorada',al||(pr?pr>1?pr+' pedidos prontos':'Pedido pronto':'Entrar na cidade'),()=>avEscolhe('vila'));b.id='avCidade';if(pr||al){b.classList.add('chama');vb.classList.add('chama')}}
- avLista();
  // a base guarda o espaço do destino com mais texto: assim nada muda de lugar ao escolher outro
  const base=document.querySelector('.avBase');base.style.minHeight='';let alto=0;for(const k of AV.vis.keys())if(k!=='vila'){poeLugar(k);alto=Math.max(alto,base.getBoundingClientRect().height)}base.style.minHeight=Math.ceil(alto)+'px';poeLugar(AV.k);
  const nova=!avZ;avZ=nova?avPadrao():clamp(avZ,avMin(),avMax());avPinos();avLeva(AV.k);if(nova)avFoca(AV.k,1);else avPoe()}
@@ -15323,8 +15318,7 @@ $('avVolta').addEventListener('click',()=>{$('aventura').hidden=true;if(AV.luta)
 // ----- quem vai: o retrato abre trocar de classe e habilidades -----
 {const I=(L,P)=>{let s='';L.forEach((l,y)=>[...l].forEach((c,x)=>{if(P[c])s+='<rect x="'+x+'" y="'+y+'" width="1.03" height="1.03" fill="'+P[c]+'"/>'}));return '<svg viewBox="0 0 '+L[0].length+' '+L.length+'" shape-rendering="crispEdges" aria-hidden="true">'+s+'</svg>'},k='#1b1426',w='#fff0cc';
  $('avVila').insertAdjacentHTML('afterbegin',I(['.......kk.......','......krrk.kk...','.....krRRrkbk...','....krRRRRrbk...','...krRRRRRRrk...','..krRRRRRRRRrk..','.krRRRRRRRRRRrk.','krrrrrrrrrrrrrrk','kkkwwwwwwwwwwkkk','..kwyywwwwkkwk..','..kwyywwwkmmkk..','..kwwwwwwkmmkk..','..kwyywwwkmykk..','..kwyywwwkmmkk..','..kwwwwwwkmmkk..','..kkkkkkkkkkkk..'],{k,r:'#8a2f2a',R:'#d8553c',b:'#8a7a70',w:'#f0d8a8',y:'#ffd24a',m:'#7a4a26'}));
- $('avLivro').insertAdjacentHTML('afterbegin',I(['.kkkkkk.kkkkkk.','kwwwwwwkwwwwwwk','kwggggwkwggggwk','kwwwwwwkwwwwwwk','kwgggwwkwgggwwk','kwwwwwwkwwwwwwk','kwggggwkwggggwk','kwwwwwwkwwwwwwk','krrrrrrkrrrrrrk','.kkkkkkkkkkkkk.'],{k,w,g:'#a88a60',r:'#c8553c'}));
- $('avAbre').insertAdjacentHTML('afterbegin',I(['kkkkkkkkkkkkkkk','krrkwwwwwwwwwwk','krrkwwwwwwwwwwk','kkkkkkkkkkkkkkk','...............','kkkkkkkkkkkkkkk','kggkwwwwwwwwwwk','kggkwwwwwwwwwwk','kkkkkkkkkkkkkkk','...............','kkkkkkkkkkkkkkk','kbbkwwwwwwwwwwk','kbbkwwwwwwwwwwk','kkkkkkkkkkkkkkk'],{k,w,r:'#d8553c',g:'#5aa84a',b:'#5a78d8'}))}
+ $('avLivro').insertAdjacentHTML('afterbegin',I(['.kkkkkk.kkkkkk.','kwwwwwwkwwwwwwk','kwggggwkwggggwk','kwwwwwwkwwwwwwk','kwgggwwkwgggwwk','kwwwwwwkwwwwwwk','kwggggwkwggggwk','kwwwwwwkwwwwwwk','krrrrrrkrrrrrrk','.kkkkkkkkkkkkk.'],{k,w,g:'#a88a60',r:'#c8553c'}))}
 function avEuAbre(v){$('avEuMenu').hidden=!v;$('avEu').setAttribute('aria-expanded',String(!!v))}
 $('avEu').addEventListener('click',()=>avEuAbre($('avEuMenu').hidden));$('avEuMenu').addEventListener('click',()=>avEuAbre(0));
 addEventListener('pointerdown',e=>{if(!$('avEuMenu').hidden&&!e.target.closest('.avQuem'))avEuAbre(0)},true);
@@ -16065,7 +16059,7 @@ Object.assign(window.__F,{jdEspera,tec,VW:()=>VW,poeRess:n=>{RESS=n},usa,ataca:(
 // então o custo por quadro não cresce com o mundo. Lugares e estradas vêm de jogo/arte/mapa/base.js, na variável MUNDO.
 const AVC=$('telaAv'),GA=AVC.getContext('2d'),AVM=document.querySelector('.avMapa'),AVL=$('avLugares');
 const MUNDO_IM=new Image();let MUNDO_OK=0,AV_NEV=null,avT=0,avAnt=0,avLiga=0,avZ=0,avX=0,avY=0,avAlvo=null,avVx=0,avVy=0;const AV_POS={k:'',l:[],i:0,x:0,y:0,v:0};
-MUNDO_IM.onload=()=>{MUNDO_OK=1;if(!$('aventura').hidden)avMiniaturas()};
+MUNDO_IM.onload=()=>{MUNDO_OK=1};
 function pedeMundo(){if(!MUNDO_IM.src)MUNDO_IM.src=AV_ARQ+(ARQ_VER.mundo?'?v='+ARQ_VER.mundo:'')}
 // ----- névoa: noite fechada, com a beira desfeita em pontos -----
 const nevLado=512,nevTile=(()=>{let t=null;return ()=>{if(t)return t;const n=nevLado,z=(x,y,p,s)=>{const X=x/p,Y=y/p,q=n/p,xi=Math.floor(X),yi=Math.floor(Y),fx=X-xi,fy=Y-yi,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),h=(a,b)=>MUNDO.hsh((a%q+q)%q,(b%q+q)%q,s);return lerp2(lerp2(h(xi,yi),h(xi+1,yi),u),lerp2(h(xi,yi+1),h(xi+1,yi+1),u),v)};t=new Uint32Array(n*n);
@@ -16083,7 +16077,7 @@ function avPrende(){avX=clamp(avX,avW()-MUNDO.W*avZ,0);avY=clamp(avY,avH()-MUNDO
 function avPoe(){avPrende();AVL.style.transform='translate('+Math.round(avX)+'px,'+Math.round(avY)+'px)'}
 function avPinos(){for(const b of AVL.children){const q=MUNDO.L[b.dataset.k];b.style.left=q.x*avZ+'px';b.style.top=(q.y+(AV_DESCE[q.id]||16))*avZ+'px';const e=b.querySelector('em');if(e)e.style.bottom='calc(100% + '+((AV_ALTO[q.id]||46)+(AV_DESCE[q.id]||16)-8)*avZ+'px)'}}
 function avZoom(z,cx=avW()/2,cy=avH()/2){z=clamp(z,avMin(),avMax());const u=(cx-avX)/avZ,v=(cy-avY)/avZ;avZ=z;avX=cx-u*z;avY=cy-v*z;avAlvo=null;avPinos();avPoe()}
-function avFoca(k,ja){const q=MUNDO.L[k],t=document.querySelector('#aventura .aTopo').offsetHeight,b=0,l=($('avLado').hidden?0:$('avLado').offsetWidth)+document.querySelector('.avBase').offsetWidth/2;avAlvo=[(avW()-l)/2-q.x*avZ,(t+avH()-b)/2-(q.y-8)*avZ];avVx=avVy=0;if(ja){[avX,avY]=avAlvo;avAlvo=null;avPoe()}}
+function avFoca(k,ja){const q=MUNDO.L[k],t=document.querySelector('#aventura .aTopo').offsetHeight,b=0,l=document.querySelector('.avBase').offsetWidth/2;avAlvo=[(avW()-l)/2-q.x*avZ,(t+avH()-b)/2-(q.y-8)*avZ];avVx=avVy=0;if(ja){[avX,avY]=avAlvo;avAlvo=null;avPoe()}}
 // quanto o nome desce e a que altura fica a plaquinha, por causa do tamanho de cada desenho
 const AV_DESCE={vila:30,serra:22,brasa:22,suspensas:48,selva:20,canion:20},AV_ALTO={lagos:70,serra:76,brasa:66,castelo:88,esporos:66,naufragio:52,covas:50,deserto:42,campos:64,bambu:56,farol:64,selva:82,templo:70,aurora:70,cristal:64,canion:66,soterrada:58,arena:70,suspensas:60,raiz:116,pedra:62};
 // ----- quadro -----
@@ -16119,14 +16113,8 @@ addEventListener('pointerup',avSolta);addEventListener('pointercancel',avSolta);
 AVM.addEventListener('wheel',e=>{e.preventDefault();const m=AVM.getBoundingClientRect(),d=clamp(e.deltaMode?e.deltaY*30:e.deltaY,-120,120);avZoom(avZ*Math.exp(-d*(e.ctrlKey&&Math.abs(d)<40?.01:.0016)),e.clientX-m.left,e.clientY-m.top)},{passive:false});
 AVM.addEventListener('gesturestart',e=>e.preventDefault());AVM.addEventListener('dragstart',e=>e.preventDefault());
 const avNaFrente=()=>!$('aventura').hidden&&$('troca').hidden&&$('livro').hidden&&$('sair').hidden;
-addEventListener('keydown',e=>{if(!avNaFrente())return;if(/^Arrow/.test(e.code)&&!(e.target.closest&&e.target.closest('#avLado'))){AV_TEC[e.code]=1;e.preventDefault()}else if(e.key==='+'||e.key==='=')avZoom(avZ*1.2);else if(e.key==='-')avZoom(avZ/1.2)});
+addEventListener('keydown',e=>{if(!avNaFrente())return;if(/^Arrow/.test(e.code)){AV_TEC[e.code]=1;e.preventDefault()}else if(e.key==='+'||e.key==='=')avZoom(avZ*1.2);else if(e.key==='-')avZoom(avZ/1.2)});
 addEventListener('keyup',e=>{delete AV_TEC[e.code]});addEventListener('blur',()=>{for(const k in AV_TEC)delete AV_TEC[k];AV_DEDOS.clear()});
-// ----- lista por dificuldade -----
-function avLista(){const box=$('avNomes'),s=box.scrollTop;box.innerHTML='';let u=-1;for(const k of [...AV.vis.keys()].sort((a,b)=>MUNDO.L[a].niv-MUNDO.L[b].niv)){const q=MUNDO.L[k];if(q.niv!==u){u=q.niv;const h=document.createElement('h3');h.textContent=u?'Nível '+u:'Casa';box.append(h)}
-  const b=document.createElement('button'),c=document.createElement('canvas'),n=document.createElement('b'),i=document.createElement('i');b.type='button';c.width=c.height=34;b.dataset.k=k;b.className=k===AV.k?'sel':'';n.textContent=avNome(k);i.textContent=avEstado(k);b.append(c,n,i);b.addEventListener('click',()=>{if(innerWidth<1000)avAbreLado(0);avEscolhe(k)});box.append(b)}box.scrollTop=s;avMiniaturas()}
-function avMiniaturas(){if(!MUNDO_OK)return;for(const b of $('avNomes').querySelectorAll('button')){const q=MUNDO.L[b.dataset.k];b.firstChild.getContext('2d').drawImage(MUNDO_IM,q.x-25,q.y-42,50,50,0,0,34,34)}}
-function avAbreLado(v){$('avLado').hidden=!v;$('avAbre').setAttribute('aria-expanded',String(!!v))}
-$('avAbre').addEventListener('click',()=>avAbreLado($('avLado').hidden));
 Object.assign(window.__F,{avCam:()=>({x:avX,y:avY,z:avZ,min:avMin(),max:avMax()}),avQuadro:t=>{avLiga=1;quadroAv(t)}});
 
 // ---------- versão nova: entra sozinha, mas nunca no meio de uma partida ----------
@@ -16316,7 +16304,7 @@ function passoAtras(){
  if(aVista('abertura'))return;
  if(aVista('jogo')){if(performance.now()-anaT<900)return;pausaCel();return} // o dedo estava andando: foi sem querer, a luta segue
  if(aVista('cidade')){if(performance.now()-anaT<900)return;if(!CD_OBRA||!CD_OBRA.volta())abreAventura(AV.cl);return}
- if(aVista('aventura')){if(aVista('avEuMenu'))return avEuAbre(0);if(aVista('avLado')&&innerWidth<1000){avAbreLado(false);return}$('avVolta').click();return}
+ if(aVista('aventura')){if(aVista('avEuMenu'))return avEuAbre(0);$('avVolta').click();return}
  if(aVista('escolha')){$('bVolta').click();return}
  pedeSair()}
 addEventListener('popstate',()=>{passoAtras();if(!FECHOU)seguraVoltar()});
@@ -16444,7 +16432,6 @@ for(const id of ['novaVersao','instala','obriga','adeus','morte','fim','provaFim
 const SETA=['.....kk....','....kFk....','...kFfk....','..kFffkkkkk','.kFfffFFFFk','kFffffffffk','.keffeeeeek','..kefekkkkk','...keek....','....kek....','.....kk....'];
 for(const id of ['avVolta','lvVolta','cVolta','bVolta'])icone(id,SETA);
 icone('avLivro',['..kkkkkkkkkk....','.kddkcccccccck..','kdakcbbbbbbbbak.','kdakbbbOOObbbak.','kdakbbOoooObbak.','kdakbbOoroObbakk','kdakbbOoooObboqk','kdakbbbOOObbbOok','kdakbbbbObbbboqk','kdakbbbbbbbbbakk','kdakbbbbbbbbbak.','kddkaaaaaaaaadk.','kdkPpPpPpPpPpk..','kdkpPpPpPpPpPk..','.kddddddddddddk.','..kkkkkkkkkkkk..']);
-icone('avAbre',['.kkkk......kkkk.','kPppPkkkkkkPppPk','ktPPtpppppptPPtk','.kkkkpppppPkkkk.','...kprppppppk...','...kprrpvvppk...','...kprptvvtpk...','...kpttpptppk...','...kptppptppk...','...kpttttprpk...','...kpppppptpk...','...kPppvppprk...','.kkkkPpppppkkkk.','kPppPkkkkkkPppPk','ktPPtk....ktPPtk','.kkkk......kkkk.']);
 // botão da vila: janela que dá para Alvorada ao anoitecer
 poe('mVila',(()=>{const c=peca(AR,46,44),k=c.getContext('2d'),p=(x,y,q,a=1,b=1)=>{k.fillStyle=q;k.fillRect(x,y,a,b)},X=3,Y=3,W=40,A=26,r=(x,y,a,b,q)=>p(Math.round(x),Math.round(y),q,a,b);p(X-1,Y-1,K,W+2,A+2);
  const ceu=['#1c2140','#2a2b54','#463a68','#754d6e','#b06a60','#dc9a62'];for(let y=0;y<A;y++)for(let x=0;x<W;x++){const u=y/19*5+((x+y)&1?.28:-.22);p(X+x,Y+y,ceu[Math.max(0,Math.min(5,Math.floor(u)))])}
